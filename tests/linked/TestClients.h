@@ -8,7 +8,7 @@
 #include <string_view>
 #include <vector>
 
-#include "common/CommonUtils.h"
+#include "core/common/CommonUtils.h"
 #include "model/ClientCalls.h"
 
 namespace test_clients

@@ -6,7 +6,7 @@
 #include <vector>
 
 #include "Selection.h"
-#include "imgui/controls/TitleBars.h"
+#include "core/imgui/controls/TitleBars.h"
 #include "model/ConfigDefinition.h"
 
 namespace mods_config::ui

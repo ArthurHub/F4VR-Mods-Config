@@ -8,7 +8,7 @@
 #include "MenuControls.h"
 #include "Theme.h"
 #include "model/InputBindings.h"
-#include "vrui/BindingPrompt.h"
+#include "vr/vrui/BindingPrompt.h"
 
 namespace
 {
@@ -29,14 +29,14 @@ namespace
      * The controller a hand of a binding is: the primary hand is the right one, unless the player is left-handed. Any
      * hand is drawn as the primary hand, as the framework draws it.
      */
-    vrcf::Hand controllerOf(const vrcf::Hand hand, const bool leftHanded)
+    input::Hand controllerOf(const input::Hand hand, const bool leftHanded)
     {
         switch (hand) {
-        case vrcf::Hand::Primary:
-        case vrcf::Hand::Any:
-            return leftHanded ? vrcf::Hand::Left : vrcf::Hand::Right;
-        case vrcf::Hand::Offhand:
-            return leftHanded ? vrcf::Hand::Right : vrcf::Hand::Left;
+        case input::Hand::Primary:
+        case input::Hand::Any:
+            return leftHanded ? input::Hand::Left : input::Hand::Right;
+        case input::Hand::Offhand:
+            return leftHanded ? input::Hand::Right : input::Hand::Left;
         default:
             return hand;
         }
@@ -47,7 +47,7 @@ namespace
      * icons with no call to the game, which tells the handedness only while it runs. A modifier on the binding's own
      * hand names that controller.
      */
-    vrcf::InputBinding onControllers(const vrcf::InputBinding& binding, const bool leftHanded)
+    input::InputBinding onControllers(const input::InputBinding& binding, const bool leftHanded)
     {
         auto resolved = binding;
         resolved.hand = controllerOf(binding.hand, leftHanded);
@@ -60,7 +60,7 @@ namespace
     /**
      * The binding a value of a binding setting is, in the setting's form. None for a value that is no binding.
      */
-    std::optional<vrcf::InputBinding> bindingOf(const model::Setting& setting, const model::Value& value)
+    std::optional<input::InputBinding> bindingOf(const model::Setting& setting, const model::Value& value)
     {
         const auto* text = std::get_if<std::string>(&value);
         if (!text) {
@@ -85,9 +85,9 @@ namespace mods_config::ui
     /**
      * Whether a hand of a binding is the right controller: the primary hand is, unless the player is left-handed.
      */
-    bool onRightController(const vrcf::Hand hand, const bool leftHanded)
+    bool onRightController(const input::Hand hand, const bool leftHanded)
     {
-        return controllerOf(hand, leftHanded) == vrcf::Hand::Right;
+        return controllerOf(hand, leftHanded) == input::Hand::Right;
     }
 
     /**
@@ -95,7 +95,7 @@ namespace mods_config::ui
      * button, with how it is worked, on the controller of its hand, and a chord's modifier after it. None for what has
      * no icon: the system button, a binding that is off, and every binding on flat, which has no controllers' icons.
      */
-    std::vector<std::string> bindingIcons(const vrcf::InputBinding& binding, const bool leftHanded)
+    std::vector<std::string> bindingIcons(const input::InputBinding& binding, const bool leftHanded)
     {
 #ifndef ENABLE_FALLOUT_VR
         (void)binding;
@@ -124,7 +124,7 @@ namespace mods_config::ui
      * two with a plus between them. Nothing for a binding with no icon. Returns their right edge, which is the left
      * edge where nothing is drawn.
      */
-    float drawBindingIcons(const vrcf::InputBinding& binding, const float left, const float middle, const float scale, const ImU32 color, const bool leftHanded,
+    float drawBindingIcons(const input::InputBinding& binding, const float left, const float middle, const float scale, const ImU32 color, const bool leftHanded,
         const ImageDrawer& drawer)
     {
         const auto icons = bindingIcons(binding, leftHanded);

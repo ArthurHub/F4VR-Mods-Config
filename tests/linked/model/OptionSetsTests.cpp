@@ -4,7 +4,7 @@
 #include <cstddef>
 #include <string>
 
-#include "common/CommonUtils.h"
+#include "core/common/CommonUtils.h"
 #include "model/ConfigDefinition.h"
 #include "model/OptionSets.h"
 #include "model/Transforms.h"

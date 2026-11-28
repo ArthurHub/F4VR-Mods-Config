@@ -12,10 +12,10 @@
 
 #include "TestPanel.h"
 #include "TestRender.h"
-#include "imgui/controls/Labelled.h"
-#include "imgui/controls/Panes.h"
-#include "imgui/controls/Rows.h"
-#include "imgui/controls/Targets.h"
+#include "core/imgui/controls/Labelled.h"
+#include "core/imgui/controls/Panes.h"
+#include "core/imgui/controls/Rows.h"
+#include "core/imgui/controls/Targets.h"
 
 // The framework's controls with their label, drawn in this mod's theme on a page the panel's size and saved as
 // images, to look at them before a panel has them in the headset. They check nothing, so they are not run with the

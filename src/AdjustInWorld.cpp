@@ -4,16 +4,16 @@
 #include <format>
 #include <string_view>
 
-#include "common/CommonUtils.h"
-#include "f4vr/F4VRUtils.h"
-#include "imgui/controls/Controls.h"
+#include "core/common/CommonUtils.h"
+#include "core/game/F4VRUtils.h"
+#include "core/imgui/controls/Controls.h"
 #include "model/TextStates.h"
-#include "vrcf/VRControllersManager.h"
-#include "vrcf/VRControllersSuppressor.h"
-#include "vrui/BindingPrompt.h"
-#include "vrui/UIButtonPanel.h"
-#include "vrui/UIManager.h"
-#include "vrui/UIPanelStyle.h"
+#include "vr/input/VRControllersManager.h"
+#include "vr/input/VRControllersSuppressor.h"
+#include "vr/vrui/BindingPrompt.h"
+#include "vr/vrui/UIButtonPanel.h"
+#include "vr/vrui/UIManager.h"
+#include "vr/vrui/UIPanelStyle.h"
 
 using namespace vrui;
 
@@ -53,9 +53,9 @@ namespace
      * A thumbstick's icon at the end of a line, moved along the axes the tuning reads of it. The tuning reads the
      * controllers directly, so this binding only says which one it reads, with the hand resolved by the player's handedness.
      */
-    void appendStick(std::vector<TextSpan>& spans, const vrcf::Hand hand, const vrcf::Direction moved)
+    void appendStick(std::vector<TextSpan>& spans, const input::Hand hand, const input::Direction moved)
     {
-        appendBindingPrompt(spans, { .hand = hand, .type = vrcf::ActivationType::AxisDirection, .axis = vrcf::Axis::Thumbstick, .direction = moved }, CONTROLS_ICON_STYLE);
+        appendBindingPrompt(spans, { .hand = hand, .type = input::ActivationType::AxisDirection, .axis = input::Axis::Thumbstick, .direction = moved }, CONTROLS_ICON_STYLE);
     }
 
     /**
@@ -63,17 +63,17 @@ namespace
      */
     void appendHold(std::vector<TextSpan>& spans, const vr::EVRButtonId button)
     {
-        appendBindingPrompt(spans, { .hand = vrcf::Hand::Offhand, .type = vrcf::ActivationType::HoldDown, .button = button }, CONTROLS_ICON_STYLE);
+        appendBindingPrompt(spans, { .hand = input::Hand::Offhand, .type = input::ActivationType::HoldDown, .button = button }, CONTROLS_ICON_STYLE);
     }
 
     /**
      * Both thumbsticks at the end of a line: the primary moved any way, and the offhand along the axes it is read on.
      */
-    void appendBothSticks(std::vector<TextSpan>& spans, const vrcf::Direction offhandMoved)
+    void appendBothSticks(std::vector<TextSpan>& spans, const input::Direction offhandMoved)
     {
-        appendStick(spans, vrcf::Hand::Primary, vrcf::Direction::Any);
+        appendStick(spans, input::Hand::Primary, input::Direction::Any);
         spans.push_back({ .text = " / " });
-        appendStick(spans, vrcf::Hand::Offhand, offhandMoved);
+        appendStick(spans, input::Hand::Offhand, offhandMoved);
     }
 
     /**
@@ -112,7 +112,7 @@ namespace mods_config
         _cancelRequested = false;
         _lastFrame = std::chrono::steady_clock::now();
         createColumn(setting);
-        vrcf::VRControllersSuppress.setAllSuppressed(SUPPRESS_KEY, true);
+        input::VRControllersSuppress.setAllSuppressed(SUPPRESS_KEY, true);
         logger::info("Adjust in world: {}", setting.text);
     }
 
@@ -161,7 +161,7 @@ namespace mods_config
             return;
         }
         logger::info("Adjust in world ended");
-        vrcf::VRControllersSuppress.setAllSuppressed(SUPPRESS_KEY, false);
+        input::VRControllersSuppress.setAllSuppressed(SUPPRESS_KEY, false);
         g_uiManager->detachElement(_column, true);
         _column.reset();
         _tuning.reset();
@@ -174,14 +174,14 @@ namespace mods_config
      */
     model::TuningInput AdjustInWorld::readInput() const
     {
-        const auto [primaryX, primaryY] = vrcf::VRControllers.getThumbstickValue(vrcf::Hand::Primary);
-        const auto [offhandX, offhandY] = vrcf::VRControllers.getThumbstickValue(vrcf::Hand::Offhand);
+        const auto [primaryX, primaryY] = input::VRControllers.getThumbstickValue(input::Hand::Primary);
+        const auto [offhandX, offhandY] = input::VRControllers.getThumbstickValue(input::Hand::Offhand);
         return { .primaryX = primaryX,
             .primaryY = primaryY,
             .offhandX = offhandX,
             .offhandY = offhandY,
-            .rotating = vrcf::VRControllers.isPressHeldDown(vrcf::Hand::Offhand, vr::k_EButton_Grip),
-            .scaling = vrcf::VRControllers.isPressHeldDown(vrcf::Hand::Offhand, vr::k_EButton_A) };
+            .rotating = input::VRControllers.isPressHeldDown(input::Hand::Offhand, vr::k_EButton_Grip),
+            .scaling = input::VRControllers.isPressHeldDown(input::Hand::Offhand, vr::k_EButton_A) };
     }
 
     /**
@@ -296,18 +296,18 @@ namespace mods_config
                 rows.push_back({ .spans = { { .text = "ROTATION:  " } } });
                 appendHold(rows.back().spans, vr::k_EButton_Grip);
                 rows.back().spans.push_back({ .text = " + " });
-                appendBothSticks(rows.back().spans, vrcf::Direction::RightLeft);
+                appendBothSticks(rows.back().spans, input::Direction::RightLeft);
             }
             if (scale) {
                 rows.push_back({ .spans = { { .text = "SCALE:  " } } });
                 appendHold(rows.back().spans, vr::k_EButton_A);
                 rows.back().spans.push_back({ .text = " + " });
-                appendStick(rows.back().spans, vrcf::Hand::Primary, vrcf::Direction::UpDown);
+                appendStick(rows.back().spans, input::Hand::Primary, input::Direction::UpDown);
             }
             return;
         }
         rows.push_back({ .spans = { { .text = "ADJUST:  " } } });
-        appendBothSticks(rows.back().spans, rotation ? vrcf::Direction::Any : vrcf::Direction::UpDown);
+        appendBothSticks(rows.back().spans, rotation ? input::Direction::Any : input::Direction::UpDown);
         if (rotation || scale) {
             rows.push_back({});
         }

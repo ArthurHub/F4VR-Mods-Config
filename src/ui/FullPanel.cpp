@@ -15,11 +15,11 @@
 #include "Drawing.h"
 #include "HelpPage.h"
 #include "Theme.h"
-#include "common/CommonUtils.h"
-#include "imgui/controls/Footers.h"
-#include "imgui/controls/Panes.h"
+#include "core/common/CommonUtils.h"
+#include "core/imgui/controls/Footers.h"
+#include "core/imgui/controls/Panes.h"
+#include "core/perf/Perf.h"
 #include "model/Conditions.h"
-#include "perf/Perf.h"
 
 namespace
 {

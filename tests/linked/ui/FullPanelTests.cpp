@@ -4838,9 +4838,9 @@ namespace
     /**
      * A press at a place on the panel. Returns the pattern a press on a haptic played in one of its frames, and none.
      */
-    std::optional<vrcf::HapticPattern> pressPlays(FullPanel& panel, const ImVec2 at)
+    std::optional<input::HapticPattern> pressPlays(FullPanel& panel, const ImVec2 at)
     {
-        std::optional<vrcf::HapticPattern> played;
+        std::optional<input::HapticPattern> played;
         for (const bool pressed : { false, false, true, false, false }) {
             test_panel::drawFrame(panel, at, pressed);
             if (panel.hapticPlayed()) {
@@ -4893,7 +4893,7 @@ TEST_CASE("FullPanel: a haptic plays its pattern on Play and as an option is pic
     CHECK(panel.helpLine().text() == "Entry: Plays Tick on the hand that points.");
 
     // Play plays the value, and opens no list
-    CHECK(pressPlays(panel, playButton(0)) == vrcf::HapticPattern::Tick);
+    CHECK(pressPlays(panel, playButton(0)) == input::HapticPattern::Tick);
     CHECK_FALSE(isListOpen());
     CHECK_FALSE(store.isDirty(entry));
 
@@ -4902,7 +4902,7 @@ TEST_CASE("FullPanel: a haptic plays its pattern on Play and as an option is pic
     CHECK(isListOpen());
     point(panel, listOption(0, 3));
     CHECK(panel.helpLine().text() == "Double click: Two quick taps. For turning something on, or a change of mode. 0.11 s.");
-    CHECK(pressPlays(panel, listOption(0, 3)) == vrcf::HapticPattern::DoubleClick);
+    CHECK(pressPlays(panel, listOption(0, 3)) == input::HapticPattern::DoubleClick);
     CHECK_FALSE(isListOpen());
     CHECK(store.value(entry).value == model::Value("DoubleClick"s));
     CHECK(store.isDirty(entry));

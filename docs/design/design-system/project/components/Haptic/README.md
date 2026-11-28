@@ -2,7 +2,7 @@
 
 A pattern of the framework's haptic library, picked from a dropdown that draws each pattern's shape, with a Play button to feel it on the hand.
 
-**Provides:** the setting's name, its value (a pattern name or `none`), its default and its state. The options are the menu's: None and the 18 patterns of `vrcf::HapticPattern`, in the library's order, with the text and help in the table below and the keyframes from `VRControllersHaptic::getPattern`.
+**Provides:** the setting's name, its value (a pattern name or `none`), its default and its state. The options are the menu's: None and the 18 patterns of `input::HapticPattern`, in the library's order, with the text and help in the table below and the keyframes from `VRControllersHaptic::getPattern`.
 
 - The control column holds, from the left: the frame (336 x 48), the Play button (48 x 48), and the Reset slot. The frame is the Dropdown's: `track` with a `frame-border` outline, the label on the left, the pattern's shape, and the drawn down arrow on the right.
 - **The shape** is 96 x 24, `space-3` before the arrow. A pattern is drawn at 200 px a second, or at less so that one longer than 0.48 s fits the 96 px: a tap stays narrow and a rumble fills the box, and the length is in the help. A 2 px base line in `rule` runs the full width. Each keyframe of intensity is a quad over it, `AddQuadFilled` from (x0, base) up to its start and end intensities and back to (x1, base), where an intensity of 1 is 22 px. A keyframe of no intensity is a gap. A keyframe is at least 2 px wide. None is the base line alone.

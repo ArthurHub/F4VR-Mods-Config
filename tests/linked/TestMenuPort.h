@@ -83,7 +83,7 @@ namespace test_menu_port
             return gameMenuTakingInput;
         }
 
-        void playHaptic(const vrcf::HapticPattern&) override
+        void playHaptic(const input::HapticPattern&) override
         {
             calls.emplace_back("playHaptic");
         }

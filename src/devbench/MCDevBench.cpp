@@ -11,13 +11,13 @@
 
 #include "ModsConfigFO4.h"
 #include "api/ModsConfigFO4Api.h"
-#include "devbench/DevBench.h"
-#include "imgui/ImGuiPointer.h"
+#include "core/devbench/DevBench.h"
 #include "model/ChoiceOptions.h"
 #include "model/TextStates.h"
 #include "ui/ButtonView.h"
 #include "ui/PageRows.h"
 #include "ui/RowView.h"
+#include "vr/imgui/ImGuiPointer.h"
 
 namespace mods_config::devbench
 {

@@ -4,7 +4,7 @@
 #include <string>
 #include <vector>
 
-#include "vrcf/VRControllersManager.h"
+#include "vr/input/VRControllersManager.h"
 
 namespace mods_config::ui
 {
@@ -25,15 +25,15 @@ namespace mods_config::ui
      */
     struct MenuButtons
     {
-        vrcf::InputBinding openMenu;
-        vrcf::InputBinding back;
-        vrcf::InputBinding move;
-        vrcf::InputBinding recenter;
+        input::InputBinding openMenu;
+        input::InputBinding back;
+        input::InputBinding move;
+        input::InputBinding recenter;
         bool leftHanded = false;
     };
 
     std::vector<ControlHelp> menuControls(const MenuButtons& buttons);
-    std::string bindingSentence(const vrcf::InputBinding& binding, bool leftHanded);
-    std::string shortBindingSentence(const vrcf::InputBinding& binding, bool leftHanded);
+    std::string bindingSentence(const input::InputBinding& binding, bool leftHanded);
+    std::string shortBindingSentence(const input::InputBinding& binding, bool leftHanded);
     std::string eitherHandButtonName(vr::EVRButtonId button);
 }

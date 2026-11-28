@@ -492,14 +492,14 @@ TEST_CASE("FullPanel render: the Help page over a page of a mod, with the ray on
     select(panel, "Sim Settlements 2", { "Gameplay" });
     // the shipped config's buttons and bindings
     panel.setControls(ui::menuControls({
-        .openMenu = { .hand = vrcf::Hand::Primary,
-            .type = vrcf::ActivationType::LongPress,
+        .openMenu = { .hand = input::Hand::Primary,
+            .type = input::ActivationType::LongPress,
             .button = vr::k_EButton_SteamVR_Touchpad,
-            .modifier = vrcf::InputModifier{ .button = vr::k_EButton_SteamVR_Touchpad, .hand = vrcf::Hand::Offhand },
+            .modifier = input::InputModifier{ .button = vr::k_EButton_SteamVR_Touchpad, .hand = input::Hand::Offhand },
             .duration = 1.5f },
-        .back = { .hand = vrcf::Hand::Any, .type = vrcf::ActivationType::Tap, .button = vr::k_EButton_Grip },
-        .move = { .hand = vrcf::Hand::Any, .type = vrcf::ActivationType::LongPress, .button = vr::k_EButton_Grip, .duration = 0.3f },
-        .recenter = { .hand = vrcf::Hand::Offhand, .type = vrcf::ActivationType::LongPress, .button = vr::k_EButton_SteamVR_Touchpad },
+        .back = { .hand = input::Hand::Any, .type = input::ActivationType::Tap, .button = vr::k_EButton_Grip },
+        .move = { .hand = input::Hand::Any, .type = input::ActivationType::LongPress, .button = vr::k_EButton_Grip, .duration = 0.3f },
+        .recenter = { .hand = input::Hand::Offhand, .type = input::ActivationType::LongPress, .button = vr::k_EButton_SteamVR_Touchpad },
         .leftHanded = false,
     }));
     // Help, the third button from the right of the title bar

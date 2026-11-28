@@ -14,7 +14,7 @@
 #include "Sliders.h"
 #include "model/ConfigDefinition.h"
 #include "model/Store.h"
-#include "vrcf/VRControllersManager.h"
+#include "vr/input/VRControllersManager.h"
 
 namespace mods_config::ui
 {
@@ -96,10 +96,10 @@ namespace mods_config::ui
 
         // the parts of the binding as they are edited: those its type does not use keep their values, so a type that is
         // picked again has them
-        vrcf::InputBinding _binding;
+        input::InputBinding _binding;
 
         // the way the binding is worked while it is on, which a hand picked after None gives it again
-        vrcf::ActivationType _typeOn = vrcf::ActivationType::Tap;
+        input::ActivationType _typeOn = input::ActivationType::Tap;
 
         // the part whose list is open
         Part _list = Part::None;

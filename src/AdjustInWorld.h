@@ -9,8 +9,8 @@
 #include "model/ConfigDefinition.h"
 #include "model/Store.h"
 #include "model/TransformTuning.h"
-#include "vrui/UIContainer.h"
-#include "vrui/UITextPanel.h"
+#include "vr/vrui/UIContainer.h"
+#include "vr/vrui/UITextPanel.h"
 
 namespace mods_config
 {

@@ -11,7 +11,7 @@
 #include "PageRows.h"
 #include "Theme.h"
 #include "Version.h"
-#include "perf/Perf.h"
+#include "core/perf/Perf.h"
 
 namespace
 {

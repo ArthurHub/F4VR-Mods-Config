@@ -8,7 +8,7 @@
 #include <unordered_set>
 
 #include "TestConfigSpecs.h"
-#include "common/CommonUtils.h"
+#include "core/common/CommonUtils.h"
 #include "model/Categories.h"
 #include "model/Colors.h"
 #include "model/InputBindings.h"

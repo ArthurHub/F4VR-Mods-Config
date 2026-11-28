@@ -47,7 +47,7 @@ namespace
     /**
      * The pattern of a haptic's option, and none for None and for a value that is no haptic.
      */
-    std::optional<vrcf::HapticPattern> patternOf(const model::Value& value)
+    std::optional<input::HapticPattern> patternOf(const model::Value& value)
     {
         const auto* haptic = model::findHaptic(value);
         return haptic ? haptic->pattern : std::nullopt;

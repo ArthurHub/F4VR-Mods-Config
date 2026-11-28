@@ -7,11 +7,11 @@
 #include <span>
 #include <tuple>
 
+#include "core/input/InputBindingParser.h"
 #include "model/Colors.h"
 #include "model/Haptics.h"
 #include "model/SettingValues.h"
 #include "model/Transforms.h"
-#include "vrcf/InputBindingParser.h"
 
 using namespace std::string_literals;
 
@@ -225,9 +225,9 @@ namespace mods_config::spec
     {
         if (options && type == model::SettingType::InputBinding) {
             valueOptions.suppress = getBool(*options, "suppress");
-            valueOptions.hands = loadBindingWords<vrcf::Hand>(*options, "hands", vrcf::parseHand, "a hand", reading);
-            valueOptions.types = loadBindingWords<vrcf::ActivationType>(*options, "types", vrcf::parseActivationType, "a type", reading);
-            valueOptions.buttons = loadBindingWords<vr::EVRButtonId>(*options, "buttons", vrcf::parseButton, "a button", reading);
+            valueOptions.hands = loadBindingWords<input::Hand>(*options, "hands", input::parseHand, "a hand", reading);
+            valueOptions.types = loadBindingWords<input::ActivationType>(*options, "types", input::parseActivationType, "a type", reading);
+            valueOptions.buttons = loadBindingWords<vr::EVRButtonId>(*options, "buttons", input::parseButton, "a button", reading);
         }
         if (type == model::SettingType::Haptic) {
             valueOptions.options = model::hapticChoiceOptions();

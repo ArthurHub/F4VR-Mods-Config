@@ -8,7 +8,7 @@
 #include <imgui_internal.h>
 
 #include "Theme.h"
-#include "imgui/ImGuiFonts.h"
+#include "core/imgui/ImGuiFonts.h"
 
 namespace
 {

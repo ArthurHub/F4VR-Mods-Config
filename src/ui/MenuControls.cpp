@@ -3,8 +3,8 @@
 #include <format>
 #include <string_view>
 
-#include "common/CommonUtils.h"
-#include "vrcf/InputBindingParser.h"
+#include "core/common/CommonUtils.h"
+#include "core/input/InputBindingParser.h"
 
 namespace
 {
@@ -14,16 +14,16 @@ namespace
     /**
      * Whether a hand is the right controller: the primary hand is, unless the player is left-handed.
      */
-    bool isRightController(const vrcf::Hand hand, const bool leftHanded)
+    bool isRightController(const input::Hand hand, const bool leftHanded)
     {
         switch (hand) {
-        case vrcf::Hand::Left:
+        case input::Hand::Left:
             return false;
-        case vrcf::Hand::Right:
+        case input::Hand::Right:
             return true;
-        case vrcf::Hand::Offhand:
+        case input::Hand::Offhand:
             return leftHanded;
-        case vrcf::Hand::Primary:
+        case input::Hand::Primary:
         default:
             return !leftHanded;
         }
@@ -32,18 +32,18 @@ namespace
     /**
      * A hand as the config names it.
      */
-    std::string_view handWords(const vrcf::Hand hand)
+    std::string_view handWords(const input::Hand hand)
     {
         switch (hand) {
-        case vrcf::Hand::Offhand:
+        case input::Hand::Offhand:
             return "the off hand";
-        case vrcf::Hand::Right:
+        case input::Hand::Right:
             return "the right hand";
-        case vrcf::Hand::Left:
+        case input::Hand::Left:
             return "the left hand";
-        case vrcf::Hand::Any:
+        case input::Hand::Any:
             return "either hand";
-        case vrcf::Hand::Primary:
+        case input::Hand::Primary:
         default:
             return "the primary hand";
         }
@@ -62,37 +62,37 @@ namespace
         case vr::k_EButton_System:
             return "the system button";
         default:
-            return "the " + vrcf::buttonName(button);
+            return "the " + input::buttonName(button);
         }
     }
 
     /**
      * A button as the controller of a hand prints it, and for either hand as both print it: "the A or X button".
      */
-    std::string buttonOnHand(const vr::EVRButtonId button, const vrcf::Hand hand, const bool leftHanded)
+    std::string buttonOnHand(const vr::EVRButtonId button, const input::Hand hand, const bool leftHanded)
     {
-        return hand == vrcf::Hand::Any ? mods_config::ui::eitherHandButtonName(button) : buttonWords(button, isRightController(hand, leftHanded));
+        return hand == input::Hand::Any ? mods_config::ui::eitherHandButtonName(button) : buttonWords(button, isRightController(hand, leftHanded));
     }
 
     /**
      * The verb of a sentence: how the button is worked.
      */
-    std::string_view verbOf(const vrcf::ActivationType type)
+    std::string_view verbOf(const input::ActivationType type)
     {
         switch (type) {
-        case vrcf::ActivationType::Touch:
+        case input::ActivationType::Touch:
             return "Touch";
-        case vrcf::ActivationType::HoldDown:
+        case input::ActivationType::HoldDown:
             return "Hold";
-        case vrcf::ActivationType::Release:
+        case input::ActivationType::Release:
             return "Release";
-        case vrcf::ActivationType::Tap:
+        case input::ActivationType::Tap:
             return "Tap";
-        case vrcf::ActivationType::LongPress:
+        case input::ActivationType::LongPress:
             return "Long press";
-        case vrcf::ActivationType::DoublePress:
+        case input::ActivationType::DoublePress:
             return "Double press";
-        case vrcf::ActivationType::Press:
+        case input::ActivationType::Press:
         default:
             return "Press";
         }
@@ -102,19 +102,19 @@ namespace
      * What a binding's duration says after the button, for the types that have one: none for a duration of 0,
      * which is the type's own.
      */
-    std::string durationWords(const vrcf::InputBinding& binding)
+    std::string durationWords(const input::InputBinding& binding)
     {
         if (binding.duration <= 0.0f) {
             return {};
         }
         switch (binding.type) {
-        case vrcf::ActivationType::LongPress:
+        case input::ActivationType::LongPress:
             return std::format(" for {:g} s", binding.duration);
-        case vrcf::ActivationType::HoldDown:
+        case input::ActivationType::HoldDown:
             return std::format(", from {:g} s", binding.duration);
-        case vrcf::ActivationType::DoublePress:
+        case input::ActivationType::DoublePress:
             return std::format(", presses within {:g} s", binding.duration);
-        case vrcf::ActivationType::Release:
+        case input::ActivationType::Release:
             return std::format(", held no longer than {:g} s", binding.duration);
         default:
             return {};
@@ -125,27 +125,27 @@ namespace
      * Whether a binding is a press of one button on both controllers, the button with the same button of the other
      * hand held: "Long press both thumbsticks". Either hand is on neither.
      */
-    bool isBothHandsChord(const vrcf::InputBinding& binding, const bool leftHanded)
+    bool isBothHandsChord(const input::InputBinding& binding, const bool leftHanded)
     {
         const auto& modifier = binding.modifier;
-        return modifier && modifier->hand && modifier->button == binding.button && binding.hand != vrcf::Hand::Any && *modifier->hand != vrcf::Hand::Any &&
+        return modifier && modifier->hand && modifier->button == binding.button && binding.hand != input::Hand::Any && *modifier->hand != input::Hand::Any &&
                isRightController(binding.hand, leftHanded) != isRightController(*modifier->hand, leftHanded);
     }
 
     /**
      * What a binding of the thumbstick asks for: a push to its side, or the stick moved any way or along one axis.
      */
-    std::string thumbstickWords(const vrcf::Direction direction)
+    std::string thumbstickWords(const input::Direction direction)
     {
         switch (direction) {
-        case vrcf::Direction::Any:
+        case input::Direction::Any:
             return "Move the thumbstick";
-        case vrcf::Direction::UpDown:
+        case input::Direction::UpDown:
             return "Move the thumbstick up or down";
-        case vrcf::Direction::RightLeft:
+        case input::Direction::RightLeft:
             return "Move the thumbstick left or right";
         default:
-            return std::format("Push the thumbstick {}", vrcf::directionName(direction));
+            return std::format("Push the thumbstick {}", input::directionName(direction));
         }
     }
 
@@ -162,7 +162,7 @@ namespace
         case vr::k_EButton_System:
             return "both system buttons";
         default:
-            return "both " + vrcf::buttonName(button) + "s";
+            return "both " + input::buttonName(button) + "s";
         }
     }
 
@@ -172,19 +172,19 @@ namespace
      * press of one button on both controllers is said as one press of both. A push of the trigger or the grip is a
      * pull, with no side. "None" for a binding that is off.
      */
-    std::string sentenceOf(const vrcf::InputBinding& binding, const bool leftHanded, const bool withTimes)
+    std::string sentenceOf(const input::InputBinding& binding, const bool leftHanded, const bool withTimes)
     {
         if (!binding.isEnabled()) {
             return "None";
         }
-        if (!withTimes && binding.type != vrcf::ActivationType::AxisDirection && isBothHandsChord(binding, leftHanded)) {
+        if (!withTimes && binding.type != input::ActivationType::AxisDirection && isBothHandsChord(binding, leftHanded)) {
             return std::format("{} {}", verbOf(binding.type), bothHandsButtonWords(binding.button));
         }
         std::string sentence;
-        if (binding.type == vrcf::ActivationType::AxisDirection) {
+        if (binding.type == input::ActivationType::AxisDirection) {
             // the trigger and the grip are pulled, which has no side
-            sentence = binding.axis == vrcf::Axis::Thumbstick ? std::format("{} on {}", thumbstickWords(binding.direction), handWords(binding.hand))
-                                                              : std::format("Pull the {} on {}", vrcf::axisName(binding.axis), handWords(binding.hand));
+            sentence = binding.axis == input::Axis::Thumbstick ? std::format("{} on {}", thumbstickWords(binding.direction), handWords(binding.hand))
+                                                               : std::format("Pull the {} on {}", input::axisName(binding.axis), handWords(binding.hand));
             if (withTimes && !common::fEqual(binding.threshold, DEFAULT_THRESHOLD)) {
                 sentence += std::format(", past {:.2f}", binding.threshold);
             }
@@ -262,7 +262,7 @@ namespace mods_config::ui
      * "Long press the thumbstick on the primary hand for 1.5 s, holding the thumbstick on the off hand". A threshold
      * is said when it is not the framework's own.
      */
-    std::string bindingSentence(const vrcf::InputBinding& binding, const bool leftHanded)
+    std::string bindingSentence(const input::InputBinding& binding, const bool leftHanded)
     {
         return sentenceOf(binding, leftHanded, true);
     }
@@ -271,7 +271,7 @@ namespace mods_config::ui
      * A binding as the Help page says it, shorter than its sentence: with no time or threshold, and a press of one
      * button on both controllers as one press of both, "Long press both thumbsticks".
      */
-    std::string shortBindingSentence(const vrcf::InputBinding& binding, const bool leftHanded)
+    std::string shortBindingSentence(const input::InputBinding& binding, const bool leftHanded)
     {
         return sentenceOf(binding, leftHanded, false);
     }

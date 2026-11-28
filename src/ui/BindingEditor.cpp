@@ -13,7 +13,7 @@
 #include "Drawing.h"
 #include "MenuControls.h"
 #include "Theme.h"
-#include "common/CommonUtils.h"
+#include "core/common/CommonUtils.h"
 #include "model/InputBindings.h"
 #include "model/TextStates.h"
 
@@ -73,24 +73,24 @@ namespace
     };
 
     constexpr std::array HANDS{
-        Choice<vrcf::Hand>{ vrcf::Hand::Primary, "Primary hand", "The hand you hold your weapon in: the right one, or the left one when you play left-handed." },
-        Choice<vrcf::Hand>{ vrcf::Hand::Offhand, "Off hand", "The other hand: the left one, or the right one when you play left-handed." },
-        Choice<vrcf::Hand>{ vrcf::Hand::Right, "Right hand", "The right controller, also when you play left-handed." },
-        Choice<vrcf::Hand>{ vrcf::Hand::Left, "Left hand", "The left controller, also when you play left-handed." },
-        Choice<vrcf::Hand>{ vrcf::Hand::Any, "Any hand", "Either controller: the binding fires on the hand that works it." },
+        Choice<input::Hand>{ input::Hand::Primary, "Primary hand", "The hand you hold your weapon in: the right one, or the left one when you play left-handed." },
+        Choice<input::Hand>{ input::Hand::Offhand, "Off hand", "The other hand: the left one, or the right one when you play left-handed." },
+        Choice<input::Hand>{ input::Hand::Right, "Right hand", "The right controller, also when you play left-handed." },
+        Choice<input::Hand>{ input::Hand::Left, "Left hand", "The left controller, also when you play left-handed." },
+        Choice<input::Hand>{ input::Hand::Any, "Any hand", "Either controller: the binding fires on the hand that works it." },
     };
 
     constexpr std::array TYPES{
-        Choice<vrcf::ActivationType>{ vrcf::ActivationType::Tap, "Tap", "Press the button and let go of it quickly, within 0.3 s." },
-        Choice<vrcf::ActivationType>{ vrcf::ActivationType::Press, "Press", "The moment the button goes down." },
-        Choice<vrcf::ActivationType>{ vrcf::ActivationType::Release,
+        Choice<input::ActivationType>{ input::ActivationType::Tap, "Tap", "Press the button and let go of it quickly, within 0.3 s." },
+        Choice<input::ActivationType>{ input::ActivationType::Press, "Press", "The moment the button goes down." },
+        Choice<input::ActivationType>{ input::ActivationType::Release,
             "Release",
             "The moment the button is let go, after a hold no longer than Duration, of any time unless it says." },
-        Choice<vrcf::ActivationType>{ vrcf::ActivationType::LongPress, "Long press", "Hold the button past a time, 0.6 s unless Duration says." },
-        Choice<vrcf::ActivationType>{ vrcf::ActivationType::DoublePress, "Double press", "Two presses within a time, 0.4 s unless Duration says." },
-        Choice<vrcf::ActivationType>{ vrcf::ActivationType::HoldDown, "Hold", "Every moment the button is held, from a time Duration says, or at once." },
-        Choice<vrcf::ActivationType>{ vrcf::ActivationType::Touch, "Touch", "A touch of the button, which need not be pressed." },
-        Choice<vrcf::ActivationType>{ vrcf::ActivationType::AxisDirection, "Push", "Push the thumbstick to a side, or pull the trigger or the grip, past Threshold." },
+        Choice<input::ActivationType>{ input::ActivationType::LongPress, "Long press", "Hold the button past a time, 0.6 s unless Duration says." },
+        Choice<input::ActivationType>{ input::ActivationType::DoublePress, "Double press", "Two presses within a time, 0.4 s unless Duration says." },
+        Choice<input::ActivationType>{ input::ActivationType::HoldDown, "Hold", "Every moment the button is held, from a time Duration says, or at once." },
+        Choice<input::ActivationType>{ input::ActivationType::Touch, "Touch", "A touch of the button, which need not be pressed." },
+        Choice<input::ActivationType>{ input::ActivationType::AxisDirection, "Push", "Push the thumbstick to a side, or pull the trigger or the grip, past Threshold." },
     };
 
     /**
@@ -119,15 +119,15 @@ namespace
     /**
      * The axis a push of a button moves: the thumbstick's, the trigger's and the grip's. None for a button with no axis.
      */
-    std::optional<vrcf::Axis> axisOf(const vr::EVRButtonId button)
+    std::optional<input::Axis> axisOf(const vr::EVRButtonId button)
     {
         switch (button) {
         case vr::k_EButton_SteamVR_Touchpad:
-            return vrcf::Axis::Thumbstick;
+            return input::Axis::Thumbstick;
         case vr::k_EButton_SteamVR_Trigger:
-            return vrcf::Axis::Trigger;
+            return input::Axis::Trigger;
         case vr::k_EButton_Grip:
-            return vrcf::Axis::Grip;
+            return input::Axis::Grip;
         default:
             return std::nullopt;
         }
@@ -136,12 +136,12 @@ namespace
     /**
      * The button of an axis, as the Button of a push shows it.
      */
-    vr::EVRButtonId buttonOf(const vrcf::Axis axis)
+    vr::EVRButtonId buttonOf(const input::Axis axis)
     {
         switch (axis) {
-        case vrcf::Axis::Trigger:
+        case input::Axis::Trigger:
             return vr::k_EButton_SteamVR_Trigger;
-        case vrcf::Axis::Grip:
+        case input::Axis::Grip:
             return vr::k_EButton_Grip;
         default:
             return vr::k_EButton_SteamVR_Touchpad;
@@ -152,26 +152,26 @@ namespace
      * Whether a button can be worked a way: a push is of a button with an axis, and a touch of any but the system
      * button.
      */
-    bool hasType(const vr::EVRButtonId button, const vrcf::ActivationType type)
+    bool hasType(const vr::EVRButtonId button, const input::ActivationType type)
     {
-        if (type == vrcf::ActivationType::AxisDirection) {
+        if (type == input::ActivationType::AxisDirection) {
             return axisOf(button).has_value();
         }
-        return type != vrcf::ActivationType::Touch || button != vr::k_EButton_System;
+        return type != input::ActivationType::Touch || button != vr::k_EButton_System;
     }
 
     constexpr std::array DIRECTIONS{
-        Choice<vrcf::Direction>{ vrcf::Direction::Up, "Up", "" },
-        Choice<vrcf::Direction>{ vrcf::Direction::Down, "Down", "" },
-        Choice<vrcf::Direction>{ vrcf::Direction::Left, "Left", "" },
-        Choice<vrcf::Direction>{ vrcf::Direction::Right, "Right", "" },
+        Choice<input::Direction>{ input::Direction::Up, "Up", "" },
+        Choice<input::Direction>{ input::Direction::Down, "Down", "" },
+        Choice<input::Direction>{ input::Direction::Left, "Left", "" },
+        Choice<input::Direction>{ input::Direction::Right, "Right", "" },
     };
 
     // the stick moved rather than pushed to a side, which a mod that reads the stick itself binds: shown, not stepped to
     constexpr std::array MOVED_DIRECTIONS{
-        Choice<vrcf::Direction>{ vrcf::Direction::Any, "Any", "" },
-        Choice<vrcf::Direction>{ vrcf::Direction::UpDown, "Up/Down", "" },
-        Choice<vrcf::Direction>{ vrcf::Direction::RightLeft, "Left/Right", "" },
+        Choice<input::Direction>{ input::Direction::Any, "Any", "" },
+        Choice<input::Direction>{ input::Direction::UpDown, "Up/Down", "" },
+        Choice<input::Direction>{ input::Direction::RightLeft, "Left/Right", "" },
     };
 
     /**
@@ -202,22 +202,22 @@ namespace
      * Whether a type of a binding has a time: how long a long press and a hold are held, the most time between the
      * presses of a double press, and the longest hold a release counts.
      */
-    bool hasDuration(const vrcf::ActivationType type)
+    bool hasDuration(const input::ActivationType type)
     {
-        return type == vrcf::ActivationType::LongPress || type == vrcf::ActivationType::DoublePress || type == vrcf::ActivationType::HoldDown ||
-               type == vrcf::ActivationType::Release;
+        return type == input::ActivationType::LongPress || type == input::ActivationType::DoublePress || type == input::ActivationType::HoldDown ||
+               type == input::ActivationType::Release;
     }
 
     /**
      * The time of a type that a binding with no `duration` has, as the framework uses it: 0 for a hold, which fires at
      * once, and for a release, which counts a hold of any time.
      */
-    float typeDuration(const vrcf::ActivationType type)
+    float typeDuration(const input::ActivationType type)
     {
         switch (type) {
-        case vrcf::ActivationType::LongPress:
+        case input::ActivationType::LongPress:
             return 0.6f;
-        case vrcf::ActivationType::DoublePress:
+        case input::ActivationType::DoublePress:
             return 0.4f;
         default:
             return 0.0f;
@@ -227,16 +227,16 @@ namespace
     /**
      * What the help line says of the time of a type.
      */
-    std::string_view durationHelp(const vrcf::ActivationType type)
+    std::string_view durationHelp(const input::ActivationType type)
     {
         switch (type) {
-        case vrcf::ActivationType::LongPress:
+        case input::ActivationType::LongPress:
             return "How long the button is held before the binding fires.";
-        case vrcf::ActivationType::DoublePress:
+        case input::ActivationType::DoublePress:
             return "The most time between the two presses.";
-        case vrcf::ActivationType::HoldDown:
+        case input::ActivationType::HoldDown:
             return "How long the button is held before the binding fires, and then every moment while it is held.";
-        case vrcf::ActivationType::Release:
+        case input::ActivationType::Release:
             return "The longest the button can be held for its release to count.";
         default:
             return "A tap, a press and a touch have no time.";
@@ -259,9 +259,9 @@ namespace
      * The slider of the time of a binding, or of its threshold for a push. A type whose own time is 0 slides from 0, as
      * a release counts a hold of any time.
      */
-    TimeSlider timeSliderOf(const vrcf::InputBinding& binding, const bool push)
+    TimeSlider timeSliderOf(const input::InputBinding& binding, const bool push)
     {
-        const float typeValue = push ? vrcf::InputBinding{}.threshold : typeDuration(binding.type);
+        const float typeValue = push ? input::InputBinding{}.threshold : typeDuration(binding.type);
         return TimeSlider{ .typeValue = typeValue,
             .least = push               ? LEAST_THRESHOLD
                      : typeValue > 0.0f ? SLIDER_STEP * 2.0f
@@ -276,18 +276,18 @@ namespace
      * The text of the slider's value: a threshold, or a time in seconds, which is `Any` for a release that counts a hold
      * of any time.
      */
-    std::string timeText(const vrcf::ActivationType type, const bool push, const float value)
+    std::string timeText(const input::ActivationType type, const bool push, const float value)
     {
         if (push) {
             return std::format("{:.2f}", value);
         }
-        return type == vrcf::ActivationType::Release && value <= 0.0f ? std::string("Any") : std::format("{:.2f} s", value);
+        return type == input::ActivationType::Release && value <= 0.0f ? std::string("Any") : std::format("{:.2f} s", value);
     }
 
     /**
      * What the help line says of the line of the time or the threshold, which tells a value that is the type's own.
      */
-    std::string timeHelp(const vrcf::ActivationType type, const bool off, const bool push, const bool isDefault)
+    std::string timeHelp(const input::ActivationType type, const bool off, const bool push, const bool isDefault)
     {
         std::string help = off    ? std::string("A binding that is off has no time.")
                            : push ? std::string("How far it is pushed or pulled before the binding fires, to 1.00 all the way.")
@@ -320,16 +320,16 @@ namespace
     /**
      * A hand as the config names it, in a sentence: `the off hand`.
      */
-    std::string_view handWords(const vrcf::Hand hand)
+    std::string_view handWords(const input::Hand hand)
     {
         switch (hand) {
-        case vrcf::Hand::Offhand:
+        case input::Hand::Offhand:
             return "off hand";
-        case vrcf::Hand::Right:
+        case input::Hand::Right:
             return "right hand";
-        case vrcf::Hand::Left:
+        case input::Hand::Left:
             return "left hand";
-        case vrcf::Hand::Any:
+        case input::Hand::Any:
             return "any hand";
         default:
             return "primary hand";
@@ -340,19 +340,19 @@ namespace
      * The other hand of a binding, in the binding's own terms: the off hand of the primary hand, and the left hand of
      * the right one. Any hand has no other, and its list offers a button held on either hand.
      */
-    vrcf::Hand otherHand(const vrcf::Hand hand)
+    input::Hand otherHand(const input::Hand hand)
     {
         switch (hand) {
-        case vrcf::Hand::Any:
-            return vrcf::Hand::Any;
-        case vrcf::Hand::Primary:
-            return vrcf::Hand::Offhand;
-        case vrcf::Hand::Offhand:
-            return vrcf::Hand::Primary;
-        case vrcf::Hand::Right:
-            return vrcf::Hand::Left;
+        case input::Hand::Any:
+            return input::Hand::Any;
+        case input::Hand::Primary:
+            return input::Hand::Offhand;
+        case input::Hand::Offhand:
+            return input::Hand::Primary;
+        case input::Hand::Right:
+            return input::Hand::Left;
         default:
-            return vrcf::Hand::Right;
+            return input::Hand::Right;
         }
     }
 
@@ -360,7 +360,7 @@ namespace
      * A button as the controller of a hand prints it, as a choice of a list has it: `X` for the A button of a left
      * controller.
      */
-    std::string_view buttonText(const vr::EVRButtonId button, const vrcf::Hand hand, const bool leftHanded)
+    std::string_view buttonText(const vr::EVRButtonId button, const input::Hand hand, const bool leftHanded)
     {
         const auto found = std::ranges::find(BUTTONS, button, &ButtonChoice::button);
         if (found == BUTTONS.end()) {
@@ -372,7 +372,7 @@ namespace
     /**
      * A button as the controller of a hand prints it, in a sentence: `the X button`, `the thumbstick`.
      */
-    std::string buttonWords(const vr::EVRButtonId button, const vrcf::Hand hand, const bool leftHanded)
+    std::string buttonWords(const vr::EVRButtonId button, const input::Hand hand, const bool leftHanded)
     {
         const auto text = buttonText(button, hand, leftHanded);
         if (button == vr::k_EButton_A || button == vr::k_EButton_ApplicationMenu || button == vr::k_EButton_System) {
@@ -387,7 +387,7 @@ namespace
      */
     struct Holding
     {
-        std::optional<vrcf::InputModifier> modifier;
+        std::optional<input::InputModifier> modifier;
         std::string text;
         std::string help;
     };
@@ -396,7 +396,7 @@ namespace
      * The buttons that can be held while a binding is pressed, as its list has them: nothing, then each button of the
      * same hand and of the other, which is named in the binding's own terms.
      */
-    std::vector<Holding> holdingsOf(const vrcf::InputBinding& binding, const bool leftHanded)
+    std::vector<Holding> holdingsOf(const input::InputBinding& binding, const bool leftHanded)
     {
         std::vector<Holding> holdings{ { .modifier = std::nullopt, .text = "Nothing", .help = "No button needs to be held." } };
         const auto other = otherHand(binding.hand);
@@ -405,7 +405,7 @@ namespace
             for (std::size_t place = 0; place < HOLDING_BUTTONS; ++place) {
                 const auto button = BUTTONS[place].button;
                 const auto text = buttonText(button, hand, leftHanded);
-                holdings.push_back({ .modifier = vrcf::InputModifier{ .button = button, .hand = same ? std::nullopt : std::optional(other) },
+                holdings.push_back({ .modifier = input::InputModifier{ .button = button, .hand = same ? std::nullopt : std::optional(other) },
                     .text = std::format("{}, {}", text, same ? "same hand" : handWords(other)),
                     .help = std::format("{} is held on the {} while the binding is pressed.", text, same ? "same hand" : handWords(other)) });
             }
@@ -417,7 +417,7 @@ namespace
      * The place of a binding's modifier among the holdings of its list: one on the binding's own hand is of the same
      * hand. None for one of another hand than the other.
      */
-    std::optional<std::size_t> holdingOf(const vrcf::InputBinding& binding, const std::vector<Holding>& holdings)
+    std::optional<std::size_t> holdingOf(const input::InputBinding& binding, const std::vector<Holding>& holdings)
     {
         if (!binding.modifier) {
             return 0;
@@ -496,17 +496,17 @@ namespace
      * grip is its axis pushed right, as the framework reads the pull of an axis on its x. A type changes its time to the
      * type's own. The button can be worked as the type.
      */
-    vrcf::InputBinding withButton(vrcf::InputBinding binding, const vr::EVRButtonId button, const vrcf::ActivationType type)
+    input::InputBinding withButton(input::InputBinding binding, const vr::EVRButtonId button, const input::ActivationType type)
     {
         if (binding.type != type) {
             binding.duration = 0.0f;
         }
         binding.type = type;
         binding.button = button;
-        if (const auto axis = axisOf(button); axis && type == vrcf::ActivationType::AxisDirection) {
+        if (const auto axis = axisOf(button); axis && type == input::ActivationType::AxisDirection) {
             binding.axis = *axis;
-            if (*axis != vrcf::Axis::Thumbstick) {
-                binding.direction = vrcf::Direction::Right;
+            if (*axis != input::Axis::Thumbstick) {
+                binding.direction = input::Direction::Right;
             }
         }
         return binding;
@@ -515,7 +515,7 @@ namespace
     /**
      * Whether a binding can be worked a way with a button: the button has it, and the setting takes it.
      */
-    bool fits(const vr::EVRButtonId button, const vrcf::ActivationType type, const model::ValueOptions& options)
+    bool fits(const vr::EVRButtonId button, const input::ActivationType type, const model::ValueOptions& options)
     {
         return hasType(button, type) && model::takesType(options, type);
     }
@@ -524,15 +524,15 @@ namespace
      * The way a button is worked when a binding comes to it with a way that does not fit it: a tap where the setting
      * takes one, as every button has it, or the first way of the list that fits. A tap for a button none fits.
      */
-    vrcf::ActivationType fittingType(const vr::EVRButtonId button, const model::ValueOptions& options)
+    input::ActivationType fittingType(const vr::EVRButtonId button, const model::ValueOptions& options)
     {
-        if (fits(button, vrcf::ActivationType::Tap, options)) {
-            return vrcf::ActivationType::Tap;
+        if (fits(button, input::ActivationType::Tap, options)) {
+            return input::ActivationType::Tap;
         }
         const auto first = std::ranges::find_if(TYPES, [&](const auto& type) {
             return fits(button, type.value, options);
         });
-        return first != TYPES.end() ? first->value : vrcf::ActivationType::Tap;
+        return first != TYPES.end() ? first->value : input::ActivationType::Tap;
     }
 }
 
@@ -628,7 +628,7 @@ namespace mods_config::ui
 
         // the line of Direction is there for a push of the thumbstick alone, and the editor is as high as its lines: a
         // change of the binding in this frame shows it in the next
-        const bool sided = _binding.type == vrcf::ActivationType::AxisDirection && _binding.axis == vrcf::Axis::Thumbstick;
+        const bool sided = _binding.type == input::ActivationType::AxisDirection && _binding.axis == input::Axis::Thumbstick;
         const float height = sided ? EDITOR_HEIGHT : editorHeightNoDirection();
         if (!controls::beginRowPopup(id, row, EDITOR_WIDTH, height)) {
             return edited;
@@ -659,7 +659,7 @@ namespace mods_config::ui
         const auto* text = std::get_if<std::string>(&stored.value);
         _before = text ? *text : std::string();
         _binding = model::bindingOrDefault(setting, _before);
-        _typeOn = _binding.isEnabled() ? _binding.type : vrcf::ActivationType::Tap;
+        _typeOn = _binding.isEnabled() ? _binding.type : input::ActivationType::Tap;
         _open = &setting;
         _list = Part::None;
         _cancel = false;
@@ -701,7 +701,7 @@ namespace mods_config::ui
             .drawer = drawer,
             .edited = edited,
             .off = !_binding.isEnabled(),
-            .push = _binding.type == vrcf::ActivationType::AxisDirection,
+            .push = _binding.type == input::ActivationType::AxisDirection,
             .sided = sided,
             .contentLeft = strip.Min.x,
             .contentRight = strip.Max.x,
@@ -777,7 +777,7 @@ namespace mods_config::ui
     void BindingEditor::editHand(Frame& frame)
     {
         const auto& taken = frame.setting.valueOptions;
-        std::vector<vrcf::Hand> hands;
+        std::vector<input::Hand> hands;
         std::vector<std::string> texts{ "None" };
         std::vector<std::string> helps{ "The binding is off." };
         std::optional<std::size_t> chosen = frame.off ? std::optional<std::size_t>(0) : std::nullopt;
@@ -801,7 +801,7 @@ namespace mods_config::ui
                 if (!frame.off) {
                     _typeOn = _binding.type;
                 }
-                _binding = withButton(_binding, bound, vrcf::ActivationType::Disabled);
+                _binding = withButton(_binding, bound, input::ActivationType::Disabled);
             } else {
                 _binding.hand = hands[*picked - 1];
                 if (frame.off) {
@@ -853,8 +853,8 @@ namespace mods_config::ui
     void BindingEditor::editHow(Frame& frame, const vr::EVRButtonId bound)
     {
         const auto& taken = frame.setting.valueOptions;
-        const bool pulled = axisOf(bound).value_or(vrcf::Axis::Thumbstick) != vrcf::Axis::Thumbstick;
-        std::vector<vrcf::ActivationType> types;
+        const bool pulled = axisOf(bound).value_or(input::Axis::Thumbstick) != input::Axis::Thumbstick;
+        std::vector<input::ActivationType> types;
         std::vector<std::string> texts;
         std::vector<std::string> helps;
         std::optional<std::size_t> chosen;
@@ -866,7 +866,7 @@ namespace mods_config::ui
                 chosen = types.size();
             }
             types.push_back(type.value);
-            const bool pull = pulled && type.value == vrcf::ActivationType::AxisDirection;
+            const bool pull = pulled && type.value == input::ActivationType::AxisDirection;
             texts.emplace_back(pull ? "Pull" : type.text);
             helps.emplace_back(pull ? "Pull it past Threshold, as an axis, and not as a press of the button." : type.help);
         }

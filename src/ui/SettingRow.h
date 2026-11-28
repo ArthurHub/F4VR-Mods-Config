@@ -11,9 +11,9 @@
 #include "Sliders.h"
 #include "TextInputs.h"
 #include "TransformEditor.h"
+#include "core/input/VRControllersHaptic.h"
 #include "model/ConfigDefinition.h"
 #include "model/Store.h"
-#include "vrcf/VRControllersHaptic.h"
 
 namespace mods_config::ui
 {
@@ -44,7 +44,7 @@ namespace mods_config::ui
 
         // the pattern a press played: a haptic's Play, or an option picked in its list. It is the press's feedback, in
         // place of the menu's pulse
-        std::optional<vrcf::HapticPattern> haptic;
+        std::optional<input::HapticPattern> haptic;
 
         // the transform a press on Adjust in world tunes
         const model::Setting* adjust = nullptr;

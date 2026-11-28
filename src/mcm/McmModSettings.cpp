@@ -7,7 +7,7 @@
 
 #include <SimpleIni.h>
 
-#include "f4vr/F4VRUtils.h"
+#include "core/game/F4VRUtils.h"
 
 using namespace mods_config;
 
@@ -78,7 +78,7 @@ namespace
                 } else if constexpr (std::is_same_v<T, float>) {
                     function = "SetModSettingFloat";
                 }
-                f4vr::callPapyrusGlobalFunction("MCM", function, modName, name, typed);
+                game::callPapyrusGlobalFunction("MCM", function, modName, name, typed);
             },
             value);
     }

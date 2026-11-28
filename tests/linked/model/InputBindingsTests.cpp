@@ -71,5 +71,5 @@ TEST_CASE("InputBindings: an editor starts from the value's binding, else its de
     CHECK(text("primary press trigger") == "primary press trigger");
     CHECK(text("primary press thumbstik") == "offhand tap grip");
     setting.defaultValue.reset();
-    CHECK(text("primary press thumbstik") == model::bindingText(vrcf::InputBinding{}, model::TableForm::IniLine));
+    CHECK(text("primary press thumbstik") == model::bindingText(input::InputBinding{}, model::TableForm::IniLine));
 }

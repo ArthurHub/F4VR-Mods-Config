@@ -12,7 +12,7 @@ The product and architecture as they stand. What is left to build and the open q
 - [Work plan](mod-plan.md): the remaining milestones and the open questions.
 - [Flat Fallout 4](flat-fallout4.md): the plan for a second build of the same source, for flat Fallout 4.
 
-The panel's generic controls are the framework's [`imgui::controls`](../../external/F4VR-CommonFramework/src/imgui/controls/README.md); the framework's subsystems are documented in its own READMEs.
+The panel's generic controls are the framework's [`imgui::controls`](../../external/F4VR-CommonFramework/src/core/imgui/controls/README.md); the framework's subsystems are documented in its own READMEs.
 
 ## Names
 

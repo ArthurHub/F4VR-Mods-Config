@@ -9,8 +9,8 @@
 
 #include <nlohmann/json.hpp>
 
-#include "common/CommonUtils.h"
-#include "common/TomlEditor.h"
+#include "core/common/CommonUtils.h"
+#include "core/common/TomlEditor.h"
 
 using namespace std::string_literals;
 

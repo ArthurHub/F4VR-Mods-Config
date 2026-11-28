@@ -5,8 +5,8 @@
 #include <format>
 #include <utility>
 
-#include "common/CommonUtils.h"
-#include "devbench/DevBench.h"
+#include "core/common/CommonUtils.h"
+#include "core/devbench/DevBench.h"
 
 using namespace mods_config;
 

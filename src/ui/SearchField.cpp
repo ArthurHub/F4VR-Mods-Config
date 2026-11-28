@@ -5,7 +5,7 @@
 #include <imgui.h>
 
 #include "Drawing.h"
-#include "imgui/controls/SearchFields.h"
+#include "core/imgui/controls/SearchFields.h"
 
 namespace
 {

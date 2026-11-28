@@ -7,7 +7,7 @@
 
 #include "Drawing.h"
 #include "Theme.h"
-#include "vrcf/VRControllersHaptic.h"
+#include "core/input/VRControllersHaptic.h"
 
 // A config spec's haptic, as the design system's Haptic has it: a dropdown whose frame and options show each pattern's
 // shape, with a Play button after it.
@@ -31,5 +31,5 @@ namespace mods_config::ui
         bool onPlay(float x) const;
     };
 
-    void drawHapticShape(const ImVec2& min, std::optional<vrcf::HapticPattern> pattern, ImU32 color, ImU32 baseColor);
+    void drawHapticShape(const ImVec2& min, std::optional<input::HapticPattern> pattern, ImU32 color, ImU32 baseColor);
 }

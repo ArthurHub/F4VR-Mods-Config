@@ -10,14 +10,14 @@
 #include <imgui_internal.h>
 
 #include "Theme.h"
-#include "imgui/controls/Buttons.h"
-#include "imgui/controls/Controls.h"
-#include "imgui/controls/Dialogs.h"
-#include "imgui/controls/Frames.h"
-#include "imgui/controls/Icons.h"
-#include "imgui/controls/Marks.h"
-#include "imgui/controls/Rows.h"
-#include "imgui/controls/Text.h"
+#include "core/imgui/controls/Buttons.h"
+#include "core/imgui/controls/Controls.h"
+#include "core/imgui/controls/Dialogs.h"
+#include "core/imgui/controls/Frames.h"
+#include "core/imgui/controls/Icons.h"
+#include "core/imgui/controls/Marks.h"
+#include "core/imgui/controls/Rows.h"
+#include "core/imgui/controls/Text.h"
 #include "model/ConfigDefinition.h"
 #include "model/Search.h"
 

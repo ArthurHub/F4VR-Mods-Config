@@ -8,8 +8,8 @@
 #include <imgui_internal.h>
 
 #include "Theme.h"
-#include "imgui/ImGuiFonts.h"
-#include "imgui/controls/Targets.h"
+#include "core/imgui/ImGuiFonts.h"
+#include "core/imgui/controls/Targets.h"
 #include "ui/FullPanel.h"
 
 // The Full panel in frames of ImGui with no game and no renderer, as the framework's canvas has it in the game.

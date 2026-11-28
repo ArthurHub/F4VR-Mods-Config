@@ -16,10 +16,10 @@
 #include "Sliders.h"
 #include "TextInputs.h"
 #include "TransformEditor.h"
+#include "core/input/VRControllersHaptic.h"
 #include "model/ConfigDefinition.h"
 #include "model/Search.h"
 #include "model/Store.h"
-#include "vrcf/VRControllersHaptic.h"
 
 namespace mods_config::ui
 {
@@ -41,7 +41,7 @@ namespace mods_config::ui
         bool pressActed = false;
 
         // the pattern a press on a haptic played, which is its feedback in place of the pulse
-        std::optional<vrcf::HapticPattern> haptic;
+        std::optional<input::HapticPattern> haptic;
 
         // the transform a press on Adjust in world tunes
         const model::Setting* adjust = nullptr;

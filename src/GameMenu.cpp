@@ -5,18 +5,18 @@
 #include "Config.h"
 #include "Theme.h"
 #include "api/FRIKApi.h"
-#include "common/MatrixUtils.h"
-#include "f4vr/F4VRUtils.h"
-#include "imgui/ImGuiImage.h"
-#include "imgui/ImGuiKeyboard.h"
-#include "imgui/ImGuiPointer.h"
+#include "core/common/MatrixUtils.h"
+#include "core/game/F4VRUtils.h"
+#include "core/imgui/ImGuiImage.h"
+#include "core/input/VRControllersHaptic.h"
 #include "ui/Drawing.h"
-#include "vrcf/VRControllersHaptic.h"
-#include "vrcf/VRControllersManager.h"
-#include "vrui/UIButtonPanel.h"
-#include "vrui/UIManager.h"
-#include "vrui/UIPanelStyle.h"
-#include "vrui/UITextPanel.h"
+#include "vr/imgui/ImGuiKeyboard.h"
+#include "vr/imgui/ImGuiPointer.h"
+#include "vr/input/VRControllersManager.h"
+#include "vr/vrui/UIButtonPanel.h"
+#include "vr/vrui/UIManager.h"
+#include "vr/vrui/UIPanelStyle.h"
+#include "vr/vrui/UITextPanel.h"
 
 using namespace vrui;
 
@@ -120,7 +120,7 @@ namespace mods_config
      */
     bool GameMenu::backPressed()
     {
-        return !imgui::keyboard().isOpen() && imgui::pointer().state().canvas && vrcf::VRControllers.check(g_config.backBinding, pointingHand());
+        return !imgui::keyboard().isOpen() && imgui::pointer().state().canvas && input::VRControllers.check(g_config.backBinding, pointingHand());
     }
 
     bool GameMenu::isLeftHanded()
@@ -130,12 +130,12 @@ namespace mods_config
 
     bool GameMenu::isGameMenuTakingInput()
     {
-        return f4vr::isGameMenuTakingInput();
+        return game::isGameMenuTakingInput();
     }
 
-    void GameMenu::playHaptic(const vrcf::HapticPattern& pattern)
+    void GameMenu::playHaptic(const input::HapticPattern& pattern)
     {
-        vrcf::VRHaptics.trigger(pointingHand(), pattern);
+        input::VRHaptics.trigger(pointingHand(), pattern);
     }
 
     void GameMenu::startAdjust(const model::Setting& setting, model::Store& store)
@@ -220,7 +220,7 @@ namespace mods_config
     void GameMenu::openFrikConfig()
     {
         logger::info("Open FRIK main config");
-        f4vr::callPapyrusGlobalFunction("FRIK:FRIK", "OpenMainConfigurationMode");
+        game::callPapyrusGlobalFunction("FRIK:FRIK", "OpenMainConfigurationMode");
     }
 
     void GameMenu::saveDeveloper(const ui::DeveloperView& view)
@@ -284,9 +284,9 @@ namespace mods_config
      * The hand that points at the panel, which gets the pulse of its press, plays the pattern a haptic's press plays,
      * and has Back and the thumbstick.
      */
-    vrcf::Hand GameMenu::pointingHand()
+    input::Hand GameMenu::pointingHand()
     {
-        return imgui::pointer().state().primaryHand ? vrcf::Hand::Primary : vrcf::Hand::Offhand;
+        return imgui::pointer().state().primaryHand ? input::Hand::Primary : input::Hand::Offhand;
     }
 
     /**

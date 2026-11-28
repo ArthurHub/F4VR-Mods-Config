@@ -10,8 +10,7 @@
 
 #include "TestConfigSpecs.h"
 #include "TestFiles.h"
-#include "common/CommonUtils.h"
-#include "f4vr/WandActivationSphere.h"
+#include "core/common/CommonUtils.h"
 #include "model/Categories.h"
 #include "model/Colors.h"
 #include "model/InputBindings.h"
@@ -19,6 +18,7 @@
 #include "model/TextMarkup.h"
 #include "model/Transforms.h"
 #include "spec/ConfigSpecLoader.h"
+#include "vr/game/WandActivationSphere.h"
 
 using namespace mods_config;
 using namespace test_config_specs;
@@ -114,7 +114,7 @@ TEST_CASE("ConfigSpecLoader: an activation sphere is a group of its section's ke
     CHECK(settings[10].type == model::SettingType::Slider);
 
     // what the framework reads for a key the file does not have
-    const f4vr::WandActivationConfig framework;
+    const game::WandActivationConfig framework;
     const auto text = [&settings](const std::size_t place) {
         return std::get<std::string>(*settings[place].defaultValue);
     };
@@ -125,9 +125,9 @@ TEST_CASE("ConfigSpecLoader: an activation sphere is a group of its section's ke
     CHECK(text(6) == "DoubleClick");
     // the framework's icon, by its path in the mod's folder of Data
     CHECK(text(8) == R"(Textures\MyMod\)" + framework.iconStyle.textureOrDefault());
-    CHECK(framework.showIcon == f4vr::parseActivationSphereVisibility(text(7), f4vr::ActivationSphereVisibility::Always));
-    CHECK(framework.showSphere == f4vr::parseActivationSphereVisibility(text(15), f4vr::ActivationSphereVisibility::Always));
-    CHECK(f4vr::findSphereStylePreset(text(16)) == framework.sphereStyle);
+    CHECK(framework.showIcon == game::parseActivationSphereVisibility(text(7), game::ActivationSphereVisibility::Always));
+    CHECK(framework.showSphere == game::parseActivationSphereVisibility(text(15), game::ActivationSphereVisibility::Always));
+    CHECK(game::findSphereStylePreset(text(16)) == framework.sphereStyle);
     CHECK(common::fEqual(std::get<float>(*settings[10].defaultValue), framework.iconStyle.size));
     const auto iconColor = model::colorOf(settings[9], *settings[9].defaultValue);
     REQUIRE(iconColor);
@@ -136,7 +136,7 @@ TEST_CASE("ConfigSpecLoader: an activation sphere is a group of its section's ke
     // every style the list has is one the framework has
     CHECK(settings[16].valueOptions.options.size() == 33);
     for (const auto& option : settings[16].valueOptions.options) {
-        CHECK(f4vr::findSphereStylePreset(std::get<std::string>(option.value)));
+        CHECK(game::findSphereStylePreset(std::get<std::string>(option.value)));
     }
 }
 
@@ -258,7 +258,7 @@ TEST_CASE("ConfigSpecLoader: a sphere's keys name a row, hide it or show one tha
     const auto& primary = setting("Take the light");
     CHECK(primary.help == "Takes it.");
     CHECK_FALSE(primary.valueOptions.suppress);
-    CHECK(primary.valueOptions.hands == std::vector{ vrcf::Hand::Offhand });
+    CHECK(primary.valueOptions.hands == std::vector{ input::Hand::Offhand });
     CHECK(primary.defaultValue == model::Value(model::canonicalBinding(R"({ hand = "offhand", type = "tap", button = "grip" })", model::TableForm::Toml)));
     CHECK(primary.applies == model::Applies::Save);
     CHECK(setting("Sphere glow").applies == model::Applies::Restart);
@@ -334,13 +334,13 @@ TEST_CASE("ConfigSpecLoader: a sphere's binding icon has its rows after the icon
     };
 
     // what the framework reads for a key the file does not have
-    const f4vr::WandActivationConfig framework;
-    CHECK(framework.showBindingIcon == f4vr::parseActivationSphereVisibility(text("Show binding icon"), f4vr::ActivationSphereVisibility::Always));
-    CHECK(framework.bindingIconStyle.bindings == f4vr::parseActivationBindingIcons(text("Binding icons"), f4vr::ActivationBindingIcons::All));
+    const game::WandActivationConfig framework;
+    CHECK(framework.showBindingIcon == game::parseActivationSphereVisibility(text("Show binding icon"), game::ActivationSphereVisibility::Always));
+    CHECK(framework.bindingIconStyle.bindings == game::parseActivationBindingIcons(text("Binding icons"), game::ActivationBindingIcons::All));
     CHECK(setting("Binding icons").valueOptions.sphereWords == model::SphereWords::BindingIcons);
     for (const auto& option : setting("Binding icons").valueOptions.options) {
         const auto& word = std::get<std::string>(option.value);
-        CHECK(f4vr::parseActivationBindingIcons(word, f4vr::ActivationBindingIcons::All) == f4vr::parseActivationBindingIcons(word, f4vr::ActivationBindingIcons::Primary));
+        CHECK(game::parseActivationBindingIcons(word, game::ActivationBindingIcons::All) == game::parseActivationBindingIcons(word, game::ActivationBindingIcons::Primary));
     }
     const auto position = model::parseTransformTable(text("Binding icon position and size"), model::TableForm::Toml);
     REQUIRE(position);

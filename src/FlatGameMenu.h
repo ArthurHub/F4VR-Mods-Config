@@ -45,7 +45,7 @@ namespace mods_config
             return false;
         }
 
-        void playHaptic(const vrcf::HapticPattern&) override
+        void playHaptic(const input::HapticPattern&) override
         {}
 
         void startAdjust(const model::Setting&, model::Store&) override

@@ -5,10 +5,10 @@
 #include <unordered_map>
 
 #include "AdjustInWorld.h"
-#include "imgui/UIImGuiPanel.h"
+#include "core/render/Texture.h"
 #include "menu/MenuPort.h"
-#include "render/Texture.h"
-#include "vrui/UIContainer.h"
+#include "vr/imgui/UIImGuiPanel.h"
+#include "vr/vrui/UIContainer.h"
 
 namespace mods_config
 {
@@ -29,7 +29,7 @@ namespace mods_config
         bool backPressed() override;
         bool isLeftHanded() override;
         bool isGameMenuTakingInput() override;
-        void playHaptic(const vrcf::HapticPattern& pattern) override;
+        void playHaptic(const input::HapticPattern& pattern) override;
         void startAdjust(const model::Setting& setting, model::Store& store) override;
         bool isAdjusting() const override;
         bool adjustFrame() override;
@@ -48,7 +48,7 @@ namespace mods_config
 
     private:
         void createWristButtons(std::function<void()> restorePressed, std::function<void()> exitPressed);
-        static vrcf::Hand pointingHand();
+        static input::Hand pointingHand();
         void drawImage(const model::Image& image, const ImVec2& min, const ImVec2& max);
         std::optional<ImVec2> textureSize(const std::string& texture);
         render::Texture& textureOf(const std::string& texture);

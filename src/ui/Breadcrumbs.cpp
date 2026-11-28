@@ -1,6 +1,6 @@
 #include "Breadcrumbs.h"
 
-#include "common/CommonUtils.h"
+#include "core/common/CommonUtils.h"
 
 namespace
 {

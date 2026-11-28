@@ -13,8 +13,8 @@
 
 #include "TestConfigSpecs.h"
 #include "TestFiles.h"
-#include "common/CommonUtils.h"
-#include "common/TomlEditor.h"
+#include "core/common/CommonUtils.h"
+#include "core/common/TomlEditor.h"
 #include "model/Categories.h"
 #include "model/Colors.h"
 #include "model/InputBindings.h"

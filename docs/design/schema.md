@@ -920,7 +920,7 @@ Rows without a value. `text` and `spacer` are as in MCM.
 - Resolved after translation and markup, so the value takes the placeholder's formatting as plain text; tags and placeholders inside it aren't interpreted. Line breaks start a new line. Keep a placeholder inside one formatting run (`<b>{clientState:version}</b>`). Plain braces and incomplete or empty placeholders stay as written.
 - Settings', buttons' and sections' `text` and `help` take placeholders too, on one line (a line break becomes a space).
 - `{gameIniSetting:name}` inserts a game INI setting by its [condition](#conditions) name, keeping `:Section` (`{gameIniSetting:iShadowMapResolution:Display}`), with no DLL; missing shows `Unknown (name)`.
-- A native mod's version: register a string state with the DLL's own constant, `modsConfig.addState("version", [] { return std::optional<Value>(std::string(VERSION)); });` (client setup: the framework's [modsconfig README](../../external/F4VR-CommonFramework/src/modsconfig/README.md)).
+- A native mod's version: register a string state with the DLL's own constant, `modsConfig.addState("version", [] { return std::optional<Value>(std::string(VERSION)); });` (client setup: the framework's [modsconfig README](../../external/F4VR-CommonFramework/src/core/modsconfig/README.md)).
 
 **Tags.** With `"html": true`, MCM's tags, also around placeholders:
 

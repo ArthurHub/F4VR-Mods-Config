@@ -14,7 +14,7 @@
 
 #include "FallUITranslations.h"
 #include "McmConfigImages.h"
-#include "common/CommonUtils.h"
+#include "core/common/CommonUtils.h"
 #include "model/Categories.h"
 #include "model/FileChoices.h"
 #include "model/TextMarkup.h"

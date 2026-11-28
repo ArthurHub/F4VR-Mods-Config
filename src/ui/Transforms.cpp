@@ -6,7 +6,7 @@
 #include <vector>
 
 #include "Theme.h"
-#include "common/CommonUtils.h"
+#include "core/common/CommonUtils.h"
 #include "model/Transforms.h"
 
 namespace

@@ -12,7 +12,7 @@
 #include "Drawing.h"
 #include "PageRows.h"
 #include "Theme.h"
-#include "perf/Perf.h"
+#include "core/perf/Perf.h"
 
 namespace
 {

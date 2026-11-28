@@ -8,7 +8,7 @@
 #include <vector>
 
 #include "TestFiles.h"
-#include "common/CommonUtils.h"
+#include "core/common/CommonUtils.h"
 #include "spec/IniFile.h"
 
 using namespace mods_config;

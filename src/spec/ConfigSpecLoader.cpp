@@ -20,8 +20,8 @@
 #include "FrameworkTypeSpec.h"
 #include "RequirementSpec.h"
 #include "StorageSpec.h"
-#include "common/CommonUtils.h"
-#include "config/ConfigBase.h"
+#include "core/common/CommonUtils.h"
+#include "core/config/ConfigBase.h"
 #include "model/Categories.h"
 
 using namespace mods_config;

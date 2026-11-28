@@ -11,7 +11,7 @@
 #include "Drawing.h"
 #include "Numbers.h"
 #include "Theme.h"
-#include "common/CommonUtils.h"
+#include "core/common/CommonUtils.h"
 #include "model/TextStates.h"
 
 namespace

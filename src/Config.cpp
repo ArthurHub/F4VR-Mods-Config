@@ -1,7 +1,7 @@
 #include "Config.h"
 
-#include "vrcf/InputBindingParser.h"
-#include "vrui/UIManager.h"
+#include "core/input/InputBindingParser.h"
+#include "vr/vrui/UIManager.h"
 
 using namespace common;
 
@@ -13,8 +13,8 @@ namespace
     const char* DEVELOPER_SECTION = "Developer";
 
     // the shipped Back and move, as the TOML has them: a tap is shorter than 0.3 s, and the move takes hold after it
-    constexpr vrcf::InputBinding BACK_BINDING{ .hand = vrcf::Hand::Any, .type = vrcf::ActivationType::Tap, .button = vr::k_EButton_Grip };
-    constexpr vrcf::InputBinding MOVE_BINDING{ .hand = vrcf::Hand::Any, .type = vrcf::ActivationType::HoldDown, .button = vr::k_EButton_Grip, .duration = 0.3f };
+    constexpr input::InputBinding BACK_BINDING{ .hand = input::Hand::Any, .type = input::ActivationType::Tap, .button = vr::k_EButton_Grip };
+    constexpr input::InputBinding MOVE_BINDING{ .hand = input::Hand::Any, .type = input::ActivationType::HoldDown, .button = vr::k_EButton_Grip, .duration = 0.3f };
 
     // which config specs the Developer section lists, by the text the config has for each
     constexpr std::array<std::pair<std::string_view, mods_config::ui::ShowConfigSpecs>, 3> SHOW_CONFIG_SPECS{ {
@@ -32,11 +32,11 @@ namespace mods_config
         openMenuBinding = getInputBindingValue(config,
             DEFAULT_SECTION,
             "kOpenMenuBinding",
-            vrcf::InputBinding{
-                .hand = vrcf::Hand::Primary,
-                .type = vrcf::ActivationType::LongPress,
+            input::InputBinding{
+                .hand = input::Hand::Primary,
+                .type = input::ActivationType::LongPress,
                 .button = vr::k_EButton_SteamVR_Touchpad,
-                .modifier = vrcf::InputModifier{ vr::k_EButton_SteamVR_Touchpad, vrcf::Hand::Offhand },
+                .modifier = input::InputModifier{ vr::k_EButton_SteamVR_Touchpad, input::Hand::Offhand },
                 .duration = 1.0f,
             });
 
@@ -68,9 +68,9 @@ namespace mods_config
         recenterBinding = getInputBindingValue(config,
             PANEL_SECTION,
             "kRecenterBinding",
-            vrcf::InputBinding{
-                .hand = vrcf::Hand::Offhand,
-                .type = vrcf::ActivationType::LongPress,
+            input::InputBinding{
+                .hand = input::Hand::Offhand,
+                .type = input::ActivationType::LongPress,
                 .button = vr::k_EButton_SteamVR_Touchpad,
             });
 
@@ -91,7 +91,7 @@ namespace mods_config
         pointerStyle.scrollSpeed = pointer["fScrollSpeed"].value_or(defaults.scrollSpeed);
 
         // "none" is no pulse, and so is a word that is not a pattern
-        pressHaptic = vrcf::parseHapticPattern(pointer["sPressHaptic"].value_or("Tick"sv));
+        pressHaptic = input::parseHapticPattern(pointer["sPressHaptic"].value_or("Tick"sv));
 
         // a word that is not one of the filter's lists the config specs that need attention
         const auto developerSection = config[DEVELOPER_SECTION];

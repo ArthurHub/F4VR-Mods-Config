@@ -11,7 +11,7 @@
 
 #include "ConfigDefinition.h"
 #include "Store.h"
-#include "render/Color.h"
+#include "core/render/Color.h"
 
 // The value of a color setting, which is the TOML text of a CommonFramework color's inline table,
 // `{ rgb = [r, g, b], alpha = a }`, as the framework reads it, with each key optional, or in an INI file its line,

@@ -12,7 +12,7 @@
 #include "ChoiceOptionsSpec.h"
 #include "FrameworkTypeSpec.h"
 #include "StorageSpec.h"
-#include "common/CommonUtils.h"
+#include "core/common/CommonUtils.h"
 #include "model/OptionSets.h"
 #include "model/SettingValues.h"
 

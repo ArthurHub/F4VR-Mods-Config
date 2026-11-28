@@ -4,12 +4,12 @@
 #include <array>
 #include <format>
 
-#include "common/CommonUtils.h"
+#include "core/common/CommonUtils.h"
 
 namespace
 {
     using namespace mods_config::model;
-    using f4cf::vrcf::HapticPattern;
+    using f4cf::input::HapticPattern;
 
     // None and the patterns of the framework's library, in the library's order, as the design system's Haptic has them
     constexpr std::array HAPTICS{
@@ -102,10 +102,10 @@ namespace mods_config::model
     /**
      * How long a pattern plays, in seconds: the length of its keyframes.
      */
-    float hapticLength(const vrcf::HapticPattern pattern)
+    float hapticLength(const input::HapticPattern pattern)
     {
         float length = 0.0f;
-        for (const auto& segment : vrcf::VRControllersHaptic::getPattern(pattern)) {
+        for (const auto& segment : input::VRControllersHaptic::getPattern(pattern)) {
             length += segment.duration;
         }
         return length;

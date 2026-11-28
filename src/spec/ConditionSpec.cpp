@@ -7,7 +7,7 @@
 #include <utility>
 #include <vector>
 
-#include "common/CommonUtils.h"
+#include "core/common/CommonUtils.h"
 #include "model/Conditions.h"
 #include "model/SettingValues.h"
 

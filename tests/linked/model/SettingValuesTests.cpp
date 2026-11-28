@@ -5,7 +5,7 @@
 #include <variant>
 #include <vector>
 
-#include "common/CommonUtils.h"
+#include "core/common/CommonUtils.h"
 #include "model/ConfigDefinition.h"
 #include "model/SettingValues.h"
 
@@ -220,7 +220,7 @@ TEST_CASE("SettingValues: a framework type's invalid value is a sentence of its 
     auto binding = settingOf(SettingType::InputBinding, StoredType::String, TableForm::IniLine);
     CHECK(problemOf(binding, std::string("primary press trigger")).empty());
     CHECK(problemOf(binding, std::string("primary press thumbstik")).starts_with("'thumbstik' is not a button"));
-    binding.valueOptions.hands = { vrcf::Hand::Offhand };
+    binding.valueOptions.hands = { input::Hand::Offhand };
     CHECK_FALSE(problemOf(binding, std::string("primary press trigger")).empty());
 }
 
@@ -251,7 +251,7 @@ TEST_CASE("SettingValues: a table is read from a JSON object as the text of its 
 TEST_CASE("SettingValues: a binding read from JSON is one its setting takes, and one its INI line can have")
 {
     auto setting = settingOf(SettingType::InputBinding, StoredType::String, TableForm::IniLine);
-    setting.valueOptions.hands = { vrcf::Hand::Offhand };
+    setting.valueOptions.hands = { input::Hand::Offhand };
     const auto untaken = readOf(setting, Json{ { "hand", "primary" }, { "type", "press" }, { "button", "trigger" } });
     REQUIRE_FALSE(untaken);
     CHECK(untaken.error().kind == Kind::Untaken);

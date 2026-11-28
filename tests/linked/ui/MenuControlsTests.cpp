@@ -6,9 +6,9 @@
 #include "ui/MenuControls.h"
 
 using namespace mods_config;
-using vrcf::ActivationType;
-using vrcf::Hand;
-using vrcf::InputBinding;
+using input::ActivationType;
+using input::Hand;
+using input::InputBinding;
 
 namespace
 {
@@ -19,7 +19,7 @@ namespace
         .hand = Hand::Primary,
         .type = ActivationType::LongPress,
         .button = vr::k_EButton_SteamVR_Touchpad,
-        .modifier = vrcf::InputModifier{ .button = vr::k_EButton_SteamVR_Touchpad, .hand = Hand::Offhand },
+        .modifier = input::InputModifier{ .button = vr::k_EButton_SteamVR_Touchpad, .hand = Hand::Offhand },
         .duration = 1.5f,
     };
     const InputBinding RECENTER{ .hand = Hand::Offhand, .type = ActivationType::LongPress, .button = vr::k_EButton_SteamVR_Touchpad };
@@ -40,20 +40,20 @@ TEST_CASE("MenuControls: a binding is one sentence, as the design system says it
 {
     CHECK(ui::bindingSentence(OPEN_MENU, false) == "Long press the thumbstick on the primary hand for 1.5 s, holding the thumbstick on the off hand");
     CHECK(ui::bindingSentence({ .hand = Hand::Offhand, .type = ActivationType::Tap, .button = vr::k_EButton_SteamVR_Trigger }, false) == "Tap the trigger on the off hand");
-    CHECK(ui::bindingSentence({ .hand = Hand::Primary, .type = ActivationType::Press, .button = vr::k_EButton_SteamVR_Trigger, .modifier = vrcf::InputModifier{} }, false) ==
+    CHECK(ui::bindingSentence({ .hand = Hand::Primary, .type = ActivationType::Press, .button = vr::k_EButton_SteamVR_Trigger, .modifier = input::InputModifier{} }, false) ==
           "Press the trigger on the primary hand, holding the grip");
-    CHECK(
-        ui::bindingSentence({ .hand = Hand::Offhand, .type = ActivationType::AxisDirection, .axis = vrcf::Axis::Thumbstick, .direction = vrcf::Direction::Left, .threshold = 0.5f },
-            false) == "Push the thumbstick left on the off hand, past 0.50");
+    CHECK(ui::bindingSentence(
+              { .hand = Hand::Offhand, .type = ActivationType::AxisDirection, .axis = input::Axis::Thumbstick, .direction = input::Direction::Left, .threshold = 0.5f },
+              false) == "Push the thumbstick left on the off hand, past 0.50");
     // the stick moved, not pushed to a side
-    CHECK(ui::bindingSentence({ .hand = Hand::Primary, .type = ActivationType::AxisDirection, .direction = vrcf::Direction::Any }, false) ==
+    CHECK(ui::bindingSentence({ .hand = Hand::Primary, .type = ActivationType::AxisDirection, .direction = input::Direction::Any }, false) ==
           "Move the thumbstick on the primary hand");
-    CHECK(ui::bindingSentence({ .hand = Hand::Primary, .type = ActivationType::AxisDirection, .direction = vrcf::Direction::UpDown }, false) ==
+    CHECK(ui::bindingSentence({ .hand = Hand::Primary, .type = ActivationType::AxisDirection, .direction = input::Direction::UpDown }, false) ==
           "Move the thumbstick up or down on the primary hand");
-    CHECK(ui::bindingSentence({ .hand = Hand::Offhand, .type = ActivationType::AxisDirection, .direction = vrcf::Direction::RightLeft }, false) ==
+    CHECK(ui::bindingSentence({ .hand = Hand::Offhand, .type = ActivationType::AxisDirection, .direction = input::Direction::RightLeft }, false) ==
           "Move the thumbstick left or right on the off hand");
     CHECK(ui::bindingSentence({ .type = ActivationType::Disabled }, false) == "None");
-    CHECK(ui::bindingSentence({ .hand = Hand::Right, .type = ActivationType::AxisDirection, .axis = vrcf::Axis::Trigger, .direction = vrcf::Direction::Right, .threshold = 0.7f },
+    CHECK(ui::bindingSentence({ .hand = Hand::Right, .type = ActivationType::AxisDirection, .axis = input::Axis::Trigger, .direction = input::Direction::Right, .threshold = 0.7f },
               false) == "Pull the trigger on the right hand, past 0.70");
 }
 
@@ -70,7 +70,7 @@ TEST_CASE("MenuControls: a button is named as the controller of its hand prints 
     CHECK(ui::bindingSentence({ .hand = Hand::Primary,
                                   .type = ActivationType::Press,
                                   .button = vr::k_EButton_SteamVR_Trigger,
-                                  .modifier = vrcf::InputModifier{ .button = vr::k_EButton_ApplicationMenu, .hand = Hand::Any } },
+                                  .modifier = input::InputModifier{ .button = vr::k_EButton_ApplicationMenu, .hand = Hand::Any } },
               false) == "Press the trigger on the primary hand, holding the B or Y button on either hand");
     CHECK(ui::eitherHandButtonName(vr::k_EButton_Grip) == "the grip");
     CHECK(ui::eitherHandButtonName(vr::k_EButton_A) == "the A or X button");
@@ -83,22 +83,22 @@ TEST_CASE("MenuControls: the Help page says a binding short, with no time, and a
     CHECK(ui::shortBindingSentence(OPEN_MENU, true) == "Long press both thumbsticks");
     CHECK(ui::shortBindingSentence(MOVE, false) == "Long press the grip on either hand");
     CHECK(ui::shortBindingSentence(
-              { .hand = Hand::Right, .type = ActivationType::Press, .button = vr::k_EButton_A, .modifier = vrcf::InputModifier{ .button = vr::k_EButton_A, .hand = Hand::Left } },
+              { .hand = Hand::Right, .type = ActivationType::Press, .button = vr::k_EButton_A, .modifier = input::InputModifier{ .button = vr::k_EButton_A, .hand = Hand::Left } },
               false) == "Press the A and X buttons");
     CHECK(ui::shortBindingSentence(
-              { .hand = Hand::Offhand, .type = ActivationType::AxisDirection, .axis = vrcf::Axis::Thumbstick, .direction = vrcf::Direction::Left, .threshold = 0.5f },
+              { .hand = Hand::Offhand, .type = ActivationType::AxisDirection, .axis = input::Axis::Thumbstick, .direction = input::Direction::Left, .threshold = 0.5f },
               false) == "Push the thumbstick left on the off hand");
 
     // a button held on the same hand, or another button, is no press of both
     CHECK(ui::shortBindingSentence({ .hand = Hand::Primary,
                                        .type = ActivationType::LongPress,
                                        .button = vr::k_EButton_SteamVR_Touchpad,
-                                       .modifier = vrcf::InputModifier{ .button = vr::k_EButton_SteamVR_Touchpad } },
+                                       .modifier = input::InputModifier{ .button = vr::k_EButton_SteamVR_Touchpad } },
               false) == "Long press the thumbstick on the primary hand, holding the thumbstick");
     CHECK(ui::shortBindingSentence({ .hand = Hand::Primary,
                                        .type = ActivationType::Press,
                                        .button = vr::k_EButton_SteamVR_Trigger,
-                                       .modifier = vrcf::InputModifier{ .button = vr::k_EButton_Grip, .hand = Hand::Offhand } },
+                                       .modifier = input::InputModifier{ .button = vr::k_EButton_Grip, .hand = Hand::Offhand } },
               false) == "Press the trigger on the primary hand, holding the grip on the off hand");
 }
 

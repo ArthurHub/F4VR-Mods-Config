@@ -10,9 +10,9 @@
 #include "Drawing.h"
 #include "PageRows.h"
 #include "Theme.h"
-#include "common/CommonUtils.h"
-#include "imgui/controls/Choices.h"
-#include "perf/Perf.h"
+#include "core/common/CommonUtils.h"
+#include "core/imgui/controls/Choices.h"
+#include "core/perf/Perf.h"
 
 namespace
 {

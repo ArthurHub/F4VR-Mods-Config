@@ -23,7 +23,7 @@ HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parent / 'project'
 ROOT = HERE.parents[3]  # tools, design-system, design, docs
 OUT = ROOT / 'src' / 'Theme.h'
-FRAMEWORK_THEME = ROOT / 'external' / 'F4VR-CommonFramework' / 'src' / 'imgui' / 'ImGuiTheme.h'
+FRAMEWORK_THEME = ROOT / 'external' / 'F4VR-CommonFramework' / 'src' / 'core' / 'imgui' / 'ImGuiTheme.h'
 
 # Each field of imgui::Theme and the token it is set from: a color token for a color, a size or a type style for a
 # float, and ('units', token) for a size in vrui units, the token's px over the 48 px of a vrui unit.
@@ -231,7 +231,7 @@ w('#pragma once')
 w('')
 w('#include <imgui.h>')
 w('')
-w('#include "imgui/ImGuiTheme.h"')
+w('#include "core/imgui/ImGuiTheme.h"')
 w('')
 w('// clang-format off')
 w('namespace mods_config::theme')

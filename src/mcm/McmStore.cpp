@@ -10,11 +10,11 @@
 #include <unordered_set>
 #include <variant>
 
-#include "common/CommonUtils.h"
+#include "core/common/CommonUtils.h"
+#include "core/perf/Perf.h"
 #include "model/Colors.h"
 #include "model/SessionEvents.h"
 #include "model/SettingValues.h"
-#include "perf/Perf.h"
 
 using namespace mods_config;
 

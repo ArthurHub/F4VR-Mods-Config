@@ -4,7 +4,7 @@
 
 #include "ConfigDefinition.h"
 #include "Transforms.h"
-#include "common/MatrixUtils.h"
+#include "core/common/MatrixUtils.h"
 
 namespace mods_config::model
 {

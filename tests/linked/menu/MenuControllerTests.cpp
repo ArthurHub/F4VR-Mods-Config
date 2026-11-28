@@ -15,7 +15,7 @@
 #include "Config.h"
 #include "TestFiles.h"
 #include "TestMenuPort.h"
-#include "common/CommonUtils.h"
+#include "core/common/CommonUtils.h"
 #include "menu/MenuController.h"
 #include "spec/ConfigSpecLoader.h"
 
@@ -132,7 +132,7 @@ namespace
     {
         PressHaptic()
         {
-            g_config.pressHaptic = vrcf::HapticPattern{};
+            g_config.pressHaptic = input::HapticPattern{};
         }
 
         PressHaptic(const PressHaptic&) = delete;

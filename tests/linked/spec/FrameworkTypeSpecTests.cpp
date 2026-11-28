@@ -8,7 +8,7 @@
 #include <unordered_set>
 
 #include "TestConfigSpecs.h"
-#include "common/CommonUtils.h"
+#include "core/common/CommonUtils.h"
 #include "model/Categories.h"
 #include "model/Colors.h"
 #include "model/InputBindings.h"
@@ -348,8 +348,8 @@ TEST_CASE("ConfigSpecLoader: a binding takes the hands, the types and the button
     })");
     const auto settings = settingsOf(mod);
     REQUIRE(settings.size() == 5);
-    CHECK(settings[0].valueOptions.hands == std::vector{ vrcf::Hand::Any, vrcf::Hand::Primary });
-    CHECK(settings[0].valueOptions.types == std::vector{ vrcf::ActivationType::Tap, vrcf::ActivationType::LongPress });
+    CHECK(settings[0].valueOptions.hands == std::vector{ input::Hand::Any, input::Hand::Primary });
+    CHECK(settings[0].valueOptions.types == std::vector{ input::ActivationType::Tap, input::ActivationType::LongPress });
     CHECK(settings[0].valueOptions.buttons == std::vector{ vr::k_EButton_Grip, vr::k_EButton_ApplicationMenu });
     CHECK(settings[1].valueOptions.hands.empty());
     CHECK(settings[1].valueOptions.types.empty());

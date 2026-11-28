@@ -3,7 +3,7 @@
 #include <map>
 #include <string>
 
-#include "common/CommonUtils.h"
+#include "core/common/CommonUtils.h"
 
 using namespace mods_config;
 

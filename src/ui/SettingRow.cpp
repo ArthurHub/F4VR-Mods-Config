@@ -22,7 +22,7 @@
 #include "RowView.h"
 #include "Theme.h"
 #include "Transforms.h"
-#include "common/CommonUtils.h"
+#include "core/common/CommonUtils.h"
 #include "model/ChoiceOptions.h"
 #include "model/Conditions.h"
 #include "model/FileChoices.h"
@@ -98,7 +98,7 @@ namespace
     /**
      * The pattern a value of a haptic plays, and none for None and for a value that is no haptic.
      */
-    std::optional<vrcf::HapticPattern> hapticPattern(const model::Value& value)
+    std::optional<input::HapticPattern> hapticPattern(const model::Value& value)
     {
         const auto* haptic = model::findHaptic(value);
         return haptic ? haptic->pattern : std::nullopt;
@@ -251,7 +251,7 @@ namespace
         bool pulse = false;
 
         // the pattern a press played
-        std::optional<vrcf::HapticPattern> played;
+        std::optional<input::HapticPattern> played;
     };
 
     /**

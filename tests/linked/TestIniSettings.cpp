@@ -1,7 +1,7 @@
 #include "TestIniSettings.h"
 
 #include "GameValues.h"
-#include "common/CommonUtils.h"
+#include "core/common/CommonUtils.h"
 
 namespace
 {

@@ -11,7 +11,7 @@
 #include <vector>
 
 #include "api/NativeClients.h"
-#include "common/CommonUtils.h"
+#include "core/common/CommonUtils.h"
 
 using namespace mods_config;
 using namespace std::string_literals;

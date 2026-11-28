@@ -12,7 +12,7 @@
 #include "Haptics.h"
 #include "InputBindings.h"
 #include "Transforms.h"
-#include "common/CommonUtils.h"
+#include "core/common/CommonUtils.h"
 
 namespace
 {

@@ -2,7 +2,7 @@
 
 #include <string_view>
 
-#include "imgui/controls/Targets.h"
+#include "core/imgui/controls/Targets.h"
 
 // The kinds of the panel's targets that are the mod's, which a row records with `controls::targets().add` and devbench's
 // targets action tells; a button, a dropdown's option, the search field and the title bar's crumbs and buttons are the

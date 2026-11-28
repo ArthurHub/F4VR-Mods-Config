@@ -49,7 +49,7 @@ namespace mods_config::ui
      * of none is a gap. It is drawn at 200 px a second, or at less so that a pattern longer than its box fits it: a tap
      * stays narrow and a rumble fills the box. None is the base line alone.
      */
-    void drawHapticShape(const ImVec2& min, const std::optional<vrcf::HapticPattern> pattern, const ImU32 color, const ImU32 baseColor)
+    void drawHapticShape(const ImVec2& min, const std::optional<input::HapticPattern> pattern, const ImU32 color, const ImU32 baseColor)
     {
         auto* drawList = ImGui::GetWindowDrawList();
         const float base = min.y + SHAPE_FULL_HEIGHT;
@@ -60,7 +60,7 @@ namespace mods_config::ui
         const float length = model::hapticLength(*pattern);
         const float scale = length > 0.0f ? (std::min)(SHAPE_PIXELS_PER_SECOND, HAPTIC_SHAPE_WIDTH / length) : SHAPE_PIXELS_PER_SECOND;
         float time = 0.0f;
-        for (const auto& segment : vrcf::VRControllersHaptic::getPattern(*pattern)) {
+        for (const auto& segment : input::VRControllersHaptic::getPattern(*pattern)) {
             const float left = min.x + time * scale;
             time += segment.duration;
             if (segment.startIntensity <= 0.0f && segment.endIntensity <= 0.0f) {

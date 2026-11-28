@@ -206,7 +206,7 @@ namespace mods_config::ui
          * The pattern a press on a haptic played in the frame that was drawn last: its Play button, or an option
          * picked in its list. The hand that points plays it in place of the pulse, as it is the press's feedback.
          */
-        std::optional<vrcf::HapticPattern> hapticPlayed() const
+        std::optional<input::HapticPattern> hapticPlayed() const
         {
             return _hapticPlayed;
         }
@@ -343,6 +343,6 @@ namespace mods_config::ui
         bool _pressActed = false;
 
         // the pattern a press on a haptic played in the frame that was drawn last
-        std::optional<vrcf::HapticPattern> _hapticPlayed;
+        std::optional<input::HapticPattern> _hapticPlayed;
     };
 }

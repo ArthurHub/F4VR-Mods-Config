@@ -7,7 +7,7 @@
 #include <vector>
 
 #include "Drawing.h"
-#include "imgui/controls/Choices.h"
+#include "core/imgui/controls/Choices.h"
 #include "model/ConfigDefinition.h"
 #include "model/Store.h"
 

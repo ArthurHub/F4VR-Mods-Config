@@ -17,7 +17,8 @@
 #include "IniFile.h"
 #include "PageContentReader.h"
 #include "TomlFile.h"
-#include "common/CommonUtils.h"
+#include "core/common/CommonUtils.h"
+#include "core/perf/Perf.h"
 #include "model/ActivationSpheres.h"
 #include "model/Colors.h"
 #include "model/FileChoices.h"
@@ -27,7 +28,6 @@
 #include "model/SessionEvents.h"
 #include "model/SettingValues.h"
 #include "model/Transforms.h"
-#include "perf/Perf.h"
 
 using namespace mods_config;
 

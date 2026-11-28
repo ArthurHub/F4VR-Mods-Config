@@ -4,12 +4,12 @@
 #include <optional>
 
 #include "Resources.h"
-#include "common/CommonUtils.h"
-#include "config/ConfigBase.h"
-#include "imgui/ImGuiPointer.h"
+#include "core/common/CommonUtils.h"
+#include "core/config/ConfigBase.h"
+#include "core/input/VRControllersHaptic.h"
 #include "ui/Developer.h"
-#include "vrcf/VRControllersHaptic.h"
-#include "vrcf/VRControllersManager.h"
+#include "vr/imgui/ImGuiPointer.h"
+#include "vr/input/VRControllersManager.h"
 
 namespace mods_config
 {
@@ -24,10 +24,10 @@ namespace mods_config
         {}
 
         // Opens and closes the config menu
-        vrcf::InputBinding openMenuBinding;
+        input::InputBinding openMenuBinding;
 
         // Back, on the hand that points at the menu's panel, where the binding is on that hand
-        vrcf::InputBinding backBinding;
+        input::InputBinding backBinding;
 
         // Help in the menu's title bar stands out, until the player first opens the Help page
         bool highlightHelp = false;
@@ -65,14 +65,14 @@ namespace mods_config
 
         // Moves the menu's panel, from when it fires with the pointer on the panel until its button is released, on
         // the hand that points
-        vrcf::InputBinding moveBinding;
+        input::InputBinding moveBinding;
 
         // How smoothly the panel follows the hand that moves it: the time it takes to catch up, in seconds,
         // which steadies the hand's shake. 0 for no smoothing.
         float moveSmoothing = 0.0f;
 
         // Puts the menu's panel in front of the player again
-        vrcf::InputBinding recenterBinding;
+        input::InputBinding recenterBinding;
 
         // The panel is also put in front of the player again when they are further than this from it, in game
         // units. 0 for never. It is read when the menu opens.
@@ -83,7 +83,7 @@ namespace mods_config
         imgui::PointerStyle pointerStyle;
 
         // The pulse the hand that points gets as its press does something in the menu. Nothing for no pulse.
-        std::optional<vrcf::HapticPattern> pressHaptic;
+        std::optional<input::HapticPattern> pressHaptic;
 
         // The Developer tools, for a config spec's author: whether they are on, which config specs the menu's front page
         // lists, the one it lists alone, and whether its section is folded

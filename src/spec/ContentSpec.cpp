@@ -10,7 +10,7 @@
 #include "ActivationSphereSpec.h"
 #include "ConditionSpec.h"
 #include "SettingSpec.h"
-#include "common/CommonUtils.h"
+#include "core/common/CommonUtils.h"
 #include "model/OptionSets.h"
 #include "model/TextMarkup.h"
 

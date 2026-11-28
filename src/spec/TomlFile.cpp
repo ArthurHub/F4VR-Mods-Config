@@ -8,7 +8,7 @@
 #include <string_view>
 #include <variant>
 
-#include "common/TomlEditor.h"
+#include "core/common/TomlEditor.h"
 
 using namespace mods_config;
 

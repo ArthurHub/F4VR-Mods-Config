@@ -3,7 +3,7 @@
 #include <imgui.h>
 
 #include "Drawing.h"
-#include "imgui/controls/Sliders.h"
+#include "core/imgui/controls/Sliders.h"
 #include "model/ConfigDefinition.h"
 
 // A setting's slider on the framework's: its range, its id, and its value's text.

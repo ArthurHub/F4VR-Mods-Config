@@ -1,25 +1,25 @@
 #include "ModsConfigFO4.h"
 
 #include "GameTranslations.h"
+#include "core/game/F4VRUtils.h"
+#include "core/perf/Perf.h"
 #include "devbench/MCDevBench.h"
-#include "f4vr/F4VRUtils.h"
 #include "mcm/McmLoader.h"
 #include "model/Categories.h"
-#include "perf/Perf.h"
 #include "spec/ConfigSpecLoader.h"
 
 #ifdef ENABLE_FALLOUT_VR
 #include "api/FRIKApi.h"
-#include "vrcf/VRControllersManager.h"
+#include "vr/input/VRControllersManager.h"
 
 namespace
 {
     /**
      * Whether a button is held down on a hand, on either hand for `Any`.
      */
-    bool isHeldDown(const f4cf::vrcf::Hand hand, const vr::EVRButtonId button)
+    bool isHeldDown(const f4cf::input::Hand hand, const vr::EVRButtonId button)
     {
-        using namespace f4cf::vrcf;
+        using namespace f4cf::input;
         return hand == Hand::Any ? VRControllers.isPressHeldDown(Hand::Primary, button) || VRControllers.isPressHeldDown(Hand::Offhand, button)
                                  : VRControllers.isPressHeldDown(hand, button);
     }
@@ -28,7 +28,7 @@ namespace
      * Whether a binding's button is held on a hand together with its modifier, which is on that hand when the modifier
      * names none, as VRControllersManager::check reads it.
      */
-    bool isHeldWithModifier(const f4cf::vrcf::InputBinding& binding, const f4cf::vrcf::Hand hand)
+    bool isHeldWithModifier(const f4cf::input::InputBinding& binding, const f4cf::input::Hand hand)
     {
         return isHeldDown(hand, binding.button) && isHeldDown(binding.modifier->hand.value_or(hand), binding.modifier->button);
     }
@@ -158,7 +158,7 @@ namespace mods_config
 #ifdef ENABLE_FALLOUT_VR
         // the gesture shows a minimized menu again, as Restore on the wrist does. While a transform is tuned in the world
         // its sticks are the tuning's, and Done and Cancel end it
-        const bool gesture = !_menu.isAdjusting() && vrcf::VRControllers.check(g_config.openMenuBinding);
+        const bool gesture = !_menu.isAdjusting() && input::VRControllers.check(g_config.openMenuBinding);
         closeFavoritesOfOpenGesture(gesture);
         if (gesture) {
             if (_menu.isMinimized()) {
@@ -173,7 +173,7 @@ namespace mods_config
         // Not while the button of the open gesture is held as well. With the defaults that is both thumbsticks,
         // the gesture that closes the menu: without this the panel jumps before it closes.
         const auto& openBinding = g_config.openMenuBinding;
-        if (!vrcf::VRControllers.isPressHeldDown(openBinding.hand, openBinding.button) && vrcf::VRControllers.check(g_config.recenterBinding)) {
+        if (!input::VRControllers.isPressHeldDown(openBinding.hand, openBinding.button) && input::VRControllers.check(g_config.recenterBinding)) {
             _menu.recenter();
         }
 #endif
@@ -190,12 +190,12 @@ namespace mods_config
     void ModsConfigFO4::closeFavoritesOfOpenGesture(const bool gestureFired)
     {
         const auto& binding = g_config.openMenuBinding;
-        const bool bothHeld = binding.modifier && binding.type != vrcf::ActivationType::Disabled && binding.type != vrcf::ActivationType::AxisDirection &&
-                              (binding.hand == vrcf::Hand::Any ? isHeldWithModifier(binding, vrcf::Hand::Primary) || isHeldWithModifier(binding, vrcf::Hand::Offhand)
-                                                               : isHeldWithModifier(binding, binding.hand));
+        const bool bothHeld = binding.modifier && binding.type != input::ActivationType::Disabled && binding.type != input::ActivationType::AxisDirection &&
+                              (binding.hand == input::Hand::Any ? isHeldWithModifier(binding, input::Hand::Primary) || isHeldWithModifier(binding, input::Hand::Offhand)
+                                                                : isHeldWithModifier(binding, binding.hand));
         if ((gestureFired || bothHeld) && _gameMenus.isFavoritesMenuOpen()) {
             logger::info("Close the game's favorites, opened by the open gesture");
-            f4vr::closeFavoriteMenu();
+            game::closeFavoriteMenu();
         }
     }
 

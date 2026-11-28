@@ -6,10 +6,10 @@
 #include <format>
 
 #include "Config.h"
-#include "imgui/UIImGuiPanel.h"
-#include "perf/Perf.h"
+#include "core/perf/Perf.h"
 #include "spec/ConfigSpecLoader.h"
 #include "ui/MenuControls.h"
+#include "vr/imgui/UIImGuiPanel.h"
 
 namespace
 {

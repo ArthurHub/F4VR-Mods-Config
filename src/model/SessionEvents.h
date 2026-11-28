@@ -7,7 +7,7 @@
 #include <nlohmann/json.hpp>
 
 #include "ConfigDefinition.h"
-#include "devbench/DevBench.h"
+#include "core/devbench/DevBench.h"
 
 namespace mods_config::model
 {

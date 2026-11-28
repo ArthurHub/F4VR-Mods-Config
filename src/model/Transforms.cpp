@@ -7,9 +7,9 @@
 
 #include "ConfigDefinition.h"
 #include "ParseCache.h"
-#include "common/CommonUtils.h"
-#include "common/TomlEditor.h"
-#include "config/ValueParsers.h"
+#include "core/common/CommonUtils.h"
+#include "core/common/TomlEditor.h"
+#include "core/config/ValueParsers.h"
 
 namespace
 {

@@ -4,12 +4,12 @@
 #include <filesystem>
 #include <functional>
 
+#include "core/input/VRControllersHaptic.h"
 #include "model/ConfigDefinition.h"
 #include "model/Store.h"
 #include "spec/ConfigSpecLoader.h"
 #include "ui/Developer.h"
 #include "ui/PageImages.h"
-#include "vrcf/VRControllersHaptic.h"
 
 namespace mods_config::menu
 {
@@ -80,7 +80,7 @@ namespace mods_config::menu
         virtual bool isGameMenuTakingInput() = 0;
 
         // plays a pattern on the hand that points at the panel
-        virtual void playHaptic(const vrcf::HapticPattern& pattern) = 0;
+        virtual void playHaptic(const input::HapticPattern& pattern) = 0;
 
         // Adjust in world, which tunes a transform of the shown mod in its store: started, and ended by Done when
         // a frame of it returns true, or by Cancel, which gives the value back, or stopped as the menu closes

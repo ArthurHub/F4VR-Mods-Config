@@ -5,7 +5,7 @@
 
 #include "Drawing.h"
 #include "Theme.h"
-#include "common/CommonUtils.h"
+#include "core/common/CommonUtils.h"
 
 namespace
 {

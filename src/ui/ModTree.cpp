@@ -15,11 +15,11 @@
 #include "Drawing.h"
 #include "Targets.h"
 #include "Theme.h"
-#include "imgui/controls/Panes.h"
-#include "imgui/controls/Tree.h"
+#include "core/imgui/controls/Panes.h"
+#include "core/imgui/controls/Tree.h"
+#include "core/perf/Perf.h"
 #include "model/Conditions.h"
 #include "model/UnsavedPages.h"
-#include "perf/Perf.h"
 
 namespace
 {

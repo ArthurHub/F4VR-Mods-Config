@@ -5,7 +5,7 @@
 
 #include <imgui.h>
 
-#include "imgui/ImGuiTheme.h"
+#include "core/imgui/ImGuiTheme.h"
 
 // clang-format off
 namespace mods_config::theme

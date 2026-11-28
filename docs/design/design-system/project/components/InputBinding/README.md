@@ -2,7 +2,7 @@
 
 A CommonFramework controller binding: a frame that shows the binding as the framework's icon and as a sentence, and opens an editor of its parts.
 
-**Provides:** the setting's name, its value (the TOML text of the binding's table), its default, its state, and whether it offers `suppress` (`valueOptions.suppress`, false when left out). The words, their aliases and what each type does are the framework's (`vrcf::parseInputBindingTable`, `docs/input-binding.md`); the control writes a table with `vrcf::inputBindingTomlText`.
+**Provides:** the setting's name, its value (the TOML text of the binding's table), its default, its state, and whether it offers `suppress` (`valueOptions.suppress`, false when left out). The words, their aliases and what each type does are the framework's (`input::parseInputBindingTable`, `docs/input-binding.md`); the control writes a table with `input::inputBindingTomlText`.
 
 ## The sentence
 

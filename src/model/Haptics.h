@@ -7,7 +7,7 @@
 #include <vector>
 
 #include "ConfigDefinition.h"
-#include "vrcf/VRControllersHaptic.h"
+#include "core/input/VRControllersHaptic.h"
 
 // The value of a haptic setting, which is the name of a pattern of the framework's haptic library, or `none`, as the
 // framework reads and writes it in its TOML config.
@@ -26,13 +26,13 @@ namespace mods_config::model
         std::string_view value;
         std::string_view text;
         std::string_view help;
-        std::optional<vrcf::HapticPattern> pattern;
+        std::optional<input::HapticPattern> pattern;
     };
 
     std::span<const HapticOption> hapticOptions();
     std::vector<Option> hapticChoiceOptions();
     const HapticOption* findHaptic(const Value& value);
     std::string canonicalHaptic(const std::string& text);
-    float hapticLength(vrcf::HapticPattern pattern);
+    float hapticLength(input::HapticPattern pattern);
     std::string hapticHelp(const HapticOption& option);
 }

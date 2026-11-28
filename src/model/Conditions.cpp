@@ -6,7 +6,7 @@
 #include <variant>
 
 #include "SettingValues.h"
-#include "common/CommonUtils.h"
+#include "core/common/CommonUtils.h"
 
 using namespace mods_config;
 

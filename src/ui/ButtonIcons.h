@@ -1,6 +1,6 @@
 #pragma once
 
-#include "imgui/controls/Icons.h"
+#include "core/imgui/controls/Icons.h"
 #include "model/ConfigDefinition.h"
 
 namespace mods_config::ui

@@ -9,7 +9,7 @@
 #include "TestFiles.h"
 #include "TestGlobals.h"
 #include "TestProperties.h"
-#include "common/CommonUtils.h"
+#include "core/common/CommonUtils.h"
 #include "mcm/McmLoader.h"
 #include "mcm/McmStore.h"
 #include "model/Conditions.h"

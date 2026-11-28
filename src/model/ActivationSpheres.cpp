@@ -6,8 +6,8 @@
 #include <string_view>
 #include <variant>
 
-#include "common/CommonUtils.h"
-#include "f4vr/WandActivationSphere.h"
+#include "core/common/CommonUtils.h"
+#include "vr/game/WandActivationSphere.h"
 
 namespace
 {
@@ -30,18 +30,18 @@ namespace mods_config::model
     std::string canonicalSphereWord(const SphereWords words, const std::vector<Option>& options, const std::string& text)
     {
         if (words == SphereWords::Visibility) {
-            const auto read = f4vr::parseActivationSphereVisibility(text, f4vr::ActivationSphereVisibility::Never);
-            const bool known = read == f4vr::parseActivationSphereVisibility(text, f4vr::ActivationSphereVisibility::Always);
+            const auto read = game::parseActivationSphereVisibility(text, game::ActivationSphereVisibility::Never);
+            const bool known = read == game::parseActivationSphereVisibility(text, game::ActivationSphereVisibility::Always);
             return known ? std::string(VISIBILITY_WORDS[static_cast<std::size_t>(read)]) : text;
         }
         if (words == SphereWords::Orientation) {
-            const auto read = f4vr::parseActivationSphereOrientation(text, f4vr::ActivationSphereOrientation::Hmd);
-            const bool known = read == f4vr::parseActivationSphereOrientation(text, f4vr::ActivationSphereOrientation::World);
+            const auto read = game::parseActivationSphereOrientation(text, game::ActivationSphereOrientation::Hmd);
+            const bool known = read == game::parseActivationSphereOrientation(text, game::ActivationSphereOrientation::World);
             return known ? std::string(ORIENTATION_WORDS[static_cast<std::size_t>(read)]) : text;
         }
         if (words == SphereWords::BindingIcons) {
-            const auto read = f4vr::parseActivationBindingIcons(text, f4vr::ActivationBindingIcons::All);
-            const bool known = read == f4vr::parseActivationBindingIcons(text, f4vr::ActivationBindingIcons::Primary);
+            const auto read = game::parseActivationBindingIcons(text, game::ActivationBindingIcons::All);
+            const bool known = read == game::parseActivationBindingIcons(text, game::ActivationBindingIcons::Primary);
             return known ? std::string(BINDING_ICONS_WORDS[static_cast<std::size_t>(read)]) : text;
         }
         const auto token = common::normalizeConfigToken(text);

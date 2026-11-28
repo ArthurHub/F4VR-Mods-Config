@@ -4,7 +4,7 @@
 #include <format>
 #include <tuple>
 
-#include "config/ConfigFile.h"
+#include "core/config/ConfigFile.h"
 
 namespace mods_config::spec
 {

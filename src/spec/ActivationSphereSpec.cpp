@@ -336,7 +336,7 @@ namespace mods_config::spec
                 if (key.control.starts_with('k')) {
                     addCondition(row,
                         "visibleWhen",
-                        Json{ { "setting", id }, { "notEquals", model::bindingText(vrcf::VRControllersManager::DisabledBinding, model::TableForm::Toml) } });
+                        Json{ { "setting", id }, { "notEquals", model::bindingText(input::VRControllersManager::DisabledBinding, model::TableForm::Toml) } });
                 } else {
                     addCondition(row, "enabledWhen", Json{ { "setting", id }, { "notEquals", "never" } });
                 }

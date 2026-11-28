@@ -7,7 +7,7 @@
 #include <format>
 #include <variant>
 
-#include "common/CommonUtils.h"
+#include "core/common/CommonUtils.h"
 #include "model/TextMarkup.h"
 
 namespace mods_config::spec

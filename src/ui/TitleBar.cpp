@@ -6,8 +6,8 @@
 
 #include "Drawing.h"
 #include "Theme.h"
-#include "imgui/controls/TitleBars.h"
-#include "perf/Perf.h"
+#include "core/imgui/controls/TitleBars.h"
+#include "core/perf/Perf.h"
 
 namespace
 {

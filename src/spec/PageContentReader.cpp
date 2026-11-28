@@ -7,7 +7,7 @@
 
 #include "ContentSpec.h"
 #include "StorageSpec.h"
-#include "common/CommonUtils.h"
+#include "core/common/CommonUtils.h"
 
 namespace mods_config::spec
 {

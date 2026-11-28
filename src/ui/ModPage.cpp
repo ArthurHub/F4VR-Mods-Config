@@ -22,10 +22,10 @@
 #include "Sliders.h"
 #include "Targets.h"
 #include "Theme.h"
+#include "core/perf/Perf.h"
 #include "model/Conditions.h"
 #include "model/TextMarkup.h"
 #include "model/TextStates.h"
-#include "perf/Perf.h"
 
 namespace
 {

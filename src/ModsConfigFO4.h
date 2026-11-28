@@ -1,8 +1,8 @@
 #pragma once
 
 #include "Config.h"
-#include "ModBase.h"
-#include "f4vr/GameMenusHandler.h"
+#include "core/ModBase.h"
+#include "core/game/GameMenusHandler.h"
 #include "menu/MenuController.h"
 
 #ifdef ENABLE_FALLOUT_VR
@@ -60,7 +60,7 @@ namespace mods_config
         mods_config::menu::MenuController _menu{ _gameSide, menuSetup() };
 
         // the game's menus opening and closing, as the loading screen that closes the menu
-        f4vr::GameMenusHandler _gameMenus;
+        game::GameMenusHandler _gameMenus;
 
         // FRIK's own open-config binding is turned off for the session
         bool _frikGestureTaken = false;
