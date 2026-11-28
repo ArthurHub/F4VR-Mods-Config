@@ -4,7 +4,7 @@
 #include <filesystem>
 #include <functional>
 
-#include "core/input/VRControllersHaptic.h"
+#include "core/input/HapticPatterns.h"
 #include "model/ConfigDefinition.h"
 #include "model/Store.h"
 #include "spec/ConfigSpecLoader.h"

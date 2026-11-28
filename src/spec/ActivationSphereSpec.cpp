@@ -9,6 +9,7 @@
 #include <variant>
 
 #include "StorageSpec.h"
+#include "core/input/InputBinding.h"
 #include "model/ActivationSpheres.h"
 #include "model/InputBindings.h"
 
@@ -334,9 +335,7 @@ namespace mods_config::spec
             if (!key.control.empty() && !isHiddenKey(keys, key.control)) {
                 const auto id = sphereKeyId(section, key.control);
                 if (key.control.starts_with('k')) {
-                    addCondition(row,
-                        "visibleWhen",
-                        Json{ { "setting", id }, { "notEquals", model::bindingText(input::VRControllersManager::DisabledBinding, model::TableForm::Toml) } });
+                    addCondition(row, "visibleWhen", Json{ { "setting", id }, { "notEquals", model::bindingText(input::DISABLED_BINDING, model::TableForm::Toml) } });
                 } else {
                     addCondition(row, "enabledWhen", Json{ { "setting", id }, { "notEquals", "never" } });
                 }

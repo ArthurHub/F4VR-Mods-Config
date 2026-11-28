@@ -7,7 +7,7 @@
 
 #include "Drawing.h"
 #include "Theme.h"
-#include "core/input/VRControllersHaptic.h"
+#include "core/input/HapticPatterns.h"
 
 // A config spec's haptic, as the design system's Haptic has it: a dropdown whose frame and options show each pattern's
 // shape, with a Play button after it.

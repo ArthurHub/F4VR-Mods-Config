@@ -6,7 +6,7 @@
 #include "Resources.h"
 #include "core/common/CommonUtils.h"
 #include "core/config/ConfigBase.h"
-#include "core/input/VRControllersHaptic.h"
+#include "core/input/HapticPatterns.h"
 #include "ui/Developer.h"
 #include "vr/imgui/ImGuiPointer.h"
 #include "vr/input/VRControllersManager.h"

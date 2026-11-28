@@ -8,10 +8,11 @@
 #include "core/common/MatrixUtils.h"
 #include "core/game/GameUtils.h"
 #include "core/imgui/ImGuiImage.h"
-#include "core/input/VRControllersHaptic.h"
 #include "ui/Drawing.h"
 #include "vr/imgui/ImGuiKeyboard.h"
 #include "vr/imgui/ImGuiPointer.h"
+#include "vr/imgui/ImGuiThemeVR.h"
+#include "vr/input/VRControllersHaptic.h"
 #include "vr/input/VRControllersManager.h"
 #include "vr/vrui/UIButtonPanel.h"
 #include "vr/vrui/UIManager.h"
@@ -99,7 +100,7 @@ namespace mods_config
         auto look = theme::designTheme();
         look.glass.a = static_cast<float>(g_config.panelBackgroundOpacity) / 255.0f;
         controls::get().setTheme(look);
-        _panel->setStyle(look.panelStyle());
+        _panel->setStyle(imgui::panelStyle(look));
         // the canvas follows the size at its next frame, with as many pixels per unit
         _panel->setSize(g_config.panelWidth, g_config.panelHeight);
         _panel->setScale(g_config.panelScale);

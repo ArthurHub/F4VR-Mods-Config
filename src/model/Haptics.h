@@ -7,7 +7,7 @@
 #include <vector>
 
 #include "ConfigDefinition.h"
-#include "core/input/VRControllersHaptic.h"
+#include "core/input/HapticPatterns.h"
 
 // The value of a haptic setting, which is the name of a pattern of the framework's haptic library, or `none`, as the
 // framework reads and writes it in its TOML config.

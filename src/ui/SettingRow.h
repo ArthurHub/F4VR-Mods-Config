@@ -11,7 +11,7 @@
 #include "Sliders.h"
 #include "TextInputs.h"
 #include "TransformEditor.h"
-#include "core/input/VRControllersHaptic.h"
+#include "core/input/HapticPatterns.h"
 #include "model/ConfigDefinition.h"
 #include "model/Store.h"
 

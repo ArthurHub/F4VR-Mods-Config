@@ -5,6 +5,7 @@
 #include <format>
 
 #include "core/common/CommonUtils.h"
+#include "core/input/HapticPatterns.h"
 
 namespace
 {
@@ -105,7 +106,7 @@ namespace mods_config::model
     float hapticLength(const input::HapticPattern pattern)
     {
         float length = 0.0f;
-        for (const auto& segment : input::VRControllersHaptic::getPattern(pattern)) {
+        for (const auto& segment : input::getHapticPattern(pattern)) {
             length += segment.duration;
         }
         return length;

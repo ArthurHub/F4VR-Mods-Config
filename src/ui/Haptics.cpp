@@ -2,6 +2,7 @@
 
 #include <algorithm>
 
+#include "core/input/HapticPatterns.h"
 #include "model/Haptics.h"
 
 namespace
@@ -60,7 +61,7 @@ namespace mods_config::ui
         const float length = model::hapticLength(*pattern);
         const float scale = length > 0.0f ? (std::min)(SHAPE_PIXELS_PER_SECOND, HAPTIC_SHAPE_WIDTH / length) : SHAPE_PIXELS_PER_SECOND;
         float time = 0.0f;
-        for (const auto& segment : input::VRControllersHaptic::getPattern(*pattern)) {
+        for (const auto& segment : input::getHapticPattern(*pattern)) {
             const float left = min.x + time * scale;
             time += segment.duration;
             if (segment.startIntensity <= 0.0f && segment.endIntensity <= 0.0f) {
