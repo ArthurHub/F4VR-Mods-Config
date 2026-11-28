@@ -7,7 +7,7 @@
 
 #include <SimpleIni.h>
 
-#include "core/game/F4VRUtils.h"
+#include "core/game/GameUtils.h"
 
 using namespace mods_config;
 

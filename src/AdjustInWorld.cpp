@@ -5,7 +5,7 @@
 #include <string_view>
 
 #include "core/common/CommonUtils.h"
-#include "core/game/F4VRUtils.h"
+#include "core/game/GameUtils.h"
 #include "core/imgui/controls/Controls.h"
 #include "model/TextStates.h"
 #include "vr/input/VRControllersManager.h"

@@ -1,7 +1,7 @@
 #include "ModsConfigFO4.h"
 
 #include "GameTranslations.h"
-#include "core/game/F4VRUtils.h"
+#include "core/game/GameUtils.h"
 #include "core/perf/Perf.h"
 #include "devbench/MCDevBench.h"
 #include "mcm/McmLoader.h"
