@@ -18,6 +18,10 @@
 
 Copy `CMakeUserPresets.json.template` to `CMakeUserPresets.json` (git-ignored). Its `custom` preset (and `custom-flat` for the flat build) sets `POST_BUILD_COPY_PLUGIN` and `COPY_PLUGIN_BASE_PATH` (`;`-separated) to copy the DLL and PDB to `<path>/F4SE/Plugins/` on each build; `COPY_PLUGIN_CONFIGURATIONS` limits it (`all`, or e.g. `Release;Debug`). A running game locks the DLL.
 
+## The config spec checker
+
+`tools/config-spec-check/` builds `ModsConfigSpecCheck.exe`, built with the tests (`MOD_BUILD_TESTS`): the menu's config spec loader and store, game-free, with `NoGame.cpp` in place of the functions that call the game. It checks a mod's config spec against the files it ships ([the author guide](../for-mod-authors/README.md#checking-it-before-a-commit)); its check is `ConfigSpecCheck.cpp`, tested in `tests/linked/tools/`. The framework carries the built exe in its `tools/config-spec-check/`, which every framework mod's pre-commit runs: after a change of what the loader or the store reports, `cmake --build build --config Release --target update_framework_spec_check` copies the Release exe there, to commit in the framework. A build's exe differs byte for byte from the last one's, so it is copied only by that target.
+
 ## Packaging
 
 `cmake --build --preset package` (target `package_mod`) runs `cmake/package.cmake`: a versioned `.7z` of the DLL and `data/mod/` in `build/package/` (non-Release builds carry the configuration in the name), plus an optional Showcase `.7z` of `data/showcase/`.

@@ -53,6 +53,7 @@ add_executable(${PROJECT_NAME}_linked_tests
   linked/spec/LiveCopiesTests.cpp
   linked/spec/ModFileTests.cpp
   linked/spec/TomlFileTests.cpp
+  linked/tools/ConfigSpecCheckTests.cpp
   linked/ui/BreadcrumbsTests.cpp
   linked/ui/ButtonViewTests.cpp
   linked/ui/ControlsRenderTests.cpp
@@ -170,6 +171,8 @@ add_executable(${PROJECT_NAME}_linked_tests
   ${SOURCE_DIR}/ui/Transforms.cpp
   ${SOURCE_DIR}/ui/ModTree.cpp
   ${SOURCE_DIR}/ui/UnsavedDialog.cpp
+  # the config spec checker's check, which its exe runs (tools/config-spec-check/)
+  ${ROOT_DIR}/tools/config-spec-check/ConfigSpecCheck.cpp
 )
 
 # No link-time optimization, which the framework's test pieces are not compiled for

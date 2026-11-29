@@ -110,6 +110,22 @@ Turn on **Developer tools**: in the menu, pick **Mods Config FO4 VR**, then the 
 
 The Showcase's **Mistakes** page has what a config spec can get wrong, each with the error the menu reports.
 
+## Checking It Before a Commit
+
+`ModsConfigSpecCheck.exe` reads your config spec as the menu does, with no game: it prints each error and warning the
+menu would report, a key your shipped config file doesn't have, and a setting whose default isn't the value your file
+ships. A mod built on the [F4VR Common Framework](https://github.com/ArthurHub/F4VR-CommonFramework) has it in the
+framework's `tools/config-spec-check/`, and its template's pre-commit runs it; any mod can run it:
+
+```text
+ModsConfigSpecCheck.exe data/mod/ModsConfigFO4/Config/MyMod --data data/mod --file config=data/config/MyMod.toml
+```
+
+- The folder is the one of your `spec.json`.
+- `--data` is your mod's tree of the game's `Data` folder: a file of the config spec in `Data`, and a dropdown of files, are read from it.
+- `--file` gives the file you ship for a file of the config spec in `My Games`, by its name in `files`. One not given isn't checked.
+- It exits with 1 when it prints anything, so a pre-commit hook or a CI step fails on it.
+
 ## Shipping It
 
 The config spec ships in your mod's archive, beside the rest of your files:
