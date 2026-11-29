@@ -16,13 +16,11 @@ namespace mods_config
     class ModsConfigFO4 : public ModBase
     {
     public:
+        // preloadRendering: the buttons on the hand and Adjust in world draw vrui text, whose font is built in the
+        // background at load, or the first minimize stalls a frame for ~0.1 s
         ModsConfigFO4()
-            : ModBase(Settings(Version::PROJECT, Version::NAME, &g_config, 64, true))
-        {
-            // the buttons on the hand and Adjust in world draw vrui text: its font is built in the background at load,
-            // or the first minimize stalls a frame for ~0.1 s
-            _settings.preloadRendering = true;
-        }
+            : ModBase(Version::PROJECT, Version::NAME, &g_config, { .trampolineAllocationSize = 64, .setupMainGameLoop = true, .preloadRendering = true })
+        {}
 
         static bool isPlayerLoaded();
         static menu::MenuSetup menuSetup();
