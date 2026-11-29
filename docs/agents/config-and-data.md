@@ -11,7 +11,7 @@ To add a key:
 3. The setting in the mod's own config spec, `data/mod/ModsConfigFO4/Config/ModsConfigFO4/spec.json`, and for a setting flat has too, in flat's `data/mod-flat/ModsConfigFO4/Config/ModsConfigFO4/spec.json`. A unit test checks, for each build's pair, that every spec setting is a shipped key with the shipped value as its default.
 4. Bump `iVersion` in `[Debug]` so users' files migrate; move a renamed or retyped key in `updateConfigToLatestVersionCustom`.
 
-The file hot-reloads on the watcher's thread: apply anything that calls the engine from `onFrameUpdate()`.
+The file hot-reloads at the start of the next frame, on the game thread; an override loads on its setter's thread. `loadConfigInternal()` only reads values: apply anything that calls the engine from `onFrameUpdate()` or a config subscriber.
 
 ## Sections
 

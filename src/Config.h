@@ -13,8 +13,9 @@
 
 namespace mods_config
 {
-    static const auto BASE_MOD_PATH = BASE_PATH + "\\" + std::string(Version::PROJECT);
-    static const auto CONFIG_PATH = BASE_MOD_PATH + "\\" + std::string(Version::PROJECT) + ".toml";
+    // one value for the DLL, however many files include this header
+    inline const auto BASE_MOD_PATH = BASE_PATH + "\\" + std::string(Version::PROJECT);
+    inline const auto CONFIG_PATH = BASE_MOD_PATH + "\\" + std::string(Version::PROJECT) + ".toml";
 
     class Config : public ConfigBase
     {
@@ -59,8 +60,8 @@ namespace mods_config
         // How much the panel's background hides the world behind it: 0 for none of it, 255 for all.
         std::uint8_t panelBackgroundOpacity = 0;
 
-        // Set when the values are loaded, also when the file changes while the game runs, which is on the file
-        // watcher's thread. The menu clears it when it gives its panel the values again.
+        // Set when the values are loaded, also when the file changes while the game runs or a session override sets a
+        // value, which can be on another thread than the menu's. The menu clears it when it gives its panel the values again.
         std::atomic<bool> panelChanged = false;
 
         // Moves the menu's panel, from when it fires with the pointer on the panel until its button is released, on
