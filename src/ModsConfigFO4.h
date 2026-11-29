@@ -22,7 +22,6 @@ namespace mods_config
             : ModBase(Version::PROJECT, Version::NAME, &g_config, { .trampolineAllocationSize = 64, .setupMainGameLoop = true, .preloadRendering = true })
         {}
 
-        static bool isPlayerLoaded();
         static menu::MenuSetup menuSetup();
 
         mods_config::menu::MenuController& menu()

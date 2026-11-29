@@ -12,6 +12,7 @@
 #include "ModsConfigFO4.h"
 #include "api/ModsConfigFO4Api.h"
 #include "core/devbench/DevBench.h"
+#include "core/game/PlayerNodes.h"
 #include "model/ChoiceOptions.h"
 #include "model/TextStates.h"
 #include "ui/ButtonView.h"
@@ -1003,7 +1004,7 @@ namespace mods_config::devbench
 
         json runOpen(const json&)
         {
-            if (!ModsConfigFO4::isPlayerLoaded()) {
+            if (!game::isPlayerLoaded()) {
                 throw std::runtime_error("no save is loaded");
             }
             auto& menu = g_modsConfig.menu();

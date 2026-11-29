@@ -2,6 +2,7 @@
 
 #include "GameTranslations.h"
 #include "core/game/GameUtils.h"
+#include "core/game/PlayerNodes.h"
 #include "core/perf/Perf.h"
 #include "devbench/MCDevBench.h"
 #include "mcm/McmLoader.h"
@@ -15,40 +16,19 @@
 namespace
 {
     /**
-     * Whether a button is held down on a hand, on either hand for `Any`.
-     */
-    bool isHeldDown(const f4cf::input::Hand hand, const vr::EVRButtonId button)
-    {
-        using namespace f4cf::input;
-        return hand == Hand::Any ? input::controllers().isPressHeldDown(Hand::Primary, button) || input::controllers().isPressHeldDown(Hand::Offhand, button)
-                                 : input::controllers().isPressHeldDown(hand, button);
-    }
-
-    /**
      * Whether a binding's button is held on a hand together with its modifier, which is on that hand when the modifier
      * names none, as VRControllersManager::check reads it.
      */
     bool isHeldWithModifier(const f4cf::input::InputBinding& binding, const f4cf::input::Hand hand)
     {
-        return isHeldDown(hand, binding.button) && isHeldDown(binding.modifier->hand.value_or(hand), binding.modifier->button);
+        auto& controllers = f4cf::input::controllers();
+        return controllers.isPressHeldDown(hand, binding.button) && controllers.isPressHeldDown(binding.modifier->hand.value_or(hand), binding.modifier->button);
     }
 }
 #endif
 
-// This is the entry point to the mod.
-extern "C" DLLEXPORT bool F4SEAPI F4SEPlugin_Query(const F4SE::QueryInterface* a_skse, F4SE::PluginInfo* a_info)
-{
-    return ModBase::get().onF4SEPluginQuery(a_skse, a_info);
-}
-
-// F4SE for flat Fallout 4 1.10.980 and later reads this in place of the query, before any of the DLL's code runs
-extern "C" DLLEXPORT constinit auto F4SEPlugin_Version = f4cf::pluginVersionData(Version::PROJECT, { Version::MAJOR, Version::MINOR, Version::PATCH });
-
-// This is the entry point to the mod.
-extern "C" DLLEXPORT bool F4SEAPI F4SEPlugin_Load(const F4SE::LoadInterface* a_f4se)
-{
-    return ModBase::get().onF4SEPluginLoad(a_f4se);
-}
+// F4SE's entry points, which hand its calls to the mod
+F4CF_PLUGIN_EXPORTS()
 
 #ifdef ENABLE_FALLOUT_VR
 using namespace frik::api;
@@ -75,26 +55,19 @@ namespace
 
 namespace mods_config
 {
-    bool ModsConfigFO4::isPlayerLoaded()
-    {
-        const auto player = RE::PlayerCharacter::GetSingleton();
-        return player && player->loadedData;
-    }
-
     /**
      * The game's folders for the menu: MCM's, the Data folder and the game's folder of `My Games` for a config spec's
      * files, the config specs' and their live copies', in the mod's folder of My Games, and the categories the player
      * gave mods, beside the mod's config, as the mod's own config spec has it. And the game's checks of its plugins.
-     * The folders of `My Games` are found here, not read from the file-local paths of the headers: the global mod is
-     * made while the program's statics are, and another file's may be made first.
+     * The global mod is made while the program's statics are, and the framework's paths are looked up on their first
+     * call, so they are there for it.
      */
     menu::MenuSetup ModsConfigFO4::menuSetup()
     {
-        const auto myGames = common::getRelativePathInDocuments(std::format(R"(\My Games\{})", MY_GAMES_FOLDER));
-        const auto modFolder = std::format(R"({}\Mods_Config\{})", myGames, Version::PROJECT);
+        const auto modFolder = std::format(R"({}\{})", config::modsConfigPath(), Version::PROJECT);
         return { .mcm = R"(Data\MCM)",
             .data = "Data",
-            .myGames = myGames,
+            .myGames = config::myGamesPath(),
             .configSpecs = spec::CONFIG_SPEC_FOLDER,
             .liveCopies = modFolder + R"(\Dev)",
             .categories = modFolder + R"(\Categories.toml)",
@@ -150,8 +123,7 @@ namespace mods_config
     void ModsConfigFO4::onFrameUpdate()
     {
         F4CF_PERF_FUNCTION();
-        if (!isPlayerLoaded()) {
-            logger::sample(3000, "no player data - noop");
+        if (!game::isPlayerLoaded()) {
             return;
         }
 

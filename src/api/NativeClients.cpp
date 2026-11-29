@@ -432,7 +432,12 @@ namespace mods_config::api
         }
         const auto set = _pendingValueAction ? _pendingValueAction(registered->name, id, *typed) : std::unexpected(std::string("the menu takes none"));
         if (!set) {
-            logger::sample(500, "Native API: client '{}' sets the pending value of '{}', which is refused: {}", registered->name, id, set.error());
+            logger::sampleInfo(logger::SampleKey(registered->name),
+                2000,
+                "Native API: client '{}' sets the pending value of '{}', which is refused: {}",
+                registered->name,
+                id,
+                set.error());
             return false;
         }
         return true;

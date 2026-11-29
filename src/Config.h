@@ -13,15 +13,11 @@
 
 namespace mods_config
 {
-    // one value for the DLL, however many files include this header
-    inline const auto BASE_MOD_PATH = BASE_PATH + "\\" + std::string(Version::PROJECT);
-    inline const auto CONFIG_PATH = BASE_MOD_PATH + "\\" + std::string(Version::PROJECT) + ".toml";
-
     class Config : public ConfigBase
     {
     public:
         explicit Config()
-            : ConfigBase(Version::PROJECT, CONFIG_PATH, IDR_CONFIG)
+            : ConfigBase(Version::PROJECT, IDR_CONFIG)
         {}
 
         // Opens and closes the config menu

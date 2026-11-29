@@ -413,7 +413,7 @@ namespace mods_config::spec
      */
     FileFolders gameFileFolders()
     {
-        return { .data = "Data", .myGames = MY_GAMES_PATH };
+        return { .data = "Data", .myGames = config::myGamesPath() };
     }
 
     /**
