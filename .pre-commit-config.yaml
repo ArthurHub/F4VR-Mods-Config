@@ -21,6 +21,14 @@ repos:
   # The design system's generated files: a commit that leaves one out of date fails, with the file rewritten.
   - repo: local
     hooks:
+      # The native API's client header and the framework's copy of it are one header. Run on every commit, as an
+      # edit of the framework's copy is a submodule change, which no file of this repo shows.
+      - id: api-header-copies
+        name: native API header copies match
+        entry: python tools/check_api_header_copies.py
+        language: python
+        pass_filenames: false
+        always_run: true
       - id: design-system-previews
         name: design system previews
         entry: python docs/design/design-system/tools/gen_previews.py

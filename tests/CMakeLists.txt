@@ -15,6 +15,7 @@ endif()
 # F4CF::test_no_game sets REL::NO_GAME, so CommonLibF4 resolves every game address into a range that cannot be
 # used, and a test that calls the game fails with an access violation.
 add_executable(${PROJECT_NAME}_linked_tests
+  linked/api/ApiLayoutTests.cpp
   linked/api/NativeClientsTests.cpp
   linked/mcm/FallUITranslationsTests.cpp
   linked/mcm/McmGameTextsTests.cpp
@@ -194,6 +195,8 @@ target_compile_definitions(${PROJECT_NAME}_linked_tests PRIVATE _UNICODE
 # linked/ for the helpers the tests share ("TestPanel.h")
 target_include_directories(${PROJECT_NAME}_linked_tests PRIVATE ${BUILD_DIR}/include ${SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR}/linked)
 target_precompile_headers(${PROJECT_NAME}_linked_tests PRIVATE ${SOURCE_DIR}/PCH.h)
+# the API header's layout test includes the header itself, under a packing of its own, which the PCH would include first
+set_source_files_properties(linked/api/ApiLayoutTests.cpp PROPERTIES SKIP_PRECOMPILE_HEADERS ON)
 target_compile_options(${PROJECT_NAME}_linked_tests PRIVATE /utf-8 /permissive- /W4 /external:anglebrackets /external:W0)
 target_link_libraries(${PROJECT_NAME}_linked_tests PRIVATE F4CF::framework F4CF::test_main F4CF::test_no_game ZLIB::ZLIB delayimp)
 
