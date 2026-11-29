@@ -251,7 +251,7 @@ svg.mc-ico.is-pending { color: var(--amber); }
 .mc-dialog { width: 576px; background: var(--popup); border: var(--border-frame) solid var(--green); border-radius: var(--radius-popup); padding: var(--space-6); display: flex; flex-direction: column; gap: var(--space-4); }
 .mc-dialog .actions { display: flex; justify-content: flex-end; gap: var(--space-2); margin-top: var(--space-2); }
 
-/* ---------- wrist buttons (vrui UIButtonPanel, F4VR_BUTTON_STYLE) ---------- */
+/* ---------- wrist buttons (vrui UIButtonPanel, F4CF_BUTTON_STYLE) ---------- */
 .mc-wristcol { display: inline-flex; flex-direction: column; align-items: center; gap: 24px; }
 .mc-wristtitle { color: var(--green); font-size: 30px; line-height: 36px; text-decoration: underline; text-underline-offset: 4px; }
 .mc-wrist { display: inline-flex; gap: 24px; }
@@ -501,7 +501,7 @@ svg.mc-ico.spin { width: 20px; height: 20px; }
 .mc-xline { position: relative; height: var(--control-height); display: flex; align-items: center; gap: var(--space-2); padding: 0 var(--space-2); border-radius: var(--radius-frame); }
 .mc-xline .lbl { width: 96px; flex: none; }
 .mc-xline.is-hover { background: var(--hover); box-shadow: 0 0 0 var(--border-frame) var(--frame-border); }
-/* the wrist while a transform is adjusted in the world: vrui panels in F4VR_PANEL_STYLE, as wide as the two buttons */
+/* the wrist while a transform is adjusted in the world: vrui panels in F4CF_PANEL_STYLE, as wide as the two buttons */
 .mc-tunetitle { color: var(--green); font-size: 44px; line-height: 52px; }
 .mc-tunebox { width: max-content; box-sizing: border-box; background: var(--glass-widget); border: var(--border-widget) solid var(--green); border-radius: var(--radius-widget); padding: 8px 12px; color: var(--green); }
 .mc-tunebox.is-values { display: flex; justify-content: center; gap: var(--space-3); padding: 8px 10px; font-variant-numeric: tabular-nums; white-space: nowrap; }

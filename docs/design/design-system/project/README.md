@@ -2,7 +2,7 @@ Mods Config FO4 VR is one settings panel for every Fallout 4 VR mod, drawn with 
 
 ## Principles
 
-- **One hue.** Draw text, borders, fills and focus in `green` (#0afa78, the framework's `F4VR_PANEL_STYLE` color) at full value or as a tint. The only other hues are `amber` for pending and `red` for invalid, which always come with a drawn mark, and `accent` for a button its mod marks important, which no state uses.
+- **One hue.** Draw text, borders, fills and focus in `green` (#0afa78, the framework's `F4CF_PANEL_STYLE` color) at full value or as a tint. The only other hues are `amber` for pending and `red` for invalid, which always come with a drawn mark, and `accent` for a button its mod marks important, which no state uses.
 - **Solid green means chosen.** Use a solid `green` fill only for the selected tree row, the first breadcrumb while the menu's front page is open, the current option, the On half of a toggle, and the primary button, with `on-green` text on it. Everything else is outline or tint.
 - **Never color alone.** A pending setting has the amber dot, or the amber mark of when it takes effect, an invalid one has the warning triangle and its reason in the help line, and a toggle says Off or On in words.
 - **Nothing moves.** The help line, the reset slot of every row, Discard and Save, and the control column keep their place whether they are in use or not. Only text changes; nothing pressable appears or disappears under the ray.
@@ -17,7 +17,7 @@ Mods Config FO4 VR is one settings panel for every Fallout 4 VR mod, drawn with 
 
 ## Color
 
-Draw the Full panel on `glass`. The framework's own `F4VR_PANEL_STYLE` uses alpha 166 (0.65); the panel uses 217 (0.85), because at 0.65 green text drops to 4.3:1 when a bright sky is behind it. Keep `glass-widget`, the framework's exact value, for the vrui wrist buttons only.
+Draw the Full panel on `glass`. The framework's own `F4CF_PANEL_STYLE` uses alpha 166 (0.65); the panel uses 217 (0.85), because at 0.65 green text drops to 4.3:1 when a bright sky is behind it. Keep `glass-widget`, the framework's exact value, for the vrui wrist buttons only.
 
 Every text color below is checked with a white world behind the glass, the worst case:
 

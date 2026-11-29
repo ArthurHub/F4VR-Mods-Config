@@ -6,13 +6,13 @@
 # ("ModsConfigFO4VR: linked: model: ..."), so they are a tree of their own beside the framework's, if those are built too.
 # A test file is named *Tests.cpp, and its name is unique across the folders.
 
-if(NOT TARGET F4VRCommon::test_main)
+if(NOT TARGET F4CF::test_main)
   message(FATAL_ERROR ">> Catch2 not found for the unit tests. Add \"catch2\" to vcpkg.json, or configure with -DMOD_BUILD_TESTS=OFF.")
 endif()
 
 
 # >>> The tests of linked/, linked with the framework and CommonLibF4. There is no game in the process:
-# F4VRCommon::test_no_game sets REL::NO_GAME, so CommonLibF4 resolves every game address into a range that cannot be
+# F4CF::test_no_game sets REL::NO_GAME, so CommonLibF4 resolves every game address into a range that cannot be
 # used, and a test that calls the game fails with an access violation.
 add_executable(${PROJECT_NAME}_linked_tests
   linked/api/NativeClientsTests.cpp
@@ -195,7 +195,7 @@ target_compile_definitions(${PROJECT_NAME}_linked_tests PRIVATE _UNICODE
 target_include_directories(${PROJECT_NAME}_linked_tests PRIVATE ${BUILD_DIR}/include ${SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR}/linked)
 target_precompile_headers(${PROJECT_NAME}_linked_tests PRIVATE ${SOURCE_DIR}/PCH.h)
 target_compile_options(${PROJECT_NAME}_linked_tests PRIVATE /utf-8 /permissive- /W4 /external:anglebrackets /external:W0)
-target_link_libraries(${PROJECT_NAME}_linked_tests PRIVATE F4VRCommon::framework F4VRCommon::test_main F4VRCommon::test_no_game ZLIB::ZLIB delayimp)
+target_link_libraries(${PROJECT_NAME}_linked_tests PRIVATE F4CF::framework F4CF::test_main F4CF::test_no_game ZLIB::ZLIB delayimp)
 
 # openvr_api.dll is in the game's folder and not here, and the executable would not start without it. So it is
 # loaded on its first call, which no test makes. Release drops the unused import whole, hence the ignored warning.

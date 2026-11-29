@@ -211,8 +211,8 @@ namespace mods_config
         buttons->addElement(doneButton);
 
         const auto controls = std::make_shared<UITextPanel>("ModsConfigFO4_AdjustControls");
-        auto controlsStyle = F4VR_PANEL_STYLE;
-        controlsStyle.padding = UIPadding::symmetric(F4VR_PANEL_STYLE.padding.top, CONTROLS_SIDE_PADDING);
+        auto controlsStyle = F4CF_PANEL_STYLE;
+        controlsStyle.padding = UIPadding::symmetric(F4CF_PANEL_STYLE.padding.top, CONTROLS_SIDE_PADDING);
         controls->setStyle(controlsStyle);
         controls->setTextHeight(CONTROLS_TEXT_HEIGHT);
         controls->setContent([this](std::vector<TextRow>& rows) {
@@ -220,14 +220,14 @@ namespace mods_config
         });
 
         const auto values = std::make_shared<UITextPanel>("ModsConfigFO4_AdjustValues");
-        values->setStyle(F4VR_PANEL_STYLE);
+        values->setStyle(F4CF_PANEL_STYLE);
         values->setTextHeight(VALUES_TEXT_HEIGHT);
         values->setContent([this](std::vector<TextRow>& rows) {
             addValues(rows);
         });
 
         const auto title = std::make_shared<UITextPanel>("ModsConfigFO4_AdjustTitle");
-        title->setStyle(UIPanelStyle{ .color = F4VR_PANEL_STYLE.color });
+        title->setStyle(UIPanelStyle{ .color = F4CF_PANEL_STYLE.color });
         title->setTextHeight(TITLE_TEXT_HEIGHT);
         title->setContent([name = std::format("Mods Config: {}", model::resolveClientText(setting.text, _store))](std::vector<TextRow>& rows) {
             rows.emplace_back(name);

@@ -14,7 +14,7 @@ namespace mods_config::theme
     namespace color
     {
         constexpr ImU32 GLASS        = IM_COL32( 15,  15,  15, 217); // Background of the Full panel (UIPanelStyle.background, alpha 217 = 0.85)
-        constexpr ImU32 GLASS_WIDGET = IM_COL32( 15,  15,  15, 166); // Exact F4VR_PANEL_STYLE / F4VR_BUTTON_STYLE background
+        constexpr ImU32 GLASS_WIDGET = IM_COL32( 15,  15,  15, 166); // Exact F4CF_PANEL_STYLE / F4CF_BUTTON_STYLE background
         constexpr ImU32 POPUP        = IM_COL32( 11,  18,  14, 245); // ImGuiCol_PopupBg: dropdown lists and the confirmation dialog, nearly opaque so the rows under them do not show through
         constexpr ImU32 SCRIM        = IM_COL32(  5,   8,   6, 140); // ImGuiCol_ModalWindowDimBg: dims the panel behind a confirmation dialog
         constexpr ImU32 PLATE        = IM_COL32( 10, 250, 120,  15); // Green at 6%: the navigation pane, so it reads as a fixed region
@@ -23,7 +23,7 @@ namespace mods_config::theme
         constexpr ImU32 PRESSED      = IM_COL32( 10, 250, 120,  51); // Green at 20%: trigger held on a control (ImGuiCol_HeaderActive, ButtonActive, FrameBgActive)
         constexpr ImU32 RULE         = IM_COL32( 10, 250, 120, 102); // Green at 40%: section rules and separators (ImGuiCol_Separator)
         constexpr ImU32 FRAME_BORDER = IM_COL32( 10, 250, 120, 140); // Green at 55%: ImGuiCol_Border
-        constexpr ImU32 GREEN        = IM_COL32( 10, 250, 120, 255); // The house color, rgb 10,250,120, from F4VR_PANEL_STYLE
+        constexpr ImU32 GREEN        = IM_COL32( 10, 250, 120, 255); // The house color, rgb 10,250,120, from F4CF_PANEL_STYLE
         constexpr ImU32 GREEN_MUTED  = IM_COL32(159, 224, 187, 255); // Secondary text: help, page help, units, counts, the session status (ImGuiCol_TextDisabled)
         constexpr ImU32 GLOW         = IM_COL32(196, 255, 220, 255); // The pressed outline and the slider grab while dragging (ImGuiCol_SliderGrabActive)
         constexpr ImU32 ON_GREEN     = IM_COL32(  4,  23,  12, 255); // Text and drawn icons on a solid green fill: the selected tree row, the selected half of a toggle, the current option, the Save button
@@ -49,7 +49,7 @@ namespace mods_config::theme
 
     // Corner radii, in layout px.
     constexpr float RADIUS_PANEL      = 24.0f;    // The Full panel's corner, cornerRadiusUnits 0.5 in GameMenu.cpp
-    constexpr float RADIUS_WIDGET     = 9.6f;     // F4VR_BUTTON_STYLE cornerRadiusUnits 0.2: the vrui wrist buttons
+    constexpr float RADIUS_WIDGET     = 9.6f;     // F4CF_BUTTON_STYLE cornerRadiusUnits 0.2: the vrui wrist buttons
     constexpr float RADIUS_POPUP      = 8.0f;     // PopupRounding, ChildRounding, WindowRounding of the dialog
     constexpr float RADIUS_FRAME      = 4.0f;     // FrameRounding and ScrollbarRounding: controls, buttons, rows
     constexpr float RADIUS_GRAB       = 2.0f;     // GrabRounding: the slider grab
@@ -71,7 +71,7 @@ namespace mods_config::theme
     // Border widths, in layout px.
     constexpr float BORDER_PANEL      = 3.84f;    // The Full panel's edge: borderThicknessUnits 0.08 in GameMenu.cpp, in green
     constexpr float BORDER_FRAME      = 2.0f;     // FrameBorderSize, PopupBorderSize, SeparatorTextBorderSize, the hover outline and the focus ring
-    constexpr float BORDER_WIDGET     = 2.4f;     // F4VR_BUTTON_STYLE borderThicknessUnits 0.05 on the wrist buttons
+    constexpr float BORDER_WIDGET     = 2.4f;     // F4CF_BUTTON_STYLE borderThicknessUnits 0.05 on the wrist buttons
 
     // Opacity.
     constexpr float OPACITY_DISABLED  = 0.4f;     // ImGuiStyle.DisabledAlpha, applied by BeginDisabled to a whole row

@@ -137,7 +137,7 @@ target_include_directories(${PROJECT_NAME}
 # Link only the framework; it re-exports CommonLibF4 and other usage requirements.
 target_link_libraries(${PROJECT_NAME}
   PRIVATE
-    F4VRCommon::framework
+    F4CF::framework
 )
 
 # cpptrace via vcpkg

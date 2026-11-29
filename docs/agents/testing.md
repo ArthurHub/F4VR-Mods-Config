@@ -7,7 +7,7 @@
 - Catch2, in `ModsConfigFO4VR_linked_tests`, built of the framework's test pieces ([mod-tests.md](../../external/F4VR-CommonFramework/docs/mod-tests.md)). A normal build builds it; `-DMOD_BUILD_TESTS=OFF` skips it.
 - Every test is linked: the executable compiles the sources listed in `tests/CMakeLists.txt` with the mod's PCH and links the framework and CommonLibF4. A new source under test goes in that list, with its `<Name>Tests.cpp`.
 - A test file sits under its source's `src/` area (`tests/linked/model/ConditionsTests.cpp`), with a name unique across folders. CTest names start `ModsConfigFO4VR: linked: <area>: ...`. Shared helpers sit in `tests/linked/`.
-- `REL::NO_GAME` is set (`F4VRCommon::test_no_game`): calling the game crashes with an access violation. The game-calling sources are not compiled; the doubles below replace them.
+- `REL::NO_GAME` is set (`F4CF::test_no_game`): calling the game crashes with an access violation. The game-calling sources are not compiled; the doubles below replace them.
 
 ## Test doubles
 

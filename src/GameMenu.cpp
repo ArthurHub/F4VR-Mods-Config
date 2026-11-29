@@ -266,7 +266,7 @@ namespace mods_config
         buttons->addElement(exitButton);
 
         const auto title = std::make_shared<UITextPanel>("ModsConfigFO4_WristTitle");
-        title->setStyle(UIPanelStyle{ .color = F4VR_PANEL_STYLE.color });
+        title->setStyle(UIPanelStyle{ .color = F4CF_PANEL_STYLE.color });
         title->setTextHeight(WRIST_TITLE_TEXT_HEIGHT);
         title->setContent([](std::vector<TextRow>& rows) {
             rows.emplace_back("MODS CONFIG", std::nullopt, render::TextDecoration::Underline);

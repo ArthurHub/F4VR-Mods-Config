@@ -29,7 +29,7 @@ A popup inside the content pane, 560 wide, under its row, over it, or as near as
 
 ## Adjust in world
 
-The panel is minimized, and the offhand wrist has a column of its own in place of Restore and Exit ([WristButtons](../WristButtons/README.md)). It is vrui, not ImGui: the framework's primitive panels in `F4VR_PANEL_STYLE` and `F4VR_BUTTON_STYLE`, as Immersive Flashlight's and FRIK's own config UIs are. From the top, 0.25 units apart:
+The panel is minimized, and the offhand wrist has a column of its own in place of Restore and Exit ([WristButtons](../WristButtons/README.md)). It is vrui, not ImGui: the framework's primitive panels in `F4CF_PANEL_STYLE` and `F4CF_BUTTON_STYLE`, as Immersive Flashlight's and FRIK's own config UIs are. From the top, 0.25 units apart:
 
 - **Title**: `Mods Config: ` and the setting's name, plain text in `green`, capitals 0.65 units tall, not underlined and in no box (`UITextPanel` with no style of its own).
 - **Values**: a box as wide as its content needs, with the values on one line, capitals 0.3 units tall, each with two decimals, also a zero, so the numbers do not jump as they change: the position, the rotation in degrees and the scale after `×`, each group `space-3` from the next and only the parts that are on. It changes as the object moves; a value that differs from when the tuning started is `amber`.

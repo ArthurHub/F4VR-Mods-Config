@@ -474,7 +474,7 @@ wr_body = f'''<div class="mc-world mc-stack" style="gap:16px">
 <div class="mc-wristcol"><span class="mc-wristtitle">MODS CONFIG</span>
 <div class="mc-wrist">{wb('RESTORE', WRIST_RESTORE)}{wb('EXIT', WRIST_EXIT)}</div></div>
 </div>'''
-write('WristButtons', page('<!-- @dsCard group="Panels" height=330 width=520 subtitle="vrui UIButtonPanel, 3 x 2.5 units, F4VR_BUTTON_STYLE, under the menu&#39;s title, while the panel is minimized" -->', 'Wrist buttons', wr_body))
+write('WristButtons', page('<!-- @dsCard group="Panels" height=330 width=520 subtitle="vrui UIButtonPanel, 3 x 2.5 units, F4CF_BUTTON_STYLE, under the menu&#39;s title, while the panel is minimized" -->', 'Wrist buttons', wr_body))
 print('ok')
 
 # ---------------- FullPanelPage: a page of a mod selected, not its front page ----------------
