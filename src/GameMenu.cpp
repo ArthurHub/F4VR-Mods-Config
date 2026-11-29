@@ -53,14 +53,14 @@ namespace mods_config
         _panel->setDedicated(true);
         _panel->setInteractive(true);
         _panel->setContent(std::move(handlers.draw));
-        g_uiManager->attachPresetToWorldAtHMD(_panel, g_config.recenterDistance);
+        vrui::uiManager().attachPresetToWorldAtHMD(_panel, g_config.recenterDistance);
         createWristButtons(std::move(handlers.restorePressed), std::move(handlers.exitPressed));
     }
 
     void GameMenu::closePanel()
     {
-        g_uiManager->detachElement(_panel, true);
-        g_uiManager->detachElement(_wristButtons, true);
+        vrui::uiManager().detachElement(_panel, true);
+        vrui::uiManager().detachElement(_wristButtons, true);
         _panel.reset();
         _wristButtons.reset();
         _imageTextures.clear();
@@ -73,7 +73,7 @@ namespace mods_config
     void GameMenu::setPanelShown(const bool shown)
     {
         if (shown) {
-            g_uiManager->recenterWorldElement(_panel);
+            vrui::uiManager().recenterWorldElement(_panel);
         }
         _panel->setVisibility(shown);
     }
@@ -85,7 +85,7 @@ namespace mods_config
 
     void GameMenu::recenterPanel()
     {
-        g_uiManager->recenterWorldElement(_panel);
+        vrui::uiManager().recenterWorldElement(_panel);
     }
 
     /**
@@ -108,8 +108,8 @@ namespace mods_config
         _panel->setRotation(common::MatrixUtils::getMatrixFromEulerAnglesDegrees(g_config.panelTilt, 0, 0));
         // the radius is in the panel's own units, so the curve is the same at any scale and distance; 0 is flat
         _panel->setCurveRadius(g_config.panelCurve * g_config.panelDistance / g_config.panelScale);
-        g_uiManager->setWorldMoveBinding(g_config.moveBinding);
-        g_uiManager->setWorldMoveSmoothing(g_config.moveSmoothing);
+        vrui::uiManager().setWorldMoveBinding(g_config.moveBinding);
+        vrui::uiManager().setWorldMoveSmoothing(g_config.moveSmoothing);
         imgui::keyboard().setCloseBinding(g_config.backBinding);
     }
 
@@ -121,7 +121,7 @@ namespace mods_config
      */
     bool GameMenu::backPressed()
     {
-        return !imgui::keyboard().isOpen() && imgui::pointer().state().canvas && input::VRControllers.check(g_config.backBinding, pointingHand());
+        return !imgui::keyboard().isOpen() && imgui::pointer().state().canvas && input::controllers().check(g_config.backBinding, pointingHand());
     }
 
     bool GameMenu::isLeftHanded()
@@ -136,7 +136,7 @@ namespace mods_config
 
     void GameMenu::playHaptic(const input::HapticPattern& pattern)
     {
-        input::VRHaptics.trigger(pointingHand(), pattern);
+        input::haptics().trigger(pointingHand(), pattern);
     }
 
     void GameMenu::startAdjust(const model::Setting& setting, model::Store& store)
@@ -278,7 +278,7 @@ namespace mods_config
         _wristButtons->addElement(title);
         _wristButtons->setVisibility(false);
 
-        g_uiManager->attachPresetToOffhandWrist(_wristButtons, WRIST_BUTTONS_OFFSET);
+        vrui::uiManager().attachPresetToOffhandWrist(_wristButtons, WRIST_BUTTONS_OFFSET);
     }
 
     /**

@@ -112,7 +112,7 @@ namespace mods_config
         _cancelRequested = false;
         _lastFrame = std::chrono::steady_clock::now();
         createColumn(setting);
-        input::VRControllersSuppress.setAllSuppressed(SUPPRESS_KEY, true);
+        input::suppressor().setAllSuppressed(SUPPRESS_KEY, true);
         logger::info("Adjust in world: {}", setting.text);
     }
 
@@ -161,8 +161,8 @@ namespace mods_config
             return;
         }
         logger::info("Adjust in world ended");
-        input::VRControllersSuppress.setAllSuppressed(SUPPRESS_KEY, false);
-        g_uiManager->detachElement(_column, true);
+        input::suppressor().setAllSuppressed(SUPPRESS_KEY, false);
+        vrui::uiManager().detachElement(_column, true);
         _column.reset();
         _tuning.reset();
         _setting = nullptr;
@@ -174,14 +174,14 @@ namespace mods_config
      */
     model::TuningInput AdjustInWorld::readInput() const
     {
-        const auto [primaryX, primaryY] = input::VRControllers.getThumbstickValue(input::Hand::Primary);
-        const auto [offhandX, offhandY] = input::VRControllers.getThumbstickValue(input::Hand::Offhand);
+        const auto [primaryX, primaryY] = input::controllers().getThumbstickValue(input::Hand::Primary);
+        const auto [offhandX, offhandY] = input::controllers().getThumbstickValue(input::Hand::Offhand);
         return { .primaryX = primaryX,
             .primaryY = primaryY,
             .offhandX = offhandX,
             .offhandY = offhandY,
-            .rotating = input::VRControllers.isPressHeldDown(input::Hand::Offhand, vr::k_EButton_Grip),
-            .scaling = input::VRControllers.isPressHeldDown(input::Hand::Offhand, vr::k_EButton_A) };
+            .rotating = input::controllers().isPressHeldDown(input::Hand::Offhand, vr::k_EButton_Grip),
+            .scaling = input::controllers().isPressHeldDown(input::Hand::Offhand, vr::k_EButton_A) };
     }
 
     /**
@@ -238,7 +238,7 @@ namespace mods_config
         _column->addElement(controls);
         _column->addElement(values);
         _column->addElement(title);
-        g_uiManager->attachPresetToOffhandWrist(_column, COLUMN_OFFSET);
+        vrui::uiManager().attachPresetToOffhandWrist(_column, COLUMN_OFFSET);
     }
 
     /**

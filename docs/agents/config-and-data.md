@@ -15,7 +15,7 @@ The file hot-reloads on the watcher's thread: apply anything that calls the engi
 
 ## Sections
 
-- `[ModsConfigFO4VR]`: must match `NAME` in `CMakeLists.txt`. The open binding, Back (`kBackBinding`, an `any`-hand binding that fires only on the pointing hand: `VRControllers.check(binding, hand)`), `bHighlightHelp` (cleared by `Config::saveHelpOpened` on the first Help).
+- `[ModsConfigFO4VR]`: must match `NAME` in `CMakeLists.txt`. The open binding, Back (`kBackBinding`, an `any`-hand binding that fires only on the pointing hand: `input::controllers().check(binding, hand)`), `bHighlightHelp` (cleared by `Config::saveHelpOpened` on the first Help).
 - `[Panel]`: the panel's scale, placement, opacity, move binding (`kMoveBinding`, a long grip press; Back is a tap), follow smoothing and recenter, and `iCategoriesMinMods`, from how many mods the tree is grouped.
 
 The player's categories are in `Categories.toml` beside the config, which only the mod's own config spec writes (its file `categories`): one key per mod by `modName`.

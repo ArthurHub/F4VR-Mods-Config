@@ -20,8 +20,8 @@ namespace
     bool isHeldDown(const f4cf::input::Hand hand, const vr::EVRButtonId button)
     {
         using namespace f4cf::input;
-        return hand == Hand::Any ? VRControllers.isPressHeldDown(Hand::Primary, button) || VRControllers.isPressHeldDown(Hand::Offhand, button)
-                                 : VRControllers.isPressHeldDown(hand, button);
+        return hand == Hand::Any ? input::controllers().isPressHeldDown(Hand::Primary, button) || input::controllers().isPressHeldDown(Hand::Offhand, button)
+                                 : input::controllers().isPressHeldDown(hand, button);
     }
 
     /**
@@ -38,7 +38,7 @@ namespace
 // This is the entry point to the mod.
 extern "C" DLLEXPORT bool F4SEAPI F4SEPlugin_Query(const F4SE::QueryInterface* a_skse, F4SE::PluginInfo* a_info)
 {
-    return g_mod->onF4SEPluginQuery(a_skse, a_info);
+    return ModBase::get().onF4SEPluginQuery(a_skse, a_info);
 }
 
 // F4SE for flat Fallout 4 1.10.980 and later reads this in place of the query, before any of the DLL's code runs
@@ -47,7 +47,7 @@ extern "C" DLLEXPORT constinit auto F4SEPlugin_Version = f4cf::pluginVersionData
 // This is the entry point to the mod.
 extern "C" DLLEXPORT bool F4SEAPI F4SEPlugin_Load(const F4SE::LoadInterface* a_f4se)
 {
-    return g_mod->onF4SEPluginLoad(a_f4se);
+    return ModBase::get().onF4SEPluginLoad(a_f4se);
 }
 
 #ifdef ENABLE_FALLOUT_VR
@@ -158,7 +158,7 @@ namespace mods_config
 #ifdef ENABLE_FALLOUT_VR
         // the gesture shows a minimized menu again, as Restore on the wrist does. While a transform is tuned in the world
         // its sticks are the tuning's, and Done and Cancel end it
-        const bool gesture = !_menu.isAdjusting() && input::VRControllers.check(g_config.openMenuBinding);
+        const bool gesture = !_menu.isAdjusting() && input::controllers().check(g_config.openMenuBinding);
         closeFavoritesOfOpenGesture(gesture);
         if (gesture) {
             if (_menu.isMinimized()) {
@@ -173,7 +173,7 @@ namespace mods_config
         // Not while the button of the open gesture is held as well. With the defaults that is both thumbsticks,
         // the gesture that closes the menu: without this the panel jumps before it closes.
         const auto& openBinding = g_config.openMenuBinding;
-        if (!input::VRControllers.isPressHeldDown(openBinding.hand, openBinding.button) && input::VRControllers.check(g_config.recenterBinding)) {
+        if (!input::controllers().isPressHeldDown(openBinding.hand, openBinding.button) && input::controllers().check(g_config.recenterBinding)) {
             _menu.recenter();
         }
 #endif
