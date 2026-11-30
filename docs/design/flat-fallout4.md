@@ -73,7 +73,7 @@ Steam's install and the copy share `Documents\My Games\Fallout4` (the INIs, the 
 | --- | --- | --- |
 | 1 | Two builds | `ModsConfigFO4.dll` loads in 1.10.984 and logs, devbench answers there, and the VR build plays as before |
 | 2 | The menu on flat | The config spec showcase is opened by F10 and from the pause menu, edited and saved in 1.10.984 |
-| 3 | MCM and the client header | The MCM showcase is edited and saved in 1.10.984, a hotkey of it bound, and the test client registers with the menu |
+| 3 | MCM and the client header | The MCM showcase is edited and saved in 1.10.984, a hotkey of it bound, and the menu's own client connects (its log line, the Categories page) |
 | 4 | 1.10.163 | Milestones 1–3's "done when" pass in 1.10.163 |
 | 5 | 1.11.x | They pass in 1.11.240, the current Steam build |
 | 6 | Release | The flat package is published |
@@ -164,13 +164,13 @@ Steam's install and the copy share `Documents\My Games\Fallout4` (the INIs, the 
 | --- | --- | --- |
 | M304 | mod | The client header picks the DLL and plugin name by the running game |
 | F307 | framework | The client header's copy, kept identical |
-| M308 | mod | test: a client of the client header, built for flat |
+| M308 | mod | The config spec showcase available on flat |
 | M305 | mod | MCM hotkeys bound on flat |
 | M309 | mod | The panel moved and resized as a window |
 
 - Showing MCM mods needs no commit of its own: M301 finds `mcm.dll`, and MCM's files and Papyrus functions are the same on flat.
 - **M304**: the client header's `modsConfigDll()` and `modsConfigF4SEName()`, in place of its two constants, give the host's DLL and F4SE plugin name of the running game, told by its exe (`Fallout4VR.exe`), so a client DLL built for both games finds the menu in each. The API's version stays 2: nothing that crosses changes. The host drops its own previews by the same function.
-- **M308**: a minimal F4SE plugin built only for testing, which includes the client header and registers one page. The mod template stays VR-only.
+- **M308**: the config spec showcase drops its `f4sePluginRequirements`, `ModsConfigFO4VR`, an example the menu met itself: on flat no plugin has that name, so the showcase was not available. No test client: the menu is a client of its own, connected by `ModBase` through the header, so its log line and its Categories page show the header finds the menu.
 - **M305**: a hotkey's row takes the next key pressed with its modifiers; Esc cancels and a button clears the key, and while it waits the key goes to neither MCM nor the game. A key another hotkey holds shows that hotkey on the row, and Save takes the key from it, as MCM does. On Save the menu makes MCM's own calls on `root.mcm` in the pause menu's movie: `ClearKeybind`, else `RemapKeybind`, falling back to `SetKeybind`. MCM takes a key only while the pause menu is open, and holds no keys until a save has loaded, so the rows are read-only, with a hint, while the panel was opened by F10 or before a save has loaded.
 
 - **M309**: the panel is moved by dragging its title bar and resized by dragging an edge or a corner, as any window. Its place and size are kept in `[Panel]` of the flat config; a larger panel has more room for its rows, as VR's `fPanelWidth` and `fPanelHeight` give it, at the same scale.
