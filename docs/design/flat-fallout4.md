@@ -118,6 +118,7 @@ Steam's install and the copy share `Documents\My Games\Fallout4` (the INIs, the 
 | M302a | mod | `GameMenuBase`: the game side both builds share |
 | F310 | framework | imgui: a canvas dressed by a theme |
 | F311 | framework | imgui: a flat canvas drawn at a scale |
+| F312 | framework | imgui: a supersample under 1 |
 | M302 | mod | `FlatGameMenu`, opened and closed by F10, its size a share of the screen's height |
 | C5 | CommonLibF4VR | Scaleform: `GFx::Value`'s `GetElement` and `SetElement`, and `HasMember`'s 1.10.984 ID |
 | M303 | mod | A `MODS CONFIG FO4` row in the pause menu opens it |
@@ -141,6 +142,7 @@ Steam's install and the copy share `Documents\My Games\Fallout4` (the INIs, the 
 - **M302a**: `GameMenuBase`, a `MenuPort` of what doesn't depend on where the panel is: the textures of images, opening a file or its folder, the writes of the mod's config and the clock. `GameMenu` and `FlatGameMenu` add their panel and its input. The port's `setWristButtonsShown` is `setMinimizedShown`: what stands in for the minimized panel, the wrist buttons in VR and the badge on flat. VR plays as before.
 - **F310**: `imgui::dressCanvas(canvas, theme)` gives a canvas the theme's background, border and corner radius, as `panelStyle` gives VR's vrui panel, in `core/imgui` for any mod's canvas on the screen.
 - **F311**: a flat placement's `screenScale` draws a canvas at its pixel size times the scale, and `setSupersample`, 1 on flat, rasterizes it at the same scale; the framework follows a change of it. A fixed layout drawn at a scale is what keeps the panel's layout whole: its many sizes in pixels don't scale with a theme.
+- **F312**: the supersample goes down to 0.5, so a panel drawn smaller than its layout, as at 1080p at two thirds of the height (0.94), is rasterized at the screen's pixels and not shrunk from 1.
 - **M302**:
   - the panel is a dedicated, interactive canvas laid out at VR's size (`fPanelWidth` by `fPanelHeight` at 48 pixels a unit, 1440 by 768). `menu::flatPanelPlacement` centers it at the scale that makes it `fScreenHeight` of the screen's height (`[Panel]`, 0.667), at most 95% of the screen's width, and the supersample follows that scale. It is worked out each frame from the screen's size
   - `iOpenMenuKey` (`[ModsConfigFO4]`, 121, F10) does what VR's gesture does: opens the menu while no game menu takes input, asks to close an open one, and restores a minimized one. Esc is Back, which ends a text edit first
