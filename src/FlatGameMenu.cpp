@@ -8,6 +8,7 @@
 #include "core/imgui/controls/Controls.h"
 #include "flat/game/GameInput.h"
 #include "flat/render/ScreenSize.h"
+#include "mcm/McmHost.h"
 #include "menu/FlatPlacement.h"
 
 namespace
@@ -93,6 +94,29 @@ namespace mods_config
     bool FlatGameMenu::isGameMenuTakingInput()
     {
         return game::isGameMenuTakingInput();
+    }
+
+    /**
+     * Whether a hotkey's key can be picked now, as MCM's calls in the mod's hidden movie can bind it: in a loaded game,
+     * the pause menu open or not. Else why not.
+     */
+    menu::HotkeyBinding FlatGameMenu::hotkeyBinding()
+    {
+        auto why = mcm::McmHost::get().whyNotBindable();
+        return { .bindable = why.empty(), .why = std::move(why) };
+    }
+
+    /**
+     * The keys and mouse buttons pressed in this frame, read from the game's input queue, with the Shift, Ctrl and Alt
+     * held as each went down.
+     */
+    std::vector<model::HotkeyKey> FlatGameMenu::keyPresses()
+    {
+        std::vector<model::HotkeyKey> presses;
+        for (const auto& press : game::GameInput::get().pressedKeys()) {
+            presses.push_back({ .keyCode = press.keyCode, .modifiers = press.modifiers });
+        }
+        return presses;
     }
 
     /**

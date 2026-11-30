@@ -39,7 +39,7 @@ MCM mods show while `mcm_vr.dll` is loaded (found by name). The menu calls only 
 | `stepper`, `dropdown` | As in MCM, with `options` or `sharedOptions` |
 | `dropdownFiles` | As in MCM, with its `path` and `mask`, but its pick writes the name of the file, which MCM's menu loses. It is drawn as a config spec's choice of files: a file's name with its extension muted where the mask does not name it, and its folder and how many files it has over the list |
 | `button` | As in MCM: runs its action |
-| `hotkey` | Read-only: its key, as MCM's files have it |
+| `hotkey` | Its key, as MCM's files have it. On flat, in a loaded game, a press on it takes the next key pressed, which waits for a Save as a change does; a Save does not bind it yet ([M305b](flat-fallout4.md#3-mcm-and-the-client-header)). Read-only in VR, and on flat elsewhere |
 | `textinput`, `textinputInt`, `textinputFloat` | As in MCM, typed on the framework's keyboard or with the keys of the game's window. A text that is no number is not written for a `textinputInt` and a `textinputFloat` |
 | `positioner`, `keyinput`, `customClipLoader` | Not run: the help line says the menu has no such control |
 | A type MCM's menu does not have, or no type | Not run, as a `positioner` is. MCM's menu shows an empty line. DearModdingUI's inventory has names that are no type of MCM's: `switch`, `hidden`, `menu`, `enum`, `color`, `input`, `header`, `empty` and `keymap`. They are such a type |
@@ -68,7 +68,7 @@ What a row has beside its type:
 | A value that is not available | The row is disabled, and the help line says why |
 | The default of a ModSetting | Its Reset, which MCM's menu does not have |
 | `listFromForm`, `listFromProperty` | As in MCM: the stepper or the dropdown has the options it reads in the game, in place of its `options`, as its mod is selected and as another page is shown. A `sharedOptions` comes first, then a `listFromForm`. A list that is not in the game leaves it with no options, and the help line says why |
-| `allowModifierKeys` of a hotkey | Not read: it is of an edit the menu does not make |
+| `allowModifierKeys` of a hotkey | As in MCM: a picked key keeps the Shift, Ctrl and Alt held with it, unless this is there and not 1 (`false`, `0`) |
 | `precision` of a text input | Not read: a number has 6 decimals at most, MCM's default |
 
 ## Actions
@@ -101,7 +101,7 @@ What a row has beside its type:
 | `OnMCMMenuOpen`, `OnMCMMenuOpen\|<mod>`, `OnMCMMenuClose\|<mod>` | Sent as a mod is selected and left, also as the menu closes, where MCM's menu sends none |
 | `OnMCMSettingChange`, `OnMCMSettingChange\|<mod>` | As in MCM, after the action, as a change is made, and as Revert sets it back |
 | MCM's Papyrus functions: `GetModSetting*`, `SetModSetting*`, `RefreshMenu`, `IsInstalled`, `GetVersionCode` | MCM's own, which keep working. `RefreshMenu` refreshes MCM's menu alone, and this menu reads every value again by itself |
-| Hotkeys | MCM binds and runs them, for a key of the keyboard, the mouse or a gamepad. The menu shows them read-only. A button of a VR controller is no key MCM runs a hotkey for, and the menu does not add one |
+| Hotkeys | MCM binds and runs them, for a key of the keyboard, the mouse or a gamepad. On flat the menu picks a key of the keyboard or mouse button 3 to 8 in a loaded game, through MCM's own calls in a hidden `MainMenu.swf` of the mod's, which MCM adds `root.mcm` to as to the pause menu's. A key MCM holds, for a hotkey of any mod or a control of the game, says which, as MCM's menu asks. In VR the menu shows them read-only: a button of a VR controller is no key MCM runs a hotkey for, and the menu does not add one |
 | MCM's `Hotkey manager` and `MCM Settings` | Not listed: a mod's hotkeys are on its own pages |
 | A DLL that reads MCM's file as the pause menu closes, which MCM's menu is in | After a Save of a session that wrote a ModSetting, the menu tells the game's listeners that the pause menu opened and closed, so the DLL reads its file. It gets the changes at Save, and not as each is made |
 | The game is paused while MCM's menu is open | The game keeps running, so a script acts on a change while the menu is open |

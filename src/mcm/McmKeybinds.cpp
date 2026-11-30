@@ -194,7 +194,7 @@ namespace mods_config::mcm
             const auto id = getText(keybind, "id");
             const auto action = keybind.find("action");
             if (!id.empty() && action != keybind.end() && std::ranges::contains(ACTION_TYPES, getText(*action, "type"))) {
-                _keys.insert_or_assign(toLower(id), keyName(0, 0));
+                _keys.insert_or_assign(toLower(id), Bound{ .key = {}, .name = keyName(0, 0) });
             }
         }
 
@@ -202,11 +202,11 @@ namespace mods_config::mcm
         if (getCode(playerFile, "version") < 1) {
             return;
         }
-        std::map<std::string, std::pair<std::uint32_t, std::uint32_t>, std::less<>> bound;
+        std::map<std::string, model::HotkeyKey, std::less<>> bound;
         for (const auto& keybind : getKeybinds(playerFile)) {
             const auto id = toLower(getText(keybind, "id"));
-            const std::pair key(getCode(keybind, "keycode"), getCode(keybind, "modifiers"));
-            if (key.first == 0 || toLower(getText(keybind, "modName")) != mod || !_keys.contains(id)) {
+            const model::HotkeyKey key{ .keyCode = getCode(keybind, "keycode"), .modifiers = getCode(keybind, "modifiers") };
+            if (key.keyCode == 0 || toLower(getText(keybind, "modName")) != mod || !_keys.contains(id)) {
                 continue;
             }
             if (const auto [place, added] = bound.try_emplace(id, key); !added && key < place->second) {
@@ -214,7 +214,7 @@ namespace mods_config::mcm
             }
         }
         for (const auto& [id, key] : bound) {
-            _keys.insert_or_assign(id, keyName(key.first, key.second));
+            _keys.insert_or_assign(id, Bound{ .key = key, .name = keyName(key.keyCode, key.modifiers) });
         }
     }
 
@@ -224,6 +224,29 @@ namespace mods_config::mcm
     const std::string* McmKeybinds::find(const std::string_view id) const
     {
         const auto found = _keys.find(toLower(id));
-        return found != _keys.end() ? &found->second : nullptr;
+        return found != _keys.end() ? &found->second.name : nullptr;
+    }
+
+    /**
+     * Whether MCM's player file, `Settings\Keybinds.json` in MCM's folder, binds a key to any hotkey, of any mod.
+     */
+    bool McmKeybinds::playerFileHasKeys(const std::filesystem::path& mcmFolder)
+    {
+        const auto playerFile = readJson(mcmFolder / "Settings" / "Keybinds.json");
+        if (getCode(playerFile, "version") < 1) {
+            return false;
+        }
+        return std::ranges::any_of(getKeybinds(playerFile), [](const Json& keybind) {
+            return getCode(keybind, "keycode") != 0;
+        });
+    }
+
+    /**
+     * The key of a hotkey, with a code of 0 for one with no key, and none for a hotkey the mod does not have.
+     */
+    std::optional<model::HotkeyKey> McmKeybinds::key(const std::string_view id) const
+    {
+        const auto found = _keys.find(toLower(id));
+        return found != _keys.end() ? std::optional(found->second.key) : std::nullopt;
     }
 }

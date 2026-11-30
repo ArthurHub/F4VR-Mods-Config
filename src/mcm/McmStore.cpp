@@ -1,6 +1,7 @@
 #include "McmStore.h"
 
 #include <algorithm>
+#include <cctype>
 #include <charconv>
 #include <cmath>
 #include <format>
@@ -26,6 +27,18 @@ namespace
 
     // the decimals a number of a text input has at most, as MCM's menu shows it
     constexpr double NUMBER_DECIMALS = 1e6;
+
+    /**
+     * A text in small letters: MCM knows a mod and a hotkey by their names in any letter case.
+     */
+    std::string lowerText(const std::string_view text)
+    {
+        std::string lower(text);
+        std::ranges::transform(lower, lower.begin(), [](const unsigned char letter) {
+            return static_cast<char>(std::tolower(letter));
+        });
+        return lower;
+    }
 
     /**
      * A number as the text of a text input that takes one, as MCM's menu shows it: a whole number is cut at
@@ -409,6 +422,10 @@ namespace mods_config::mcm
         _settings.clear();
         _colorOfPart.clear();
         _changes.clear();
+        if (!_pickedKeys.empty()) {
+            logger::info("The session of '{}' ends with {} keys picked for hotkeys, which are dropped", _modName, _pickedKeys.size());
+        }
+        _pickedKeys.clear();
         _lastSave.reset();
     }
 
@@ -589,7 +606,8 @@ namespace mods_config::mcm
     }
 
     /**
-     * How many settings the player changed: the parts of a color kept in sliders of its own count once, as its one row.
+     * How many settings the player changed, and hotkeys a key was picked for: the parts of a color kept in sliders of its
+     * own count once, as its one row.
      */
     std::size_t McmStore::dirtyCount() const
     {
@@ -598,7 +616,7 @@ namespace mods_config::mcm
             const auto color = _colorOfPart.find(change.setting);
             changed.insert(color != _colorOfPart.end() ? color->second : change.setting);
         }
-        return changed.size();
+        return changed.size() + _pickedKeys.size();
     }
 
     /**
@@ -626,6 +644,10 @@ namespace mods_config::mcm
     std::expected<void, std::string> McmStore::save()
     {
         logger::info("Saved {} changes of '{}'", _changes.size(), _modName);
+        // a key picked for a hotkey is not bound yet: it stays picked
+        if (!_pickedKeys.empty()) {
+            logger::info("{} keys picked for hotkeys of '{}' wait: MCM does not bind them yet", _pickedKeys.size(), _modName);
+        }
         _changes.clear();
         sendEvent("OnMCMClose");
         sendEvent("OnMCMOpen");
@@ -694,6 +716,7 @@ namespace mods_config::mcm
         for (const auto& [setting, baseline] : changes | std::views::reverse) {
             change(*setting, baseline);
         }
+        _pickedKeys.clear();
         _lastSave.reset();
         model::publishDiscarded(_modName);
     }
@@ -788,13 +811,104 @@ namespace mods_config::mcm
      */
     model::StoredValue McmStore::hotkey(const model::Hotkey& hotkey)
     {
-        if (const auto* key = _keybinds.find(hotkey.id)) {
-            return { .value = *key, .available = true, .reason = {} };
+        const auto* name = _keybinds.find(hotkey.id);
+        if (!name) {
+            return { .value = keyName(0, 0),
+                .available = false,
+                .reason =
+                    hotkey.id.empty() ? "Not available: the hotkey has no id."s : std::format("Not available: the hotkey {} is not in the keybinds.json of the mod.", hotkey.id) };
         }
-        return { .value = keyName(0, 0),
-            .available = false,
-            .reason =
-                hotkey.id.empty() ? "Not available: the hotkey has no id."s : std::format("Not available: the hotkey {} is not in the keybinds.json of the mod.", hotkey.id) };
+        const auto picked = pickedKey(hotkey.id);
+        if (picked == _pickedKeys.end()) {
+            return { .value = *name, .available = true, .reason = {} };
+        }
+        return { .value = keyName(picked->key.keyCode, picked->key.modifiers), .available = true, .reason = heldBy(*picked) };
+    }
+
+    /**
+     * Whether a key was picked for a hotkey, which waits for a Save.
+     */
+    bool McmStore::isHotkeyDirty(const model::Hotkey& hotkey) const
+    {
+        return pickedKey(hotkey.id) != _pickedKeys.end();
+    }
+
+    /**
+     * Picks a key for a hotkey of the mod that is selected, which waits for a Save: no key clears it, and the key it is
+     * bound to makes it clean again. A key picked for another of its hotkeys moves to this one, which takes it last, and
+     * the other has its own key again. It ends the last Save, as a set does. False for a hotkey that is not available.
+     */
+    bool McmStore::setHotkey(const model::Hotkey& hotkey, const model::HotkeyKey key)
+    {
+        const auto bound = _keybinds.key(hotkey.id);
+        if (!bound) {
+            return false;
+        }
+        const auto id = lowerText(hotkey.id);
+        std::erase_if(_pickedKeys, [&](const PickedKey& picked) {
+            return picked.id == id || (key.keyCode != 0 && picked.key == key);
+        });
+        if (key != *bound) {
+            _pickedKeys.push_back({ .id = id, .key = key, .holder = key.keyCode != 0 ? keyHolder(key) : std::nullopt });
+        }
+        _lastSave.reset();
+        return true;
+    }
+
+    /**
+     * Takes back the key picked for a hotkey, so it has its own key again. It ends the last Save, as a discard does.
+     */
+    void McmStore::discardHotkey(const model::Hotkey& hotkey)
+    {
+        if (const auto picked = pickedKey(hotkey.id); picked != _pickedKeys.end()) {
+            _pickedKeys.erase(picked);
+            _lastSave.reset();
+        }
+    }
+
+    /**
+     * The name of the key a hotkey is bound to, which it has again as the key picked for it is taken back. None for a
+     * hotkey with no key picked.
+     */
+    std::optional<std::string> McmStore::savedHotkey(const model::Hotkey& hotkey)
+    {
+        const auto* name = _keybinds.find(hotkey.id);
+        return name && isHotkeyDirty(hotkey) ? std::optional(*name) : std::nullopt;
+    }
+
+    /**
+     * The key picked for a hotkey of the mod that is selected, by its id in any letter case.
+     */
+    std::vector<McmStore::PickedKey>::iterator McmStore::pickedKey(const std::string_view id)
+    {
+        return std::ranges::find(_pickedKeys, lowerText(id), &PickedKey::id);
+    }
+
+    std::vector<McmStore::PickedKey>::const_iterator McmStore::pickedKey(const std::string_view id) const
+    {
+        return std::ranges::find(_pickedKeys, lowerText(id), &PickedKey::id);
+    }
+
+    /**
+     * What a key picked for a hotkey of the mod takes it from, as MCM's menu asks before it binds it: a control of the
+     * game, which keeps the key too, or another hotkey, by its description, unless that is one of the mod's with another
+     * key picked, which lets it go. Empty for a key that was free.
+     */
+    std::string McmStore::heldBy(const PickedKey& picked) const
+    {
+        if (!picked.holder) {
+            return {};
+        }
+        const auto& holder = *picked.holder;
+        if (holder.game) {
+            return std::format("Used by the game: {}. Save binds it anyway.", holder.name);
+        }
+        const bool ownMod = lowerText(holder.modName) == lowerText(_modName);
+        if (ownMod && (lowerText(holder.id) == picked.id || pickedKey(holder.id) != _pickedKeys.end())) {
+            return {};
+        }
+        const auto name = !holder.name.empty() ? holder.name : std::format("{}: {}", holder.modName, holder.id);
+        return std::format("Held by {}. Save takes the key from it.", name);
     }
 
     /**

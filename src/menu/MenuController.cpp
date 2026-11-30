@@ -567,12 +567,32 @@ namespace mods_config::menu
      */
     void MenuController::drawPanel()
     {
+        _fullPanel.setHotkeyInput(hotkeyInput());
         _fullPanel.draw();
         if (const auto played = _fullPanel.hapticPlayed()) {
             _port.playHaptic(*played);
         } else if (_fullPanel.pressActed()) {
             pulse();
         }
+    }
+
+    /**
+     * What the hotkey rows are drawn with in this frame: whether the game side can bind a key now, and why not, the keys
+     * pressed while it can, and on flat the open key, which no hotkey takes. In VR none is bound.
+     */
+    ui::HotkeyInput MenuController::hotkeyInput()
+    {
+        auto binding = _port.hotkeyBinding();
+        ui::HotkeyInput input{ .bindable = binding.bindable,
+            .notBindable = std::move(binding.why),
+            .presses = binding.bindable ? _port.keyPresses() : std::vector<model::HotkeyKey>(),
+            .openKey = 0,
+            .openKeyName = {} };
+#ifndef ENABLE_FALLOUT_VR
+        input.openKey = static_cast<std::uint32_t>(g_config.openMenuKey);
+        input.openKeyName = ui::keyName(g_config.openMenuKey);
+#endif
+        return input;
     }
 
     /**

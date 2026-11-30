@@ -27,13 +27,22 @@ namespace
     {
         return !setting.visibleWhen || holds(*setting.visibleWhen, &store);
     }
+
+    /**
+     * Whether an item is a hotkey a key was picked for, whose row is shown: it waits for a Save as a setting does.
+     */
+    bool isDirtyHotkey(const Item& item, StoreReader& store)
+    {
+        const auto* hotkey = std::get_if<Hotkey>(&item);
+        return hotkey && store.isHotkeyDirty(*hotkey) && (!hotkey->visibleWhen || holds(*hotkey->visibleWhen, &store));
+    }
 }
 
 namespace mods_config::model
 {
     /**
-     * How many settings of items, and of the sections in them, wait for a Save where their rows show it: dirty,
-     * with their condition holding and their value available. A change that is invalid counts, as it is unsaved too.
+     * How many settings and hotkeys of items, and of the sections in them, wait for a Save where their rows show it:
+     * dirty, with their condition holding and their value available. A change that is invalid counts, as it is unsaved too.
      * The condition and the value of a setting that is not dirty are not read, as the tree counts every frame.
      */
     std::size_t unsavedChanges(const std::vector<Item>& items, StoreReader& store)
@@ -42,6 +51,10 @@ namespace mods_config::model
         for (const auto& item : items) {
             if (const auto* group = std::get_if<Group>(&item)) {
                 count += unsavedChanges(group->items, store);
+                continue;
+            }
+            if (isDirtyHotkey(item, store)) {
+                ++count;
                 continue;
             }
             const auto* setting = countedSetting(item);
@@ -64,6 +77,10 @@ namespace mods_config::model
                 const auto inner = foldedMarks(group->items, store);
                 marks.invalid += inner.invalid;
                 marks.unsaved += inner.unsaved;
+                continue;
+            }
+            if (isDirtyHotkey(item, store)) {
+                ++marks.unsaved;
                 continue;
             }
             const auto* setting = countedSetting(item);

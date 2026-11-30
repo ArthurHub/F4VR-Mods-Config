@@ -3,6 +3,8 @@
 #include <chrono>
 #include <filesystem>
 #include <functional>
+#include <string>
+#include <vector>
 
 #include "core/input/HapticPatterns.h"
 #include "model/ConfigDefinition.h"
@@ -50,6 +52,16 @@ namespace mods_config::menu
     };
 
     /**
+     * Whether a hotkey's key can be picked now, and why not, for the help line of its row, where it can be at another
+     * time: never in VR, with no reason, as MCM runs no hotkey for a button of a controller.
+     */
+    struct HotkeyBinding
+    {
+        bool bindable = false;
+        std::string why;
+    };
+
+    /**
      * The game side of the menu, which the menu controller asks of everything that is not game-free: the panel in the
      * world and the wrist buttons, the controllers and their haptics, Adjust in world, the textures of images, the
      * desktop's shell, FRIK, the writes of the mod's config, and the clock. The mod's adapter does it in the game, and a
@@ -81,6 +93,11 @@ namespace mods_config::menu
 
         virtual bool isLeftHanded() = 0;
         virtual bool isGameMenuTakingInput() = 0;
+
+        virtual HotkeyBinding hotkeyBinding() = 0;
+
+        // the keys and mouse buttons pressed in this frame, with the Shift, Ctrl and Alt held: none in VR
+        virtual std::vector<model::HotkeyKey> keyPresses() = 0;
 
         // plays a pattern on the hand that points at the panel
         virtual void playHaptic(const input::HapticPattern& pattern) = 0;

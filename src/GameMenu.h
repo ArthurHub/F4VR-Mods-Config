@@ -26,6 +26,18 @@ namespace mods_config
         bool backPressed() override;
         bool isLeftHanded() override;
         bool isGameMenuTakingInput() override;
+
+        // MCM runs no hotkey for a button of a controller
+        menu::HotkeyBinding hotkeyBinding() override
+        {
+            return {};
+        }
+
+        std::vector<model::HotkeyKey> keyPresses() override
+        {
+            return {};
+        }
+
         void playHaptic(const input::HapticPattern& pattern) override;
         void startAdjust(const model::Setting& setting, model::Store& store) override;
         bool isAdjusting() const override;

@@ -66,6 +66,17 @@ namespace mods_config::ui
         void setQuickLaunch(std::vector<QuickLaunchEntry> entries);
         void setControls(std::vector<ControlHelp> controls);
         void setLeftHanded(bool leftHanded);
+
+        void setHotkeyInput(HotkeyInput input)
+        {
+            _modPage.setHotkeyInput(std::move(input));
+        }
+
+        bool isWaitingForHotkey() const
+        {
+            return _modPage.isWaitingForHotkey();
+        }
+
         void setMenuActions(MenuActions actions);
         void setDeveloper(DeveloperView view, std::function<void(const DeveloperView&)> write);
         void setHighlightHelp(bool highlight, std::function<void()> opened);

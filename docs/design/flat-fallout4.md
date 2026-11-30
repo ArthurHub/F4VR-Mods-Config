@@ -20,7 +20,7 @@ Mods Config built for flat Fallout 4 as well: the same source makes a second DLL
 - A `MODS CONFIG FO4` entry in the pause menu's Settings, after its categories, opens it over the pause menu, which stays open and keeps the game paused; closing the panel returns to it. The title screen has no row.
 - While the panel takes input, a menu of the framework's own shows the cursor and keeps the controls from the player.
 - The framework draws in the game's UI pass, as DearModdingUI does: a hidden menu that is always open draws the canvases when the pass asks whether it renders, and a hook of the same function of the cursor menu draws them before the cursor while it is shown. No swapchain hook.
-- MCM mods show through the same bridge, with MCM's `mcm.dll`. Their hotkeys, keyboard keys on flat, are bound in the menu while it is open over the pause menu, after a save has loaded: MCM takes a key only then.
+- MCM mods show through the same bridge, with MCM's `mcm.dll`. Their hotkeys, keyboard keys on flat, are bound in the menu in a loaded game, through MCM's own calls in a hidden `MainMenu.swf` of the mod's.
 
 ### Names
 
@@ -165,13 +165,19 @@ Steam's install and the copy share `Documents\My Games\Fallout4` (the INIs, the 
 | M304 | mod | The client header picks the DLL and plugin name by the running game |
 | F307 | framework | The client header's copy, kept identical |
 | M308 | mod | The config spec showcase available on flat |
-| M305 | mod | MCM hotkeys bound on flat |
+| F315 | framework | `GameInput`: the keys pressed, with their modifiers |
+| F316 | framework | `HiddenMenu` with a game movie the plugins' Scaleform callbacks see |
+| M305a | mod | An MCM hotkey's row picks a key on flat |
+| M305b | mod | Save binds the picked keys through MCM |
 | M309 | mod | The panel moved and resized as a window |
 
 - Showing MCM mods needs no commit of its own: M301 finds `mcm.dll`, and MCM's files and Papyrus functions are the same on flat.
 - **M304**: the client header's `modsConfigDll()` and `modsConfigF4SEName()`, in place of its two constants, give the host's DLL and F4SE plugin name of the running game, told by its exe (`Fallout4VR.exe`), so a client DLL built for both games finds the menu in each. The API's version stays 2: nothing that crosses changes. The host drops its own previews by the same function.
 - **M308**: the config spec showcase drops its `f4sePluginRequirements`, `ModsConfigFO4VR`, an example the menu met itself: on flat no plugin has that name, so the showcase was not available. No test client: the menu is a client of its own, connected by `ModBase` through the header, so its log line and its Categories page show the header finds the menu.
-- **M305**: a hotkey's row takes the next key pressed with its modifiers; Esc cancels and a button clears the key, and while it waits the key goes to neither MCM nor the game. A key another hotkey holds shows that hotkey on the row, and Save takes the key from it, as MCM does. On Save the menu makes MCM's own calls on `root.mcm` in the pause menu's movie: `ClearKeybind`, else `RemapKeybind`, falling back to `SetKeybind`. MCM takes a key only while the pause menu is open, and holds no keys until a save has loaded, so the rows are read-only, with a hint, while the panel was opened by F10 or before a save has loaded.
+- **F315**: `GameInput::pressedKeys()` gives the frame's presses, each with the Shift, Ctrl and Alt held as it went down (`GetAsyncKeyState`, as MCM reads them), in MCM's bits 1, 2 and 4.
+- **F316**: `HiddenMenu(name, gameMovie)` loads a menu's movie of the game with the game's own `LoadMovie`, which F4SE hooks, so the plugins' Scaleform callbacks run on it. CommonLib's `LoadMovieEx` loads past F4SE: a hidden `MainMenu.swf` loaded so had no `root.mcm`.
+- **M305a**: MCM adds its keybind calls, `root.mcm`, to any `MainMenu.swf` F4SE sees load, and keeps its keybinds once, in mcm.dll. `McmHost`, a hidden menu of the mod's with `MainMenu.swf` (F316), opened as each game session starts, has them with the pause menu closed. In a loaded game (`whyNotBindable`: not at the title screen, not without `root.mcm`, and not in a new game while MCM holds none of the keys its file has, where a Save would write the file with the new key alone), a press on a hotkey's box waits for the next key of the keyboard or mouse button 3 to 8, with its modifiers unless the hotkey's `allowModifierKeys` is there and not 1, as MCM's menu reads it. A modifier alone keeps the wait, Esc (Back) cancels it, and the open key is refused with a reason and does not close the menu meanwhile. While it waits the panel takes the input, so the key goes to neither MCM nor the game. The picked key is a pending change of `McmStore` (the unsaved count, the tree's marks, the Exit dialog, Discard and the row's own Discard); the slot is Clear for a hotkey with a key. A key MCM holds, asked with `GetKeybind` as MCM's menu asks, has the warning mark: "Held by <its desc>" for a hotkey of any mod, and "Used by the game: <control>" for a control of the game, found by the key alone; a key picked for another row of the mod moves to the last. Elsewhere the rows are read-only, with why, and VR's stay read-only. Save does not bind yet: the keys stay picked.
+- **M305b**: on Save the menu makes MCM's own calls on `root.mcm` in `McmHost`'s movie: `ClearKeybind(key, modifiers)` on a holder, then `ClearKeybind(mod, id)` for no key, else `RemapKeybind`, falling back to `SetKeybind` for a hotkey with none. It ends with `OnMCMClose()`, which writes `Keybinds.json` at once, and reads it again. A call MCM refuses keeps its row picked, with the reason, and the rest are saved. The authors' and players' docs, the FAQ and the changelog say hotkeys are bound on flat.
 
 - **M309**: the panel is moved by dragging its title bar and resized by dragging an edge or a corner, as any window. Its place and size are kept in `[Panel]` of the flat config; a larger panel has more room for its rows, as VR's `fPanelWidth` and `fPanelHeight` give it, at the same scale.
 ### 4. 1.10.163

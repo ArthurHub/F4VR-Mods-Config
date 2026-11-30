@@ -849,8 +849,8 @@ namespace mods_config::model
     };
 
     /**
-     * A row that shows the key a hotkey of the mod is bound to. The menu does not bind it and does not run
-     * it: its source does, as MCM does for an MCM mod.
+     * A row of the key a hotkey of the mod is bound to. Its source runs the hotkey, as MCM does for an MCM mod, and binds
+     * the key the player picks in the row at a Save, where the game lets it.
      */
     struct Hotkey
     {
@@ -859,6 +859,9 @@ namespace mods_config::model
         std::string text;
         std::vector<TextRun> textRuns;
         std::string help;
+
+        // a key is bound with the Shift, Ctrl and Alt held as it is pressed: else they are left out, as MCM's menu does
+        bool allowModifierKeys = true;
 
         // as a setting's
         std::optional<GameText> textFromGame;

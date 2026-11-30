@@ -843,16 +843,31 @@ TEST_CASE("McmLoader: a control the menu does not support is a placeholder with 
                             });
 }
 
-TEST_CASE("McmLoader: a hotkey has the id of its row, which MCM knows it by")
+TEST_CASE("McmLoader: a hotkey has the id of its row, which MCM knows it by, and takes modifiers unless its valueOptions say not")
 {
     const auto page = frontPageOf(R"(
         { "type": "hotkey", "text": "Open the menu", "id": "openMenu", "valueOptions": { "allowModifierKeys": true } },
-        { "type": "hotkey", "text": "With no id" }
+        { "type": "hotkey", "text": "With no id" },
+        { "type": "hotkey", "text": "Off", "valueOptions": { "allowModifierKeys": false } },
+        { "type": "hotkey", "text": "Zero", "valueOptions": { "allowModifierKeys": 0 } },
+        { "type": "hotkey", "text": "One", "valueOptions": { "allowModifierKeys": 1 } },
+        { "type": "hotkey", "text": "A text other than 1", "valueOptions": { "allowModifierKeys": "true" } },
+        { "type": "hotkey", "text": "Other options", "valueOptions": { "min": 0 } }
     )");
+    const auto allows = [&page](const std::size_t row) {
+        return std::get<model::Hotkey>(page.items[row]).allowModifierKeys;
+    };
 
-    CHECK(describe(page) == Lines{ "hotkey: Open the menu", "hotkey: With no id" });
     CHECK(std::get<model::Hotkey>(page.items[0]).id == "openMenu");
     CHECK(std::get<model::Hotkey>(page.items[1]).id.empty());
+    // as MCM's menu: on with no key, and else while it is 1 as Flash compares it
+    CHECK(allows(0));
+    CHECK(allows(1));
+    CHECK_FALSE(allows(2));
+    CHECK_FALSE(allows(3));
+    CHECK(allows(4));
+    CHECK_FALSE(allows(5));
+    CHECK(allows(6));
 }
 
 TEST_CASE("McmLoader: a text that is missing or is not a text is empty")

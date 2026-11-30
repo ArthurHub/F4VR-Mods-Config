@@ -79,6 +79,8 @@ add_executable(${PROJECT_NAME}_linked_tests
   linked/TestGlobals.h
   linked/TestIniSettings.cpp
   linked/TestIniSettings.h
+  linked/TestKeybinds.cpp
+  linked/TestKeybinds.h
   linked/TestMenuPort.h
   linked/TestPanel.h
   linked/TestProperties.cpp
@@ -86,9 +88,10 @@ add_executable(${PROJECT_NAME}_linked_tests
   linked/TestRender.h
   linked/TestStore.h
   linked/TestSwf.h
-  # the mod's sources under test. Not GameActions.cpp, GameGlobals.cpp, GameIniSettings.cpp, GameProperties.cpp and
-  # mcm/McmEvents.cpp, which call the game: linked/TestActions.cpp, linked/TestEvents.cpp, linked/TestGlobals.cpp,
-  # linked/TestIniSettings.cpp and linked/TestProperties.cpp have the tests' own functions in their place
+  # the mod's sources under test. Not GameActions.cpp, GameGlobals.cpp, GameIniSettings.cpp, GameProperties.cpp,
+  # mcm/McmEvents.cpp and mcm/McmKeybindCalls.cpp, which call the game: linked/TestActions.cpp, linked/TestEvents.cpp,
+  # linked/TestGlobals.cpp, linked/TestIniSettings.cpp, linked/TestKeybinds.cpp and linked/TestProperties.cpp have the
+  # tests' own functions in their place
   ${SOURCE_DIR}/Config.cpp
   ${SOURCE_DIR}/api/NativeClients.cpp
   ${SOURCE_DIR}/mcm/FallUITranslations.cpp
@@ -153,6 +156,7 @@ add_executable(${PROJECT_NAME}_linked_tests
   ${SOURCE_DIR}/ui/Haptics.cpp
   ${SOURCE_DIR}/ui/HelpLine.cpp
   ${SOURCE_DIR}/ui/HelpPage.cpp
+  ${SOURCE_DIR}/ui/HotkeyRows.cpp
   ${SOURCE_DIR}/ui/MenuControls.cpp
   ${SOURCE_DIR}/ui/MinimizedBadge.cpp
   ${SOURCE_DIR}/ui/ModList.cpp

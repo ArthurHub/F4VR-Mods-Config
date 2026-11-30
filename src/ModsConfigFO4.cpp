@@ -15,6 +15,7 @@
 #else
 #include "flat/game/GameInput.h"
 #include "flat/game/PauseMenuEntry.h"
+#include "mcm/McmHost.h"
 #endif
 
 #ifdef ENABLE_FALLOUT_VR
@@ -132,6 +133,10 @@ namespace mods_config
     void ModsConfigFO4::onGameSessionLoaded()
     {
         _menu.close();
+#ifndef ENABLE_FALLOUT_VR
+        // MCM's keybind calls, in a hidden movie, which the load closed
+        mcm::McmHost::get().open();
+#endif
     }
 
     /**
@@ -171,9 +176,10 @@ namespace mods_config
         if (game::GameInput::get().wasPressed(static_cast<std::uint32_t>(g_config.openMenuKey))) {
             if (_menu.isMinimized()) {
                 _menu.requestRestore();
-            } else if (_menu.isOpen()) {
+            } else if (_menu.isOpen() && !_menu.isWaitingForKey()) {
+                // a hotkey's row that waits for a key refuses it instead
                 _menu.askToClose();
-            } else if (!game::isGameMenuTakingInput()) {
+            } else if (!_menu.isOpen() && !game::isGameMenuTakingInput()) {
                 _menu.open();
             }
         }

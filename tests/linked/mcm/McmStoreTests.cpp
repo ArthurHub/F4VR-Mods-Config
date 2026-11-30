@@ -8,6 +8,7 @@
 #include "TestEvents.h"
 #include "TestFiles.h"
 #include "TestGlobals.h"
+#include "TestKeybinds.h"
 #include "TestProperties.h"
 #include "core/common/CommonUtils.h"
 #include "mcm/McmLoader.h"
@@ -965,6 +966,102 @@ TEST_CASE("McmStore: the key of a hotkey is read as its mod is selected, and wit
     mcm.write("Settings/Keybinds.json", R"({ "version": 0, "keybinds": [{ "keycode": 71, "modifiers": 0, "modName": "MyMod", "id": "OpenMenu" }] })");
     store.open(mod);
     CHECK(store.hotkey(hotkey).value == model::Value("None"s));
+}
+
+TEST_CASE("McmStore: a key picked for a hotkey waits for a Save, and Discard takes it back")
+{
+    const test_keybinds::TestKeybinds mcmKeys;
+    const test_files::TempFolder mcm;
+    mcm.write("Config/MyMod/keybinds.json", R"({ "modName": "MyMod", "keybinds": [
+        { "id": "OpenMenu", "desc": "Open the menu", "action": { "type": "RunConsoleCommand", "command": "tgm" } },
+        { "id": "Other", "desc": "Another", "action": { "type": "RunConsoleCommand", "command": "tgm" } }
+    ] })");
+    mcm.write("Settings/Keybinds.json", R"({ "version": 1, "keybinds": [{ "keycode": 71, "modifiers": 0, "modName": "MyMod", "id": "OpenMenu" }] })");
+    const model::Hotkey openMenu{ .id = "OpenMenu", .text = "Open the menu" };
+    const model::Hotkey other{ .id = "Other", .text = "Another" };
+    McmStore store(mcm.path);
+    store.open({ .name = "MyMod", .displayName = {}, .frontPage = {}, .pages = {} });
+    const auto keyOf = [&store](const model::Hotkey& hotkey) {
+        return std::get<std::string>(store.hotkey(hotkey).value);
+    };
+
+    // a picked key is shown, dirty, and counted
+    CHECK(store.setHotkey(openMenu, { .keyCode = 72, .modifiers = 2 }));
+    CHECK(keyOf(openMenu) == "Ctrl-H");
+    CHECK(store.isHotkeyDirty(openMenu));
+    CHECK(store.savedHotkey(openMenu) == "G");
+    CHECK(store.dirtyCount() == 1);
+    CHECK_FALSE(store.isHotkeyDirty(other));
+    CHECK_FALSE(store.savedHotkey(other));
+
+    // its own key makes it clean, in any letter case of its id
+    CHECK(store.setHotkey({ .id = "openmenu", .text = {} }, { .keyCode = 71, .modifiers = 0 }));
+    CHECK_FALSE(store.isHotkeyDirty(openMenu));
+    CHECK(keyOf(openMenu) == "G");
+
+    // no key clears it
+    CHECK(store.setHotkey(openMenu, {}));
+    CHECK(keyOf(openMenu) == "None");
+    store.discardHotkey(openMenu);
+    CHECK(keyOf(openMenu) == "G");
+    CHECK(store.dirtyCount() == 0);
+
+    // a key picked for another of its hotkeys moves to the one that takes it last
+    CHECK(store.setHotkey(other, { .keyCode = 74, .modifiers = 0 }));
+    CHECK(store.setHotkey(openMenu, { .keyCode = 74, .modifiers = 0 }));
+    CHECK(keyOf(openMenu) == "J");
+    CHECK(keyOf(other) == "None");
+    CHECK_FALSE(store.isHotkeyDirty(other));
+
+    // a hotkey that is not available takes none
+    CHECK_FALSE(store.setHotkey({ .id = "Missing", .text = {} }, { .keyCode = 75, .modifiers = 0 }));
+
+    // Discard takes back every picked key, and so does the end of the session
+    CHECK(store.setHotkey(other, { .keyCode = 75, .modifiers = 0 }));
+    CHECK(store.dirtyCount() == 2);
+    store.discard();
+    CHECK(store.dirtyCount() == 0);
+    CHECK(keyOf(openMenu) == "G");
+    CHECK(store.setHotkey(other, { .keyCode = 75, .modifiers = 0 }));
+    store.close();
+    store.open({ .name = "MyMod", .displayName = {}, .frontPage = {}, .pages = {} });
+    CHECK_FALSE(store.isHotkeyDirty(other));
+}
+
+TEST_CASE("McmStore: a key picked for a hotkey that MCM holds says what for: another hotkey, or a control of the game")
+{
+    const test_keybinds::TestKeybinds mcmKeys;
+    const test_files::TempFolder mcm;
+    mcm.write("Config/MyMod/keybinds.json", R"({ "modName": "MyMod", "keybinds": [
+        { "id": "OpenMenu", "desc": "Open the menu", "action": { "type": "RunConsoleCommand", "command": "tgm" } },
+        { "id": "Other", "desc": "My other hotkey", "action": { "type": "RunConsoleCommand", "command": "tgm" } }
+    ] })");
+    mcm.write("Settings/Keybinds.json", R"({ "version": 1, "keybinds": [{ "keycode": 71, "modifiers": 0, "modName": "MyMod", "id": "OpenMenu" }] })");
+    mcmKeys.held[{ .keyCode = 76, .modifiers = 1 }] = { .game = false, .modName = "Another", .id = "Lamp", .name = "Another: the lamp" };
+    mcmKeys.held[{ .keyCode = 77, .modifiers = 0 }] = { .game = false, .modName = "NoDesc", .id = "Undescribed", .name = {} };
+    mcmKeys.held[{ .keyCode = 78, .modifiers = 0 }] = { .game = false, .modName = "mymod", .id = "other", .name = "My other hotkey" };
+    mcmKeys.held[{ .keyCode = 116, .modifiers = 0 }] = { .game = true, .modName = "Fallout4.esm", .id = {}, .name = "Quicksave" };
+    const model::Hotkey openMenu{ .id = "OpenMenu", .text = "Open the menu" };
+    McmStore store(mcm.path);
+    store.open({ .name = "MyMod", .displayName = {}, .frontPage = {}, .pages = {} });
+    const auto reasonFor = [&](const model::HotkeyKey key) {
+        REQUIRE(store.setHotkey(openMenu, key));
+        return store.hotkey(openMenu).reason;
+    };
+
+    CHECK(reasonFor({ .keyCode = 76, .modifiers = 1 }) == "Held by Another: the lamp. Save takes the key from it.");
+    CHECK(reasonFor({ .keyCode = 76, .modifiers = 0 }).empty());
+    // a hotkey with no description is named by its mod and id
+    CHECK(reasonFor({ .keyCode = 77, .modifiers = 0 }) == "Held by NoDesc: Undescribed. Save takes the key from it.");
+    // a control of the game keeps the key, as MCM binds it anyway
+    CHECK(reasonFor({ .keyCode = 116, .modifiers = 0 }) == "Used by the game: Quicksave. Save binds it anyway.");
+    // one of the mod's own, until a key is picked for it too, which lets this one go
+    CHECK(reasonFor({ .keyCode = 78, .modifiers = 0 }) == "Held by My other hotkey. Save takes the key from it.");
+    REQUIRE(store.setHotkey({ .id = "Other", .text = {} }, { .keyCode = 79, .modifiers = 0 }));
+    CHECK(store.hotkey(openMenu).reason.empty());
+    // MCM's own key of the hotkey is no other's
+    mcmKeys.held[{ .keyCode = 80, .modifiers = 0 }] = { .game = false, .modName = "MyMod", .id = "OpenMenu", .name = "Open the menu" };
+    CHECK(reasonFor({ .keyCode = 80, .modifiers = 0 }).empty());
 }
 
 TEST_CASE("McmStore: the hotkeys of the MCM showcase are in its keybinds file, but for the one that shows one that is not")

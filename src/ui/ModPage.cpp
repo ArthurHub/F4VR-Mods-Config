@@ -90,6 +90,7 @@ namespace
 
         ui::Sections& sections;
         ui::Buttons& buttons;
+        ui::HotkeyRows& hotkeyRows;
         ui::PageDrawn& drawn;
 
         // the item that has the focus ring, and none, and whether the page is scrolled to it in this frame
@@ -145,43 +146,6 @@ namespace
     const model::SearchQuery* underlinedBy(const model::Item& item, const PageDrawing& page)
     {
         return page.search.found && page.search.found->contains(&item) ? page.search.query : nullptr;
-    }
-
-    // the least width of the box of a hotkey's key, in the panel's pixels: not a token of the design system
-    constexpr float KEY_MIN_WIDTH = 96.0f;
-
-    /**
-     * The row of a hotkey at the cursor: its text, and the key it is bound to in a box as
-     * wide as its name, where a control ends, before the room of a Reset. A hotkey with no key says `None`.
-     * The key is only shown, so the whole row is always disabled, as a row that cannot be edited is. It has
-     * the look of a row under the ray, for its help, but none of a press, which does nothing.
-     * A hotkey that is not available looks the same, and the reason tells it from the others.
-     * With a query, where it matches the text is underlined.
-     * Returns whether the ray is on the row.
-     */
-    bool drawHotkey(const model::Hotkey& hotkey, const PageDrawing& page, std::string& reason, const model::SearchQuery* query)
-    {
-        const auto pos = ImGui::GetCursorScreenPos();
-        const float width = controls::rowWidth();
-        const auto row = controls::addRow(false);
-
-        auto stored = page.store ? page.store->hotkey(hotkey) : model::StoredValue{};
-        reason = std::move(stored.reason);
-        if (!row.shown) {
-            return false;
-        }
-        controls::drawRowState();
-        const auto* key = std::get_if<std::string>(&stored.value);
-        const std::string_view name = key ? std::string_view(*key) : "None";
-        const float boxWidth = (std::max)(KEY_MIN_WIDTH, std::ceil(controls::textWidth(name)) + look().space3 * 2.0f);
-        const auto box = controls::controlBox(pos.x + width - look().controlHeight - look().space2 - boxWidth, pos.y, boxWidth);
-
-        ImGui::BeginDisabled();
-        ui::drawLabel(pos, box.Min.x - look().space3, hotkey.text, hotkey.textRuns, {}, query);
-        controls::drawFrame(box);
-        controls::drawTextIn(box, name, colors().accent, 0.5f);
-        ImGui::EndDisabled();
-        return row.pointed;
     }
 
     void drawItems(const std::vector<model::Item>& items, const PageDrawing& page, int depth = 0);
@@ -293,8 +257,7 @@ namespace
      * image is there.
      * A row with a text that the ray is on is told as the pointed one. A setting whose value is not
      * available has the reason as its help, where the store gives one, and so has a button whose action the
-     * menu does not run, and a hotkey that is not available. Any other hotkey has that it is read-only
-     * before its help. A control the menu does not have says so as its help. A setting and a button that
+     * menu does not run. A hotkey's row tells its own help. A control the menu does not have says so as its help. A setting and a button that
      * warn have the warning before their help.
      */
     struct ItemDrawer
@@ -347,9 +310,8 @@ namespace
 
         void operator()(const model::Hotkey& hotkey) const
         {
-            std::string reason;
-            if (drawHotkey(hotkey, page, reason, underlinedBy(item, page))) {
-                page.drawn.pointed = ui::PointedRow{ .text = hotkey.text, .help = ui::readOnlyHelp(std::move(reason), hotkey.help) };
+            if (auto pointed = page.hotkeyRows.draw(hotkey, page.store, page.drawn.pressActed, underlinedBy(item, page))) {
+                page.drawn.pointed = std::move(*pointed);
                 page.drawn.pointedItem = &item;
             }
         }
@@ -497,6 +459,7 @@ namespace mods_config::ui
                 .transformEditor = _transformEditor,
                 .sections = _sections,
                 .buttons = _buttons,
+                .hotkeyRows = _hotkeyRows,
                 .drawn = drawn,
                 .focused = _focused,
                 .scrollToFocused = _scrollToFocused,
@@ -538,7 +501,7 @@ namespace mods_config::ui
      */
     bool ModPage::back()
     {
-        return controls::get().back() || _buttons.cancelConfirmation() || _bindingEditor.cancel() || _colorEditor.cancel() || _transformEditor.cancel();
+        return controls::get().back() || _hotkeyRows.cancel() || _buttons.cancelConfirmation() || _bindingEditor.cancel() || _colorEditor.cancel() || _transformEditor.cancel();
     }
 
     /**
@@ -579,7 +542,7 @@ namespace mods_config::ui
      */
     bool ModPage::isEditing() const
     {
-        return openEditor().has_value() || controls::get().isDragging() || _buttons.isConfirming();
+        return openEditor().has_value() || controls::get().isDragging() || _buttons.isConfirming() || _hotkeyRows.isWaiting();
     }
 
     /**
@@ -596,6 +559,7 @@ namespace mods_config::ui
         _bindingEditor.reset();
         _colorEditor.reset();
         _transformEditor.reset();
+        _hotkeyRows.reset();
         _sections.reset();
         _buttons.reset();
         _focused = nullptr;

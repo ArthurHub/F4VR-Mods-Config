@@ -19,11 +19,13 @@
 #include "TestEvents.h"
 #include "TestFiles.h"
 #include "TestGlobals.h"
+#include "TestKeybinds.h"
 #include "TestPanel.h"
 #include "TestProperties.h"
 #include "Theme.h"
 #include "mcm/McmLoader.h"
 #include "mcm/McmStore.h"
+#include "model/UnsavedPages.h"
 #include "spec/ConfigSpecLoader.h"
 #include "spec/ConfigSpecStore.h"
 #include "ui/FullPanel.h"
@@ -1757,7 +1759,7 @@ TEST_CASE("FullPanel: a script button's own confirmation asks to save the unsave
     CHECK(actions.commands.size() == 1);
 }
 
-TEST_CASE("FullPanel: the help line says that a hotkey is read-only, and a press on its row does nothing")
+TEST_CASE("FullPanel: the help line says that a hotkey is read-only while no key can be bound, and a press on its row does nothing")
 {
     const test_panel::PanelContext context;
     const test_files::TempFolder files;
@@ -1782,8 +1784,90 @@ TEST_CASE("FullPanel: the help line says that a hotkey is read-only, and a press
     CHECK(panel.helpLine().text() == "Close the menu: (Read-only)");
     point(panel, pageRow(2));
     CHECK(panel.helpLine().text() == "Not in the file: Not available: the hotkey missing is not in the keybinds.json of the mod.");
-
     CHECK_FALSE(pressActs(panel, pageRow(0)));
+
+    // on flat, where a key can be bound elsewhere, the help says where
+    panel.setHotkeyInput({ .bindable = false, .notBindable = "Bind its key from the pause menu.", .presses = {}, .openKey = 0x79, .openKeyName = "F10" });
+    point(panel, pageRow(0));
+    CHECK(panel.helpLine().text() == "Open the menu: (Read-only) Bind its key from the pause menu. Opens it.");
+}
+
+TEST_CASE("FullPanel: a press on a hotkey's row waits for a key, which waits for a Save, and its slot discards or clears it")
+{
+    const test_keybinds::TestKeybinds mcmKeys;
+    const test_panel::PanelContext context;
+    const test_files::TempFolder files;
+    files.write("Config/Alpha/keybinds.json", R"({ "modName": "Alpha", "keybinds": [
+        { "id": "open", "desc": "Open", "action": { "type": "RunConsoleCommand", "command": "tgm" } },
+        { "id": "mods", "desc": "With modifiers", "action": { "type": "RunConsoleCommand", "command": "tgm" } }
+    ] })");
+    files.write("Settings/Keybinds.json", R"({ "version": 1, "keybinds": [{ "keycode": 71, "modifiers": 0, "modName": "Alpha", "id": "open" }] })");
+    mcm::McmStore store(files.path);
+    auto mod = modOf("Alpha");
+    mod.frontPage.items.push_back(model::Hotkey{ .id = "open", .text = "Open the menu", .help = "Opens it.", .allowModifierKeys = false });
+    mod.frontPage.items.push_back(model::Hotkey{ .id = "mods", .text = "With modifiers", .help = {} });
+    FullPanel panel;
+    panel.setStore(model::Source::Mcm, &store);
+    panel.setMods({ std::move(mod) });
+    panel.select(selectionOf(0));
+    const auto& open = std::get<model::Hotkey>(panel.mods()[0].frontPage.items[0]);
+    const auto& mods = std::get<model::Hotkey>(panel.mods()[0].frontPage.items[1]);
+    const auto input = [](std::vector<model::HotkeyKey> presses = {}) {
+        return ui::HotkeyInput{ .bindable = true, .notBindable = {}, .presses = std::move(presses), .openKey = 0x79, .openKeyName = "F10" };
+    };
+    const auto pressKeys = [&](std::vector<model::HotkeyKey> presses) {
+        panel.setHotkeyInput(input(std::move(presses)));
+        drawFrames(panel, 1);
+        panel.setHotkeyInput(input());
+    };
+    panel.setHotkeyInput(input());
+    drawFrames(panel, 2);
+
+    // a press waits for a key: a modifier alone, Esc and the left button are passed over, and the open key is refused
+    CHECK(pressActs(panel, pageRow(0)));
+    CHECK(panel.isWaitingForHotkey());
+    point(panel, pageRow(0));
+    CHECK(panel.helpLine().text() == "Open the menu: Press the key to bind. Esc cancels.");
+    pressKeys({ { .keyCode = 0x10, .modifiers = 1 }, { .keyCode = 0x1B, .modifiers = 0 }, { .keyCode = 256, .modifiers = 0 } });
+    CHECK(panel.isWaitingForHotkey());
+    pressKeys({ { .keyCode = 0x79, .modifiers = 0 } });
+    point(panel, pageRow(0));
+    CHECK(panel.helpLine().text() == "Open the menu: F10 opens this menu, so it can't be a hotkey's key. Press another.");
+
+    // the next key is picked, without the modifiers held, as the hotkey does not allow them
+    pressKeys({ { .keyCode = 72, .modifiers = 2 } });
+    CHECK_FALSE(panel.isWaitingForHotkey());
+    CHECK(store.hotkey(open).value == model::Value("H"s));
+    CHECK(store.isHotkeyDirty(open));
+    CHECK(store.dirtyCount() == 1);
+    CHECK(model::unsavedChanges(panel.mods()[0].frontPage, store, false) == 1);
+
+    // its slot discards it, back to its key
+    point(panel, resetButton(0));
+    CHECK(panel.helpLine().text() == "Open the menu: Discard the change, back to G.");
+    CHECK(pressActs(panel, resetButton(0)));
+    CHECK_FALSE(store.isHotkeyDirty(open));
+
+    // clean with a key, the slot clears it
+    point(panel, resetButton(0));
+    CHECK(panel.helpLine().text() == "Open the menu: Clear the key: the hotkey has none.");
+    CHECK(pressActs(panel, resetButton(0)));
+    CHECK(store.hotkey(open).value == model::Value("None"s));
+    CHECK(store.isHotkeyDirty(open));
+
+    // a hotkey that allows modifiers takes them, and Back stops a wait
+    CHECK(pressActs(panel, pageRow(1)));
+    pressKeys({ { .keyCode = 260, .modifiers = 3 } });
+    CHECK(store.hotkey(mods).value == model::Value("Ctrl-Shift-Mouse5"s));
+    CHECK(pressActs(panel, pageRow(1)));
+    CHECK(panel.back());
+    CHECK_FALSE(panel.isWaitingForHotkey());
+
+    // the menu that can no longer bind stops the wait
+    CHECK(pressActs(panel, pageRow(1)));
+    panel.setHotkeyInput({});
+    drawFrames(panel, 1);
+    CHECK_FALSE(panel.isWaitingForHotkey());
 }
 
 namespace

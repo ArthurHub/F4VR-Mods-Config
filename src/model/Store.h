@@ -1,6 +1,7 @@
 #pragma once
 
 #include <cstddef>
+#include <cstdint>
 #include <expected>
 #include <optional>
 #include <string>
@@ -53,6 +54,19 @@ namespace mods_config::model
     };
 
     /**
+     * A key of a hotkey, as MCM keeps it: a key's virtual-key code or a mouse button's code from 256, and the Shift (1),
+     * Ctrl (2) and Alt (4) held with it. A code of 0 is no key.
+     */
+    struct HotkeyKey
+    {
+        std::uint32_t keyCode = 0;
+        std::uint32_t modifiers = 0;
+
+        bool operator==(const HotkeyKey&) const = default;
+        auto operator<=>(const HotkeyKey&) const = default;
+    };
+
+    /**
      * What a run of an action did: whether it ran, whether it failed, as a function of a mod's DLL can, and the
      * message of its result, which can be none.
      */
@@ -89,6 +103,15 @@ namespace mods_config::model
          * waits for a Save, or is written already, which a Save keeps and a Discard writes back.
          */
         virtual bool isDirty(const Setting& setting) const = 0;
+
+        /**
+         * Whether the player picked another key for a hotkey than the one it has, which waits for a Save. False for a
+         * store with no hotkeys.
+         */
+        virtual bool isHotkeyDirty(const Hotkey&) const
+        {
+            return false;
+        }
 
         /**
          * When a change of a setting takes effect in its running mod, as its config spec says: unknown for an MCM
@@ -253,10 +276,35 @@ namespace mods_config::model
         virtual std::optional<Value> savedValue(const Setting& setting) = 0;
 
         /**
-         * The key a hotkey is bound to, as a text: its name, with the keys that are held with it. It is not
-         * available for a hotkey its source does not have.
+         * The key a hotkey is bound to, as a text: its name, with the keys that are held with it, and the key the player
+         * picked while one waits for a Save. It is not available for a hotkey its source does not have. A picked key
+         * another hotkey holds has that as its reason.
          */
         virtual StoredValue hotkey(const Hotkey& hotkey) = 0;
+
+        /**
+         * Picks a key for a hotkey, which waits for a Save, as a setting's change does: no key clears it. The key it has
+         * makes it clean again. Returns whether it is picked: not for a hotkey that is not available, and not by a store
+         * with no hotkeys.
+         */
+        virtual bool setHotkey(const Hotkey&, HotkeyKey)
+        {
+            return false;
+        }
+
+        /**
+         * Takes back the key picked for a hotkey, as its row's Discard does. Nothing for one that is clean.
+         */
+        virtual void discardHotkey(const Hotkey&)
+        {}
+
+        /**
+         * The name of the key a dirty hotkey has again as its change is discarded. None for one that is clean.
+         */
+        virtual std::optional<std::string> savedHotkey(const Hotkey&)
+        {
+            return std::nullopt;
+        }
 
         /**
          * The page of the selected mod that is shown, after its session starts and as another is shown, which a store

@@ -23,6 +23,8 @@ namespace mods_config
         void applyPanelLook() override;
         bool backPressed() override;
         bool isGameMenuTakingInput() override;
+        menu::HotkeyBinding hotkeyBinding() override;
+        std::vector<model::HotkeyKey> keyPresses() override;
 
         void recenterPanel() override
         {}

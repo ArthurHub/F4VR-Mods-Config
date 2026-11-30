@@ -34,6 +34,23 @@ namespace mods_config::mcm
     void sendPauseMenuEvents();
 
     /**
+     * What MCM has a key bound to, as its own menu asks it before it binds the key: a hotkey of a mod, by its mod, its
+     * id and its description, or a control of the game, by its name.
+     */
+    struct KeyHolder
+    {
+        bool game = false;
+        std::string modName;
+        std::string id;
+        std::string name;
+    };
+
+    // Asks MCM what holds a key, with the Shift, Ctrl and Alt of its modifiers: a game control is found by the key alone,
+    // as MCM finds it. None for a free key, and where MCM cannot be asked. The mod's is in McmKeybindCalls.cpp, which asks
+    // MCM through its calls in a hidden movie on flat, and the tests' in tests/linked/TestKeybinds.cpp.
+    std::optional<KeyHolder> keyHolder(model::HotkeyKey key);
+
+    /**
      * The store of an MCM mod: a value is read from where its storage says, and a change is written there as it
      * is made, as MCM's menu writes it, with the action of its row and MCM's event. A setting the player changed is
      * dirty while its value is not the one its session started with, or the last Save kept: Save keeps it, and
@@ -43,7 +60,8 @@ namespace mods_config::mcm
      * A ModSetting is read from MCM's files as its mod is selected, and the player's file again as another
      * of its pages is shown, as a script can set one. It is written through MCM. It alone has a default: the
      * value of the mod's own file.
-     * The key of a hotkey is read from MCM's files then too, and is only shown.
+     * The key of a hotkey is read from MCM's files then too. A key the player picks for one waits for a Save, unlike
+     * a setting's change, as MCM binds it then: a hotkey with a picked key is dirty, and Discard takes it back.
      * A choice that reads its options in the game, from a FormList or a property of a script, reads them as
      * its mod is selected and again as another of its pages is shown, as MCM's menu does.
      * A global is read and written with `getGlobal` and `setGlobal`, and a property of a script with
@@ -137,6 +155,10 @@ namespace mods_config::mcm
         std::optional<model::Value> savedValue(const model::Setting& setting) override;
         void startFrame() override;
         model::StoredValue hotkey(const model::Hotkey& hotkey) override;
+        bool isHotkeyDirty(const model::Hotkey& hotkey) const override;
+        bool setHotkey(const model::Hotkey& hotkey, model::HotkeyKey key) override;
+        void discardHotkey(const model::Hotkey& hotkey) override;
+        std::optional<std::string> savedHotkey(const model::Hotkey& hotkey) override;
         model::ActionResult run(const model::Action& action) override;
 
     private:
@@ -146,6 +168,19 @@ namespace mods_config::mcm
             const model::Setting* setting;
             model::Value baseline;
         };
+
+        // a key the player picked for a hotkey, by the hotkey's id in small letters, which waits for a Save, and what MCM
+        // had it bound to as it was picked
+        struct PickedKey
+        {
+            std::string id;
+            model::HotkeyKey key;
+            std::optional<KeyHolder> holder;
+        };
+
+        std::vector<PickedKey>::iterator pickedKey(std::string_view id);
+        std::vector<PickedKey>::const_iterator pickedKey(std::string_view id) const;
+        std::string heldBy(const PickedKey& picked) const;
 
         model::StoredValue stored(const model::Setting& setting);
         std::vector<const model::Setting*> colorParts(const model::ColorPartsStorage& storage) const;
@@ -183,6 +218,9 @@ namespace mods_config::mcm
         // the settings of the mod that is selected that the player changed, in the order each was last changed:
         // Discard sets them back in the reverse of it
         std::vector<Change> _changes;
+
+        // the keys the player picked for hotkeys of the mod that is selected, in the order they were picked
+        std::vector<PickedKey> _pickedKeys;
 
         // the text MCM writes for each ModSetting the session wrote since its last Save, by its name, which the
         // pause menu's events of the next Save wait for

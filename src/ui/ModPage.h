@@ -11,6 +11,7 @@
 #include "Choices.h"
 #include "ColorEditor.h"
 #include "HelpLine.h"
+#include "HotkeyRows.h"
 #include "PageImages.h"
 #include "Sections.h"
 #include "Sliders.h"
@@ -52,7 +53,7 @@ namespace mods_config::ui
      * A section, a spacer, a text row and an image are drawn as they are, and a press on the heading of a
      * section that folds folds or opens it. A setting is drawn as its control,
      * with the value its store has for it, and a button as its text and a Run button, which runs its action in
-     * the store, after its confirmation where it has one, and a text input as its text in a box, which a press edits. A hotkey is its text and the key the store has for it, which is only shown. Any other row is its text and what it is, until the commit that draws its control.
+     * the store, after its confirmation where it has one, and a text input as its text in a box, which a press edits. A hotkey is its text and the key the store has for it, which a press picks another key for while one can be bound. Any other row is its text and what it is, until the commit that draws its control.
      * While searching it has only the rows the search shows, in their sections, which are open.
      */
     /**
@@ -91,6 +92,17 @@ namespace mods_config::ui
 
         void setImageDrawer(ImageDrawer drawer);
         void setLeftHanded(bool leftHanded);
+
+        void setHotkeyInput(HotkeyInput input)
+        {
+            _hotkeyRows.setInput(std::move(input));
+        }
+
+        bool isWaitingForHotkey() const
+        {
+            return _hotkeyRows.isWaiting();
+        }
+
         PageDrawn draw(const model::Page& page, model::Store* store, const PageSearch& search = {});
         std::optional<OpenEditor> openEditor() const;
         bool isEditing() const;
@@ -138,6 +150,9 @@ namespace mods_config::ui
 
         // its buttons, the confirmation one shows, and the results of their runs
         Buttons _buttons;
+
+        // its hotkeys, and the one that waits for a key
+        HotkeyRows _hotkeyRows;
 
         // the item that has the focus ring, and none, and whether the page is scrolled to it as it is drawn next
         const model::Item* _focused = nullptr;

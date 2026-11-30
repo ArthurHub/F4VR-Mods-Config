@@ -45,7 +45,7 @@ Item     one of:
            Setting
            Group         a section: text, items, whether it folds, optional role, optional id
            Button        a row that runs an action, optional id
-           Hotkey        shows the key a mod's hotkey is bound to
+           Hotkey        the key a mod's hotkey is bound to, which a key picked for it waits to replace
            Text, Image, Spacer
            Placeholder   a control the menu doesn't support, with the reason
 ```
@@ -80,7 +80,7 @@ Shaped by MCM:
 
 ## The store
 
-The UI asks the store for: a setting's value and state; a hotkey's key; to set a value; a default; a choice's options (the definition's, or read in the game on selection); dirty state, Save and Discard; a dirty setting's saved value and its single-row Discard; to run an action; to read values again.
+The UI asks the store for: a setting's value and state; a hotkey's key, to pick one, and its Discard; to set a value; a default; a choice's options (the definition's, or read in the game on selection); dirty state, Save and Discard; a dirty setting's saved value and its single-row Discard; to run an action; to read values again.
 
 - **MCM store:** rereads clean values every frame. A set writes the storage, runs the row's action and sends MCM's event; dirty while not at the baseline. See [MCM compatibility](architecture.md#mcm-compatibility).
 - **Config spec store:** reads on selection. A set changes the pending value, and a `live` one is previewed. Save writes, then runs actions. See [Editing session](architecture.md#editing-session).

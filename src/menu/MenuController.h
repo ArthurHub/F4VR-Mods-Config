@@ -30,6 +30,12 @@ namespace mods_config::menu
 
         bool isOpen() const;
         bool isMinimized() const;
+
+        bool isWaitingForKey() const
+        {
+            return _fullPanel.isWaitingForHotkey();
+        }
+
         bool isAdjusting() const;
 
         void open();
@@ -70,6 +76,7 @@ namespace mods_config::menu
 
     private:
         void drawPanel();
+        ui::HotkeyInput hotkeyInput();
         void applyPanelConfig();
         void pulse();
         std::vector<ui::FullPanel::QuickLaunchEntry> quickLaunchEntries();

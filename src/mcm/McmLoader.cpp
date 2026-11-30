@@ -48,6 +48,30 @@ namespace
     }
 
     /**
+     * Whether a hotkey keeps the Shift, Ctrl and Alt held with its key, as MCM's menu reads `allowModifierKeys` of its
+     * `valueOptions`: it does unless the key is there, and then while it is 1 as Flash compares it, so `true` and `"1"`
+     * too.
+     */
+    bool allowsModifierKeys(const Json& row)
+    {
+        const auto valueOptions = row.find("valueOptions");
+        if (valueOptions == row.end() || !valueOptions->is_object()) {
+            return true;
+        }
+        const auto allow = valueOptions->find("allowModifierKeys");
+        if (allow == valueOptions->end()) {
+            return true;
+        }
+        if (allow->is_boolean()) {
+            return allow->get<bool>();
+        }
+        if (allow->is_number()) {
+            return common::fEqual(allow->get<float>(), 1.0f);
+        }
+        return allow->is_string() && allow->get_ref<const std::string&>() == "1";
+    }
+
+    /**
      * Whether a key is set, as MCM's menu reads a flag in Flash: true, a number that is not zero, as FallUI
      * writes `1`, and a text that is not empty, as REPUTATION writes `"true"`.
      */
@@ -831,7 +855,12 @@ namespace
                 .warnings = {} };
         }
         if (type == "hotkey") {
-            return model::Hotkey{ .id = getText(row, "id"), .text = std::move(text), .textRuns = std::move(textRuns), .help = getHelp(row, texts), .visibleWhen = {} };
+            return model::Hotkey{ .id = getText(row, "id"),
+                .text = std::move(text),
+                .textRuns = std::move(textRuns),
+                .help = getHelp(row, texts),
+                .allowModifierKeys = allowsModifierKeys(row),
+                .visibleWhen = {} };
         }
         return model::Placeholder{ .text = std::move(text), .textRuns = std::move(textRuns), .help = getHelp(row, texts), .type = type, .visibleWhen = {} };
     }

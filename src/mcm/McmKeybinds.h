@@ -4,8 +4,11 @@
 #include <filesystem>
 #include <functional>
 #include <map>
+#include <optional>
 #include <string>
 #include <string_view>
+
+#include "model/Store.h"
 
 namespace mods_config::mcm
 {
@@ -15,14 +18,16 @@ namespace mods_config::mcm
      * The hotkeys of one mod, as MCM's two files have them: the hotkeys the mod has, in
      * `Config\<mod>\keybinds.json`, and the key the player bound each to, in `Settings\Keybinds.json`, which
      * has the keys of every mod and which MCM writes as its menu closes.
-     * A hotkey is known by its id, in any letter case, as MCM knows it. They are only read: MCM binds a key
-     * in its own menu, and runs the hotkey as its key is pressed.
+     * A hotkey is known by its id, in any letter case, as MCM knows it.
      */
     class McmKeybinds
     {
     public:
         void load(const std::filesystem::path& mcmFolder, std::string_view modName);
         const std::string* find(std::string_view id) const;
+        std::optional<model::HotkeyKey> key(std::string_view id) const;
+
+        static bool playerFileHasKeys(const std::filesystem::path& mcmFolder);
 
         std::size_t size() const
         {
@@ -30,7 +35,13 @@ namespace mods_config::mcm
         }
 
     private:
-        // the name of the key of each hotkey the mod has, by its id in small letters. `None` for one with no key
-        std::map<std::string, std::string, std::less<>> _keys;
+        // the key of each hotkey the mod has, by its id in small letters, and its name. No key for one with none
+        struct Bound
+        {
+            model::HotkeyKey key;
+            std::string name;
+        };
+
+        std::map<std::string, Bound, std::less<>> _keys;
     };
 }
