@@ -182,7 +182,7 @@ modsConfig.subscribeToSaves([](const Saved& saved) {
 
 The file or the game has a saved value by the time you're told, so a preview ends with the Save. A CommonFramework mod's own config file is previewed by the framework: these handlers are for a setting of another file or of the game.
 
-A plugin named in the config spec's `f4sePluginRequirements` also gets an F4SE message after each Save that wrote something, `MODS_CONFIG_FO4_SAVED_MESSAGE`, from the sender `ModsConfigFO4VR`, with the `modName` as its data. It doesn't say what changed: `subscribeToSaves` does. A plugin with no listener for it needs none.
+A plugin named in the config spec's `f4sePluginRequirements` also gets an F4SE message after each Save that wrote something, `MODS_CONFIG_FO4_SAVED_MESSAGE`, from the sender `modsConfigF4SEName()`, `ModsConfigFO4VR` in VR and `ModsConfigFO4` on flat, with the `modName` as its data. It doesn't say what changed: `subscribeToSaves` does. A plugin with no listener for it needs none.
 
 ### Previewing in Your Mod
 
@@ -247,7 +247,7 @@ modsConfig.addOverrides([](const Setting& setting) {
 ```
 
 - Give the value in the setting's valueType: a color, a transform and a binding as their TOML table text. One of another type is shown as its text.
-- Give every override, the one in effect first: the menu leaves out its own previews, those whose owner is `MODS_CONFIG_FO4_F4SE_NAME`.
+- Give every override, the one in effect first: the menu leaves out its own previews, those whose owner is `modsConfigF4SEName()`.
 - A CommonFramework mod's own config file is answered by the framework, from its session overrides. It needs a menu of API version 2; an older one doesn't ask.
 
 ## The Menu's Events

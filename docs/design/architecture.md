@@ -252,7 +252,7 @@ A choice with `listFromClientCallback` ([schema](schema.md#options-from-the-mods
 Another mod can set a value in place of a setting's own for the game session, as ROCK sets FRIK's Pip-Boy binding through FRIK's API. A change of the setting is then saved but does nothing until the override ends, so the menu shows it.
 
 - As the store reads values, the host asks a version 2 client `giveOverrides(settingView, IOverrides)` for each setting. `IOverrides::add(owner, value)` gives each override, the one in effect first: its owner's name and its value in the setting's valueType (a String of its text when it is not one).
-- A client gives every override it knows; the host drops those whose owner is its own name, `MODS_CONFIG_FO4_F4SE_NAME`, which are its previews. The menu's own override of FRIK's open gesture is under the owner `Mods Config FO4 VR`, so FRIK's row shows it.
+- A client gives every override it knows; the host drops those whose owner is its own F4SE plugin name, `modsConfigF4SEName()`, which are its previews. The menu's own override of FRIK's open gesture is under the owner `Mods Config FO4 VR`, so FRIK's row shows it.
 - An overridden setting is never previewed, as its Save would take the preview back; `notPreviewed` gives the reason, and Adjust in world is off. Save, Reset and Discard work as for any setting. A choice that sets other settings is overridden while one of them is.
 - The C++ client answers from each source added with `addOverrides`; the [adapter](#commonframework-adapter) adds one for the mod's config file. MCM mods and mods with their own config code have none: an author who knows of a conflict states it with a [warning](schema.md#warnings) on a plugin condition.
 
@@ -278,7 +278,7 @@ A CommonFramework mod needs no client code. The framework registers for every mo
 
 A Save that wrote something sends, after the client's batch, also when it failed on a vanished global after writing files:
 
-- **F4SE message** from `ModsConfigFO4VR` (`MODS_CONFIG_FO4_F4SE_NAME`), type `MODS_CONFIG_FO4_SAVED_MESSAGE`, data the zero-terminated `modName`, to each plugin in the config spec's `f4sePluginRequirements`. It says that the mod saved, not what. F4SE accepts a listener only once the sender is loaded: register at `kPostLoad` or later.
+- **F4SE message** from `ModsConfigFO4VR` in VR, `ModsConfigFO4` on flat (`modsConfigF4SEName()`), type `MODS_CONFIG_FO4_SAVED_MESSAGE`, data the zero-terminated `modName`, to each plugin in the config spec's `f4sePluginRequirements`. It says that the mod saved, not what. F4SE accepts a listener only once the sender is loaded: register at `kPostLoad` or later.
 - **Papyrus external event** `OnModsConfigFO4Saved|<modName>`, passing `modName` (planned with the [Papyrus API](#papyrus-api)). F4SE messages don't reach Papyrus.
 
 ## Papyrus API

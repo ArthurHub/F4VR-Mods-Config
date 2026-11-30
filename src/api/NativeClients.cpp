@@ -229,7 +229,7 @@ namespace
         void add(const char* owner, const api::SettingValue* value) override
         {
             const auto converted = value ? toValue(*value) : std::nullopt;
-            if (!owner || !*owner || !converted || std::string_view(owner) == api::MODS_CONFIG_FO4_F4SE_NAME) {
+            if (!owner || !*owner || !converted || std::string_view(owner) == api::modsConfigF4SEName()) {
                 return;
             }
             overrides.push_back({ .owner = owner, .value = *converted });

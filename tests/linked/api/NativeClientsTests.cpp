@@ -713,7 +713,7 @@ TEST_CASE("NativeClients: a client of version 2 gives a setting's overrides, the
         const api::SettingValue preview{ .type = api::ValueType::Float, .floatValue = 1.5f };
         const api::SettingValue text{ .type = api::ValueType::String, .text = "wide" };
         given->add("ROCK", &rock);
-        given->add(api::MODS_CONFIG_FO4_F4SE_NAME, &preview);
+        given->add(api::modsConfigF4SEName(), &preview);
         given->add("Other", &text);
         // no owner, and no value
         given->add(nullptr, &rock);

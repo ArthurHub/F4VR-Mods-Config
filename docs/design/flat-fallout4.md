@@ -169,6 +169,7 @@ Steam's install and the copy share `Documents\My Games\Fallout4` (the INIs, the 
 | M309 | mod | The panel moved and resized as a window |
 
 - Showing MCM mods needs no commit of its own: M301 finds `mcm.dll`, and MCM's files and Papyrus functions are the same on flat.
+- **M304**: the client header's `modsConfigDll()` and `modsConfigF4SEName()`, in place of its two constants, give the host's DLL and F4SE plugin name of the running game, told by its exe (`Fallout4VR.exe`), so a client DLL built for both games finds the menu in each. The API's version stays 2: nothing that crosses changes. The host drops its own previews by the same function.
 - **M308**: a minimal F4SE plugin built only for testing, which includes the client header and registers one page. The mod template stays VR-only.
 - **M305**: a hotkey's row takes the next key pressed with its modifiers; Esc cancels and a button clears the key, and while it waits the key goes to neither MCM nor the game. A key another hotkey holds shows that hotkey on the row, and Save takes the key from it, as MCM does. On Save the menu makes MCM's own calls on `root.mcm` in the pause menu's movie: `ClearKeybind`, else `RemapKeybind`, falling back to `SetKeybind`. MCM takes a key only while the pause menu is open, and holds no keys until a save has loaded, so the rows are read-only, with a hint, while the panel was opened by F10 or before a save has loaded.
 
