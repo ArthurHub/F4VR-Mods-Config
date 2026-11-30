@@ -53,8 +53,9 @@ namespace
 
 namespace
 {
-    // the game's main menu, which CommonLibF4 has no class of
+    // the game's main menu and pause menu, which CommonLibF4 has no class of
     constexpr std::string_view MAIN_MENU = "MainMenu";
+    constexpr std::string_view PAUSE_MENU = "PauseMenu";
 }
 
 namespace mods_config
@@ -105,6 +106,12 @@ namespace mods_config
                 logger::info("{} opened: close config menu without asking", menu);
                 _menu.close();
             }
+#ifndef ENABLE_FALLOUT_VR
+            // its movie is made on each opening
+            if (opened && menu == PAUSE_MENU) {
+                _pauseMenuRow.attach();
+            }
+#endif
         });
 
         // once: what a mod's menu holds does not change while the game runs
@@ -161,6 +168,16 @@ namespace mods_config
             } else if (_menu.isOpen()) {
                 _menu.askToClose();
             } else if (!game::isGameMenuTakingInput()) {
+                _menu.open();
+            }
+        }
+
+        // the pause menu's row opens the menu over the pause menu, which stays open and paused: closing the menu returns
+        // to it
+        if (_pauseMenuRow.takePress()) {
+            if (_menu.isMinimized()) {
+                _menu.requestRestore();
+            } else {
                 _menu.open();
             }
         }

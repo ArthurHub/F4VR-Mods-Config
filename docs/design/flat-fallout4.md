@@ -17,7 +17,7 @@ Mods Config built for flat Fallout 4 as well: the same source makes a second DLL
 - Mouse and keyboard: the game's cursor is ImGui's mouse, the wheel scrolls, Esc is Back, and keys and typed text come from the game's window, as in VR. A gamepad is decided after the first release. There are no wrist buttons, haptics, FRIK quick launch or Adjust in world.
 - F10 opens and closes it during play (a key in the mod's config), and the game keeps running, as in VR, so a live change is seen.
 - Minimize hides the panel and keeps its unsaved changes, as in VR. A small badge at the top right of the screen, where the HUD has nothing, stands in for the wrist buttons: it takes no input, and F10 restores the panel.
-- A `MODS CONFIG FO4` row above Settings in the pause menu opens it over the pause menu, which stays open and keeps the game paused; closing the panel returns to it. The title screen has no row.
+- A `MODS CONFIG FO4` row below Settings in the pause menu opens it over the pause menu, which stays open and keeps the game paused; closing the panel returns to it. The title screen has no row.
 - While the panel takes input, a menu of the framework's own shows the cursor and keeps the controls from the player.
 - The framework draws in the game's UI pass, as DearModdingUI does: a hidden menu that is always open draws the canvases when the pass asks whether it renders, and a hook of the same function of the cursor menu draws them before the cursor while it is shown. No swapchain hook.
 - MCM mods show through the same bridge, with MCM's `mcm.dll`. Their hotkeys, keyboard keys on flat, are bound in the menu while it is open over the pause menu, after a save has loaded: MCM takes a key only then.
@@ -121,6 +121,7 @@ Steam's install and the copy share `Documents\My Games\Fallout4` (the INIs, the 
 | F312 | framework | imgui: a supersample under 1 |
 | M302 | mod | `FlatGameMenu`, opened and closed by F10, its size a share of the screen's height |
 | C5 | CommonLibF4VR | Scaleform: `GFx::Value`'s `GetElement` and `SetElement` |
+| F313 | framework | Scaleform: a native event listener, and a list's entry found by its `index` and spliced in |
 | M303 | mod | A `MODS CONFIG FO4` row in the pause menu opens it |
 
 - **C6**: the 8 headers of the menus, the renderer, the menu cursor and the input devices (`UI`, `IMenu`, `BSGraphics`, `MenuControls`, `MenuCursor`, `BSInputDeviceManager`, `BSScaleformManager`, `TaskQueueInterface`) had 89 relocations with only a 1.10.163 ID; 84 get the 1.10.984 ID F4SEMenuFramework's CommonLibF4 (MIT) pairs with it. Each is checked in 1.10.984's `Fallout4.exe`: a function's ID lands on a function start in `.pdata` (or on a leaf function, which has none, as in 1.10.163), a singleton's in `.data`. The other 5 (`BSScaleformExternalTexture::SetTexture` and `ReleaseTexture`, `BSGraphics::CreateTexture` and `LoadTextureData`, `QueueActorStartCombat`) are paired by no source and called by nothing on flat: they keep their 1.10.163 ID, missing on 1.10.984, so a call there fails (C8), and one is matched by its code when a flat caller needs it.
@@ -151,7 +152,8 @@ Steam's install and the copy share `Documents\My Games\Fallout4` (the INIs, the 
   - the Help page's controls are the flat ones (`ui::flatMenuControls`): the open key, the mouse, the wheel, Esc and typing; the title bar's Minimize says its open key shows it again
   - tests: the placements, and the flat Help page and key names
 - **C5**: the pause menu's row reads and sets the list's elements, which CommonLibF4VR has no function for. DearModdingUI's CommonLibF4 pairs both IDs (`GetElement` 827659 and 2285881, `SetElement` 433707 and 2286575), each checked in 1.10.984's exe against 1.10.163's function. `HasMember`'s 1.10.984 ID came with C10.
-- **M303** adds a `MODS CONFIG FO4` row above Settings to the pause menu's list as it opens, as DearModdingUI does: native listeners on its movie, and the row put in when it is missing and never moved. A press opens the panel over the pause menu, which stays open; closing the panel returns to it. The framework's Scaleform helpers get a native listener and a splice for it.
+- **F313**: `ScaleformUtils` gets `addScaleformEventListener`, a native `FunctionHandler` as an AS3 event listener, and `findScaleformListEntry` and `spliceScaleformListEntry`, a BSScrollingList's entry by its `index` and one put in at a position.
+- **M303**: `PauseMenuRow` adds a `MODS CONFIG FO4` row below Settings (index 8) to the pause menu's list, `root.Menu_mc.MainPanel_mc.List_mc`, as DearModdingUI does: as the pause menu opens, a listener on each frame of its movie puts the row in while it is missing (the game fills the list after it opens, and again while open), and a listener on the list's presses tells ours by its index, `0x4D43`. The row is never moved, so MCM's and DearModdingUI's rows keep their places. A press opens the panel from the frame update, over the pause menu, which stays open and paused; closing the panel returns to it. The title screen, which loads the same movie, gets no row.
 
 ### 3. MCM and the client header
 
