@@ -129,3 +129,26 @@ TEST_CASE("MenuControls: the Help page's Navigation has the controls of the conf
     const auto fewer = ui::menuControls({ .openMenu = none, .back = none, .move = none, .recenter = none, .leftHanded = false });
     CHECK(namesOf(fewer) == Names{ "Point and select", "Navigate pages", "Minimize" });
 }
+
+TEST_CASE("MenuControls: the Help page's Navigation on flat has the open key, the mouse, Esc and typing")
+{
+    const auto controls = ui::flatMenuControls("F10");
+    CHECK(namesOf(controls) == Names{ "Open / Close", "Point and select", "Back", "Type", "Navigate pages", "Minimize" });
+    CHECK(controls[0].text == "Press F10 to open or close the menu. This also restores a minimized menu.");
+    CHECK(controls[2].text ==
+          "Press Esc to close a popup, cancel an edit, or go back one page. "
+          "From Help, it returns to your previous page. From the front page, it closes the menu.");
+    CHECK(controls[5].text ==
+          "Select \xE2\x80\x93 in the title bar to hide the menu while inspecting changes in-game. "
+          "Your current page and unsaved edits are preserved. Press F10 to bring it back and refresh its values.");
+}
+
+TEST_CASE("MenuControls: a key is named as the keyboard prints it, and one the open key is not chosen from by its code")
+{
+    CHECK(ui::keyName(0x79) == "F10");
+    CHECK(ui::keyName(0x70) == "F1");
+    CHECK(ui::keyName(0x7B) == "F12");
+    CHECK(ui::keyName(0x21) == "Page Up");
+    CHECK(ui::keyName(0x2D) == "Insert");
+    CHECK(ui::keyName(0x41) == "key 65");
+}

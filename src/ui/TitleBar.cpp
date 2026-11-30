@@ -22,7 +22,11 @@ namespace
 
     // what the help line says of the title bar's buttons
     constexpr auto HELP_HELP = "How the menu works, with the buttons your config has.";
+#ifdef ENABLE_FALLOUT_VR
     constexpr auto MINIMIZE_HELP = "Hides the menu, as you left it. Restore on your offhand wrist shows it again.";
+#else
+    constexpr auto MINIMIZE_HELP = "Hides the menu, as you left it. Its open key shows it again.";
+#endif
     constexpr auto CLOSE_HELP = "Closes the menu.";
 
     /**

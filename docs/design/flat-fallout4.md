@@ -13,7 +13,7 @@ Mods Config built for flat Fallout 4 as well: the same source makes a second DLL
 
 ### The menu on the flat screen
 
-- The panel's canvas is centered on the screen, two thirds of the screen's height (a key in the mod's config) and VR's panel's proportions, and drawn at that size, so its text stays sharp. Its theme is scaled with its height, so it lays out as VR's panel at any resolution.
+- The panel's canvas is centered on the screen, two thirds of the screen's height (a key in the mod's config) in VR's panel's proportions. It is laid out at VR's panel's size and drawn at the scale that makes it that share, as VR's `fScale` stretches its panel, and rasterized at that scale, so it lays out as VR's at any resolution and its text stays sharp.
 - Mouse and keyboard: the game's cursor is ImGui's mouse, the wheel scrolls, Esc is Back, and keys and typed text come from the game's window, as in VR. A gamepad is decided after the first release. There are no wrist buttons, haptics, FRIK quick launch or Adjust in world.
 - F10 opens and closes it during play (a key in the mod's config), and the game keeps running, as in VR, so a live change is seen.
 - Minimize hides the panel and keeps its unsaved changes, as in VR. A small badge at the top right of the screen, where the HUD has nothing, stands in for the wrist buttons: it takes no input, and F10 restores the panel.
@@ -114,8 +114,10 @@ Steam's install and the copy share `Documents\My Games\Fallout4` (the INIs, the 
 | F305 | framework | imgui: a canvas on the screen |
 | F306 | framework | imgui: the mouse, wheel, keys and typed text on flat, and the framework's menu while a canvas takes input |
 | C11 | CommonLibF4VR | `IMenu::depthPriority` is one byte, as the game keeps it |
+| C12 | CommonLibF4VR | `BSShaderManager::GetTexture`'s 1.10.984 ID, and an ID of 0 on flat fails as a missing one |
 | M302a | mod | `GameMenuBase`: the game side both builds share |
-| F310 | framework | imgui: a theme scaled, and a canvas dressed by a theme |
+| F310 | framework | imgui: a canvas dressed by a theme |
+| F311 | framework | imgui: a flat canvas drawn at a scale |
 | M302 | mod | `FlatGameMenu`, opened and closed by F10, its size a share of the screen's height |
 | C5 | CommonLibF4VR | Scaleform: `GFx::Value`'s `GetElement` and `SetElement`, and `HasMember`'s 1.10.984 ID |
 | M303 | mod | A `MODS CONFIG FO4` row in the pause menu opens it |
@@ -135,15 +137,17 @@ Steam's install and the copy share `Documents\My Games\Fallout4` (the INIs, the 
   - the ImGui layer and `Controls` read `imgui/InputSource.h`, one file per runtime. Devbench's `input` and `keyboard` keep their VR guards until devbench loads on flat (D300)
 - **C11**: the game keeps a menu's depth in one byte at `0x64`, and the three bytes after it are padding the game leaves as it was: read as a 4-byte enum, `PauseMenu` was 267 and `CursorMenu` 276. It is a byte again, as in Ryan's CommonLibF4, and `CanAdvanceMovie` reads it with `get()`.
 - F304–F306 are tried with the panel shown as the game loads, a local change that isn't committed.
+- **C12**: a texture of the game, as a config spec's image, loads through `BSShaderManager::GetTexture`, which had only its 1.10.163 ID (1375091), so on 1.10.984 its address was 0 and the game crashed. No source pairs it: 1.10.984's is the one function that, as 1.10.163's, compares the path with the `ERR` and `NOR` textures, the same code throughout, at ID 2316549. An ID of 0 for the running flat game stops the plugin with the 1.10.163 ID named, as C8 does for a missing one, where it called address 0.
 - **M302a**: `GameMenuBase`, a `MenuPort` of what doesn't depend on where the panel is: the textures of images, opening a file or its folder, the writes of the mod's config and the clock. `GameMenu` and `FlatGameMenu` add their panel and its input. The port's `setWristButtonsShown` is `setMinimizedShown`: what stands in for the minimized panel, the wrist buttons in VR and the badge on flat. VR plays as before.
-- **F310**: `imgui::scaled(theme, factor)` scales a theme's font sizes, rounded to whole pixels, its sizes and its spacing; `imgui::dressCanvas(canvas, theme)` gives a canvas the theme's background, border and corner radius, as `panelStyle` gives VR's vrui panel. Both are in `core/imgui`, for any mod's canvas on the screen.
+- **F310**: `imgui::dressCanvas(canvas, theme)` gives a canvas the theme's background, border and corner radius, as `panelStyle` gives VR's vrui panel, in `core/imgui` for any mod's canvas on the screen.
+- **F311**: a flat placement's `screenScale` draws a canvas at its pixel size times the scale, and `setSupersample`, 1 on flat, rasterizes it at the same scale; the framework follows a change of it. A fixed layout drawn at a scale is what keeps the panel's layout whole: its many sizes in pixels don't scale with a theme.
 - **M302**:
-  - the panel is a dedicated, interactive canvas centered on the screen. `menu::flatPanelSize` gives its size from the screen's: its height `fPanelScreenHeight` of the screen's (0.667), its width the height times VR's 30/16, at most 95% of the screen's width, and the theme's scale, its height over VR's 768 pixels. It is worked out again when the screen's size changes
-  - `iOpenMenuKey` (121, F10) does what VR's gesture does: opens the menu while no game menu takes input, asks to close an open one, and restores a minimized one. Esc is Back, which ends a text edit first
-  - the badge is a second canvas at the top right, shown while the menu is minimized and no game menu takes input. Its content is the menu's: `PanelHandlers::drawMinimized`, drawn in `ui/`, gives the title, the open key to restore it and the shown mod's unsaved changes
-  - the flat TOML and the flat config spec of the menu get `fPanelScreenHeight` (a slider, 0.4 to 0.95), `iOpenMenuKey` (a choice of named keys, F1 to F12, Insert, Home, End, Page Up, Page Down, Pause) and `iPanelBackgroundOpacity`, as VR has it
-  - the Help page's controls are the flat ones: F10, the mouse, the wheel, Esc and typing
-  - tests: `menu::flatPanelSize`, and the flat Help page in the flat build's tests
+  - the panel is a dedicated, interactive canvas laid out at VR's size (`fPanelWidth` by `fPanelHeight` at 48 pixels a unit, 1440 by 768). `menu::flatPanelPlacement` centers it at the scale that makes it `fScreenHeight` of the screen's height (`[Panel]`, 0.667), at most 95% of the screen's width, and the supersample follows that scale. It is worked out each frame from the screen's size
+  - `iOpenMenuKey` (`[ModsConfigFO4]`, 121, F10) does what VR's gesture does: opens the menu while no game menu takes input, asks to close an open one, and restores a minimized one. Esc is Back, which ends a text edit first
+  - the badge is a second canvas sized to its content, at the top right at the panel's scale (`menu::flatBadgePlacement`), shown while the menu is minimized and no game menu takes input. Its content is the menu's: `PanelHandlers::drawMinimized` draws `ui::drawMinimizedBadge`, the title, the shown mod's unsaved or invalid changes as the footer says them, and the open key to restore it
+  - the flat TOML and the flat config spec of the menu, on its Panel page, get `fScreenHeight` (a slider, 0.4 to 0.95), `iOpenMenuKey` (a dropdown of named keys, F1 to F12, Insert, Home, End, Page Up, Page Down, Pause) and `[Panel] iBackgroundOpacity`, VR's key
+  - the Help page's controls are the flat ones (`ui::flatMenuControls`): the open key, the mouse, the wheel, Esc and typing; the title bar's Minimize says its open key shows it again
+  - tests: the placements, and the flat Help page and key names
 - **C5**: the pause menu's row needs to read the list's elements, which CommonLibF4VR has no function for, and `HasMember` has only its 1.10.163 ID, so on 1.10.984 it calls a wrong address. DearModdingUI's CommonLibF4 has both functions' IDs.
 - **M303** adds a `MODS CONFIG FO4` row above Settings to the pause menu's list as it opens, as DearModdingUI does: native listeners on its movie, and the row put in when it is missing and never moved. A press opens the panel over the pause menu, which stays open; closing the panel returns to it. The framework's Scaleform helpers get a native listener and a splice for it.
 
@@ -155,11 +159,13 @@ Steam's install and the copy share `Documents\My Games\Fallout4` (the INIs, the 
 | F307 | framework | The client header's copy, kept identical |
 | M308 | mod | test: a client of the client header, built for flat |
 | M305 | mod | MCM hotkeys bound on flat |
+| M309 | mod | The panel moved and resized as a window |
 
 - Showing MCM mods needs no commit of its own: M301 finds `mcm.dll`, and MCM's files and Papyrus functions are the same on flat.
 - **M308**: a minimal F4SE plugin built only for testing, which includes the client header and registers one page. The mod template stays VR-only.
 - **M305**: a hotkey's row takes the next key pressed with its modifiers; Esc cancels and a button clears the key, and while it waits the key goes to neither MCM nor the game. A key another hotkey holds shows that hotkey on the row, and Save takes the key from it, as MCM does. On Save the menu makes MCM's own calls on `root.mcm` in the pause menu's movie: `ClearKeybind`, else `RemapKeybind`, falling back to `SetKeybind`. MCM takes a key only while the pause menu is open, and holds no keys until a save has loaded, so the rows are read-only, with a hint, while the panel was opened by F10 or before a save has loaded.
 
+- **M309**: the panel is moved by dragging its title bar and resized by dragging an edge or a corner, as any window. Its place and size are kept in `[Panel]` of the flat config; a larger panel has more room for its rows, as VR's `fPanelWidth` and `fPanelHeight` give it, at the same scale.
 ### 4. 1.10.163
 
 - A copy of the game at 1.10.163, set up as 1.10.984's, with F4SE 0.6.23.

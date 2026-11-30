@@ -37,14 +37,16 @@ namespace mods_config::menu
     };
 
     /**
-     * What the game does for the panel while it is in the world: draw its content, and the presses of Restore and Exit
-     * on the wrist. Each is called while the game builds a frame or iterates its UI elements, so it only draws or asks.
+     * What the game does for the panel while it is shown: draw its content, the presses of Restore and Exit on the wrist
+     * in VR, and the content of the badge that stands in for the minimized panel on flat. Each is called while the game
+     * builds a frame or iterates its UI elements, so it only draws or asks.
      */
     struct PanelHandlers
     {
         std::function<void()> draw;
         std::function<void()> restorePressed;
         std::function<void()> exitPressed;
+        std::function<void()> drawMinimized;
     };
 
     /**

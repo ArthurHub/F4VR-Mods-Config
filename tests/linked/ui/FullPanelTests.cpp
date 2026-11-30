@@ -1202,7 +1202,11 @@ TEST_CASE("FullPanel: the help line has the help of the title bar's button the r
     point(panel, titleButton(HELP_BUTTON));
     CHECK(panel.helpLine().text() == "Help: How the menu works, with the buttons your config has.");
     point(panel, titleButton(MINIMIZE_BUTTON));
+#ifdef ENABLE_FALLOUT_VR
     CHECK(panel.helpLine().text() == "Minimize: Hides the menu, as you left it. Restore on your offhand wrist shows it again.");
+#else
+    CHECK(panel.helpLine().text() == "Minimize: Hides the menu, as you left it. Its open key shows it again.");
+#endif
     point(panel, titleButton(CLOSE_BUTTON));
     CHECK(panel.helpLine().text() == "Close: Closes the menu.");
 }

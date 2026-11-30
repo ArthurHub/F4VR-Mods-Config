@@ -26,6 +26,9 @@ namespace mods_config
         // Back, on the hand that points at the menu's panel, where the binding is on that hand
         input::InputBinding backBinding;
 
+        // Flat: the key that opens and closes the config menu, by F4SE's code (a virtual-key code, 0x79 for F10)
+        int openMenuKey = 0;
+
         // Help in the menu's title bar stands out, until the player first opens the Help page
         bool highlightHelp = false;
 
@@ -52,6 +55,10 @@ namespace mods_config
 
         // From how many mods the tree is grouped by category: 0 groups any list.
         int categoriesMinMods = 0;
+
+        // Flat: how much of the screen's height the panel takes, from 0.2 to 1. It keeps its proportions, at most 95%
+        // of the screen's width.
+        float panelScreenHeight = 0.0f;
 
         // How much the panel's background hides the world behind it: 0 for none of it, 255 for all.
         std::uint8_t panelBackgroundOpacity = 0;

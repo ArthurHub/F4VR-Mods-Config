@@ -1,46 +1,33 @@
 #pragma once
 
+#include <memory>
+
 #include "GameMenuBase.h"
+#include "core/imgui/ImGuiCanvas.h"
 
 namespace mods_config
 {
     /**
-     * The game side of the menu on flat Fallout 4, as GameMenu is in VR: the panel on the screen. It has no panel yet,
-     * so the menu does not show; what VR alone has (the wrist buttons, haptics, adjusting in the world, FRIK) does
-     * nothing here.
+     * The game side of the menu on flat Fallout 4, as GameMenu is in VR: the panel centered on the screen, laid out at VR's
+     * size and drawn at a share of the screen's height, the mouse and keys through the framework, Esc for Back, and a badge
+     * at the top right while the panel is minimized. What VR alone has (the wrist buttons, haptics, adjusting in the
+     * world, FRIK) does nothing here.
      */
     class FlatGameMenu final : public GameMenuBase
     {
     public:
-        void openPanel(menu::PanelHandlers) override
-        {}
-
-        void closePanel() override
-        {}
-
-        void setPanelShown(bool) override
-        {}
-
-        void setMinimizedShown(bool) override
-        {}
+        void openPanel(menu::PanelHandlers handlers) override;
+        void closePanel() override;
+        void setPanelShown(bool shown) override;
+        void setMinimizedShown(bool shown) override;
+        void applyPanelLook() override;
+        bool backPressed() override;
+        bool isGameMenuTakingInput() override;
 
         void recenterPanel() override
         {}
 
-        void applyPanelLook() override
-        {}
-
-        bool backPressed() override
-        {
-            return false;
-        }
-
         bool isLeftHanded() override
-        {
-            return false;
-        }
-
-        bool isGameMenuTakingInput() override
         {
             return false;
         }
@@ -79,5 +66,17 @@ namespace mods_config
 
         void openFrikConfig() override
         {}
+
+    private:
+        bool placePanel(imgui::CanvasPlacement& out);
+        bool placeBadge(imgui::CanvasPlacement& out);
+
+        std::unique_ptr<imgui::Canvas> _panel;
+        std::unique_ptr<imgui::Canvas> _badge;
+
+        // the scale the panel is drawn at this frame, which the badge is drawn at too
+        float _scale = 1.0f;
+
+        bool _badgeShown = false;
     };
 }

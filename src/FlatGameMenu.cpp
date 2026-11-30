@@ -1,0 +1,140 @@
+#include "FlatGameMenu.h"
+
+#include "Config.h"
+#include "Theme.h"
+#include "core/game/GameUtils.h"
+#include "core/imgui/ImGuiSettings.h"
+#include "core/imgui/ImGuiTheme.h"
+#include "core/imgui/controls/Controls.h"
+#include "flat/game/GameInput.h"
+#include "flat/render/ScreenSize.h"
+#include "menu/FlatPlacement.h"
+
+namespace
+{
+    // Esc, by F4SE's code: Back, which the framework keeps from the game while the panel takes the input
+    constexpr std::uint32_t ESCAPE_KEY = 0x1B;
+
+    // the room the badge's content is laid out in, in layout pixels: more than it takes, so the canvas follows its content
+    constexpr imgui::CanvasSize BADGE_ROOM{ .width = 640.0f, .height = 320.0f };
+}
+
+namespace mods_config
+{
+    /**
+     * Puts the menu's panel on the screen: a dedicated, interactive canvas laid out at VR's panel's size, which takes the
+     * mouse and the keys while it is shown, and the badge of the minimized panel, hidden.
+     */
+    void FlatGameMenu::openPanel(menu::PanelHandlers handlers)
+    {
+        const auto width = static_cast<int>(g_config.panelWidth * imgui::CANVAS_PIXELS_PER_UNIT);
+        const auto height = static_cast<int>(g_config.panelHeight * imgui::CANVAS_PIXELS_PER_UNIT);
+        _panel = std::make_unique<imgui::Canvas>("ModsConfigFO4_Panel", width, height);
+        // the menu's one large canvas: at this size it needs a texture of its own, and a dropdown's list or a dialog opens inside it
+        _panel->setDedicated(true);
+        // sized again as dedicated: the constructor holds a canvas to the atlas's largest size
+        _panel->setPixelSize(width, height);
+        _panel->setInteractive(true);
+        _panel->setContent(std::move(handlers.draw));
+        _panel->setPlacement([this](imgui::CanvasPlacement& out) {
+            return placePanel(out);
+        });
+
+        _badge = std::make_unique<imgui::Canvas>("ModsConfigFO4_Badge", static_cast<int>(BADGE_ROOM.width), static_cast<int>(BADGE_ROOM.height));
+        _badge->setAvailableContentSize(BADGE_ROOM);
+        _badge->setContent(std::move(handlers.drawMinimized));
+        _badge->setPlacement([this](imgui::CanvasPlacement& out) {
+            return placeBadge(out);
+        });
+        _badgeShown = false;
+        applyPanelLook();
+    }
+
+    void FlatGameMenu::closePanel()
+    {
+        _panel.reset();
+        _badge.reset();
+        _badgeShown = false;
+        dropAllTextures();
+    }
+
+    void FlatGameMenu::setPanelShown(const bool shown)
+    {
+        _panel->setVisible(shown);
+    }
+
+    void FlatGameMenu::setMinimizedShown(const bool shown)
+    {
+        _badgeShown = shown;
+    }
+
+    /**
+     * Gives the framework the design system's theme with the config's see-through, and the panel and the badge its look.
+     * The panel's size on the screen follows the config each frame, in its placement.
+     */
+    void FlatGameMenu::applyPanelLook()
+    {
+        auto look = theme::designTheme();
+        look.glass.a = static_cast<float>(g_config.panelBackgroundOpacity) / 255.0f;
+        controls::get().setTheme(look);
+        imgui::dressCanvas(*_panel, look);
+        imgui::dressCanvas(*_badge, look);
+    }
+
+    /**
+     * A press of Esc while the panel is shown: the framework keeps it from the game then, so it does not open the pause
+     * menu as well.
+     */
+    bool FlatGameMenu::backPressed()
+    {
+        return _panel && _panel->isVisible() && game::GameInput::get().wasPressed(ESCAPE_KEY);
+    }
+
+    bool FlatGameMenu::isGameMenuTakingInput()
+    {
+        return game::isGameMenuTakingInput();
+    }
+
+    /**
+     * Centers the panel at the config's share of the screen's height, from the screen's size this frame, and rasterizes
+     * the canvases at the scale it is drawn at, so its text is sharp: the framework follows a change of it.
+     */
+    bool FlatGameMenu::placePanel(imgui::CanvasPlacement& out)
+    {
+        const auto screen = render::screenSize();
+        const auto placement =
+            menu::flatPanelPlacement(screen.width, screen.height, static_cast<float>(_panel->pixelWidth()), static_cast<float>(_panel->pixelHeight()), g_config.panelScreenHeight);
+        _scale = placement.scale;
+        imgui::setSupersample(_scale);
+        out.screenX = placement.left;
+        out.screenY = placement.top;
+        out.screenScale = _scale;
+        return true;
+    }
+
+    /**
+     * The badge at the top right of the screen, at the panel's scale, while the menu is minimized and no game menu takes
+     * the input: not over the Pip-Boy, a terminal or the pause menu. It is sized to its content once that is measured,
+     * and shown from then.
+     */
+    bool FlatGameMenu::placeBadge(imgui::CanvasPlacement& out)
+    {
+        if (!_badgeShown || game::isGameMenuTakingInput()) {
+            return false;
+        }
+        const auto& measured = _badge->measuredContentSize();
+        if (measured) {
+            const auto& padding = _badge->padding();
+            const float edges = 2.0f * _badge->borderThickness();
+            _badge->setPixelSize(static_cast<int>(std::ceil(measured->width + padding.left + padding.right + edges)),
+                static_cast<int>(std::ceil(measured->height + padding.top + padding.bottom + edges)));
+        }
+        const auto screen = render::screenSize();
+        const auto placement = menu::flatBadgePlacement(screen.width, screen.height, static_cast<float>(_badge->pixelWidth()), _scale);
+        out.screenX = placement.left;
+        out.screenY = placement.top;
+        out.screenScale = placement.scale;
+        out.show = measured.has_value();
+        return true;
+    }
+}

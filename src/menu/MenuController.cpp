@@ -9,6 +9,7 @@
 #include "core/perf/Perf.h"
 #include "spec/ConfigSpecLoader.h"
 #include "ui/MenuControls.h"
+#include "ui/MinimizedBadge.h"
 #include "vr/imgui/UIImGuiPanel.h"
 
 namespace
@@ -146,6 +147,11 @@ namespace mods_config::menu
             .exitPressed =
                 [this] {
                     _askToCloseRequested = true;
+                },
+            .drawMinimized =
+                [this] {
+                    const auto status = _fullPanel.sessionStatus();
+                    ui::drawMinimizedBadge({ .restoreKey = ui::keyName(g_config.openMenuKey), .status = status.text, .look = status.look });
                 } });
         _open = true;
         _minimized = false;
@@ -585,8 +591,12 @@ namespace mods_config::menu
             _helpOpened = true;
         });
         const bool leftHanded = _port.isLeftHanded();
+#ifdef ENABLE_FALLOUT_VR
         _fullPanel.setControls(ui::menuControls(
             { .openMenu = g_config.openMenuBinding, .back = g_config.backBinding, .move = g_config.moveBinding, .recenter = g_config.recenterBinding, .leftHanded = leftHanded }));
+#else
+        _fullPanel.setControls(ui::flatMenuControls(ui::keyName(g_config.openMenuKey)));
+#endif
         _fullPanel.setLeftHanded(leftHanded);
         _fullPanel.setTreeWidth(g_config.treeWidth * imgui::CANVAS_PIXELS_PER_UNIT);
         _fullPanel.modList().setCategoriesMinMods(g_config.categoriesMinMods);

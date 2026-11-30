@@ -7,9 +7,24 @@
 # Useful to modify advanced settings and seeing the effects without restarting the game.
 
 
+# The key that opens and closes the menu, and restores it when it is minimized, by its virtual-key code:
+# 121 is F10, 112 to 123 are F1 to F12, 45 Insert, 36 Home, 35 End, 33 Page Up, 34 Page Down, 19 Pause.
+iOpenMenuKey = 121
+
 # Help in the menu's title bar stands out as "? Help", until you first open the Help page, which turns this
 # off. Turn it on to have it stand out again.
 bHighlightHelp = true
+
+
+[Panel]
+
+# How much of the screen's height the menu takes, from 0.2 to 1. It keeps its proportions, and takes at most
+# 95% of the screen's width.
+fScreenHeight = 0.667
+
+# How much the menu's background hides the game behind it, 0 to 255: 0 is a clear menu, and 255 one you
+# do not see through.
+iBackgroundOpacity = 217
 
 
 [Developer]

@@ -45,6 +45,9 @@ namespace mods_config
 
         highlightHelp = config[DEFAULT_SECTION]["bHighlightHelp"].value_or(true);
 
+        // F10
+        openMenuKey = config[DEFAULT_SECTION]["iOpenMenuKey"].value_or(0x79);
+
         // a panel has a size and stands in front of the player, whatever the file says
         const auto panel = config[PANEL_SECTION];
         panelScale = (std::max)(panel["fScale"].value_or(6.0f), 1.0f);
@@ -58,6 +61,7 @@ namespace mods_config
         // a tree narrower than this cuts most names short, and the page beside it keeps room for its controls
         treeWidth = std::clamp(panel["fTreeWidth"].value_or(8.0f), 4.0f, panelWidth - 9.0f);
         categoriesMinMods = (std::max)(panel["iCategoriesMinMods"].value_or(20), 0);
+        panelScreenHeight = std::clamp(panel["fScreenHeight"].value_or(0.667f), 0.2f, 1.0f);
         panelBackgroundOpacity = static_cast<std::uint8_t>(std::clamp(panel["iBackgroundOpacity"].value_or(217), 0, 255));
 
         // the grip of the hand that points, held longer than a tap, which is Back

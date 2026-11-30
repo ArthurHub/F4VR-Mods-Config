@@ -12,7 +12,11 @@
 #ifdef ENABLE_FALLOUT_VR
 #include "api/FRIKApi.h"
 #include "vr/input/VRControllersManager.h"
+#else
+#include "flat/game/GameInput.h"
+#endif
 
+#ifdef ENABLE_FALLOUT_VR
 namespace
 {
     /**
@@ -147,6 +151,18 @@ namespace mods_config
         const auto& openBinding = g_config.openMenuBinding;
         if (!input::controllers().isPressHeldDown(openBinding.hand, openBinding.button) && input::controllers().check(g_config.recenterBinding)) {
             _menu.recenter();
+        }
+#else
+        // the open key does what VR's gesture does. It opens the menu only while no game menu takes the input: over the
+        // pause menu, its row does
+        if (game::GameInput::get().wasPressed(static_cast<std::uint32_t>(g_config.openMenuKey))) {
+            if (_menu.isMinimized()) {
+                _menu.requestRestore();
+            } else if (_menu.isOpen()) {
+                _menu.askToClose();
+            } else if (!game::isGameMenuTakingInput()) {
+                _menu.open();
+            }
         }
 #endif
 
