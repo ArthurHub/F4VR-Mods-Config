@@ -120,7 +120,7 @@ Steam's install and the copy share `Documents\My Games\Fallout4` (the INIs, the 
 | F311 | framework | imgui: a flat canvas drawn at a scale |
 | F312 | framework | imgui: a supersample under 1 |
 | M302 | mod | `FlatGameMenu`, opened and closed by F10, its size a share of the screen's height |
-| C5 | CommonLibF4VR | Scaleform: `GFx::Value`'s `GetElement` and `SetElement`, and `HasMember`'s 1.10.984 ID |
+| C5 | CommonLibF4VR | Scaleform: `GFx::Value`'s `GetElement` and `SetElement` |
 | M303 | mod | A `MODS CONFIG FO4` row in the pause menu opens it |
 
 - **C6**: the 8 headers of the menus, the renderer, the menu cursor and the input devices (`UI`, `IMenu`, `BSGraphics`, `MenuControls`, `MenuCursor`, `BSInputDeviceManager`, `BSScaleformManager`, `TaskQueueInterface`) had 89 relocations with only a 1.10.163 ID; 84 get the 1.10.984 ID F4SEMenuFramework's CommonLibF4 (MIT) pairs with it. Each is checked in 1.10.984's `Fallout4.exe`: a function's ID lands on a function start in `.pdata` (or on a leaf function, which has none, as in 1.10.163), a singleton's in `.data`. The other 5 (`BSScaleformExternalTexture::SetTexture` and `ReleaseTexture`, `BSGraphics::CreateTexture` and `LoadTextureData`, `QueueActorStartCombat`) are paired by no source and called by nothing on flat: they keep their 1.10.163 ID, missing on 1.10.984, so a call there fails (C8), and one is matched by its code when a flat caller needs it.
@@ -150,7 +150,7 @@ Steam's install and the copy share `Documents\My Games\Fallout4` (the INIs, the 
   - the flat TOML and the flat config spec of the menu, on its Panel page, get `fScreenHeight` (a slider, 0.4 to 0.95), `iOpenMenuKey` (a dropdown of named keys, F1 to F12, Insert, Home, End, Page Up, Page Down, Pause) and `[Panel] iBackgroundOpacity`, VR's key
   - the Help page's controls are the flat ones (`ui::flatMenuControls`): the open key, the mouse, the wheel, Esc and typing; the title bar's Minimize says its open key shows it again
   - tests: the placements, and the flat Help page and key names
-- **C5**: the pause menu's row needs to read the list's elements, which CommonLibF4VR has no function for, and `HasMember` has only its 1.10.163 ID, so on 1.10.984 it calls a wrong address. DearModdingUI's CommonLibF4 has both functions' IDs.
+- **C5**: the pause menu's row reads and sets the list's elements, which CommonLibF4VR has no function for. DearModdingUI's CommonLibF4 pairs both IDs (`GetElement` 827659 and 2285881, `SetElement` 433707 and 2286575), each checked in 1.10.984's exe against 1.10.163's function. `HasMember`'s 1.10.984 ID came with C10.
 - **M303** adds a `MODS CONFIG FO4` row above Settings to the pause menu's list as it opens, as DearModdingUI does: native listeners on its movie, and the row put in when it is missing and never moved. A press opens the panel over the pause menu, which stays open; closing the panel returns to it. The framework's Scaleform helpers get a native listener and a splice for it.
 
 ### 3. MCM and the client header
