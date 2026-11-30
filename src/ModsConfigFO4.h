@@ -9,7 +9,6 @@
 #include "GameMenu.h"
 #else
 #include "FlatGameMenu.h"
-#include "PauseMenuRow.h"
 #endif
 
 namespace mods_config
@@ -62,11 +61,6 @@ namespace mods_config
 
         // FRIK's own open-config binding is turned off for the session
         bool _frikGestureTaken = false;
-
-#ifndef ENABLE_FALLOUT_VR
-        // the pause menu's row that opens the menu
-        PauseMenuRow _pauseMenuRow;
-#endif
     };
 
     // The ONE global to rule them ALL

@@ -89,11 +89,11 @@ file(GLOB_RECURSE sources CONFIGURE_DEPENDS "${SOURCE_DIR}/*.cpp")
 file(GLOB_RECURSE inls    CONFIGURE_DEPENDS "${SOURCE_DIR}/*.inl")
 # Each build leaves out the other runtime's files. VR only: the panel in the world with its wrist buttons and the
 # haptic preview (GameMenu), tuning a transform in the world, and FRIK's API. Flat only: its game side of the menu
-# (FlatGameMenu) and the pause menu's row. A shared file guards its VR lines with #ifdef ENABLE_FALLOUT_VR.
+# (FlatGameMenu). A shared file guards its VR lines with #ifdef ENABLE_FALLOUT_VR.
 if(F4CF_RUNTIME STREQUAL "FLAT")
   set(other_runtime "/src/GameMenu\\." "/src/AdjustInWorld\\." "/src/api/FRIKApi\\.h")
 else()
-  set(other_runtime "/src/FlatGameMenu\\." "/src/PauseMenuRow\\.")
+  set(other_runtime "/src/FlatGameMenu\\.")
 endif()
 foreach(pattern ${other_runtime})
   list(FILTER headers EXCLUDE REGEX "${pattern}")
