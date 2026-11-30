@@ -67,7 +67,8 @@ namespace mods_config::menu
         // shows the panel again, in front of the player, or hides it
         virtual void setPanelShown(bool shown) = 0;
 
-        virtual void setWristButtonsShown(bool shown) = 0;
+        // what stands in for the minimized panel: the wrist buttons in VR, the badge on flat
+        virtual void setMinimizedShown(bool shown) = 0;
         virtual void recenterPanel() = 0;
 
         // gives the panel in the world what the config has for its look, its size and place, and its move

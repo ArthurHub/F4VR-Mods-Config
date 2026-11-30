@@ -1,6 +1,6 @@
 #pragma once
 
-#include "menu/MenuPort.h"
+#include "GameMenuBase.h"
 
 namespace mods_config
 {
@@ -9,7 +9,7 @@ namespace mods_config
      * so the menu does not show; what VR alone has (the wrist buttons, haptics, adjusting in the world, FRIK) does
      * nothing here.
      */
-    class FlatGameMenu final : public menu::MenuPort
+    class FlatGameMenu final : public GameMenuBase
     {
     public:
         void openPanel(menu::PanelHandlers) override
@@ -21,7 +21,7 @@ namespace mods_config
         void setPanelShown(bool) override
         {}
 
-        void setWristButtonsShown(bool) override
+        void setMinimizedShown(bool) override
         {}
 
         void recenterPanel() override
@@ -67,20 +67,6 @@ namespace mods_config
         void stopAdjust() override
         {}
 
-        ui::ImageDrawer imageDrawer() override
-        {
-            return {};
-        }
-
-        void dropImageTextures() override
-        {}
-
-        void openFile(const std::filesystem::path&) override
-        {}
-
-        void showInFolder(const std::filesystem::path&) override
-        {}
-
         bool isFrikInstalled() override
         {
             return false;
@@ -93,16 +79,5 @@ namespace mods_config
 
         void openFrikConfig() override
         {}
-
-        void saveDeveloper(const ui::DeveloperView&) override
-        {}
-
-        void saveHelpOpened() override
-        {}
-
-        std::chrono::system_clock::time_point now() override
-        {
-            return std::chrono::system_clock::now();
-        }
     };
 }

@@ -53,9 +53,9 @@ namespace test_menu_port
             calls.push_back(shown ? "showPanel" : "hidePanel");
         }
 
-        void setWristButtonsShown(const bool shown) override
+        void setMinimizedShown(const bool shown) override
         {
-            calls.push_back(shown ? "showWristButtons" : "hideWristButtons");
+            calls.push_back(shown ? "showMinimized" : "hideMinimized");
         }
 
         void recenterPanel() override

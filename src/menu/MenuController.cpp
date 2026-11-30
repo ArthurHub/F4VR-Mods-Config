@@ -221,7 +221,7 @@ namespace mods_config::menu
             _fullPanel.point(nullptr);
         }
         _port.setPanelShown(!minimized);
-        _port.setWristButtonsShown(minimized && !isAdjusting());
+        _port.setMinimizedShown(minimized && !isAdjusting());
         _minimized = minimized;
     }
 

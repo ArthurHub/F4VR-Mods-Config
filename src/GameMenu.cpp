@@ -1,13 +1,10 @@
 #include "GameMenu.h"
 
-#include <shellapi.h>
-
 #include "Config.h"
 #include "Theme.h"
 #include "api/FRIKApi.h"
 #include "core/common/MatrixUtils.h"
 #include "core/game/GameUtils.h"
-#include "core/imgui/ImGuiImage.h"
 #include "ui/Drawing.h"
 #include "vr/imgui/ImGuiKeyboard.h"
 #include "vr/imgui/ImGuiPointer.h"
@@ -63,8 +60,7 @@ namespace mods_config
         vrui::uiManager().detachElement(_wristButtons, true);
         _panel.reset();
         _wristButtons.reset();
-        _imageTextures.clear();
-        _configSpecTextures.clear();
+        dropAllTextures();
     }
 
     /**
@@ -78,7 +74,7 @@ namespace mods_config
         _panel->setVisibility(shown);
     }
 
-    void GameMenu::setWristButtonsShown(const bool shown)
+    void GameMenu::setMinimizedShown(const bool shown)
     {
         _wristButtons->setVisibility(shown);
     }
@@ -164,46 +160,6 @@ namespace mods_config
         _adjust.stop();
     }
 
-    /**
-     * What the panel draws its images and icons with: an MCM image's pixels, and a config spec's textures, which the
-     * game loads.
-     */
-    ui::ImageDrawer GameMenu::imageDrawer()
-    {
-        return { .textureSize =
-                     [this](const std::string& texture) {
-                         return textureSize(texture);
-                     },
-            .textureError =
-                [this](const std::string& texture) {
-                    return textureOf(texture).error();
-                },
-            .draw =
-                [this](const model::Image& image, const ImVec2& min, const ImVec2& max) {
-                    drawImage(image, min, max);
-                },
-            .drawIcon =
-                [this](const std::string& texture, const ImVec2& min, const ImVec2& max, const ImU32 tint) {
-                    imgui::addImage(ImGui::GetWindowDrawList(), textureOf(texture), min, max, tint);
-                } };
-    }
-
-    void GameMenu::dropImageTextures()
-    {
-        _imageTextures.clear();
-    }
-
-    void GameMenu::openFile(const std::filesystem::path& file)
-    {
-        ShellExecuteW(nullptr, L"open", file.c_str(), nullptr, nullptr, SW_SHOWNORMAL);
-    }
-
-    void GameMenu::showInFolder(const std::filesystem::path& file)
-    {
-        const auto select = L"/select,\"" + file.wstring() + L"\"";
-        ShellExecuteW(nullptr, L"open", L"explorer.exe", select.c_str(), nullptr, SW_SHOWNORMAL);
-    }
-
     bool GameMenu::isFrikInstalled()
     {
         return frik::api::FRIKApi::inst != nullptr;
@@ -222,21 +178,6 @@ namespace mods_config
     {
         logger::info("Open FRIK main config");
         game::callPapyrusGlobalFunction("FRIK:FRIK", "OpenMainConfigurationMode");
-    }
-
-    void GameMenu::saveDeveloper(const ui::DeveloperView& view)
-    {
-        g_config.saveDeveloper(view);
-    }
-
-    void GameMenu::saveHelpOpened()
-    {
-        g_config.saveHelpOpened();
-    }
-
-    std::chrono::system_clock::time_point GameMenu::now()
-    {
-        return std::chrono::system_clock::now();
     }
 
     /**
@@ -288,52 +229,5 @@ namespace mods_config
     input::Hand GameMenu::pointingHand()
     {
         return imgui::pointer().state().primaryHand ? input::Hand::Primary : input::Hand::Offhand;
-    }
-
-    /**
-     * Draws an image of a mod's page in the panel: an MCM image with a texture that is made from its pixels
-     * when it is first drawn, and a config spec's with its texture. Called while the panel's content is drawn.
-     */
-    void GameMenu::drawImage(const model::Image& image, const ImVec2& min, const ImVec2& max)
-    {
-        if (!image.pixels) {
-            imgui::addImage(ImGui::GetWindowDrawList(), textureOf(image.texture), min, max);
-            return;
-        }
-        const auto& pixels = *image.pixels;
-        auto& texture = _imageTextures[&pixels];
-        if (!texture) {
-            texture = render::Texture::fromPixels(pixels.name, pixels.width, pixels.height, pixels.rgba);
-        }
-        imgui::addImage(ImGui::GetWindowDrawList(), *texture, min, max);
-    }
-
-    /**
-     * The size of a config spec's texture in its pixels. None while the game has no view of it, as for a file
-     * that is not there, whose reason the log has. Called while the panel's content is drawn, on the game thread.
-     */
-    std::optional<ImVec2> GameMenu::textureSize(const std::string& texture)
-    {
-        auto& loaded = textureOf(texture);
-        if (!loaded.view() || loaded.width() == 0 || loaded.height() == 0) {
-            return std::nullopt;
-        }
-        return ImVec2(static_cast<float>(loaded.width()), static_cast<float>(loaded.height()));
-    }
-
-    /**
-     * A config spec's texture, by its path under `Data/Textures`, which the game loads the first time its view is asked
-     * for: from a loose file or a BA2 archive, as a texture of a mesh is.
-     */
-    render::Texture& GameMenu::textureOf(const std::string& texture)
-    {
-        auto& loaded = _configSpecTextures[texture];
-        if (!loaded) {
-            // a config spec's path has `/` between its folders, and the game's has `\`
-            auto path = R"(Data\Textures\)" + texture;
-            std::ranges::replace(path, '/', '\\');
-            loaded = render::Texture::load(path);
-        }
-        return *loaded;
     }
 }

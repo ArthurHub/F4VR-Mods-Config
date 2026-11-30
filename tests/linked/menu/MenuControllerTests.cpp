@@ -294,7 +294,7 @@ TEST_CASE("MenuController: a client's request opens the menu at a mod's page, by
     menu.minimized();
     CHECK(menu.controller.requestOpen("", ""));
     menu.frame();
-    CHECK(menu.port.take() == Calls{ "showPanel", "hideWristButtons" });
+    CHECK(menu.port.take() == Calls{ "showPanel", "hideMinimized" });
     CHECK(menu.controller.selection() == ui::Selection{});
 }
 
@@ -321,7 +321,7 @@ TEST_CASE("MenuController: a client's request to minimize hides the panel for th
     menu.controller.requestMinimize();
     menu.frame();
     CHECK(menu.controller.isMinimized());
-    CHECK(menu.port.take() == Calls{ "hidePanel", "showWristButtons" });
+    CHECK(menu.port.take() == Calls{ "hidePanel", "showMinimized" });
 }
 
 TEST_CASE("MenuController: a client's request to close closes the menu with nothing unsaved, and is ignored while the menu is closed")
@@ -353,7 +353,7 @@ TEST_CASE("MenuController: a client's request to close with unsaved changes asks
         menu.frame();
         CHECK(menu.controller.isOpen());
         CHECK(menu.controller.fullPanel().isAsking());
-        CHECK(menu.port.take() == Calls{ "showPanel", "hideWristButtons" });
+        CHECK(menu.port.take() == Calls{ "showPanel", "hideMinimized" });
     }
 
     SECTION("discards, and the mod opened again has its saved value")
@@ -387,7 +387,7 @@ TEST_CASE("MenuController: Restore shows a minimized menu again and reads the sh
     menu.port.handlers.restorePressed();
     menu.frame();
     CHECK_FALSE(menu.controller.isMinimized());
-    CHECK(menu.port.take() == Calls{ "showPanel", "hideWristButtons" });
+    CHECK(menu.port.take() == Calls{ "showPanel", "hideMinimized" });
     CHECK(common::fEqual(menu.scale(), 0.75f));
 }
 
@@ -423,7 +423,7 @@ TEST_CASE("MenuController: a client's request to open or to restore cancels Adju
         menu.port.adjusting = true;
         CHECK(menu.controller.requestOpen("Other", ""));
         menu.frame();
-        CHECK(menu.port.take() == Calls{ "cancelAdjust", "showPanel", "hideWristButtons" });
+        CHECK(menu.port.take() == Calls{ "cancelAdjust", "showPanel", "hideMinimized" });
         CHECK(menu.controller.selection() == ui::Selection{ .mod = menu.indexOf("Other") });
     }
 
@@ -432,7 +432,7 @@ TEST_CASE("MenuController: a client's request to open or to restore cancels Adju
         menu.port.adjusting = true;
         menu.controller.requestRestore();
         menu.frame();
-        CHECK(menu.port.take() == Calls{ "cancelAdjust", "showPanel", "hideWristButtons" });
+        CHECK(menu.port.take() == Calls{ "cancelAdjust", "showPanel", "hideMinimized" });
         CHECK_FALSE(menu.controller.isMinimized());
     }
 
@@ -460,14 +460,14 @@ TEST_CASE("MenuController: Adjust in world ends with Done, and is cancelled by a
     {
         menu.port.adjustEnds = true;
         menu.frame();
-        CHECK(menu.port.take() == Calls{ "adjustDone", "showPanel", "hideWristButtons" });
+        CHECK(menu.port.take() == Calls{ "adjustDone", "showPanel", "hideMinimized" });
     }
 
     SECTION("a game menu")
     {
         menu.port.gameMenuTakingInput = true;
         menu.frame();
-        CHECK(menu.port.take() == Calls{ "cancelAdjust", "showPanel", "hideWristButtons" });
+        CHECK(menu.port.take() == Calls{ "cancelAdjust", "showPanel", "hideMinimized" });
     }
 }
 
@@ -485,7 +485,7 @@ TEST_CASE("MenuController: opening FRIK's config is done before a close asked in
     menu.port.handlers.exitPressed();
     menu.frame();
     CHECK(menu.controller.isOpen());
-    CHECK(menu.port.take() == Calls{ "hidePanel", "showWristButtons", "openFrikConfig" });
+    CHECK(menu.port.take() == Calls{ "hidePanel", "showMinimized", "openFrikConfig" });
 
     menu.frame();
     CHECK_FALSE(menu.controller.isOpen());
@@ -497,7 +497,7 @@ TEST_CASE("MenuController: opening FRIK's config is done before a close asked in
     menu.port.take();
     menu.controller.fullPanel().quickLaunch().front().open();
     menu.frame();
-    CHECK(menu.port.take() == Calls{ "hidePanel", "showWristButtons" });
+    CHECK(menu.port.take() == Calls{ "hidePanel", "showMinimized" });
 }
 
 TEST_CASE("MenuController: a close is done before a minimize asked in the same frame")
@@ -554,7 +554,7 @@ TEST_CASE("MenuController: Exit on the wrist with unsaved changes shows the mini
     menu.frame();
     CHECK(menu.controller.isOpen());
     CHECK(menu.controller.fullPanel().isAsking());
-    CHECK(menu.port.take() == Calls{ "showPanel", "hideWristButtons" });
+    CHECK(menu.port.take() == Calls{ "showPanel", "hideMinimized" });
     CHECK_FALSE(menu.controller.nativeClients().setPendingValue(&client, "scale", &scale));
 }
 
