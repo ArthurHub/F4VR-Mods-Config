@@ -35,7 +35,8 @@ namespace mods_config::ui
     /**
      * The hotkey rows of the page that is shown: the key of each in a box, and while a key can be bound, a press on the box
      * waits for the next key pressed, which the store keeps for a Save. The slot after the box is Discard while a key is
-     * picked, and Clear for a hotkey with a key. It points into the page, so it is reset as another page is.
+     * picked, and Clear for a hotkey with a key. A key a control of the game or another hotkey holds is asked about
+     * first, in a dialog, as MCM's menu asks. It points into the page, so it is reset as another page is.
      */
     class HotkeyRows
     {
@@ -46,12 +47,14 @@ namespace mods_config::ui
         }
 
         std::optional<PointedRow> draw(const model::Hotkey& hotkey, model::Store* store, bool& pressActed, const model::SearchQuery* query);
+        bool drawDialog(model::Store* store);
         bool cancel();
         void reset();
 
+        // a row waits for a key, or the dialog asks about the one pressed
         bool isWaiting() const
         {
-            return _waiting != nullptr;
+            return _waiting != nullptr || _asking.has_value();
         }
 
     private:
@@ -62,5 +65,17 @@ namespace mods_config::ui
         // the hotkey whose row waits for a key, and why the last key pressed for it was refused
         const model::Hotkey* _waiting = nullptr;
         std::string _refused;
+
+        /**
+         * A key pressed for a hotkey that the dialog asks about, as something else holds it.
+         */
+        struct Asking
+        {
+            const model::Hotkey* hotkey = nullptr;
+            model::HotkeyKey key;
+            model::HotkeyHolder holder;
+        };
+
+        std::optional<Asking> _asking;
     };
 }

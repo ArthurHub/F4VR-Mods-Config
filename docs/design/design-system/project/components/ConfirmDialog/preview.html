@@ -1,4 +1,4 @@
-<!-- @dsCard group="Actions" height=930 width=870 subtitle="Save / Discard / Cancel, or Keep / Revert / Cancel for an MCM mod, centered on the panel" -->
+<!-- @dsCard group="Actions" height=1820 width=870 subtitle="Save / Discard / Cancel, or Keep / Revert / Cancel for an MCM mod, centered on the panel; a warning dialog in red, as for a hotkey&#39;s key in use" -->
 <!doctype html>
 <html lang="en">
 <head><meta charset="utf-8"><title>Confirmation dialog — preview</title></head>
@@ -17,6 +17,25 @@
 <div class="t-title">Keep changes?</div>
 <div class="t-body">Companion Command has 1 change made. Keep it before you open FRIK?</div>
 <div class="actions"><span class="mc-btn t-body is-quiet ">Cancel</span><span class="mc-btn t-body  ">Revert</span><span class="mc-btn t-body is-primary ">Keep</span></div>
+</div></div>
+<span class="t-detail mc-caption">A warning dialog: the frame, the mark before the title and the confirming button in red, what it warns of in amber</span>
+<div class="mc-sheet mc-scrim" style="width:820px;height:400px;padding:0">
+<div class="mc-dialog is-danger">
+<div class="t-title"><svg class="mc-warn" viewBox="0 0 20 18"><path class="tri" d="M10 1 L19 17 H1 Z"/><rect class="bang" x="9" y="6" width="2" height="6"/><rect class="bang" x="9" y="13.4" width="2" height="2"/></svg> Key used by the game</div>
+<div class="t-body">F5 is the game's key for:</div>
+<div class="t-body mc-amber" style="padding-left:var(--space-4)">Quicksave</div>
+<div class="t-body">Binding will result in both actions being performed.</div>
+<div class="actions"><span class="mc-btn t-body is-quiet ">Cancel</span><span class="mc-btn t-body is-danger ">Bind anyway</span></div>
+</div></div>
+<div class="mc-sheet mc-scrim" style="width:820px;height:440px;padding:0">
+<div class="mc-dialog is-danger">
+<div class="t-title"><svg class="mc-warn" viewBox="0 0 20 18"><path class="tri" d="M10 1 L19 17 H1 Z"/><rect class="bang" x="9" y="6" width="2" height="6"/><rect class="bang" x="9" y="13.4" width="2" height="2"/></svg> Key held by another hotkey</div>
+<div class="t-body">Ctrl-[ is used by the mod:</div>
+<div class="t-body mc-amber" style="padding-left:var(--space-4)">archSaveHotkey</div>
+<div class="t-body">for:</div>
+<div class="t-body mc-amber" style="padding-left:var(--space-4)">Creates a full save on key press</div>
+<div class="t-body">Replacing will unbind the other hotkey.</div>
+<div class="actions"><span class="mc-btn t-body is-quiet ">Cancel</span><span class="mc-btn t-body is-danger ">Replace</span></div>
 </div></div></div>
 </body>
 </html>

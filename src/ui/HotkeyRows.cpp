@@ -1,6 +1,7 @@
 #include "HotkeyRows.h"
 
 #include <algorithm>
+#include <array>
 #include <cmath>
 #include <format>
 #include <string_view>
@@ -30,6 +31,9 @@ namespace
 
     // Esc, which is Back and cancels the wait
     constexpr std::uint32_t ESCAPE = 0x1B;
+
+    // the popup of the dialog that asks about a key something else holds
+    constexpr auto CONFLICT_POPUP = "##hotkeyConflict";
 
     /**
      * Whether a key is Shift, Ctrl or Alt, of either side, which are held with a hotkey's key and are none alone.
@@ -72,6 +76,9 @@ namespace mods_config::ui
         const auto row = controls::addRow(editable);
         if (_waiting == &hotkey && !editable) {
             _waiting = nullptr;
+        }
+        if (_asking && _asking->hotkey == &hotkey && !editable) {
+            _asking.reset();
         }
         if (_waiting == &hotkey && takeKey(hotkey, *store)) {
             pressActed = true;
@@ -163,9 +170,10 @@ namespace mods_config::ui
     }
 
     /**
-     * Takes the first key of the frame a waiting hotkey takes, with the Shift, Ctrl and Alt held where it allows them,
-     * into the store, which ends the wait. A modifier alone and Esc, which Back cancels with, are passed over, and the
-     * menu's open key is refused with why. Returns whether a key was taken.
+     * Takes the first key of the frame a waiting hotkey takes, with the Shift, Ctrl and Alt held unless it disallows
+     * them, which ends the wait: into the store, or into the dialog first where a control of the game or another hotkey
+     * holds it. A modifier alone and Esc, which Back cancels with, are passed over, and the menu's open key is refused with
+     * why. Returns whether a key was taken.
      */
     bool HotkeyRows::takeKey(const model::Hotkey& hotkey, model::Store& store)
     {
@@ -177,9 +185,14 @@ namespace mods_config::ui
                 _refused = std::format("{} opens this menu, so it can't be a hotkey's key. Press another.", _input.openKeyName);
                 continue;
             }
-            store.setHotkey(hotkey, { .keyCode = press.keyCode, .modifiers = hotkey.allowModifierKeys ? press.modifiers : 0 });
+            const model::HotkeyKey key{ .keyCode = press.keyCode, .modifiers = hotkey.allowModifierKeys ? press.modifiers : 0 };
             _waiting = nullptr;
             _refused.clear();
+            if (auto holder = store.hotkeyHolder(hotkey, key)) {
+                _asking = Asking{ .hotkey = &hotkey, .key = key, .holder = std::move(*holder) };
+            } else {
+                store.setHotkey(hotkey, key);
+            }
             return true;
         }
         return false;
@@ -190,6 +203,10 @@ namespace mods_config::ui
      */
     bool HotkeyRows::cancel()
     {
+        if (_asking) {
+            _asking.reset();
+            return true;
+        }
         if (!_waiting) {
             return false;
         }
@@ -205,5 +222,52 @@ namespace mods_config::ui
     {
         _waiting = nullptr;
         _refused.clear();
+        _asking.reset();
+    }
+
+    /**
+     * The dialog that asks about a key a control of the game or another hotkey holds, as MCM's menu asks: a warning
+     * dialog, in red, with what holds the key on lines of its own in amber. For the game's control, `Bind anyway`, as the control
+     * keeps the key too, and for another hotkey, `Replace`, as it loses the key at the Save. Its confirming button picks
+     * the key for the hotkey, and Cancel, as Back, leaves the hotkey's key as it was. Shown while a key is asked about.
+     * Returns whether a press answered it.
+     */
+    bool HotkeyRows::drawDialog(model::Store* store)
+    {
+        if (_asking && !store) {
+            _asking.reset();
+        }
+        if (!controls::beginDialog(CONFLICT_POPUP, _asking.has_value(), controls::Tone::Error)) {
+            return false;
+        }
+        const auto& holder = _asking->holder;
+        if (holder.game) {
+            controls::dialogTitle("Key used by the game", controls::Tone::Error);
+            controls::dialogText(std::format("{} is the game's key for:", holder.keyName));
+            controls::dialogHighlight(holder.name, controls::Tone::Warning);
+            controls::dialogText("Binding will result in both actions being performed.");
+        } else {
+            controls::dialogTitle("Key held by another hotkey", controls::Tone::Error);
+            controls::dialogText(std::format("{} is used by the mod:", holder.keyName));
+            controls::dialogHighlight(holder.modName, controls::Tone::Warning);
+            controls::dialogText("for:");
+            controls::dialogHighlight(holder.name, controls::Tone::Warning);
+            controls::dialogText("Replacing will unbind the other hotkey.");
+        }
+
+        const std::array buttons{ controls::DialogButton{ .label = holder.game ? "Bind anyway" : "Replace", .look = controls::ButtonLook::Danger },
+            controls::DialogButton{ .label = "Cancel", .look = controls::ButtonLook::Quiet } };
+        const int pressed = controls::dialogButtons(buttons);
+        if (pressed < 0) {
+            ImGui::EndPopup();
+            return false;
+        }
+        if (pressed == 0) {
+            store->setHotkey(*_asking->hotkey, _asking->key);
+        }
+        _asking.reset();
+        ImGui::CloseCurrentPopup();
+        ImGui::EndPopup();
+        return true;
     }
 }

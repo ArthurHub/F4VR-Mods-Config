@@ -1062,6 +1062,22 @@ TEST_CASE("McmStore: a key picked for a hotkey that MCM holds says what for: ano
     // MCM's own key of the hotkey is no other's
     mcmKeys.held[{ .keyCode = 80, .modifiers = 0 }] = { .game = false, .modName = "MyMod", .id = "OpenMenu", .name = "Open the menu" };
     CHECK(reasonFor({ .keyCode = 80, .modifiers = 0 }).empty());
+
+    // what a key would take from, asked before it is picked, with the key's name
+    const auto game = store.hotkeyHolder(openMenu, { .keyCode = 116, .modifiers = 0 });
+    REQUIRE(game);
+    CHECK(game->game);
+    CHECK(game->name == "Quicksave");
+    CHECK(game->keyName == "F5");
+    const auto other = store.hotkeyHolder(openMenu, { .keyCode = 76, .modifiers = 1 });
+    REQUIRE(other);
+    CHECK_FALSE(other->game);
+    CHECK(other->name == "Another: the lamp");
+    CHECK(other->modName == "Another");
+    CHECK(other->keyName == "Shift-L");
+    CHECK_FALSE(store.hotkeyHolder(openMenu, { .keyCode = 75, .modifiers = 0 }));
+    CHECK_FALSE(store.hotkeyHolder(openMenu, {}));
+    CHECK_FALSE(store.hotkeyHolder(openMenu, { .keyCode = 80, .modifiers = 0 }));
 }
 
 TEST_CASE("McmStore: the hotkeys of the MCM showcase are in its keybinds file, but for the one that shows one that is not")

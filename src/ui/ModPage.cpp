@@ -469,7 +469,7 @@ namespace mods_config::ui
         _bindingEditor.endFrame();
         _colorEditor.endFrame();
         _transformEditor.endFrame();
-        if (_buttons.drawDialog(store)) {
+        if (_buttons.drawDialog(store) || _hotkeyRows.drawDialog(store)) {
             drawn.pressActed = true;
         }
         // the ring is the last row that was pressed, and a press on the page is on another

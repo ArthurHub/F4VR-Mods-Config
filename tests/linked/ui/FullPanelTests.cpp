@@ -1870,6 +1870,72 @@ TEST_CASE("FullPanel: a press on a hotkey's row waits for a key, which waits for
     CHECK_FALSE(panel.isWaitingForHotkey());
 }
 
+TEST_CASE("FullPanel: a key a control of the game or another hotkey holds is asked about before it is picked")
+{
+    constexpr auto CONFLICT = "##hotkeyConflict";
+    const test_panel::PanelContext context;
+    const test_keybinds::TestKeybinds mcmKeys;
+    mcmKeys.held[{ .keyCode = 116, .modifiers = 0 }] = { .game = true, .modName = "Fallout4.esm", .id = {}, .name = "Quicksave" };
+    mcmKeys.held[{ .keyCode = 219, .modifiers = 2 }] = { .game = false, .modName = "archSaveHotkey", .id = "archSaveKeyCode", .name = "Creates a full save" };
+    const test_files::TempFolder files;
+    files.write("Config/Alpha/keybinds.json", R"({ "modName": "Alpha", "keybinds": [
+        { "id": "open", "desc": "Open", "action": { "type": "RunConsoleCommand", "command": "tgm" } }
+    ] })");
+    mcm::McmStore store(files.path);
+    auto mod = modOf("Alpha");
+    mod.frontPage.items.push_back(model::Hotkey{ .id = "open", .text = "Open the menu" });
+    FullPanel panel;
+    panel.setStore(model::Source::Mcm, &store);
+    panel.setMods({ std::move(mod) });
+    panel.select(selectionOf(0));
+    const auto& open = std::get<model::Hotkey>(panel.mods()[0].frontPage.items[0]);
+    const auto input = [](std::vector<model::HotkeyKey> presses = {}) {
+        return ui::HotkeyInput{ .bindable = true, .notBindable = {}, .presses = std::move(presses), .openKey = 0x79, .openKeyName = "F10" };
+    };
+    const auto pickKey = [&](const model::HotkeyKey key) {
+        CHECK(pressActs(panel, pageRow(0)));
+        panel.setHotkeyInput(input({ key }));
+        drawFrames(panel, 1);
+        panel.setHotkeyInput(input());
+        drawFrames(panel, 2);
+    };
+    panel.setHotkeyInput(input());
+    drawFrames(panel, 2);
+
+    // a control of the game: Cancel, left of Bind anyway, which is as wide as its text needs, leaves the key as it was
+    pickKey({ .keyCode = 116, .modifiers = 0 });
+    CHECK(isDialogShown(CONFLICT));
+    CHECK(panel.isWaitingForHotkey());
+    const auto bindAnyway = dialogButton(0, CONFLICT);
+    const float bindAnywayWidth = (std::max)(112.0f, std::ceil(ImGui::CalcTextSize("Bind anyway").x + theme::SPACE_4 * 2.0f));
+    CHECK(pressActs(panel, { bindAnyway.x - bindAnywayWidth - theme::SPACE_2, bindAnyway.y }));
+    CHECK_FALSE(isDialogShown(CONFLICT));
+    CHECK_FALSE(store.isHotkeyDirty(open));
+
+    // and Bind anyway picks it, with the warning on the row
+    pickKey({ .keyCode = 116, .modifiers = 0 });
+    CHECK(pressActs(panel, dialogButton(0, CONFLICT)));
+    CHECK(store.hotkey(open).value == model::Value("F5"s));
+    CHECK(store.hotkey(open).reason == "Used by the game: Quicksave. Save binds it anyway.");
+
+    // another hotkey: Back closes the dialog as Cancel does, and Replace picks the key
+    pickKey({ .keyCode = 219, .modifiers = 2 });
+    CHECK(isDialogShown(CONFLICT));
+    CHECK(panel.back());
+    drawFrames(panel, 2);
+    CHECK_FALSE(isDialogShown(CONFLICT));
+    CHECK(store.hotkey(open).value == model::Value("F5"s));
+    pickKey({ .keyCode = 219, .modifiers = 2 });
+    CHECK(pressActs(panel, dialogButton(0, CONFLICT)));
+    CHECK(store.hotkey(open).value == model::Value("Ctrl-["s));
+    CHECK(store.hotkey(open).reason == "Held by Creates a full save. Save takes the key from it.");
+
+    // a free key asks nothing
+    pickKey({ .keyCode = 72, .modifiers = 0 });
+    CHECK_FALSE(isDialogShown(CONFLICT));
+    CHECK(store.hotkey(open).value == model::Value("H"s));
+}
+
 namespace
 {
     /**

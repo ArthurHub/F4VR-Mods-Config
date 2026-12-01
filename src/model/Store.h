@@ -67,6 +67,18 @@ namespace mods_config::model
     };
 
     /**
+     * What a key picked for a hotkey takes it from, which the player is asked about first: a control of the game, by its
+     * name, which keeps the key too, or another hotkey, by its name and its mod, which loses it. With the key's own name.
+     */
+    struct HotkeyHolder
+    {
+        bool game = false;
+        std::string name;
+        std::string modName;
+        std::string keyName;
+    };
+
+    /**
      * What a run of an action did: whether it ran, whether it failed, as a function of a mod's DLL can, and the
      * message of its result, which can be none.
      */
@@ -290,6 +302,15 @@ namespace mods_config::model
         virtual bool setHotkey(const Hotkey&, HotkeyKey)
         {
             return false;
+        }
+
+        /**
+         * What a key would take from if it were picked for a hotkey: a control of the game, or another hotkey. None for a
+         * free key, for no key, and for a store with no hotkeys.
+         */
+        virtual std::optional<HotkeyHolder> hotkeyHolder(const Hotkey&, HotkeyKey)
+        {
+            return std::nullopt;
         }
 
         /**

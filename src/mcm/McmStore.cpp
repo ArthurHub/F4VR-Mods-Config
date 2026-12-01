@@ -890,25 +890,47 @@ namespace mods_config::mcm
     }
 
     /**
-     * What a key picked for a hotkey of the mod takes it from, as MCM's menu asks before it binds it: a control of the
-     * game, which keeps the key too, or another hotkey, by its description, unless that is one of the mod's with another
-     * key picked, which lets it go. Empty for a key that was free.
+     * Why a key picked for a hotkey of the mod has the warning mark: what it takes the key from. Empty for a key that was
+     * free.
      */
     std::string McmStore::heldBy(const PickedKey& picked) const
     {
-        if (!picked.holder) {
+        const auto holder = holderOf(picked.id, picked.key, picked.holder);
+        if (!holder) {
             return {};
         }
-        const auto& holder = *picked.holder;
-        if (holder.game) {
-            return std::format("Used by the game: {}. Save binds it anyway.", holder.name);
+        return holder->game ? std::format("Used by the game: {}. Save binds it anyway.", holder->name) : std::format("Held by {}. Save takes the key from it.", holder->name);
+    }
+
+    /**
+     * What a key would take from if it were picked for a hotkey of the mod, as MCM's menu asks before it binds it: a
+     * control of the game, or another hotkey, of any mod. None for a free key and for no key.
+     */
+    std::optional<model::HotkeyHolder> McmStore::hotkeyHolder(const model::Hotkey& hotkey, const model::HotkeyKey key)
+    {
+        return key.keyCode != 0 ? holderOf(lowerText(hotkey.id), key, keyHolder(key)) : std::nullopt;
+    }
+
+    /**
+     * What MCM's holder of a key is to a hotkey of the mod, by its id in small letters: a control of the game, which keeps
+     * the key too, or another hotkey, by its description, or by its mod and id with none. None for no holder, the hotkey
+     * itself, and another of the mod's with another key picked, which lets the key go.
+     */
+    std::optional<model::HotkeyHolder> McmStore::holderOf(const std::string_view id, const model::HotkeyKey key, const std::optional<KeyHolder>& holder) const
+    {
+        if (!holder) {
+            return std::nullopt;
         }
-        const bool ownMod = lowerText(holder.modName) == lowerText(_modName);
-        if (ownMod && (lowerText(holder.id) == picked.id || pickedKey(holder.id) != _pickedKeys.end())) {
-            return {};
+        const auto keyText = keyName(key.keyCode, key.modifiers);
+        if (holder->game) {
+            return model::HotkeyHolder{ .game = true, .name = holder->name, .modName = holder->modName, .keyName = keyText };
         }
-        const auto name = !holder.name.empty() ? holder.name : std::format("{}: {}", holder.modName, holder.id);
-        return std::format("Held by {}. Save takes the key from it.", name);
+        const bool ownMod = lowerText(holder->modName) == lowerText(_modName);
+        if (ownMod && (lowerText(holder->id) == id || pickedKey(holder->id) != _pickedKeys.end())) {
+            return std::nullopt;
+        }
+        auto name = !holder->name.empty() ? holder->name : std::format("{}: {}", holder->modName, holder->id);
+        return model::HotkeyHolder{ .game = false, .name = std::move(name), .modName = holder->modName, .keyName = keyText };
     }
 
     /**

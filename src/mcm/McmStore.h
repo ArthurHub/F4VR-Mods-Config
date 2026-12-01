@@ -157,6 +157,7 @@ namespace mods_config::mcm
         model::StoredValue hotkey(const model::Hotkey& hotkey) override;
         bool isHotkeyDirty(const model::Hotkey& hotkey) const override;
         bool setHotkey(const model::Hotkey& hotkey, model::HotkeyKey key) override;
+        std::optional<model::HotkeyHolder> hotkeyHolder(const model::Hotkey& hotkey, model::HotkeyKey key) override;
         void discardHotkey(const model::Hotkey& hotkey) override;
         std::optional<std::string> savedHotkey(const model::Hotkey& hotkey) override;
         model::ActionResult run(const model::Action& action) override;
@@ -181,6 +182,7 @@ namespace mods_config::mcm
         std::vector<PickedKey>::iterator pickedKey(std::string_view id);
         std::vector<PickedKey>::const_iterator pickedKey(std::string_view id) const;
         std::string heldBy(const PickedKey& picked) const;
+        std::optional<model::HotkeyHolder> holderOf(std::string_view id, model::HotkeyKey key, const std::optional<KeyHolder>& holder) const;
 
         model::StoredValue stored(const model::Setting& setting);
         std::vector<const model::Setting*> colorParts(const model::ColorPartsStorage& storage) const;

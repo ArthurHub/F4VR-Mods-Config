@@ -388,8 +388,27 @@ cd_body = f'''<div class="mc-world mc-stack" style="gap:16px">
 <div class="t-title">Keep changes?</div>
 <div class="t-body">Companion Command has 1 change made. Keep it before you open FRIK?</div>
 <div class="actions">{btn('Cancel', 'is-quiet')}{btn('Revert')}{btn('Keep', 'is-primary')}</div>
+</div></div>
+<span class="t-detail mc-caption">A warning dialog: the frame, the mark before the title and the confirming button in red, what it warns of in amber</span>
+<div class="mc-sheet mc-scrim" style="width:820px;height:400px;padding:0">
+<div class="mc-dialog is-danger">
+<div class="t-title">{WARN} Key used by the game</div>
+<div class="t-body">F5 is the game's key for:</div>
+<div class="t-body mc-amber" style="padding-left:var(--space-4)">Quicksave</div>
+<div class="t-body">Binding will result in both actions being performed.</div>
+<div class="actions">{btn('Cancel', 'is-quiet')}{btn('Bind anyway', 'is-danger')}</div>
+</div></div>
+<div class="mc-sheet mc-scrim" style="width:820px;height:440px;padding:0">
+<div class="mc-dialog is-danger">
+<div class="t-title">{WARN} Key held by another hotkey</div>
+<div class="t-body">Ctrl-[ is used by the mod:</div>
+<div class="t-body mc-amber" style="padding-left:var(--space-4)">archSaveHotkey</div>
+<div class="t-body">for:</div>
+<div class="t-body mc-amber" style="padding-left:var(--space-4)">Creates a full save on key press</div>
+<div class="t-body">Replacing will unbind the other hotkey.</div>
+<div class="actions">{btn('Cancel', 'is-quiet')}{btn('Replace', 'is-danger')}</div>
 </div></div></div>'''
-write('ConfirmDialog', page('<!-- @dsCard group="Actions" height=930 width=870 subtitle="Save / Discard / Cancel, or Keep / Revert / Cancel for an MCM mod, centered on the panel" -->', 'Confirmation dialog', cd_body))
+write('ConfirmDialog', page('<!-- @dsCard group="Actions" height=1820 width=870 subtitle="Save / Discard / Cancel, or Keep / Revert / Cancel for an MCM mod, centered on the panel; a warning dialog in red, as for a hotkey&#39;s key in use" -->', 'Confirmation dialog', cd_body))
 
 # ---------------- ModTree ----------------
 home_tree = ''.join([
