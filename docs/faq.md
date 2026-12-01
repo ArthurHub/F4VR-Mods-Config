@@ -20,6 +20,16 @@ Press in **both** thumbsticks and hold them for a second. If nothing happens, ch
 
 The gesture is `kOpenMenuBinding` in the menu's config file, in case it was changed there.
 
+In flat Fallout 4, press **F10**, or open it from the pause menu: **Settings**, then **MODS CONFIG FO4**. Its log is `%USERPROFILE%\Documents\My Games\Fallout4\F4SE\ModsConfigFO4.log`. No log means F4SE didn't load the plugin: check that F4SE and [Address Library for F4SE Plugins](https://www.nexusmods.com/fallout4/mods/47327) are the versions for your game's version. The key is on the **Panel** page of the menu's own settings.
+
+</details>
+
+<details>
+  <summary>Which games does it run in?</summary>
+&#10240;
+
+Fallout 4 VR, with **Mods Config FO4 VR**, and flat Fallout 4 1.10.163, 1.10.984 and 1.11.240, the current Steam version, with [**Mods Config FO4**](https://www.nexusmods.com/fallout4/mods/110946). They are two downloads of the same menu: install the one for your game.
+
 </details>
 
 <details>
@@ -42,7 +52,7 @@ No. With FRIK, you press the wrist buttons with your fingertip and your hand poi
   <summary>Do I need MCM?</summary>
 &#10240;
 
-Only for MCM mods. Without MCM VR the menu works, and shows only the mods that have a config spec. Keep MCM installed if you have MCM mods: this menu shows their MCM menus, and MCM still stores their settings and runs their hotkeys.
+Only for MCM mods. Without MCM VR the menu works, and shows only the mods that have a config spec. Keep MCM installed if you have MCM mods: this menu shows their MCM menus, and MCM still stores their settings and runs their hotkeys. In flat Fallout 4 it is MCM, the version for your game's version.
 
 </details>
 
@@ -164,6 +174,8 @@ To switch, point the other hand at the panel and move the first hand away. If bo
 
 Pick **Mods Config FO4 VR** in the list, then the **Panel** page: its scale, its size, its distance and height, its tilt and curve, and how much the background hides the world. Changes show as you make them.
 
+In flat Fallout 4, drag the window's bottom corners to resize it, and its empty space to move it. **Text size** on the **Panel** page of **Mods Config FO4** makes the text bigger or smaller, and **Reset size and place** puts the window back in the middle.
+
 </details>
 
 <details>
@@ -204,7 +216,7 @@ Pick **Mods Config FO4 VR** in the list, then the **Categories** page, and pick 
   <summary>How do I give my mod a menu?</summary>
 &#10240;
 
-With a config spec: a `spec.json` installed with your mod under `Data\ModsConfigFO4\Config\<your mod>\`. It needs no code. Start from the Showcase download's config spec, or have an AI agent write it from your mod's files with [the prompt](for-mod-authors/ai-agent.md). See [For Mod Authors](for-mod-authors/README.md).
+With a config spec: a `spec.json` installed with your mod under `Data\ModsConfigFO4\Config\<your mod>\`. It needs no code, and works in both games. Start from the Showcase download's config spec, or have an AI agent write it from your mod's files with [the prompt](for-mod-authors/ai-agent.md). See [For Mod Authors](for-mod-authors/README.md).
 
 </details>
 

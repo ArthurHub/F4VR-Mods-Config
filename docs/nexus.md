@@ -95,6 +95,9 @@ Mods Config also displays your existing MCM menus in the same interface, without
 [size=3]
 [size=3]If the menu does not open, see the [url=https://github.com/ArthurHub/F4VR-Mods-Config/blob/main/docs/faq.md]FAQ and Troubleshooting[/url] guide.[/size]
 
+[size=4][b]Flat Fallout 4[/b][/size]
+[size=3]Playing flat? [url=https://www.nexusmods.com/fallout4/mods/110946]Mods Config FO4[/url] is the same menu for flat Fallout 4, as a window on the screen.[/size]
+
 [size=4][b]First Release — Feedback Welcome[/b][/size]
 This is the first release, and I'd particularly appreciate feedback on how the menu feels to use in VR. Are the controls intuitive? Is the interface comfortable? Is anything confusing or awkward?
 [size=3]

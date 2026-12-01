@@ -2,6 +2,8 @@
 
 How to give your mod a page in Mods Config FO4 VR: why a config spec, your first one, how it ships with your mod, and how you test it in the game.
 
+Flat Fallout 4 has the same menu, Mods Config FO4, and reads the same config spec from the same place, so one `spec.json` gives your mod its page in both games. Where a path differs, flat's is `My Games\Fallout4` for `My Games\Fallout4VR`, and `ModsConfigFO4` for `ModsConfigFO4VR`.
+
 - [Why a Config Spec](#why-a-config-spec)
 - [Your First Config Spec](#your-first-config-spec)
 - [A Layout That Works](#a-layout-that-works)
@@ -63,7 +65,7 @@ An AI agent can write it for you, from your mod's files: [the prompt](ai-agent.m
    "defaultFile": "config",
    ```
 
-   `root` is `myGames`, the game's `Documents\My Games\Fallout4VR`, or `data`, its `Data` folder. `pathFromClientState` makes the menu edit the file your mod loaded, wherever that is. A file that keeps only the values a player changed, as a developer file, takes `"omitDefault": true`: a missing key is its default, and Reset takes the key out ([Omitting defaults](../design/schema.md#omitting-defaults)).
+   `root` is `myGames`, the running game's `Documents\My Games\Fallout4VR` or `Documents\My Games\Fallout4`, or `data`, its `Data` folder. `pathFromClientState` makes the menu edit the file your mod loaded, wherever that is. A file that keeps only the values a player changed, as a developer file, takes `"omitDefault": true`: a missing key is its default, and Reset takes the key out ([Omitting defaults](../design/schema.md#omitting-defaults)).
 5. Set `applies`, when a change takes effect in your mod: `live` for a CommonFramework mod, which previews it, `save` for a mod that reads its file again as it changes, `restart` for one that reads it only as the game starts.
 6. Make the front page yours: the banner's `texture`, a path under `Data\Textures`, the **About** text, and the URL of the **Help** button.
 7. Make the General page yours: each row's `text`, `help` and `default`, and its `storage`, the section and key of your file:
@@ -104,6 +106,8 @@ Turn on **Developer tools**: in the menu, pick **Mods Config FO4 VR**, then the 
 - **Read the live copy**, in the report, copies your `spec.json` to `Documents\My Games\Fallout4VR\Mods_Config\ModsConfigFO4VR\Dev\<your mod>\spec.json` and reads that copy instead. It reads it again each time you save it, so you edit it on the desktop while the game runs, and see the change in the headset. **Edit on desktop** opens it in your editor. When it's right, copy it back into your mod.
 - The log, `Documents\My Games\Fallout4VR\F4SE\ModsConfigFO4VR.log`, has every problem too.
 
+In flat Fallout 4 it is the same, under **Mods Config FO4**: the live copy is in `Documents\My Games\Fallout4\Mods_Config\ModsConfigFO4\Dev\<your mod>\`, and the log is `Documents\My Games\Fallout4\F4SE\ModsConfigFO4.log`.
+
 | | |
 | --- | --- |
 | [![The front page's Developer section](../assets/developer-front-page.jpg)](../assets/developer-front-page.jpg) | [![The Showcase's report, with Read the live copy and its errors](../assets/developer-report.jpg)](../assets/developer-report.jpg) |
@@ -137,7 +141,7 @@ Data\
   Textures\MyMod\banner.dds
 ```
 
-- Mods Config FO4 VR is not a requirement of your mod: without it, `spec.json` is a file nobody reads.
+- Mods Config FO4 VR is not a requirement of your mod: without it, `spec.json` is a file nobody reads. The same `spec.json` serves Mods Config FO4 in flat Fallout 4.
 - `minSchemaVersion` is `1`. From version 1.0 of Mods Config FO4 VR the schema only grows, so a config spec keeps working on every later version.
 - Your settings file doesn't have to exist: the menu creates it on the first Save that changes one of its settings.
 - Your mod can write the file too, as a setup wizard or a rewrite at startup does: a Save writes only the settings the player changed, and keeps what changed in the file since the mod was picked in the menu. The player's change wins only for the same setting.

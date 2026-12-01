@@ -41,6 +41,8 @@ Where to start: [For Mod Authors](README.md). The API in full: [Native API](../d
 
 The menu matches your DLL to the config spec whose `modName` is the name it connects under. Without Mods Config FO4 VR installed nothing is called, and your mod works as it does.
 
+The API is the same in flat Fallout 4's Mods Config FO4. The client header finds the menu of the running game, `modsConfigDll()` and `modsConfigF4SEName()`, so a DLL built for both games connects in each.
+
 ## CommonFramework Mods
 
 A mod built on the [F4VR Common Framework](https://github.com/ArthurHub/F4VR-CommonFramework) is connected by the framework, under its `Settings::name`, with nothing to write. It has, with no code of its own:

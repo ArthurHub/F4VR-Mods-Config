@@ -4,7 +4,7 @@ Everything a config spec does, page by page of the Showcase: what each page show
 
 Where to start: [For Mod Authors](README.md). Every field in full: the [config spec schema](../design/schema.md).
 
-The pictures are drawn by the menu's own code outside the game, so they show the flat panel. In the headset it is curved and stands in the world.
+The pictures are drawn by the menu's own code outside the game, so they show the panel without its curve, as flat Fallout 4 shows it. In the headset it is curved and stands in the world.
 
 ## Contents
 

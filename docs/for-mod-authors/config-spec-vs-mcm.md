@@ -11,7 +11,7 @@ Where to start: [For Mod Authors](README.md). Your MCM menu as it is, and keepin
 
 A config spec has what an MCM config has, by MCM's names, and gives your players, and you, more:
 
-- **Your own files.** INI and TOML files, in `Data` or in `Documents\My Games\Fallout4VR`, and your scripts' globals and properties. The menu edits them in place, and keeps each file's comments and layout.
+- **Your own files.** INI and TOML files, in `Data` or in the game's `My Games` folder, and your scripts' globals and properties. The menu edits them in place, and keeps each file's comments and layout.
 - **A richer page, with no code:**
   - Pages that nest, and sections that nest and fold.
   - Conditions that compare any value with their operators, show or enable a row, and ask whether a plugin is loaded.

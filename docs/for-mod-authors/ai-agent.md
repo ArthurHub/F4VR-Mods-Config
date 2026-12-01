@@ -16,7 +16,7 @@ Where to start: [For Mod Authors](README.md). Every field of a config spec: the 
 Copy the whole block into your agent, in your mod's folder:
 
 ````markdown
-Write a config spec for my Fallout 4 VR mod: one `spec.json` that gives the mod a page in Mods Config FO4 VR, an in-game VR settings menu. The menu reads and writes the mod's real settings where the mod keeps them; the config spec says what the page shows and where each value is kept. It is a JSON format you have not seen before, so read its docs before writing anything.
+Write a config spec for my Fallout 4 VR or Fallout 4 mod: one `spec.json` that gives the mod a page in Mods Config FO4 VR, an in-game VR settings menu, and in Mods Config FO4, the same menu in flat Fallout 4. The menu reads and writes the mod's real settings where the mod keeps them; the config spec says what the page shows and where each value is kept. It is a JSON format you have not seen before, so read its docs before writing anything.
 
 ## Read first
 
@@ -74,7 +74,7 @@ Write it to `Data\ModsConfigFO4\Config\<mod>\spec.json` in the mod's files, and 
 You can't run the game; I test it, and you fix what the menu reports.
 
 1. Ask me to install the mod with the config spec, turn on Developer tools (in the menu: Mods Config FO4 VR, Developer page), press the mod's row in the front page's Developer section, and press Read the live copy.
-2. If you can reach `Documents\My Games\Fallout4VR`, work on your own while the game runs: edit the live copy, `Mods_Config\ModsConfigFO4VR\Dev\<mod>\spec.json`, which the game reads again each time it is saved, and read its problems at the end of `F4SE\ModsConfigFO4VR.log`, each with where it is in `spec.json`. Copy the live copy back to the mod's files when it is clean.
+2. If you can reach `Documents\My Games\Fallout4VR`, work on your own while the game runs: edit the live copy, `Mods_Config\ModsConfigFO4VR\Dev\<mod>\spec.json`, which the game reads again each time it is saved, and read its problems at the end of `F4SE\ModsConfigFO4VR.log`, each with where it is in `spec.json`. In flat Fallout 4 they are under `Documents\My Games\Fallout4`, with `ModsConfigFO4` for `ModsConfigFO4VR`. Copy the live copy back to the mod's files when it is clean.
 3. Otherwise, ask me to paste the report's errors and warnings, or the problems in the log, and fix each one in the mod's files.
 4. Repeat until the report is clean, then ask me to check the page in the headset.
 

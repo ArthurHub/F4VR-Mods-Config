@@ -2,6 +2,8 @@
 
 A VR-first settings menu for Fallout 4 VR mods: every mod's settings in one place, changed in the headset. It shows the MCM menus you already have, and edits the config files of mods that ship a config spec for it.
 
+Flat Fallout 4 has the same menu, **Mods Config FO4**, a [download of its own](https://www.nexusmods.com/fallout4/mods/110946), as a window on the screen. Everything here is the same in it, but for how you work it: [Flat Fallout 4](#flat-fallout-4).
+
 ### [Install](../README.md) · [FAQ](faq.md) · [Changelog](changelog.md) · [For Mod Authors](for-mod-authors/README.md) · [Showcase Video](https://youtu.be/pi8yKMwHIiI)
 
 ### Contents
@@ -11,6 +13,7 @@ A VR-first settings menu for Fallout 4 VR mods: every mod's settings in one plac
 - [Search](#search)
 - [Mod Categories](#mod-categories)
 - [The Menu's Own Settings](#the-menus-own-settings)
+- [Flat Fallout 4](#flat-fallout-4)
 
 
 
@@ -73,3 +76,21 @@ They are kept in a file the running game reloads as you save it, so you can edit
 - Config: `%USERPROFILE%\Documents\My Games\Fallout4VR\Mods_Config\ModsConfigFO4VR\ModsConfigFO4VR.toml`
 - Your categories: `Categories.toml` beside it, one line per mod you moved.
 - Log: `%USERPROFILE%\Documents\My Games\Fallout4VR\F4SE\ModsConfigFO4VR.log`
+
+## Flat Fallout 4
+
+Mods Config FO4 runs in Fallout 4 1.10.163, 1.10.984 and 1.11.240. The menu is a window on the screen, and the game keeps running behind it.
+
+- **Open / Close:** press **F10**. It also restores a minimized menu.
+- **From the pause menu:** **Settings**, then **MODS CONFIG FO4**, last in the list. The pause menu stays open behind the menu, and closing the menu returns to it.
+- **Select and scroll:** the mouse selects and the wheel scrolls. While the menu is open, the game gets neither the mouse buttons nor the keys.
+- **Back:** **Esc** closes a popup, cancels an edit, or goes back a page. From the front page it closes the menu.
+- **Type:** select a text field and type.
+- **Move and resize:** drag the window by its empty space to move it, and by its bottom corners to resize it. Drag the gap beside the mod list to widen the list.
+- **Minimize:** **–** in the title bar hides the menu and keeps your page and edits. A small badge at the top right says it is there, and F10 brings it back.
+- **MCM hotkeys:** in a loaded game, press a hotkey's key in its row, then press the new key, and Save. MCM binds it, as its own menu does.
+
+The menu's own settings are under **Mods Config FO4**. Its **Panel** page has the text size, the background's opacity, the key that opens the menu, and the window's size and place, with **Reset size and place**. There are no controller bindings, pointer or wrist buttons.
+
+- Config: `%USERPROFILE%\Documents\My Games\Fallout4\Mods_Config\ModsConfigFO4\ModsConfigFO4.toml`, with `Categories.toml` beside it
+- Log: `%USERPROFILE%\Documents\My Games\Fallout4\F4SE\ModsConfigFO4.log`
