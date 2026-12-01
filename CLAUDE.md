@@ -42,7 +42,7 @@ The entry point [src/ModsConfigFO4.cpp](src/ModsConfigFO4.cpp) is a `ModBase` su
 ## Config, data and look
 
 - [data/config/ModsConfigFO4VR.toml](data/config/ModsConfigFO4VR.toml) is the mod's shipped config. Before adding or changing a key, read [docs/agents/config-and-data.md](docs/agents/config-and-data.md).
-- `data/mod/` is the mod's game `Data` tree, packaged beside the DLL; `data/showcase/` holds the config spec and MCM showcases. Add to the showcases what a new commit reads or draws ([config-and-data.md](docs/agents/config-and-data.md)).
+- `data/mod/` is the mod's game `Data` tree both games ship, and `data/mod-vr/` and `data/mod-flat/` each game's own, packaged beside the DLL; `data/showcase/` holds the config spec and MCM showcases. Add to the showcases what a new commit reads or draws ([config-and-data.md](docs/agents/config-and-data.md)).
 - The panel's look is the design system in [docs/design/design-system/](docs/design/design-system/README.md); [src/Theme.h](src/Theme.h) is generated from its tokens by `tools/gen_theme.py` there: change the tokens and regenerate. The drawing reads the theme that is set, `look().space2` and `colors().accent` (`Drawing.h`), so devbench's `theme` action tunes the whole panel; only the mod's own layout (`NAV_WIDTH`, `CONTROL_WIDTH`, ...) is read as a `theme::` constant, and `gen_theme.py` fails on a constant of a theme field read in `src/`. The VR interaction: [VR interaction](docs/design/architecture.md#vr-interaction); each control's look and behavior is its design system component.
 
 ## Framework and dependencies

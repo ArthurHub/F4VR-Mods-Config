@@ -16,7 +16,18 @@ concurrency:
 
 jobs:
   windows:
+    name: windows (${{ matrix.preset }})
     runs-on: windows-2025-vs2026
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Fallout 4 VR: ModsConfigFO4VR.dll in build/
+          - preset: default
+            binaryDir: build
+          # flat Fallout 4: ModsConfigFO4.dll in build-flat/
+          - preset: flat
+            binaryDir: build-flat
 
     steps:
       - name: Checkout
@@ -33,10 +44,10 @@ jobs:
           "VCPKG_ROOT=$env:VCPKG_INSTALLATION_ROOT" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
 
       - name: Configure CMake
-        run: cmake --preset default
+        run: cmake --preset ${{ matrix.preset }}
 
       - name: Build
-        run: cmake --build build --config Release
+        run: cmake --build ${{ matrix.binaryDir }} --config Release
 
       - name: Test
-        run: ctest --test-dir build -C Release --output-on-failure
+        run: ctest --test-dir ${{ matrix.binaryDir }} -C Release --output-on-failure

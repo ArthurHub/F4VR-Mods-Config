@@ -97,6 +97,12 @@
       "configuration": "Release"
     },
     {
+      "name": "flat-package",
+      "configurePreset": "flat",
+      "configuration": "Release",
+      "targets": ["package_mod"]
+    },
+    {
       "name": "flat-tracy",
       "configurePreset": "flat",
       "configuration": "Tracy"

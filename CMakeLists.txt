@@ -9,9 +9,11 @@ set(F4CF_RUNTIME "VR" CACHE STRING "The game the build is for: VR (Fallout 4 VR)
 if(F4CF_RUNTIME STREQUAL "FLAT")
   set(NAME "ModsConfigFO4")
   set(FRIENDLY_NAME "Mods Config FO4")
+  set(GAME_DATA_DIR "mod-flat")
 else()
   set(NAME "ModsConfigFO4VR")
   set(FRIENDLY_NAME "Mods Config FO4 VR")
+  set(GAME_DATA_DIR "mod-vr")
 endif()
 set(VERSION 1.1.1)
 
@@ -259,6 +261,7 @@ add_custom_target(package_mod
           "-DTARGET_FILE=$<TARGET_FILE:${PROJECT_NAME}>"
           "-DTARGET_PDB_FILE=$<TARGET_PDB_FILE:${PROJECT_NAME}>"
           "-DCONFIG=$<CONFIG>"
+          "-DGAME_DATA_DIR=${GAME_DATA_DIR}"
           -P "${ROOT_DIR}/cmake/package.cmake"
   COMMENT "Packaging ${PROJECT_NAME} into '${BUILD_DIR}/package/'"
   VERBATIM

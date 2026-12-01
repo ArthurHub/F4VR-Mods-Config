@@ -19,7 +19,10 @@ message("Packaging ${CONFIG} build into '${TARGET_ZIP}'")
 # or deleted since the last packaged build would keep shipping out of the previous build's leftovers.
 file(REMOVE_RECURSE "${PACKAGE_STAGE_DIR}")
 file(MAKE_DIRECTORY "${PACKAGE_STAGE_PLUGINS_DIR}")
+# What both games ship, data/mod/, and what only the build's game ships, data/mod-vr/ or data/mod-flat/ (GAME_DATA_DIR).
+# A file is in one of them, so neither copy overwrites the other's.
 file(COPY "${ROOT_DIR}/data/mod/" DESTINATION "${PACKAGE_STAGE_DIR}")
+file(COPY "${ROOT_DIR}/data/${GAME_DATA_DIR}/" DESTINATION "${PACKAGE_STAGE_DIR}")
 file(COPY "${TARGET_FILE}" DESTINATION "${PACKAGE_STAGE_PLUGINS_DIR}")
 file(COPY "${TARGET_PDB_FILE}" DESTINATION "${PACKAGE_STAGE_PLUGINS_DIR}")
 

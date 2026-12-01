@@ -12,7 +12,7 @@
 // cmake --build --preset custom-debug   (or custom-release, or custom-package to also package the mod into build/package/,
 //                                        or custom-tracy for a Release build with the Tracy profiler client)
 // cmake --preset custom-flat
-// cmake --build --preset custom-flat-debug   (or custom-flat-release, or custom-flat-tracy)
+// cmake --build --preset custom-flat-debug   (or custom-flat-release, custom-flat-package or custom-flat-tracy)
 
 {
   "version": 3,
@@ -69,6 +69,12 @@
       "name": "custom-flat-release",
       "configurePreset": "custom-flat",
       "configuration": "Release"
+    },
+    {
+      "name": "custom-flat-package",
+      "configurePreset": "custom-flat",
+      "configuration": "Release",
+      "targets": ["package_mod"]
     },
     {
       "name": "custom-flat-tracy",

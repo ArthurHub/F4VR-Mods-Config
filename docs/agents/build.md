@@ -24,8 +24,8 @@ Copy `CMakeUserPresets.json.template` to `CMakeUserPresets.json` (git-ignored). 
 
 ## Packaging
 
-`cmake --build --preset package` (target `package_mod`) runs `cmake/package.cmake`: a versioned `.7z` of the DLL and `data/mod/` in `build/package/` (non-Release builds carry the configuration in the name), plus an optional Showcase `.7z` of `data/showcase/`.
+`cmake --build --preset package` (target `package_mod`) runs `cmake/package.cmake`: a versioned `.7z` of the DLL, `data/mod/` and `data/mod-vr/` in `build/package/` (non-Release builds carry the configuration in the name), plus an optional Showcase `.7z` of `data/showcase/`. `cmake --build --preset flat-package` makes the flat package in `build-flat/package/`, named by its own title, with `data/mod-flat/` in place of `data/mod-vr/`. A release ships both.
 
 ## CI
 
-`.github/workflows/build.yml` builds Release and runs the unit tests on pushes and PRs to `main`. `.github/workflows/maintenance.yml` runs pre-commit and commits fixes back (fork PRs are only checked).
+`.github/workflows/build.yml` builds Release and runs the unit tests of both builds, VR's and flat's, on pushes and PRs to `main`. `.github/workflows/maintenance.yml` runs pre-commit and commits fixes back (fork PRs are only checked).

@@ -222,4 +222,5 @@ Milestones 1 to 5 are done; the release is what is left.
 | M307 | mod | docs: players, mod authors, the flat Nexus page, the changelog and the design docs for flat |
 
 - One version and one changelog for both builds: every release ships both packages, each to its own Nexus page.
+- **M306**: the `flat-package` preset makes `Mods Config FO4 - v<version> - <date>.7z` in `build-flat/package/`, and the showcase archive by the flat title. The mod's `Data` tree is in three folders, a file in one: `data/mod/` what both games ship, `data/mod-vr/` and `data/mod-flat/` each game's own (its config spec of the menu, its assets). CI builds and tests both builds, side by side.
 - **M307**: the flat Nexus page is a page of its own, in BBCode beside `docs/nexus.md`.

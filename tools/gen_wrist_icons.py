@@ -14,7 +14,7 @@ from pathlib import Path
 
 from gen_config_spec_showcase_textures import dds
 
-OUTPUT = Path(__file__).resolve().parent.parent / "data/mod/Textures/ModsConfigFO4VR/vrui"
+OUTPUT = Path(__file__).resolve().parent.parent / "data/mod-vr/Textures/ModsConfigFO4VR/vrui"
 
 WIDTH = 140
 HEIGHT = 100
