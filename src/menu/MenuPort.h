@@ -7,6 +7,7 @@
 #include <vector>
 
 #include "core/input/HapticPatterns.h"
+#include "menu/FlatPlacement.h"
 #include "model/ConfigDefinition.h"
 #include "model/Store.h"
 #include "spec/ConfigSpecLoader.h"
@@ -52,6 +53,9 @@ namespace mods_config::menu
 
         // a hotkey's row waits for a key, which a press of a mouse button picks: on flat, no drag of the window starts
         std::function<bool()> waitingForKey;
+
+        // on flat, a drag of the window left it where these shares of the screen have it
+        std::function<void(const FlatPanelShares& shares)> windowChanged;
     };
 
     /**
@@ -129,6 +133,7 @@ namespace mods_config::menu
         virtual void saveDeveloper(const ui::DeveloperView& view) = 0;
         virtual void saveHelpOpened() = 0;
         virtual void saveTreeWidth(float units) = 0;
+        virtual void saveFlatPanel(const FlatPanelShares& shares) = 0;
 
         virtual std::chrono::system_clock::time_point now() = 0;
     };

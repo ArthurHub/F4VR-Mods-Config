@@ -103,6 +103,9 @@ namespace mods_config
         virtual void loadConfigInternal(const toml::table& config) override;
     };
 
+    // the tree's width in the panel's units as the config ships it
+    inline constexpr float TREE_WIDTH_DEFAULT = 8.0f;
+
     // Global singleton for easy access
     inline Config g_config;
 }

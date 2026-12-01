@@ -747,6 +747,16 @@ TEST_CASE("MenuController: the Help page shown for the first time while Help sta
     g_config.highlightHelp = false;
 }
 
+TEST_CASE("MenuController: a drag of the flat window writes its shares of the screen at once")
+{
+    Menu menu;
+    menu.controller.open();
+    menu.port.take();
+    REQUIRE(menu.port.handlers.windowChanged);
+    menu.port.handlers.windowChanged({ .width = 0.5f, .height = 0.6f, .centerX = 0.3f, .centerY = 0.4f });
+    CHECK(menu.port.take() == Calls{ "saveFlatPanel 0.500 0.600 0.300 0.400" });
+}
+
 TEST_CASE("MenuController: a change of the Developer section's filter or fold is written to the config in the frame update")
 {
     const auto before = g_config.developer;

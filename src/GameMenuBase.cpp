@@ -62,6 +62,11 @@ namespace mods_config
         g_config.saveTreeWidth(units);
     }
 
+    void GameMenuBase::saveFlatPanel(const menu::FlatPanelShares& shares)
+    {
+        g_config.saveFlatPanel(shares);
+    }
+
     std::chrono::system_clock::time_point GameMenuBase::now()
     {
         return std::chrono::system_clock::now();

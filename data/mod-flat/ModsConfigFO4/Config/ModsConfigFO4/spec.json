@@ -63,16 +63,16 @@
   "pages": [
     {
       "pageDisplayName": "Panel",
-      "help": "How big the menu is, and the key that opens it.",
+      "help": "The menu's text, its window, and the key that opens it.",
       "content": [
         {
           "type": "slider",
           "valueType": "float",
-          "text": "Screen height",
-          "help": "How much of the screen's height the menu's window takes. Resizing the window with the mouse sets it too.",
-          "default": 0.667,
-          "valueOptions": { "min": 0.4, "max": 0.95, "step": 0.05 },
-          "storage": { "path": ["Panel", "fScreenHeight"] }
+          "text": "Text size",
+          "help": "How big the menu's text is. Larger text leaves fewer rows in the window.",
+          "default": 1.0,
+          "valueOptions": { "min": 0.6, "max": 1.6, "step": 0.05 },
+          "storage": { "path": ["Panel", "fTextSize"] }
         },
         {
           "type": "slider",
@@ -112,6 +112,66 @@
             ]
           },
           "storage": { "path": ["ModsConfigFO4", "iOpenMenuKey"] }
+        },
+        { "type": "spacer" },
+        {
+          "type": "section",
+          "text": "Size and place",
+          "help": "The menu's window, which moving and resizing it with the mouse sets too, and the list of mods in it.",
+          "content": [
+            {
+              "type": "slider",
+              "valueType": "float",
+              "text": "Width",
+              "help": "How much of the screen's width the window takes. A wider window has more room for its rows.",
+              "default": 0.7,
+              "valueOptions": { "min": 0.2, "max": 1.0, "step": 0.01 },
+              "storage": { "path": ["Panel", "fScreenWidth"] }
+            },
+            {
+              "type": "slider",
+              "valueType": "float",
+              "text": "Height",
+              "help": "How much of the screen's height the window takes. A taller window has more room for its rows.",
+              "default": 0.667,
+              "valueOptions": { "min": 0.2, "max": 1.0, "step": 0.01 },
+              "storage": { "path": ["Panel", "fScreenHeight"] }
+            },
+            {
+              "type": "slider",
+              "valueType": "float",
+              "text": "Horizontal place",
+              "help": "Where the window's middle is, from the screen's left edge (0) to its right edge (1). The window stays on the screen.",
+              "default": 0.5,
+              "valueOptions": { "min": 0.0, "max": 1.0, "step": 0.01 },
+              "storage": { "path": ["Panel", "fScreenX"] }
+            },
+            {
+              "type": "slider",
+              "valueType": "float",
+              "text": "Vertical place",
+              "help": "Where the window's middle is, from the screen's top edge (0) to its bottom edge (1). The window stays on the screen.",
+              "default": 0.5,
+              "valueOptions": { "min": 0.0, "max": 1.0, "step": 0.01 },
+              "storage": { "path": ["Panel", "fScreenY"] }
+            },
+            {
+              "type": "slider",
+              "valueType": "float",
+              "text": "Tree width",
+              "help": "How wide the list of mods on the left is. Widen it if your mods' names are cut short. Dragging the gap beside it with the mouse sets it too.",
+              "default": 8.0,
+              "valueOptions": { "min": 4.0, "max": 20.0, "step": 0.5 },
+              "storage": { "path": ["Panel", "fTreeWidth"] }
+            },
+            {
+              "type": "button",
+              "text": "Reset size and place",
+              "help": "Puts the window back in the middle of the screen at its first size, and the list of mods at its first width. Save keeps it.",
+              "buttonText": "Reset",
+              "action": { "type": "CallNativeFunction", "function": "resetWindow" }
+            }
+          ]
         }
       ]
     },

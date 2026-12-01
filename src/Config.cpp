@@ -60,7 +60,7 @@ namespace mods_config
         panelHeight = (std::max)(panel["fPanelHeight"].value_or(16.0f), 10.0f);
         // a tree narrower than this cuts most names short; the panel shows a wider one narrower where the page beside it
         // would have less room than its controls take
-        treeWidth = (std::max)(panel["fTreeWidth"].value_or(8.0f), 4.0f);
+        treeWidth = (std::max)(panel["fTreeWidth"].value_or(TREE_WIDTH_DEFAULT), 4.0f);
         categoriesMinMods = (std::max)(panel["iCategoriesMinMods"].value_or(20), 0);
         // a window off the screen or larger than it is drawn on it, at its least size and the screen's at most
         const menu::FlatPanelShares flatDefaults;

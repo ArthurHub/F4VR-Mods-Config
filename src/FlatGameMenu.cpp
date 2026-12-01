@@ -26,7 +26,7 @@ namespace mods_config
     /**
      * Puts the menu's panel on the screen: a dedicated, interactive canvas that is a window the mouse moves and resizes,
      * which takes the mouse and the keys while it is shown, and the badge of the minimized panel, hidden. A drag of the
-     * window writes where it left it to the config. None starts while a hotkey's row waits for a key, which a press of
+     * window tells the menu where it left it, as shares of the screen. None starts while a hotkey's row waits for a key, which a press of
      * a mouse button picks.
      */
     void FlatGameMenu::openPanel(menu::PanelHandlers handlers)
@@ -40,9 +40,11 @@ namespace mods_config
         imgui::setWindow(*_panel,
             { .minSize = { .width = menu::FLAT_PANEL_MIN_WIDTH, .height = menu::FLAT_PANEL_MIN_HEIGHT },
                 .onChanged =
-                    [](const imgui::CanvasRect& rect) {
+                    [windowChanged = std::move(handlers.windowChanged)](const imgui::CanvasRect& rect) {
                         const auto screen = render::screenSize();
-                        g_config.saveFlatPanel(menu::flatPanelShares(screen.width, screen.height, rect.left, rect.top, rect.width, rect.height));
+                        if (windowChanged) {
+                            windowChanged(menu::flatPanelShares(screen.width, screen.height, rect.left, rect.top, rect.width, rect.height));
+                        }
                     },
                 .dragsAllowed =
                     [waitingForKey = std::move(handlers.waitingForKey)] {

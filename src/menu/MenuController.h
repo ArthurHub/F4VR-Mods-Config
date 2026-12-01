@@ -88,6 +88,8 @@ namespace mods_config::menu
         void readChangedLiveCopies();
         void doClientRequests();
         void readSelectedAgain();
+        void windowChanged(const FlatPanelShares& shares);
+        void ownValuesWritten(std::initializer_list<std::pair<std::string_view, float>> values);
         void tellMenuEvent(model::ClientEvent event);
         void updateStores();
         void doAdjust();

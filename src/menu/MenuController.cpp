@@ -17,6 +17,14 @@ namespace
     // the id of the Config spec setting of the menu's own config spec, whose options the menu gives
     constexpr auto DEVELOPER_CONFIG_SPEC_ID = "developerConfigSpec";
 
+    // the ids of the settings of the flat window and the tree's width on the Panel page, and the function of its reset
+    constexpr std::string_view SCREEN_WIDTH_ID = "fScreenWidth:Panel";
+    constexpr std::string_view SCREEN_HEIGHT_ID = "fScreenHeight:Panel";
+    constexpr std::string_view SCREEN_X_ID = "fScreenX:Panel";
+    constexpr std::string_view SCREEN_Y_ID = "fScreenY:Panel";
+    constexpr std::string_view TREE_WIDTH_ID = "fTreeWidth:Panel";
+    constexpr auto RESET_WINDOW_FUNCTION = "resetWindow";
+
     // the name FRIK's client of the native API registers under, whose quick launch entry replaces the menu's own
     constexpr auto FRIK_CLIENT_NAME = "FRIK";
 
@@ -107,6 +115,26 @@ namespace mods_config::menu
         api::ModsConfigFO4Client::get().addPageContent(model::CATEGORIES_PAGE_ID, [this] {
             return std::optional<std::string>(_fullPanel.modList().categoryPageContent());
         });
+#ifndef ENABLE_FALLOUT_VR
+        // Reset size and place, on the flat Panel page: the window's and the tree's defaults, as pending edits that Save
+        // keeps. Each is applied before it is handed over, as the preview of a value handed over loads nothing.
+        api::ModsConfigFO4Client::get().addFunction(RESET_WINDOW_FUNCTION, [](const api::Params&) {
+            const FlatPanelShares defaults;
+            g_config.flatPanel.width = defaults.width;
+            g_config.flatPanel.height = defaults.height;
+            g_config.flatPanel.centerX = defaults.centerX;
+            g_config.flatPanel.centerY = defaults.centerY;
+            g_config.treeWidth = TREE_WIDTH_DEFAULT;
+            g_config.panelChanged = true;
+            auto& client = api::ModsConfigFO4Client::get();
+            client.setPendingValue(SCREEN_WIDTH_ID, defaults.width);
+            client.setPendingValue(SCREEN_HEIGHT_ID, defaults.height);
+            client.setPendingValue(SCREEN_X_ID, defaults.centerX);
+            client.setPendingValue(SCREEN_Y_ID, defaults.centerY);
+            client.setPendingValue(TREE_WIDTH_ID, TREE_WIDTH_DEFAULT);
+            return api::FunctionResult{ .done = true };
+        });
+#endif
     }
 
     bool MenuController::isOpen() const
@@ -156,6 +184,10 @@ namespace mods_config::menu
             .waitingForKey =
                 [this] {
                     return isWaitingForKey();
+                },
+            .windowChanged =
+                [this](const FlatPanelShares& shares) {
+                    windowChanged(shares);
                 } });
         _open = true;
         _minimized = false;
@@ -336,8 +368,11 @@ namespace mods_config::menu
             _developerToSave.reset();
         }
         if (_treeWidthToSave) {
-            _port.saveTreeWidth(*_treeWidthToSave / imgui::CANVAS_PIXELS_PER_UNIT);
+            // as the config keeps it, to two places
+            const float units = std::round(*_treeWidthToSave / imgui::CANVAS_PIXELS_PER_UNIT * 100.0f) / 100.0f;
             _treeWidthToSave.reset();
+            _port.saveTreeWidth(units);
+            ownValuesWritten({ { TREE_WIDTH_ID, units } });
         }
         if (_helpOpened) {
             _helpOpened = false;
@@ -542,6 +577,32 @@ namespace mods_config::menu
     void MenuController::readSelectedAgain()
     {
         _fullPanel.readAgain();
+    }
+
+    /**
+     * Writes where a drag of the flat window left it, its four shares of the screen, at once, as a drag has no Save.
+     */
+    void MenuController::windowChanged(const FlatPanelShares& shares)
+    {
+        _port.saveFlatPanel(shares);
+        ownValuesWritten({ { SCREEN_WIDTH_ID, shares.width }, { SCREEN_HEIGHT_ID, shares.height }, { SCREEN_X_ID, shares.centerX }, { SCREEN_Y_ID, shares.centerY } });
+    }
+
+    /**
+     * The menu's own config, written with values a drag left: while the menu shows its own config spec, its values are
+     * read again, and each written value is handed to its row, which leaves the row clean at the value the file has
+     * now. A pending edit of the row is so dropped with its preview, as the drag is newer and saved.
+     */
+    void MenuController::ownValuesWritten(const std::initializer_list<std::pair<std::string_view, float>> values)
+    {
+        const auto& selection = _fullPanel.selection();
+        if (!_ownsClient || !isOpen() || !selection.mod || common::str_tolower(_fullPanel.mods()[*selection.mod].name) != common::str_tolower(std::string(Version::PROJECT))) {
+            return;
+        }
+        readSelectedAgain();
+        for (const auto& [id, value] : values) {
+            api::ModsConfigFO4Client::get().setPendingValue(id, value);
+        }
     }
 
     /**

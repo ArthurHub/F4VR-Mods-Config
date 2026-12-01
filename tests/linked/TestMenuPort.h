@@ -185,6 +185,11 @@ namespace test_menu_port
             calls.push_back(std::format("saveTreeWidth {:.2f}", units));
         }
 
+        void saveFlatPanel(const menu::FlatPanelShares& shares) override
+        {
+            calls.push_back(std::format("saveFlatPanel {:.3f} {:.3f} {:.3f} {:.3f}", shares.width, shares.height, shares.centerX, shares.centerY));
+        }
+
         std::chrono::system_clock::time_point now() override
         {
             return time;
