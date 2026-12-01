@@ -45,7 +45,7 @@ The data root `Data/ModsConfigFO4`, the Papyrus script `ModsConfigFO4`, the name
 
 ### Test setup
 
-Steam keeps 1.11.240. 1.10.984 is a copy of the game outside Steam's folder:
+Steam keeps 1.11.240. 1.10.984 and 1.10.163 are copies of the game outside Steam's folder, each with its own MO2 instance. 1.10.984's:
 
 1. Copy `steamapps\common\Fallout 4` to its own folder: `C:\Games\steamapps\steamapps\common\Fallout 4 - NG`.
 2. Open Steam's console (`steam://open/console`) and download the depots of the 1.10.984 build, one at a time. The manifests are the community guide's ([Steam guide](https://steamcommunity.com/sharedfiles/filedetails/?id=3604110005)):
@@ -60,12 +60,14 @@ Steam keeps 1.11.240. 1.10.984 is a copy of the game outside Steam's folder:
    Each lands in `steamapps\content\app_377160\depot_<depot>`.
 3. Copy every depot folder's content over the copy. Its `Fallout4.exe` is then file version 1.10.984.0.
 4. Into the copy: F4SE 0.7.2 for 1.10.984 (Nexus mod 42147, old files, "Game Version 1.10.984 required"), its `f4se_loader.exe` and `f4se_1_10_984.dll`.
-5. A Mod Organizer 2 instance for the copy, `C:\Stuff\Fallout4\MO2`, with Address Library for F4SE Plugins (Nexus mod 47327, `version-1-10-984-0.bin`) and devbench as mods, and MCM (Nexus mod 21497) for milestone 3.
+5. A Mod Organizer 2 instance for the copy, `C:\Stuff\Fallout4\MO2 - NG`, with Address Library for F4SE Plugins (Nexus mod 47327, `version-1-10-984-0.bin`) and devbench as mods, and MCM (Nexus mod 21497) 1.40 BETA 2 for milestone 3.
 6. Start it from MO2 through `f4se_loader.exe`, with Steam running.
 7. The flat preset in `CMakeUserPresets.json` copies the DLL to MO2's `mods\ModsConfigFO4 - DEV`, as the VR preset copies to its own MO2.
 8. The `devbench-fo4` MCP server is added to this repository (`--game fo4`, port 8930), as the devbench MCP setup has it.
 
-Steam's install and the copy share `Documents\My Games\Fallout4` (the INIs, the saves, the F4SE logs), unless the MO2 profile keeps its own INIs and saves.
+1.10.163's is made the same way, in `Fallout 4 - OG`: the same six depots at their 1.10.163 manifests, with `app_377160` emptied first, as the 1.10.984 depots are there; F4SE 0.6.23 (`f4se_1_10_163.dll`) as a Root Builder mod; Address Library's `version-1-10-163-0.bin`; MCM 1.39, the last before the 1.10.984 beta; and the instance `MO2 - OG`. The flat preset copies the DLL to both instances, a `;` between their paths.
+
+Steam's install and the copies share `Documents\My Games\Fallout4` (the INIs, the saves, the F4SE logs), unless the MO2 profile keeps its own INIs and saves.
 
 ## Milestones
 
@@ -194,7 +196,7 @@ Steam's install and the copy share `Documents\My Games\Fallout4` (the INIs, the 
 
 ### 4. 1.10.163
 
-- A copy of the game at 1.10.163, set up as 1.10.984's, with F4SE 0.6.23.
+- The copy of the game at 1.10.163 ([Test setup](#test-setup)).
 - No commit planned: the IDs are CommonLibF4VR's, and the VM's older `std::function` on 1.10.163 is handled there, as for VR. What fails is fixed here.
 
 ### 5. 1.11.x
