@@ -2290,3 +2290,73 @@ fhp_body = f'''<div class="mc-world mc-stack" style="gap:16px">
 </div>'''
 write('FullPanelHelp', page('<!-- @dsCard group="Panels" height=2650 width=1200 subtitle="The Help page over a page of a mod: Navigation with the buttons of the config, Search, Changes with what Save and each mark of when a change takes effect mean, Marks, and MCM" -->', 'Full panel, Help page', fhp_body))
 print('ok help')
+
+
+# ---------------- the window on flat: WindowGrip, PaneSplitter ----------------
+def _token_px(name):
+    def walk(o):
+        if isinstance(o, dict):
+            if o.get('name') == name and 'value' in o:
+                yield o['value']
+            for v in o.values():
+                yield from walk(v)
+        elif isinstance(o, list):
+            for v in o:
+                yield from walk(v)
+    with open(os.path.join(ROOT, 'tokens.json'), encoding='utf-8') as f:
+        return float(next(walk(_json.load(f))).removesuffix('px'))
+
+BORDER_PANEL = _token_px('border-panel')
+RADIUS_PANEL = _token_px('radius-panel')
+WINDOW_GRIP = 32.0   # the framework's WINDOW_GRIP_PIXELS: how far the grip reaches along each side from the corner
+
+def grip(side, lit=False):
+    """The grip of a bottom corner, inside the border: along each side to WINDOW_GRIP, around the border's inner curve."""
+    s = max(WINDOW_GRIP, RADIUS_PANEL + BORDER_PANEL) - BORDER_PANEL
+    r = RADIUS_PANEL - BORDER_PANEL
+    if side == 'right':
+        d = f'M{s:.2f} 0 L{s:.2f} {s - r:.2f} A{r:.2f} {r:.2f} 0 0 1 {s - r:.2f} {s:.2f} L0 {s:.2f} Z'
+    else:
+        d = f'M0 0 L0 {s - r:.2f} A{r:.2f} {r:.2f} 0 0 0 {r:.2f} {s:.2f} L{s:.2f} {s:.2f} Z'
+    cls = ' is-hover' if lit else ''
+    return f'<svg class="mc-grip is-{side}{cls}" viewBox="0 0 {s:.2f} {s:.2f}" style="width:{s:.2f}px;height:{s:.2f}px"><path d="{d}"/></svg>'
+
+def flat_window(lit=None, split=None, width=1060, height=470):
+    """A small flat window: the title bar, the tree and a page, the footer, and its grips. `lit` is the grip under the
+    cursor; `split` the gap as a splitter, 'rest' or 'hover'."""
+    rows = ''.join([
+        section('General'),
+        row('Enabled', toggle(True)),
+        row('Brightness', slider('1.25', 75)),
+        row('Beam mode', combo('Spot')),
+    ])
+    nav_rows = flat_mods('Immersive Flashlight VR', ('Beam', 'Hand mount'), selected='Immersive Flashlight VR')
+    gap = f'<div class="mc-split{" is-hover" if split == "hover" else ""}"></div>' if split else ''
+    body_cls = 'mc-body has-split' if split else 'mc-body'
+    return f'''<div class="mc-panel is-window" style="width:{width}px;height:{height}px">
+<div class="mc-titlebar"><div class="mc-crumbs t-title"><span class="mc-crumb">MODS CONFIG FO4</span><span class="mc-crumb-sep">»</span><span class="mc-crumb is-mod is-current">Immersive Flashlight VR</span></div>
+<span class="mc-btn is-icon t-body">?</span><span class="mc-btn is-icon">{MIN}</span><span class="mc-btn is-icon">{X}</span></div>
+<div class="{body_cls}">
+{nav(nav_rows, '', 11)}{gap}
+<div class="mc-content"><div class="mc-scroll"><div class="rows">{rows}</div></div></div>
+</div>
+<div class="mc-footer">{helpline('Brightness', 'How bright the beam is.')}{btn('Discard')}{btn('Save', 'is-primary')}</div>
+{grip('left', lit == 'left')}{grip('right', lit == 'right')}
+</div>'''
+
+wg_body = f'''<div class="mc-world mc-stack" style="gap:16px">
+<span class="t-detail mc-caption">At rest: a grip in each bottom corner, in the rule color, filling the corner inside the border</span>
+{flat_window()}
+<span class="t-detail mc-caption">Under the cursor, and while its drag lasts: the right grip in green</span>
+{flat_window(lit='right')}
+</div>'''
+write('WindowGrip', page('<!-- @dsCard group="Panels" height=1150 width=1160 subtitle="Flat: the grips of the window&#39;s bottom corners, at rest and under the cursor" -->', 'Window grip', wg_body))
+
+ps_body = f'''<div class="mc-world mc-stack" style="gap:16px">
+<span class="t-detail mc-caption">At rest: the space-4 gap between the tree and the page, as on VR</span>
+{flat_window(split='rest')}
+<span class="t-detail mc-caption">Under the cursor, and while its drag lasts: a border-frame line in green in its middle</span>
+{flat_window(split='hover')}
+</div>'''
+write('PaneSplitter', page('<!-- @dsCard group="Navigation" height=1150 width=1160 subtitle="Flat: the gap beside the tree, at rest and under the cursor" -->', 'Pane splitter', ps_body))
+print('ok window')

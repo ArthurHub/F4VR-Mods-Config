@@ -13,9 +13,9 @@
   "groups": [],
   "lastChange": {
     "by": "Arthur",
-    "at": "2026-11-15T02:50:00Z",
-    "via": "Claude (Cowork)",
-    "note": "ActivationSphere synced to the code: Icons as a main row, the binding icon's rows under Visuals, and no halo on the mark, as the framework lights the sphere itself. ModTree: a mod pressed near the bottom scrolls to show its first pages."
+    "at": "2026-12-01T12:00:00Z",
+    "via": "Claude Code",
+    "note": "WindowGrip and PaneSplitter: the flat window, moved and resized with the mouse, and the gap beside the tree that drags its width."
   },
   "layout": "files",
   "libraries": [],

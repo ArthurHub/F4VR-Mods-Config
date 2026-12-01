@@ -118,6 +118,7 @@ The framework sets these from the mod's theme (`imgui::Theme::applyTo`), before 
 - **Indent**: a heading's text and a folding heading's arrow start `space-3` into its row, as a row's name does in its frame, so a heading lines up with the rows beside it; the page's texts start there too. A row under a heading is a level in, `space-3`, so its frame starts under the heading's text and it reads as its heading's. A row under no heading is at the content's left, where a heading's row starts. A section in a section is a level further, up to the third. The content's levels are `ImGui::Indent(look().space3)`: `IndentSpacing` stays the tree's `space-8`.
 - **Setting row**: the name, `space-3` inside the row's frame, with its marks after it (the pending mark, then the warning or the invalid mark), then the `control-width` control column: the control right-aligned, then a 48 px Reset slot that is always reserved. There is no gutter: most rows have no mark, and the name has their room.
 - **Minimized**: the panel is hidden; only the wrist buttons remain (`WristButtons`).
+- **The window on flat** (`WindowGrip`, `PaneSplitter`): on the flat screen the Full panel is a window. A press that no item takes moves it; the grips of its bottom corners, `rule` and `green` under the cursor, resize it, and a larger window has more room for its rows. The gap beside the tree is a splitter, with a `green` line under the cursor, that drags the tree's width.
 - Open dropdowns, popups and the dialog inside the panel. The ray never has to leave it.
 
 ## Iconography
