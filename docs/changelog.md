@@ -2,6 +2,7 @@
 
 - Search finds a setting that another setting hides, as Sim Settlements 2's settings behind its "Show …" switches: the page shows it dimmed with the switch that shows it and a note, "Hidden while “Show Difficulty” is off.", and turning the switch on makes it editable. Before, its page was in the list until it was picked, then went away and showed nothing.
 - A text's caret is in the menu's green, and a key of the keyboard drawn in the accent, as one held down, has its text in the menu's dark green.
+- A press on the selected mod in the list folds its pages away, and another brings them back, to look through the list past a mod with many pages. The mod stays shown, and its row has the unsaved-changes dot for all its pages while folded. A page with pages folds the same way.
 
 ## v1.1.0
 

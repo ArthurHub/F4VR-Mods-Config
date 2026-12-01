@@ -102,6 +102,10 @@ namespace mods_config::ui
         TreeDrawn drawn;
         // the pages are counted only while the session has a change, which most frames it has not
         _unsavedStore = store && store->dirtyCount() > 0 ? store : nullptr;
+        // a closed row opens again once another is selected
+        if (_closed && *_closed != selection) {
+            _closed.reset();
+        }
         // a row is the same width whether or not the scroll bar shows
         const float rowWidth = controls::navRowWidth(_width);
 
@@ -187,16 +191,31 @@ namespace mods_config::ui
     }
 
     /**
-     * The row of a mod, at a level of the tree, and the rows of its pages under it while it is selected. A mod that
-     * is not available is a disabled row. Tells a pressed row and a pointed one with something to say. Returns the
-     * bottom of the mod's own row, on the screen.
+     * Closes the selected row a press is on, or opens it again: the tree's own state, as the press selects it again
+     * too. Returns whether the row is open now.
+     */
+    bool ModTree::pressSelected(const Selection& selection)
+    {
+        if (_closed) {
+            _closed.reset();
+            return true;
+        }
+        _closed = selection;
+        return false;
+    }
+
+    /**
+     * The row of a mod, at a level of the tree, and the rows of its pages under it while it is selected, unless a
+     * press on its row closed it. A mod that is not available is a disabled row. Tells a pressed row and a pointed
+     * one with something to say. Returns the bottom of the mod's own row, on the screen.
      */
     float ModTree::drawMod(const std::vector<model::Mod>& mods, const std::size_t modIndex, const int level, const Selection& selection, const float rowWidth, TreeDrawn& drawn,
         model::Store* store)
     {
         const auto& mod = mods[modIndex];
         const bool selected = selection.mod == modIndex;
-        const bool open = selected && !mod.pages.empty();
+        const bool frontPage = selected && selection.page.empty();
+        bool open = selected && !mod.pages.empty() && !(frontPage && _closed);
         const bool mcm = mod.source == model::Source::Mcm;
         const std::string_view tag = mcm ? MCM_TAG : "";
         ImGui::PushID(static_cast<int>(modIndex));
@@ -208,8 +227,11 @@ namespace mods_config::ui
             ImGui::PopID();
             return ImGui::GetItemRectMax().y;
         }
-        // the mod's row is its front page, and its pages are the rows under it while it is selected
-        const std::size_t unsaved = selected && _unsavedStore ? model::unsavedChanges(mod.frontPage, *_unsavedStore, false) : 0;
+        // the mod's row is its front page, and its pages are the rows under it while it is selected: closed, it tells
+        // their changes too
+        const std::size_t unsaved = !selected || !_unsavedStore ? 0
+                                    : open || mod.pages.empty() ? model::unsavedChanges(mod.frontPage, *_unsavedStore, false)
+                                                                : model::unsavedChanges(mod, *_unsavedStore);
         const auto row = controls::treeRow({ .name = mod.displayName,
                                                .tag = tag,
                                                .level = level,
@@ -220,7 +242,13 @@ namespace mods_config::ui
             rowWidth);
         if (row.pressed) {
             drawn.pressed = Selection{ .mod = modIndex, .page = {} };
-            if (!selected && !mod.pages.empty()) {
+            // the row of the page that is shown closes and opens, and a mod selected or opened again scrolls to its pages
+            if (frontPage && !mod.pages.empty()) {
+                open = pressSelected(selection);
+                if (open) {
+                    _openedMod = modIndex;
+                }
+            } else if (!selected && !mod.pages.empty()) {
                 _openedMod = modIndex;
             }
         }
@@ -249,11 +277,11 @@ namespace mods_config::ui
     /**
      * The rows of the pages of the selected mod, or of a page of it, under its row, at a level of the tree: `path` is
      * the place of that page, and is empty for the mod. A page with pages is open while it or one of its pages is
-     * selected, and its pages are the rows under it, a level further in. Tells a pressed row and a pointed one with
-     * a help.
+     * selected, and its pages are the rows under it, a level further in, unless a press on its row closed it. Tells
+     * a pressed row and a pointed one with a help.
      */
     void ModTree::drawPages(const model::Mod& mod, const std::vector<model::Page>& pages, const std::size_t modIndex, const int level, const Selection& selection,
-        std::vector<std::size_t>& path, const float rowWidth, TreeDrawn& drawn, model::Store* store) const
+        std::vector<std::size_t>& path, const float rowWidth, TreeDrawn& drawn, model::Store* store)
     {
         for (std::size_t pageIndex = 0; pageIndex < pages.size(); ++pageIndex) {
             const auto& page = pages[pageIndex];
@@ -262,16 +290,20 @@ namespace mods_config::ui
             }
             path.push_back(pageIndex);
             const bool enabled = page.notAvailable.empty() && (!page.enabledWhen || model::holds(*page.enabledWhen, store));
-            const bool open = !page.pages.empty() && std::ranges::starts_with(selection.page, path);
+            const bool selected = selection.page == path;
+            bool open = !page.pages.empty() && std::ranges::starts_with(selection.page, path) && !(selected && _closed);
             const auto arrow = page.pages.empty() ? controls::TreeArrow::None : open ? controls::TreeArrow::Open : controls::TreeArrow::Closed;
             // a page whose pages are not the rows under it tells their changes too
             const std::size_t unsaved = _unsavedStore ? model::unsavedChanges(page, *_unsavedStore, !(open && enabled)) : 0;
             ImGui::PushID(static_cast<int>(pageIndex));
-            const auto row = controls::treeRow(
-                { .name = page.name, .level = level, .arrow = arrow, .selected = selection.page == path, .show = _showSelection, .disabled = !enabled, .dot = unsaved > 0 },
-                rowWidth);
+            const auto row =
+                controls::treeRow({ .name = page.name, .level = level, .arrow = arrow, .selected = selected, .show = _showSelection, .disabled = !enabled, .dot = unsaved > 0 },
+                    rowWidth);
             if (row.pressed) {
                 drawn.pressed = Selection{ .mod = modIndex, .page = path };
+                if (selected && enabled && !page.pages.empty()) {
+                    open = pressSelected(selection);
+                }
             }
             addTreeTarget(mod, path);
             if (row.pointed && (!enabled || !page.help.empty() || unsaved > 0)) {

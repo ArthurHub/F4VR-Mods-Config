@@ -18,6 +18,7 @@ The navigation: every mod in one alphabetical list, with the selected mod expand
 - Each level is set in by `space-4`, up to the third: a mod's pages are a level in, a config spec's page's pages a level further. A level past the third is set in as the third, so a name keeps its room.
 - Every row keeps a 16 px column for a drawn 14 px arrow before its name, and the name starts 6 px after it, so the names of a level line up whether or not they have one.
 - A mod always has its arrow: down while its pages are the rows under it, right otherwise. A mod with no pages has nothing to open, so its arrow stays right when it is selected.
+- A press on the selected row closes it, and the next opens it again, so the player can look through the list past a mod with many pages. It stays selected and shown: closing is not leaving. Selecting another row opens it again. A press on the mod's row from one of its pages shows the front page, open; a second closes it. A page with pages closes the same way.
 - A page has an arrow only when it has pages of its own: down while it or one of its pages is selected, and its pages are the rows under it, and right otherwise. Of the selected mod's pages, only the ones on the way to the selected page are expanded.
 - While the ray is on a page, the help line shows the page's help.
 
@@ -36,7 +37,7 @@ Only the selected mod can have unsaved changes: leaving it asks first. The Save 
 
 - A page with unsaved changes has the pending dot after its name, `space-2` after it, as a setting's row has: the `amber` dot alone, with no count. The name shortens with an ellipsis before the dot does. The mod's row is its front page, and has the dot for the front page's changes.
 - A page counts the changes of its rows that are shown: a row whose `visibleWhen` does not hold is not counted, and a page whose `visibleWhen` does not hold is not in the tree and counts nothing. A change whose value is invalid is counted: it is unsaved too.
-- A page whose pages are not the rows under it, closed or disabled, counts theirs too, as a folded section counts what it hides. An open page counts only its own: its pages have their own dots.
+- A page whose pages are not the rows under it, closed or disabled, counts theirs too, as a folded section counts what it hides. An open page counts only its own: its pages have their own dots. A closed mod counts every change of the mod.
 - A disabled page has its dot, faded with its name.
 - The selected row has its dot in `on-green`, on the bar.
 - A closed category that holds the selected mod has the dot after its name, for every change of the mod, and its rule starts after the dot.

@@ -916,6 +916,73 @@ TEST_CASE("FullPanel: a page's pages are rows under it while it or one of them i
     CHECK(panel.selection() == selectionOf(1));
 }
 
+TEST_CASE("FullPanel: a press on the selected row closes its pages and another opens them, until another row is selected")
+{
+    const test_panel::PanelContext context;
+    auto panel = nestedPages();
+    drawFrames(panel, 2);
+
+    // Alpha opens, then closes as its row is pressed again, and stays shown: Beta is the second row
+    press(panel, treeRow(0));
+    press(panel, treeRow(0));
+    CHECK(panel.selection() == selectionOf(0));
+    press(panel, treeRow(0));
+    CHECK(panel.selection() == selectionOf(0));
+    press(panel, treeRow(1));
+    CHECK(panel.selection() == pageOf({ 0 }));
+
+    // Body closes and opens the same way: Advanced, then Hands, is the row under it
+    press(panel, treeRow(1));
+    CHECK(panel.selection() == pageOf({ 0 }));
+    press(panel, treeRow(2));
+    CHECK(panel.selection() == pageOf({ 1 }));
+    press(panel, treeRow(1));
+    press(panel, treeRow(1));
+    press(panel, treeRow(1));
+    press(panel, treeRow(2));
+    CHECK(panel.selection() == pageOf({ 0, 0 }));
+
+    // a press on the mod's row from one of its pages shows its front page, open, and a second closes it
+    press(panel, treeRow(0));
+    CHECK(panel.selection() == selectionOf(0));
+    press(panel, treeRow(0));
+    press(panel, treeRow(1));
+    CHECK(panel.selection() == selectionOf(1));
+
+    // selected again, Alpha is open again
+    press(panel, treeRow(0));
+    press(panel, treeRow(1));
+    CHECK(panel.selection() == pageOf({ 0 }));
+}
+
+TEST_CASE("FullPanel: a closed mod's row has the unsaved changes of its pages")
+{
+    const test_panel::PanelContext context;
+    const test_files::TempFolder myGames;
+    spec::ConfigSpecStore store({}, myGames.path);
+    const auto mod = spec::loadConfigSpec(R"({
+        "minSchemaVersion": 1, "modName": "MyMod", "displayName": "My Mod", "applies": "save",
+        "files": { "main": { "format": "toml", "root": "myGames", "path": "MyMod.toml" } }, "defaultFile": "main",
+        "content": [ { "type": "text", "text": "Front" } ],
+        "pages": [ { "pageDisplayName": "Page", "content": [
+            { "type": "switcher", "valueType": "bool", "id": "on", "text": "On", "default": false, "storage": { "path": ["Main", "bOn"] } }
+        ] } ]
+    })");
+    REQUIRE(mod);
+    FullPanel panel;
+    panel.setStore(model::Source::ConfigSpec, &store);
+    panel.setMods({ *mod });
+    panel.select(selectionOf(0));
+    drawFrames(panel, 2);
+    REQUIRE(store.set(std::get<model::Setting>(panel.mods()[0].pages[0].items[0]), true));
+
+    point(panel, treeRow(1));
+    CHECK(panel.helpLine().text() == "Page: 1 unsaved change.");
+    press(panel, treeRow(0));
+    point(panel, treeRow(0));
+    CHECK(panel.helpLine().text() == "My Mod: 1 unsaved change.");
+}
+
 TEST_CASE("FullPanel: page conditions follow pending settings, block opening, and keep changes when a page disappears")
 {
     const test_panel::PanelContext context;

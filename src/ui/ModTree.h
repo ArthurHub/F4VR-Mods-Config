@@ -50,7 +50,8 @@ namespace mods_config::ui
      * The tree of the mods, on the left of the Full panel: a plate that keeps its place and its width whatever
      * is shown beside it, with the search field in its header and the rows of the mods under it. The selected mod
      * is open, with a row for each of its pages, and so is a page of it with pages, while it or one of them is
-     * selected, a level further in. While the field has a query, the rows are the mods and pages it found.
+     * selected, a level further in. A press on the selected row closes it, and another opens it again. While the
+     * field has a query, the rows are the mods and pages it found.
      * A grouped tree has its categories as its top level, each a row that a press opens and closes, with its mods
      * under it, a level further in. The categories the player opened stay open while the game runs.
      */
@@ -92,7 +93,8 @@ namespace mods_config::ui
             model::Store* store);
         float drawMod(const std::vector<model::Mod>& mods, std::size_t modIndex, int level, const Selection& selection, float rowWidth, TreeDrawn& drawn, model::Store* store);
         void drawPages(const model::Mod& mod, const std::vector<model::Page>& pages, std::size_t modIndex, int level, const Selection& selection, std::vector<std::size_t>& path,
-            float rowWidth, TreeDrawn& drawn, model::Store* store) const;
+            float rowWidth, TreeDrawn& drawn, model::Store* store);
+        bool pressSelected(const Selection& selection);
         void drawFound(const std::vector<model::Mod>& mods, const Selection& selection, const TreeSearch& search, float rowWidth, TreeDrawn& drawn) const;
         void drawFoundPages(const model::Mod& mod, const std::vector<model::Page>& pages, const std::vector<model::PageFound>& found, std::size_t modIndex,
             const Selection& selection, const model::SearchQuery& query, std::vector<std::size_t>& path, float rowWidth, TreeDrawn& drawn) const;
@@ -115,6 +117,10 @@ namespace mods_config::ui
 
         // the mod a press selected, whose first pages are scrolled to when they are drawn next: none for none
         std::optional<std::size_t> _openedMod;
+
+        // the selection whose row a press closed, so its pages are not the rows under it, until the selection
+        // changes or its row is pressed again: none for none
+        std::optional<Selection> _closed;
 
         // the selected mod's store while its session has a change, which the rows of its pages count theirs in:
         // none while it has none, in the frame that is drawn

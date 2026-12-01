@@ -29,7 +29,7 @@ A VR-first settings menu for Fallout 4 VR mods: every mod's settings in one plac
 
 ## Editing a Mod's Settings
 
-Pick a mod in the list on the left. Its front page opens, and its pages are under it in the list.
+Pick a mod in the list on the left. Its front page opens, and its pages are under it in the list. Press the mod again to fold its pages away while you look through the list, and again to bring them back.
 
 - **Save and Discard:** a change of a mod with a config spec waits for **Save**, which writes it to the mod's file. **Discard** drops your changes. Leaving a mod or closing the menu with changes asks first.
 - **Undo one change:** a changed value is amber, and the arrow after it takes back that change alone.
