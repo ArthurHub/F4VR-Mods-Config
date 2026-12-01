@@ -1,23 +1,65 @@
 #include "FlatPlacement.h"
 
-#include <algorithm>
+#include <cmath>
 
 namespace mods_config::menu
 {
-    /**
-     * The panel on the flat screen: laid out at its own pixel size, as VR's, and drawn centered at the scale that makes
-     * it the given share of the screen's height, or less where that would be wider than FLAT_PANEL_MAX_WIDTH_SHARE of the
-     * screen. A screen of no size, before the game's window exists, draws it 1:1 at the corner.
-     */
-    FlatPlacement flatPanelPlacement(const int screenWidth, const int screenHeight, const float panelWidth, const float panelHeight, const float heightShare)
+    namespace
     {
-        if (screenWidth <= 0 || screenHeight <= 0 || panelWidth <= 0.0f || panelHeight <= 0.0f) {
-            return {};
+        /**
+         * A share as the config keeps it, to three places, so a drag writes a short number.
+         */
+        float roundShare(const float share)
+        {
+            return std::round(share * 1000.0f) / 1000.0f;
         }
+    }
+
+    /**
+     * The scale the panel's layout is drawn at on a screen of a height: the text size times the scale that draws VR's
+     * panel's height at the reference share of the screen's. It follows the screen's height alone, so the window's size
+     * changes the room for the rows and not the text. A screen of no height, before the game's window exists, is 1:1.
+     */
+    float flatPanelScale(const int screenHeight, const float textSize)
+    {
+        if (screenHeight <= 0) {
+            return 1.0f;
+        }
+        return static_cast<float>(screenHeight) * FLAT_TEXT_REFERENCE_SHARE / FLAT_TEXT_REFERENCE_HEIGHT * textSize;
+    }
+
+    /**
+     * The panel's window on a screen from the config's shares, at its scale. It is not kept on the screen or at its
+     * least size here: the framework's window does that as it draws it.
+     */
+    FlatPanelWindow flatPanelWindow(const int screenWidth, const int screenHeight, const FlatPanelShares& shares)
+    {
         const auto width = static_cast<float>(screenWidth);
         const auto height = static_cast<float>(screenHeight);
-        const float scale = (std::min)(height * heightShare / panelHeight, width * FLAT_PANEL_MAX_WIDTH_SHARE / panelWidth);
-        return { .left = (width - panelWidth * scale) * 0.5f, .top = (height - panelHeight * scale) * 0.5f, .scale = scale };
+        const float windowWidth = shares.width * width;
+        const float windowHeight = shares.height * height;
+        return { .left = shares.centerX * width - windowWidth * 0.5f,
+            .top = shares.centerY * height - windowHeight * 0.5f,
+            .width = windowWidth,
+            .height = windowHeight,
+            .scale = flatPanelScale(screenHeight, shares.textSize) };
+    }
+
+    /**
+     * The config's shares of a window on a screen, as a drag left it, to three places; the text size is the default's,
+     * as a drag does not change it. A screen of no size gives the defaults.
+     */
+    FlatPanelShares flatPanelShares(const int screenWidth, const int screenHeight, const float left, const float top, const float width, const float height)
+    {
+        if (screenWidth <= 0 || screenHeight <= 0) {
+            return {};
+        }
+        const auto screenW = static_cast<float>(screenWidth);
+        const auto screenH = static_cast<float>(screenHeight);
+        return { .width = roundShare(width / screenW),
+            .height = roundShare(height / screenH),
+            .centerX = roundShare((left + width * 0.5f) / screenW),
+            .centerY = roundShare((top + height * 0.5f) / screenH) };
     }
 
     /**

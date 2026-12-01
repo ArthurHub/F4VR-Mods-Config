@@ -7,6 +7,7 @@
 #include "core/imgui/ImGuiTheme.h"
 #include "core/imgui/controls/Controls.h"
 #include "flat/game/GameInput.h"
+#include "flat/imgui/CanvasWindow.h"
 #include "flat/render/ScreenSize.h"
 #include "mcm/McmHost.h"
 #include "menu/FlatPlacement.h"
@@ -23,19 +24,30 @@ namespace
 namespace mods_config
 {
     /**
-     * Puts the menu's panel on the screen: a dedicated, interactive canvas laid out at VR's panel's size, which takes the
-     * mouse and the keys while it is shown, and the badge of the minimized panel, hidden.
+     * Puts the menu's panel on the screen: a dedicated, interactive canvas that is a window the mouse moves and resizes,
+     * which takes the mouse and the keys while it is shown, and the badge of the minimized panel, hidden. A drag of the
+     * window writes where it left it to the config. None starts while a hotkey's row waits for a key, which a press of
+     * a mouse button picks.
      */
     void FlatGameMenu::openPanel(menu::PanelHandlers handlers)
     {
-        const auto width = static_cast<int>(g_config.panelWidth * imgui::CANVAS_PIXELS_PER_UNIT);
-        const auto height = static_cast<int>(g_config.panelHeight * imgui::CANVAS_PIXELS_PER_UNIT);
+        const auto width = static_cast<int>(menu::FLAT_PANEL_MIN_WIDTH);
+        const auto height = static_cast<int>(menu::FLAT_PANEL_MIN_HEIGHT);
         _panel = std::make_unique<imgui::Canvas>("ModsConfigFO4_Panel", width, height);
         // the menu's one large canvas: at this size it needs a texture of its own, and a dropdown's list or a dialog opens inside it
         _panel->setDedicated(true);
-        // sized again as dedicated: the constructor holds a canvas to the atlas's largest size
-        _panel->setPixelSize(width, height);
         _panel->setInteractive(true);
+        imgui::setWindow(*_panel,
+            { .minSize = { .width = menu::FLAT_PANEL_MIN_WIDTH, .height = menu::FLAT_PANEL_MIN_HEIGHT },
+                .onChanged =
+                    [](const imgui::CanvasRect& rect) {
+                        const auto screen = render::screenSize();
+                        g_config.saveFlatPanel(menu::flatPanelShares(screen.width, screen.height, rect.left, rect.top, rect.width, rect.height));
+                    },
+                .dragsAllowed =
+                    [waitingForKey = std::move(handlers.waitingForKey)] {
+                        return !waitingForKey || !waitingForKey();
+                    } });
         _panel->setContent(std::move(handlers.draw));
         _panel->setPlacement([this](imgui::CanvasPlacement& out) {
             return placePanel(out);
@@ -120,18 +132,19 @@ namespace mods_config
     }
 
     /**
-     * Centers the panel at the config's share of the screen's height, from the screen's size this frame, and rasterizes
-     * the canvases at the scale it is drawn at, so its text is sharp: the framework follows a change of it.
+     * The panel's window from the config's shares of the screen, and its layout's size from it at the scale of its text
+     * size, worked out each frame from the screen's size: the framework keeps it on the screen and at its least size.
+     * The canvases are rasterized at that scale, so the text is sharp: the framework follows a change of it.
      */
     bool FlatGameMenu::placePanel(imgui::CanvasPlacement& out)
     {
         const auto screen = render::screenSize();
-        const auto placement =
-            menu::flatPanelPlacement(screen.width, screen.height, static_cast<float>(_panel->pixelWidth()), static_cast<float>(_panel->pixelHeight()), g_config.panelScreenHeight);
-        _scale = placement.scale;
+        const auto window = menu::flatPanelWindow(screen.width, screen.height, g_config.flatPanel);
+        _scale = window.scale;
         imgui::setSupersample(_scale);
-        out.screenX = placement.left;
-        out.screenY = placement.top;
+        _panel->setPixelSize(static_cast<int>(std::lround(window.width / _scale)), static_cast<int>(std::lround(window.height / _scale)));
+        out.screenX = window.left;
+        out.screenY = window.top;
         out.screenScale = _scale;
         return true;
     }

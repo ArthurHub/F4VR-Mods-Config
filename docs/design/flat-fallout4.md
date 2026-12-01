@@ -13,7 +13,7 @@ Mods Config built for flat Fallout 4 as well: the same source makes a second DLL
 
 ### The menu on the flat screen
 
-- The panel's canvas is centered on the screen, two thirds of the screen's height (a key in the mod's config) in VR's panel's proportions. It is laid out at VR's panel's size and drawn at the scale that makes it that share, as VR's `fScale` stretches its panel, and rasterized at that scale, so it lays out as VR's at any resolution and its text stays sharp.
+- The panel's canvas is a window on the screen, centered at two thirds of the screen's height in VR's panel's proportions until the player moves or resizes it with the mouse; its size and place are keys of the mod's config, as shares of the screen. Its text is drawn at a scale of the screen's height times the text size, and rasterized at that scale, so it stays sharp at any resolution, and a larger window has more room for its rows.
 - Mouse and keyboard: the game's cursor is ImGui's mouse, the wheel scrolls, Esc is Back, and keys and typed text come from the game's window, as in VR. A gamepad is decided after the first release. There are no wrist buttons, haptics, FRIK quick launch or Adjust in world.
 - F10 opens and closes it during play (a key in the mod's config), and the game keeps running, as in VR, so a live change is seen.
 - Minimize hides the panel and keeps its unsaved changes, as in VR. A small badge at the top right of the screen, where the HUD has nothing, stands in for the wrist buttons: it takes no input, and F10 restores the panel.
@@ -171,7 +171,11 @@ Steam's install and the copy share `Documents\My Games\Fallout4` (the INIs, the 
 | F317 | framework | Warning dialogs: a title with its tone's mark, a highlighted line |
 | M305c | mod | A key the game or another hotkey holds is asked about before it is picked |
 | M305b | mod | Save binds the picked keys through MCM |
-| M309 | mod | The panel moved and resized as a window |
+| F318 | framework | A window on flat: moved and resized with the mouse |
+| F319 | framework | A splitter between a panel's panes |
+| M309a | mod | The panel a window on flat, kept in the config |
+| M309b | mod | The tree's width dragged on flat |
+| M309c | mod | The Panel page's rows of the window, and their reset |
 
 - Showing MCM mods needs no commit of its own: M301 finds `mcm.dll`, and MCM's files and Papyrus functions are the same on flat.
 - **M304**: the client header's `modsConfigDll()` and `modsConfigF4SEName()`, in place of its two constants, give the host's DLL and F4SE plugin name of the running game, told by its exe (`Fallout4VR.exe`), so a client DLL built for both games finds the menu in each. The API's version stays 2: nothing that crosses changes. The host drops its own previews by the same function.
@@ -182,8 +186,12 @@ Steam's install and the copy share `Documents\My Games\Fallout4` (the INIs, the 
 - **F317**: `controls::dialogTitle(title, tone)` puts the tone's mark before a dialog's title, and `dialogHighlight(text, tone)` sets what it warns of on a line of its own in the tone's color, beside `dialogText`.
 - **M305c**: a key MCM holds is asked about in a red warning dialog (F317, the design system's warning dialog) before it is picked, as MCM's menu asks: a control of the game, found by the key alone, with **Bind anyway**, and another hotkey with **Replace**. Cancel and Back leave the hotkey's key as it was. The store's `hotkeyHolder` says what a key would take from, with the same rules as the row's warning.
 - **M305b**: on Save the store makes MCM's own calls on `root.mcm` in `McmHost`'s movie, as MCM's menu makes them, with the hotkey's id and its mod's name as the mod's `keybinds.json` has them: `ClearKeybind(key, modifiers)` takes the key from whatever holds it, then `ClearKeybind(mod, id)` for no key, else `RemapKeybind`, falling back to `SetKeybind` for a hotkey with none. It ends with `OnMCMClose()`, which writes `Keybinds.json` at once, and reads it again. A key MCM refuses stays picked, with the reason, the rest are bound, and the Save fails with "MCM did not bind 1 hotkey". The calls are `mcm::` functions of `McmKeybindCalls.cpp`, which the tests replace (`TestKeybinds`). The FAQ and the authors' MCM page say hotkeys are bound on flat; the changelog's flat entry is M307's.
+- **F318**: `imgui::setWindow(canvas, { minSize, onChanged, dragsAllowed })`, in the flat-only `flat/imgui/CanvasWindow.h`, makes an interactive canvas a window. A left press that no item takes moves it, with no popup or dialog open: the gaps between rows, the panes' backgrounds, the padding, the title bar's empty part. A press on the grip of a bottom corner resizes it: a corner 32 pixels along each side that fills the border's curve, as Dear ImGui draws a window's, in the `rule` color and in the accent while pointed or dragged. Its pixel size follows at the placement's scale, laid out again each frame of the drag. It is drawn wholly on the screen and at least its least size, whatever its placement gives, and `onChanged` hands the mod the rectangle at the start of the frame after the release.
+- **F319**: `controls::paneSplitter` is the 16-pixel gap between a navigation pane and the content's pane, where a caller had `SameLine(0, space4)`. Draggable, a press on it drags the navigation pane's width between its limits, with an accent line in its middle while pointed or dragged, and says when the drag is let go.
+- **M309a**: `[Panel]` of the flat config keeps the window as shares of the screen, `fScreenWidth` (0.7), `fScreenHeight` (0.667) and its center `fScreenX` and `fScreenY` (0.5), and `fTextSize` (1, from 0.6 to 1.6). `fScreenHeight` was the panel's size in VR's proportions, and is now the window's height. The text's scale follows the screen's height alone, the size VR's 16 units take at 0.667 of it, times the text size, so a larger window has more room for its rows (`menu::flatPanelWindow`). The window's least layout is VR's least panel, 16 by 10 units. A drag writes the four shares at once (`Config::saveFlatPanel`), as the front page writes its filter. No drag starts while a hotkey's row waits for a key, which a mouse button picks (`PanelHandlers::waitingForKey`).
+- **M309b**: the gap between the tree and the page is F319's splitter on flat. A drag writes `fTreeWidth`, which flat's config gets; the tree is shown narrower in a window too narrow for it, down to 4 units, and keeps its width.
+- **M309c**: the flat Panel page gets `Text size`, and a **Size and place** section of the window's shares and the tree's width, live sliders that wait for Save, and **Reset size and place**, which sets their defaults as pending edits through the menu's own client. A drag saves at once and replaces a pending edit of a key it wrote.
 
-- **M309**: the panel is moved by dragging its title bar and resized by dragging an edge or a corner, as any window. Its place and size are kept in `[Panel]` of the flat config; a larger panel has more room for its rows, as VR's `fPanelWidth` and `fPanelHeight` give it, at the same scale.
 ### 4. 1.10.163
 
 - A copy of the game at 1.10.163, set up as 1.10.984's, with F4SE 0.6.23.

@@ -18,9 +18,17 @@ bHighlightHelp = true
 
 [Panel]
 
-# How much of the screen's height the menu takes, from 0.2 to 1. It keeps its proportions, and takes at most
-# 95% of the screen's width.
+# The menu's window: its width and height as shares of the screen's, from 0.2 to 1, and its center from the
+# screen's left and top edges, from 0 to 1. Moving or resizing the window with the mouse writes them. A larger
+# window has more room for its rows, with the text at the same size. It is always kept on the screen.
+fScreenWidth = 0.7
 fScreenHeight = 0.667
+fScreenX = 0.5
+fScreenY = 0.5
+
+# The size of the menu's text, from 0.6 to 1.6: 1 is the text at two thirds of the screen's height, as at the
+# default window. Larger text leaves fewer rows in the window.
+fTextSize = 1.0
 
 # How much the menu's background hides the game behind it, 0 to 255: 0 is a clear menu, and 255 one you
 # do not see through.
@@ -71,4 +79,4 @@ sFlowText2 = ""
 aDumpDataOnce = []
 
 # Internal use for versioning
-iVersion = 1
+iVersion = 2

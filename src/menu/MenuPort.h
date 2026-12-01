@@ -49,6 +49,9 @@ namespace mods_config::menu
         std::function<void()> restorePressed;
         std::function<void()> exitPressed;
         std::function<void()> drawMinimized;
+
+        // a hotkey's row waits for a key, which a press of a mouse button picks: on flat, no drag of the window starts
+        std::function<bool()> waitingForKey;
     };
 
     /**

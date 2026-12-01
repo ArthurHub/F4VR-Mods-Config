@@ -7,6 +7,7 @@
 #include "core/common/CommonUtils.h"
 #include "core/config/ConfigBase.h"
 #include "core/input/HapticPatterns.h"
+#include "menu/FlatPlacement.h"
 #include "ui/Developer.h"
 #include "vr/imgui/ImGuiPointer.h"
 #include "vr/input/VRControllersManager.h"
@@ -56,9 +57,9 @@ namespace mods_config
         // From how many mods the tree is grouped by category: 0 groups any list.
         int categoriesMinMods = 0;
 
-        // Flat: how much of the screen's height the panel takes, from 0.2 to 1. It keeps its proportions, at most 95%
-        // of the screen's width.
-        float panelScreenHeight = 0.0f;
+        // Flat: the panel's window, its size and its center as shares of the screen, which a drag of it writes, and its
+        // text size, 1 for VR's
+        menu::FlatPanelShares flatPanel;
 
         // How much the panel's background hides the world behind it: 0 for none of it, 255 for all.
         std::uint8_t panelBackgroundOpacity = 0;
@@ -94,6 +95,7 @@ namespace mods_config
         ui::DeveloperView developer;
 
         void saveDeveloper(const ui::DeveloperView& view);
+        void saveFlatPanel(const menu::FlatPanelShares& shares);
         void saveHelpOpened();
 
     protected:

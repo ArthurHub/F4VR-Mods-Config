@@ -61,7 +61,13 @@ namespace mods_config
         // a tree narrower than this cuts most names short, and the page beside it keeps room for its controls
         treeWidth = std::clamp(panel["fTreeWidth"].value_or(8.0f), 4.0f, panelWidth - 9.0f);
         categoriesMinMods = (std::max)(panel["iCategoriesMinMods"].value_or(20), 0);
-        panelScreenHeight = std::clamp(panel["fScreenHeight"].value_or(0.667f), 0.2f, 1.0f);
+        // a window off the screen or larger than it is drawn on it, at its least size and the screen's at most
+        const menu::FlatPanelShares flatDefaults;
+        flatPanel.width = std::clamp(panel["fScreenWidth"].value_or(flatDefaults.width), 0.2f, 1.0f);
+        flatPanel.height = std::clamp(panel["fScreenHeight"].value_or(flatDefaults.height), 0.2f, 1.0f);
+        flatPanel.centerX = std::clamp(panel["fScreenX"].value_or(flatDefaults.centerX), 0.0f, 1.0f);
+        flatPanel.centerY = std::clamp(panel["fScreenY"].value_or(flatDefaults.centerY), 0.0f, 1.0f);
+        flatPanel.textSize = std::clamp(panel["fTextSize"].value_or(flatDefaults.textSize), 0.6f, 1.6f);
         panelBackgroundOpacity = static_cast<std::uint8_t>(std::clamp(panel["iBackgroundOpacity"].value_or(217), 0, 255));
 
         // the grip of the hand that points, held longer than a tap, which is Back
@@ -125,6 +131,19 @@ namespace mods_config
      * Turns off the highlight of Help, as the player first opened the Help page, and writes it to the file at once:
      * nothing else saves it.
      */
+    /**
+     * Keeps the flat panel's window as a drag of it left it, its size and its center, and writes them to the file at
+     * once: a drag has no Save. The text size stays.
+     */
+    void Config::saveFlatPanel(const menu::FlatPanelShares& shares)
+    {
+        flatPanel.width = shares.width;
+        flatPanel.height = shares.height;
+        flatPanel.centerX = shares.centerX;
+        flatPanel.centerY = shares.centerY;
+        saveConfigValues(PANEL_SECTION, { { "fScreenWidth", shares.width }, { "fScreenHeight", shares.height }, { "fScreenX", shares.centerX }, { "fScreenY", shares.centerY } });
+    }
+
     void Config::saveHelpOpened()
     {
         highlightHelp = false;

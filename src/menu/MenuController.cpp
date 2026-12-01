@@ -152,6 +152,10 @@ namespace mods_config::menu
                 [this] {
                     const auto status = _fullPanel.sessionStatus();
                     ui::drawMinimizedBadge({ .restoreKey = ui::keyName(g_config.openMenuKey), .status = status.text, .look = status.look });
+                },
+            .waitingForKey =
+                [this] {
+                    return isWaitingForKey();
                 } });
         _open = true;
         _minimized = false;

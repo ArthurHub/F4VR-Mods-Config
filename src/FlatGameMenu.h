@@ -8,8 +8,8 @@
 namespace mods_config
 {
     /**
-     * The game side of the menu on flat Fallout 4, as GameMenu is in VR: the panel centered on the screen, laid out at VR's
-     * size and drawn at a share of the screen's height, the mouse and keys through the framework, Esc for Back, and a badge
+     * The game side of the menu on flat Fallout 4, as GameMenu is in VR: the panel a window on the screen, moved and resized
+     * with the mouse, its text at a scale of the screen's height, the mouse and keys through the framework, Esc for Back, and a badge
      * at the top right while the panel is minimized. What VR alone has (the wrist buttons, haptics, adjusting in the
      * world, FRIK) does nothing here.
      */
