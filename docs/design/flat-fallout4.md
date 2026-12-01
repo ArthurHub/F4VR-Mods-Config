@@ -5,7 +5,7 @@ Mods Config built for flat Fallout 4 as well: the same source makes a second DLL
 ## The shape
 
 - **Two DLLs from one source.** A CMake option picks the game: VR, as today, or flat. CommonLibF4VR puts VR's struct layouts in at compile time (`PlayerCharacter` is 0x12B0 bytes in VR, 0xE10 flat), so one build can't read both games.
-- **The flat DLL runs on every flat runtime.** CommonLibF4VR resolves 1.10.163 and 1.10.984 in one build, and builds for them as it is. 1.11.240, the current Steam build, is a third runtime the library doesn't have yet ([milestone 5](#5-111x)).
+- **The flat DLL runs on every flat runtime.** CommonLibF4VR resolves 1.10.163, 1.10.984 and 1.11.240, the current Steam build, in one build ([milestone 5](#5-111x)).
 - **VR code stays out of the flat build.** A file that is all VR is built for VR only; a shared file guards its VR lines with `#ifdef ENABLE_FALLOUT_VR`. VR-only types (`VRPlayerNodes`, `VRHookSites`) don't exist in the flat build, so VR code that reaches one fails to compile there.
 - **The menu is shared.** `ui/`, `model/`, `spec/`, `menu/` and `mcm/` don't know the game. The game side is behind `MenuPort`: `GameMenu` in VR, `FlatGameMenu` on flat.
 - **Each build its own config.** Flat ships `ModsConfigFO4.toml` and its own config spec of the menu, with only the flat settings; the sections both have (`[Developer]`, `[Debug]`) are in both.
@@ -79,6 +79,8 @@ Steam's install and the copies share `Documents\My Games\Fallout4` (the INIs, th
 | 4 | 1.10.163 | Milestones 1–3's "done when" pass in 1.10.163 |
 | 5 | 1.11.x | They pass in 1.11.240, the current Steam build |
 | 6 | Release | The flat package is published |
+
+Milestones 1 to 5 are done; the release is what is left.
 
 ### 1. Two builds
 
@@ -207,9 +209,9 @@ Steam's install and the copies share `Documents\My Games\Fallout4` (the INIs, th
 | C4 | CommonLibF4VR | 1.11.240 IDs of every address the framework and the mod use on flat |
 | F308 | framework | The flat build includes 1.11.240 and accepts it |
 
-- 1.11.x keeps 1.10.984's Address Library IDs for most code, in the same file format, so a 1.11.x ID is 1.10.984's unless 1.11.x gave the address a new one: mostly singletons, 30 in the library.
+- 1.11.x keeps 1.10.984's Address Library IDs for most code, in the same file format, so a 1.11.x ID is 1.10.984's unless 1.11.x gave the address a new one: mostly singletons, 30 in the library. The fallback is safe because 1.11.240's file drops the old ID of an address it moved rather than pointing it elsewhere, so a moved address's old ID fails as a missing one (C8): of the 381,796 IDs both files have, each points at the same kind of thing in both exes (a function start, code inside one, `.rdata`, `.data`), but one that nothing here uses. F4SEMenuFramework's CommonLibF4 falls back the same way, a missing last ID taking the one before it.
 - **C3**: `Runtime::AE`, which a build has only with 1.10.984 (`ENABLE_FALLOUT_AE` needs `ENABLE_FALLOUT_NG`). An ID's 1.11.x value is its 1.10.984 one unless a fourth argument overrides it: `RelocationID(f4, ng, vr, ae)`, `VariantID(f4, ng, vrOffset, ae)`. `IsNG()` is true on 1.10.984 and 1.11.x, and `IsAE()` marks the few 1.11.x-only places. `RUNTIME_LATEST` stays 1.10.984 beside a new `RUNTIME_LATEST_AE`. The two bad published Address Library files of 1.11.x are refused, as the unsorted 1.10.980 one is.
-- **C4**: each ID read from 1.11.240's Address Library file and checked, and the RTTI tables regenerated with `RTTIDump`. F4SEMenuFramework's CommonLibF4 (MIT) has many of them; what only a GPL-3 fork has goes in the framework, which is GPL-3, or CommonLibF4VR is relicensed to GPL-3.
+- **C4**: CommonLibF4VR's `AEAddressMatch` gives a fourth value to each relocation whose 1.10.984 ID 1.11.240's file lacks, with no game running: an RTTI type descriptor or vtable by its mangled name in both exes (10,742 and 167), and a singleton, function or NiRTTI by the 1.11.x ID F4SEMenuFramework's and DearModdingUI's CommonLibF4 (MIT) pair with the same 1.10.984 ID (90), checked in 1.11.240's file and exe: the same kind of thing, and data at the same distance from a known neighbor. Its RTTI IDs agree with F4SEMenuFramework's but for two of its 1.11.221 IDs that 1.11.240 renumbered. What stays unpaired is gone in 1.11.x (Creation Club) or pinned by no name (a lambda's vtable), and stops the plugin with its ID named if used. `FlatHookSites`' call site is the same on 1.11.240.
 - 1.11.240 only: F4SE also loads the DLL on the other 1.11.x builds, with their IDs unchecked.
 
 ### 6. Release
