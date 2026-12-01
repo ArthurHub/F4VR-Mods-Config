@@ -39,6 +39,11 @@ namespace
     constexpr auto NONE_MADE = "No changes made";
     constexpr auto KEPT = "Kept";
 
+    // The least widths of the tree and of the page beside it, in the panel's pixels, 4 and 9 units of 48: a narrower
+    // tree cuts most names short, and the page keeps room for its controls.
+    constexpr float TREE_MIN_WIDTH = 4.0f * 48.0f;
+    constexpr float PAGE_MIN_WIDTH = 9.0f * 48.0f;
+
     /**
      * Finds the sections an item is in, from the outermost, in a list of items and the sections in it.
      * Returns whether the item is there.
@@ -297,7 +302,16 @@ namespace mods_config::ui
      */
     void FullPanel::setTreeWidth(const float width)
     {
-        _modTree.setWidth(width);
+        _treeWidth = width;
+    }
+
+    /**
+     * Makes the gap between the tree and the page a splitter that drags the tree's width, and tells the width a drag
+     * left as it is let go, in the panel's pixels. None keeps the gap still.
+     */
+    void FullPanel::setTreeResized(std::function<void(float width)> resized)
+    {
+        _treeResized = std::move(resized);
     }
 
     /**
@@ -907,12 +921,24 @@ namespace mods_config::ui
         const auto bodyPos = ImGui::GetCursorScreenPos();
         const float bodyHeight = ImGui::GetContentRegionAvail().y - look().space3 - theme::FOOTER_HEIGHT;
 
+        // the tree as wide as it is kept, or narrower where the page would have less than its least room beside it
+        const float treeMax = (std::max)(TREE_MIN_WIDTH, ImGui::GetContentRegionAvail().x - look().space4 - PAGE_MIN_WIDTH);
+        const float treeWidth = std::clamp(_treeWidth, TREE_MIN_WIDTH, treeMax);
+        _modTree.setWidth(treeWidth);
+
         const TreeSearch search{ .query = &_search.query(), .found = &_search.found(), .matches = _search.matches() };
         auto tree =
             _modTree.draw(mods(), _selection, bodyHeight, selectedStore(), _search.query().empty() ? nullptr : &search, _modList.groups().empty() ? nullptr : &_modList.groups());
         _onSearchField = tree.searchPointed;
 
-        ImGui::SameLine(0.0f, look().space4);
+        // a drag moves the width it keeps, and a narrower panel shows less of it
+        const auto split = controls::paneSplitter("TreeSplit", treeWidth, TREE_MIN_WIDTH, treeMax, bodyHeight, static_cast<bool>(_treeResized));
+        if (!common::fEqual(split.width, treeWidth)) {
+            _treeWidth = split.width;
+        }
+        if (split.released) {
+            _treeResized(split.width);
+        }
         auto content = drawContent(bodyHeight);
         point(content.pointedItem);
 

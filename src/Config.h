@@ -51,7 +51,7 @@ namespace mods_config
         float panelHeight = 0.0f;
 
         // The width of the tree of the mods on the left of the panel, in the panel's own units: the page beside
-        // it has the rest of the panel's width.
+        // it has the rest of the panel's width. A panel too narrow for it shows it narrower. On flat a drag writes it.
         float treeWidth = 0.0f;
 
         // From how many mods the tree is grouped by category: 0 groups any list.
@@ -96,6 +96,7 @@ namespace mods_config
 
         void saveDeveloper(const ui::DeveloperView& view);
         void saveFlatPanel(const menu::FlatPanelShares& shares);
+        void saveTreeWidth(float units);
         void saveHelpOpened();
 
     protected:

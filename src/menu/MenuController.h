@@ -112,6 +112,8 @@ namespace mods_config::menu
 
         // the Developer tools as a press on the front page changed them, which the frame update writes to the config
         std::optional<ui::DeveloperView> _developerToSave;
+        // the tree's width a drag left, in the panel's pixels, written in the frame update
+        std::optional<float> _treeWidthToSave;
 
         // the Help page was shown for the first time, which the frame update writes to the config
         bool _helpOpened = false;

@@ -30,6 +30,11 @@ fScreenY = 0.5
 # default window. Larger text leaves fewer rows in the window.
 fTextSize = 1.0
 
+# How wide the list of the mods on the left of the menu is, in the menu's units, which grow with the text
+# size: the page beside it has the rest of the window. Dragging the gap between them with the mouse writes
+# it. 4 at least; a window too narrow for it shows it narrower, leaving the page 9 units.
+fTreeWidth = 8.0
+
 # How much the menu's background hides the game behind it, 0 to 255: 0 is a clear menu, and 255 one you
 # do not see through.
 iBackgroundOpacity = 217
@@ -79,4 +84,4 @@ sFlowText2 = ""
 aDumpDataOnce = []
 
 # Internal use for versioning
-iVersion = 2
+iVersion = 3

@@ -6430,3 +6430,80 @@ TEST_CASE("FullPanel: search finds a page's rows its client gives once the page 
     CHECK(panel.search().matches() == 1);
     CHECK(wheel.asked == 1);
 }
+
+namespace
+{
+    /**
+     * Presses the gap at a point, drags it by a distance and lets it go, over a frame each.
+     */
+    void dragGap(FullPanel& panel, const ImVec2 at, const float by)
+    {
+        test_panel::drawFrame(panel, at);
+        test_panel::drawFrame(panel, at, true);
+        test_panel::drawFrame(panel, ImVec2(at.x + by, at.y), true);
+        test_panel::drawFrame(panel, ImVec2(at.x + by, at.y));
+    }
+
+    /**
+     * The middle of the gap beside a tree of a width, half way down the panel.
+     */
+    ImVec2 gapBeside(const float treeWidth)
+    {
+        return { CONTENT_START + treeWidth + controls::get().theme().space4 * 0.5f, test_panel::PANEL_HEIGHT * 0.5f };
+    }
+}
+
+TEST_CASE("FullPanel: a drag of the gap beside the tree resizes it, and tells the width as it is let go")
+{
+    const test_panel::PanelContext context;
+    auto panel = threeMods();
+    std::vector<float> told;
+    panel.setTreeResized([&told](const float width) {
+        told.push_back(width);
+    });
+    drawFrames(panel, 2);
+
+    dragGap(panel, gapBeside(theme::NAV_WIDTH), 100.0f);
+    REQUIRE(told.size() == 1);
+    CHECK(told[0] == Catch::Approx(theme::NAV_WIDTH + 100.0f));
+
+    // the tree keeps it: the gap is where the drag left it
+    dragGap(panel, gapBeside(theme::NAV_WIDTH + 100.0f), -40.0f);
+    REQUIRE(told.size() == 2);
+    CHECK(told[1] == Catch::Approx(theme::NAV_WIDTH + 60.0f));
+}
+
+TEST_CASE("FullPanel: a tree wider than the panel has room for is shown narrower, and keeps its width")
+{
+    const test_panel::PanelContext context;
+    auto panel = threeMods();
+    std::vector<float> told;
+    panel.setTreeResized([&told](const float width) {
+        told.push_back(width);
+    });
+    panel.setTreeWidth(5000.0f);
+    drawFrames(panel, 2);
+
+    // the page beside it keeps 9 units, of the content's width that ImGui keeps to whole pixels
+    const float shown = test_panel::PANEL_WIDTH - CONTENT_START * 2.0f - controls::get().theme().space4 - 9.0f * 48.0f;
+    dragGap(panel, gapBeside(shown), 0.0f);
+    REQUIRE(told.size() == 1);
+    CHECK(told[0] == Catch::Approx(shown).margin(1.0f));
+}
+
+TEST_CASE("FullPanel: the gap beside the tree does not drag with nothing told its width")
+{
+    const test_panel::PanelContext context;
+    auto panel = threeMods();
+    drawFrames(panel, 2);
+    dragGap(panel, gapBeside(theme::NAV_WIDTH), 100.0f);
+
+    // the gap stayed where it was: told now, a press there finds it at the tree's width
+    std::vector<float> told;
+    panel.setTreeResized([&told](const float width) {
+        told.push_back(width);
+    });
+    dragGap(panel, gapBeside(theme::NAV_WIDTH), 0.0f);
+    REQUIRE(told.size() == 1);
+    CHECK(told[0] == Catch::Approx(theme::NAV_WIDTH));
+}

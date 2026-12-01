@@ -85,6 +85,7 @@ namespace mods_config::ui
         void setImageDrawer(ImageDrawer drawer);
         void setStore(model::Source source, model::Store* store);
         void setTreeWidth(float width);
+        void setTreeResized(std::function<void(float width)> resized);
         bool select(const Selection& selection);
         std::vector<Crumb> breadcrumbs() const;
         bool pressCrumb(const CrumbTarget& target);
@@ -327,6 +328,11 @@ namespace mods_config::ui
         model::Store* _configSpecStore = nullptr;
 
         ModTree _modTree;
+
+        // the tree's width, which a narrower panel shows less of, and what is told the width a drag of it left; none
+        // keeps the gap beside it still
+        float _treeWidth = theme::NAV_WIDTH;
+        std::function<void(float width)> _treeResized;
         ModPage _modPage;
         HelpLine _helpLine;
 

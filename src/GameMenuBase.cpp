@@ -57,6 +57,11 @@ namespace mods_config
         g_config.saveHelpOpened();
     }
 
+    void GameMenuBase::saveTreeWidth(const float units)
+    {
+        g_config.saveTreeWidth(units);
+    }
+
     std::chrono::system_clock::time_point GameMenuBase::now()
     {
         return std::chrono::system_clock::now();

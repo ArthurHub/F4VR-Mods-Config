@@ -58,8 +58,9 @@ namespace mods_config
         // a panel smaller than this has no room for the tree of the mods beside a page, and for the title bar and the footer
         panelWidth = (std::max)(panel["fPanelWidth"].value_or(30.0f), 16.0f);
         panelHeight = (std::max)(panel["fPanelHeight"].value_or(16.0f), 10.0f);
-        // a tree narrower than this cuts most names short, and the page beside it keeps room for its controls
-        treeWidth = std::clamp(panel["fTreeWidth"].value_or(8.0f), 4.0f, panelWidth - 9.0f);
+        // a tree narrower than this cuts most names short; the panel shows a wider one narrower where the page beside it
+        // would have less room than its controls take
+        treeWidth = (std::max)(panel["fTreeWidth"].value_or(8.0f), 4.0f);
         categoriesMinMods = (std::max)(panel["iCategoriesMinMods"].value_or(20), 0);
         // a window off the screen or larger than it is drawn on it, at its least size and the screen's at most
         const menu::FlatPanelShares flatDefaults;
@@ -142,6 +143,16 @@ namespace mods_config
         flatPanel.centerX = shares.centerX;
         flatPanel.centerY = shares.centerY;
         saveConfigValues(PANEL_SECTION, { { "fScreenWidth", shares.width }, { "fScreenHeight", shares.height }, { "fScreenX", shares.centerX }, { "fScreenY", shares.centerY } });
+    }
+
+    /**
+     * Keeps the tree's width, in the panel's units, as a drag of the gap beside it left it, and writes it to the file at
+     * once, to two places: a drag has no Save.
+     */
+    void Config::saveTreeWidth(const float units)
+    {
+        treeWidth = std::round(units * 100.0f) / 100.0f;
+        saveConfigValue(PANEL_SECTION, "fTreeWidth", treeWidth);
     }
 
     void Config::saveHelpOpened()

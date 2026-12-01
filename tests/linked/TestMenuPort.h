@@ -2,6 +2,7 @@
 
 #include <chrono>
 #include <filesystem>
+#include <format>
 #include <string>
 #include <vector>
 
@@ -177,6 +178,11 @@ namespace test_menu_port
         void saveHelpOpened() override
         {
             calls.emplace_back("saveHelpOpened");
+        }
+
+        void saveTreeWidth(const float units) override
+        {
+            calls.push_back(std::format("saveTreeWidth {:.2f}", units));
         }
 
         std::chrono::system_clock::time_point now() override

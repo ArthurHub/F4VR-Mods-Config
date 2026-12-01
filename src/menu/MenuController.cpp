@@ -335,6 +335,10 @@ namespace mods_config::menu
             _port.saveDeveloper(*_developerToSave);
             _developerToSave.reset();
         }
+        if (_treeWidthToSave) {
+            _port.saveTreeWidth(*_treeWidthToSave / imgui::CANVAS_PIXELS_PER_UNIT);
+            _treeWidthToSave.reset();
+        }
         if (_helpOpened) {
             _helpOpened = false;
             _port.saveHelpOpened();
@@ -620,6 +624,10 @@ namespace mods_config::menu
             { .openMenu = g_config.openMenuBinding, .back = g_config.backBinding, .move = g_config.moveBinding, .recenter = g_config.recenterBinding, .leftHanded = leftHanded }));
 #else
         _fullPanel.setControls(ui::flatMenuControls(ui::keyName(g_config.openMenuKey)));
+        // on flat the mouse drags the gap beside the tree, and the width it leaves is kept
+        _fullPanel.setTreeResized([this](const float width) {
+            _treeWidthToSave = width;
+        });
 #endif
         _fullPanel.setLeftHanded(leftHanded);
         _fullPanel.setTreeWidth(g_config.treeWidth * imgui::CANVAS_PIXELS_PER_UNIT);
