@@ -182,6 +182,7 @@ namespace mods_config::mcm
     void McmKeybinds::load(const std::filesystem::path& mcmFolder, const std::string_view modName)
     {
         _keys.clear();
+        _modName.clear();
         if (mcmFolder.empty()) {
             return;
         }
@@ -190,11 +191,12 @@ namespace mods_config::mcm
         if (toLower(getText(modFile, "modName")) != mod) {
             return;
         }
+        _modName = getText(modFile, "modName");
         for (const auto& keybind : getKeybinds(modFile)) {
             const auto id = getText(keybind, "id");
             const auto action = keybind.find("action");
             if (!id.empty() && action != keybind.end() && std::ranges::contains(ACTION_TYPES, getText(*action, "type"))) {
-                _keys.insert_or_assign(toLower(id), Bound{ .key = {}, .name = keyName(0, 0) });
+                _keys.insert_or_assign(toLower(id), Bound{ .key = {}, .name = keyName(0, 0), .id = id });
             }
         }
 
@@ -214,7 +216,9 @@ namespace mods_config::mcm
             }
         }
         for (const auto& [id, key] : bound) {
-            _keys.insert_or_assign(id, Bound{ .key = key, .name = keyName(key.keyCode, key.modifiers) });
+            auto& kept = _keys.at(id);
+            kept.key = key;
+            kept.name = keyName(key.keyCode, key.modifiers);
         }
     }
 
@@ -225,6 +229,16 @@ namespace mods_config::mcm
     {
         const auto found = _keys.find(toLower(id));
         return found != _keys.end() ? &found->second.name : nullptr;
+    }
+
+    /**
+     * The id of a hotkey as the mod's keybinds.json has it, which MCM's calls take, by its id in any letter case. None
+     * for a hotkey the mod does not have.
+     */
+    const std::string* McmKeybinds::mcmId(const std::string_view id) const
+    {
+        const auto found = _keys.find(toLower(id));
+        return found != _keys.end() ? &found->second.id : nullptr;
     }
 
     /**

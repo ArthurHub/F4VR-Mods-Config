@@ -39,7 +39,7 @@ MCM mods show while `mcm_vr.dll` is loaded (found by name). The menu calls only 
 | `stepper`, `dropdown` | As in MCM, with `options` or `sharedOptions` |
 | `dropdownFiles` | As in MCM, with its `path` and `mask`, but its pick writes the name of the file, which MCM's menu loses. It is drawn as a config spec's choice of files: a file's name with its extension muted where the mask does not name it, and its folder and how many files it has over the list |
 | `button` | As in MCM: runs its action |
-| `hotkey` | Its key, as MCM's files have it. On flat, in a loaded game, a press on it takes the next key pressed, which waits for a Save as a change does; a Save does not bind it yet ([M305b](flat-fallout4.md#3-mcm-and-the-client-header)). Read-only in VR, and on flat elsewhere |
+| `hotkey` | Its key, as MCM's files have it. On flat, in a loaded game, a press on it takes the next key pressed, which waits for a Save as a change does, and the Save binds it with MCM's own calls. Read-only in VR, and on flat elsewhere |
 | `textinput`, `textinputInt`, `textinputFloat` | As in MCM, typed on the framework's keyboard or with the keys of the game's window. A text that is no number is not written for a `textinputInt` and a `textinputFloat` |
 | `positioner`, `keyinput`, `customClipLoader` | Not run: the help line says the menu has no such control |
 | A type MCM's menu does not have, or no type | Not run, as a `positioner` is. MCM's menu shows an empty line. DearModdingUI's inventory has names that are no type of MCM's: `switch`, `hidden`, `menu`, `enum`, `color`, `input`, `header`, `empty` and `keymap`. They are such a type |
@@ -90,7 +90,7 @@ What a row has beside its type:
 | An M8r intro image | The logo its code loads |
 | `Data\MCM\Config\<mod>\settings.ini` | Read as the defaults of the ModSettings. Never written |
 | `Data\MCM\Settings\<mod>.ini` | Read over the defaults. MCM writes it |
-| `keybinds.json`, `Data\MCM\Settings\Keybinds.json` | Read for the keys of the hotkeys. MCM writes the second |
+| `keybinds.json`, `Data\MCM\Settings\Keybinds.json` | Read for the keys of the hotkeys. MCM writes the second, also at a Save that binds a key on flat, which reads it again |
 
 ## MCM's behavior
 

@@ -126,7 +126,7 @@ An MCM mod's change is made in the game as you make it, as MCM's own menu makes 
   <summary>How do I change an MCM mod's hotkey?</summary>
 &#10240;
 
-In MCM's own menu. The menu shows a mod's hotkeys, as MCM keeps them, but MCM binds and runs them.
+In VR, in MCM's own menu: the menu shows a mod's hotkeys, as MCM keeps them, and MCM binds and runs them. In flat Fallout 4 (Mods Config FO4), in this menu too, in a loaded game: press the hotkey's key, press the new key, and Save. MCM binds it, as its own menu does, and warns first about a key the game or another hotkey uses.
 
 </details>
 

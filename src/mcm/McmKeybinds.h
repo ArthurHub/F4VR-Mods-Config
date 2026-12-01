@@ -26,6 +26,13 @@ namespace mods_config::mcm
         void load(const std::filesystem::path& mcmFolder, std::string_view modName);
         const std::string* find(std::string_view id) const;
         std::optional<model::HotkeyKey> key(std::string_view id) const;
+        const std::string* mcmId(std::string_view id) const;
+
+        // the mod's name as its keybinds.json has it, which MCM's calls take. Empty with no hotkeys
+        const std::string& modName() const
+        {
+            return _modName;
+        }
 
         static bool playerFileHasKeys(const std::filesystem::path& mcmFolder);
 
@@ -35,13 +42,16 @@ namespace mods_config::mcm
         }
 
     private:
-        // the key of each hotkey the mod has, by its id in small letters, and its name. No key for one with none
+        // the key of each hotkey the mod has, by its id in small letters, its name, and its id as the mod's keybinds.json
+        // has it. No key for one with none
         struct Bound
         {
             model::HotkeyKey key;
             std::string name;
+            std::string id;
         };
 
         std::map<std::string, Bound, std::less<>> _keys;
+        std::string _modName;
     };
 }

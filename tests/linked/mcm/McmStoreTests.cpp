@@ -1080,6 +1080,90 @@ TEST_CASE("McmStore: a key picked for a hotkey that MCM holds says what for: ano
     CHECK_FALSE(store.hotkeyHolder(openMenu, { .keyCode = 80, .modifiers = 0 }));
 }
 
+TEST_CASE("McmStore: a Save binds the picked keys with MCM's own calls, as its menu makes them, and reads MCM's file again")
+{
+    const test_keybinds::TestKeybinds mcmKeys;
+    const test_events::TestEvents events;
+    const test_files::TempFolder mcm;
+    mcm.write("Config/MyMod/keybinds.json", R"({ "modName": "MyMod", "keybinds": [
+        { "id": "OpenMenu", "desc": "Open the menu", "action": { "type": "RunConsoleCommand", "command": "tgm" } },
+        { "id": "NoKeyYet", "desc": "With no key", "action": { "type": "RunConsoleCommand", "command": "tgm" } },
+        { "id": "ClearMe", "desc": "To clear", "action": { "type": "RunConsoleCommand", "command": "tgm" } }
+    ] })");
+    mcm.write("Settings/Keybinds.json", R"({ "version": 1, "keybinds": [
+        { "keycode": 71, "modifiers": 0, "modName": "MyMod", "id": "OpenMenu" },
+        { "keycode": 74, "modifiers": 0, "modName": "MyMod", "id": "ClearMe" }
+    ] })");
+    mcmKeys.held[{ .keyCode = 76, .modifiers = 1 }] = { .game = false, .modName = "Another", .id = "Lamp", .name = "The lamp" };
+    mcmKeys.noKey.insert("NoKeyYet");
+    // MCM writes its file as OnMCMClose is called
+    mcmKeys.onCommit = [&mcm] {
+        mcm.write("Settings/Keybinds.json", R"({ "version": 1, "keybinds": [
+            { "keycode": 76, "modifiers": 1, "modName": "MyMod", "id": "OpenMenu" },
+            { "keycode": 75, "modifiers": 0, "modName": "MyMod", "id": "NoKeyYet" }
+        ] })");
+    };
+    McmStore store(mcm.path);
+    store.open({ .name = "MyMod", .displayName = {}, .frontPage = {}, .pages = {} });
+    const model::Hotkey openMenu{ .id = "openmenu", .text = "Open the menu" };
+    const model::Hotkey noKeyYet{ .id = "NoKeyYet", .text = "With no key" };
+    const model::Hotkey clearMe{ .id = "ClearMe", .text = "To clear" };
+    REQUIRE(store.setHotkey(openMenu, { .keyCode = 76, .modifiers = 1 }));
+    REQUIRE(store.setHotkey(noKeyYet, { .keyCode = 75, .modifiers = 0 }));
+    REQUIRE(store.setHotkey(clearMe, {}));
+
+    CHECK(store.save());
+    // the key is taken from whatever holds it first; a hotkey with no key, which RemapKeybind fails for, is set; ids
+    // and the mod's name as the mod's keybinds.json has them
+    CHECK(mcmKeys.calls == std::vector<std::string>{ "ClearKeybind(76, 1)",
+                               "RemapKeybind(MyMod, OpenMenu, 76, 1)",
+                               "ClearKeybind(75, 0)",
+                               "RemapKeybind(MyMod, NoKeyYet, 75, 0)",
+                               "SetKeybind(MyMod, NoKeyYet, 75, 0)",
+                               "ClearKeybind(MyMod, ClearMe)",
+                               "OnMCMClose" });
+    CHECK(store.dirtyCount() == 0);
+    CHECK(store.saveFailure().empty());
+    CHECK(store.hotkey(openMenu).value == model::Value("Shift-L"s));
+    CHECK(store.hotkey(noKeyYet).value == model::Value("K"s));
+    CHECK(store.hotkey(clearMe).value == model::Value("None"s));
+}
+
+TEST_CASE("McmStore: a key MCM refuses to bind at a Save stays picked, with why, and the Save says so")
+{
+    const test_keybinds::TestKeybinds mcmKeys;
+    const test_events::TestEvents events;
+    const test_files::TempFolder mcm;
+    mcm.write("Config/MyMod/keybinds.json", R"({ "modName": "MyMod", "keybinds": [
+        { "id": "OpenMenu", "desc": "Open the menu", "action": { "type": "RunConsoleCommand", "command": "tgm" } },
+        { "id": "Broken", "desc": "Of a form not in the game", "action": { "type": "RunConsoleCommand", "command": "tgm" } }
+    ] })");
+    mcmKeys.noKey.insert("Broken");
+    mcmKeys.refused.insert("Broken");
+    McmStore store(mcm.path);
+    store.open({ .name = "MyMod", .displayName = {}, .frontPage = {}, .pages = {} });
+    const model::Hotkey openMenu{ .id = "OpenMenu", .text = "Open the menu" };
+    const model::Hotkey broken{ .id = "Broken", .text = "Broken" };
+    REQUIRE(store.setHotkey(openMenu, { .keyCode = 72, .modifiers = 0 }));
+    REQUIRE(store.setHotkey(broken, { .keyCode = 73, .modifiers = 0 }));
+
+    const auto saved = store.save();
+    REQUIRE_FALSE(saved);
+    CHECK(saved.error() == "MCM did not bind 1 hotkey");
+    CHECK(store.saveFailure() == "MCM did not bind 1 hotkey");
+    // the other is bound, and MCM still writes its file
+    CHECK_FALSE(store.isHotkeyDirty(openMenu));
+    CHECK(store.isHotkeyDirty(broken));
+    CHECK(store.dirtyCount() == 1);
+    CHECK(store.hotkey(broken).reason == "MCM did not bind it at the Save: MCM's log says why.");
+    CHECK(mcmKeys.calls.back() == "OnMCMClose");
+
+    // a change ends the failure
+    REQUIRE(store.setHotkey(broken, { .keyCode = 74, .modifiers = 0 }));
+    CHECK(store.saveFailure().empty());
+    CHECK(store.hotkey(broken).reason.empty());
+}
+
 TEST_CASE("McmStore: the hotkeys of the MCM showcase are in its keybinds file, but for the one that shows one that is not")
 {
     const auto mods = mcm::loadConfigs(MODS_CONFIG_MCM_SHOWCASE_DIR);

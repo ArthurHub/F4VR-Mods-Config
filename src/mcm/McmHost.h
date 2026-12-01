@@ -28,6 +28,7 @@ namespace mods_config::mcm
         void open();
         std::string whyNotBindable();
         std::optional<KeyHolder> getKeybind(model::HotkeyKey key);
+        bool call(const char* function, const RE::Scaleform::GFx::Value* args, std::uint32_t count);
 
     private:
         McmHost() = default;

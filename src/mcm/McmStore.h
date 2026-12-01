@@ -50,6 +50,16 @@ namespace mods_config::mcm
     // MCM through its calls in a hidden movie on flat, and the tests' in tests/linked/TestKeybinds.cpp.
     std::optional<KeyHolder> keyHolder(model::HotkeyKey key);
 
+    // MCM's own keybind calls, as its menu makes them, each false where MCM refuses it or cannot be asked: the key taken
+    // from whatever holds it, a mod's hotkey left with no key, its key moved, and a key bound to a hotkey with none, which
+    // MCM looks up in the mod's keybinds.json. `commitKeybinds` has MCM write its player's file, as its menu does as it
+    // closes. The mod's are in McmKeybindCalls.cpp, and the tests' in tests/linked/TestKeybinds.cpp.
+    bool clearKeybind(model::HotkeyKey key);
+    bool clearKeybind(const std::string& modName, const std::string& id);
+    bool remapKeybind(const std::string& modName, const std::string& id, model::HotkeyKey key);
+    bool setKeybind(const std::string& modName, const std::string& id, model::HotkeyKey key);
+    void commitKeybinds();
+
     /**
      * The store of an MCM mod: a value is read from where its storage says, and a change is written there as it
      * is made, as MCM's menu writes it, with the action of its row and MCM's event. A setting the player changed is
@@ -144,10 +154,10 @@ namespace mods_config::mcm
 
         std::expected<void, std::string> save() override;
 
-        // a Save writes nothing, so it does not fail
+        // a Save of a setting writes nothing, as it is written at once: one fails as MCM refuses a key it binds
         std::string_view saveFailure() const override
         {
-            return {};
+            return _saveFailure;
         }
 
         void discard() override;
@@ -170,14 +180,21 @@ namespace mods_config::mcm
             model::Value baseline;
         };
 
-        // a key the player picked for a hotkey, by the hotkey's id in small letters, which waits for a Save, and what MCM
-        // had it bound to as it was picked
+        // a key the player picked for a hotkey, by the hotkey's id in small letters, which waits for a Save, what MCM had
+        // it bound to as it was picked, and whether MCM refused to bind it at the last Save
         struct PickedKey
         {
             std::string id;
             model::HotkeyKey key;
             std::optional<KeyHolder> holder;
+            bool refused = false;
+
+            // the hotkey's id and its mod's name as its keybinds.json has them, which MCM's calls take
+            std::string mcmId;
+            std::string mcmModName;
         };
+
+        bool bindPicked(const PickedKey& picked) const;
 
         std::vector<PickedKey>::iterator pickedKey(std::string_view id);
         std::vector<PickedKey>::const_iterator pickedKey(std::string_view id) const;
@@ -223,6 +240,9 @@ namespace mods_config::mcm
 
         // the keys the player picked for hotkeys of the mod that is selected, in the order they were picked
         std::vector<PickedKey> _pickedKeys;
+
+        // why the last Save did not bind every picked key, until the next change, Save or Discard. Empty with none
+        std::string _saveFailure;
 
         // the text MCM writes for each ModSetting the session wrote since its last Save, by its name, which the
         // pause menu's events of the next Save wait for

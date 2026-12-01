@@ -427,6 +427,7 @@ namespace mods_config::mcm
         }
         _pickedKeys.clear();
         _lastSave.reset();
+        _saveFailure.clear();
     }
 
     /**
@@ -580,6 +581,7 @@ namespace mods_config::mcm
             return false;
         }
         _lastSave.reset();
+        _saveFailure.clear();
         const auto before = std::ranges::find(_changes, &setting, &Change::setting);
         auto baseline = before != _changes.end() ? std::move(before->baseline) : std::move(current.value);
         if (before != _changes.end()) {
@@ -644,17 +646,53 @@ namespace mods_config::mcm
     std::expected<void, std::string> McmStore::save()
     {
         logger::info("Saved {} changes of '{}'", _changes.size(), _modName);
-        // a key picked for a hotkey is not bound yet: it stays picked
-        if (!_pickedKeys.empty()) {
-            logger::info("{} keys picked for hotkeys of '{}' wait: MCM does not bind them yet", _pickedKeys.size(), _modName);
-        }
         _changes.clear();
+        _saveFailure.clear();
+        if (!_pickedKeys.empty()) {
+            std::erase_if(_pickedKeys, [this](PickedKey& picked) {
+                picked.refused = !bindPicked(picked);
+                return !picked.refused;
+            });
+            commitKeybinds();
+            _keybinds.load(_mcmFolder, _modName);
+            if (!_pickedKeys.empty()) {
+                const bool one = _pickedKeys.size() == 1;
+                _saveFailure = std::format("MCM did not bind {} hotkey{}", _pickedKeys.size(), one ? "" : "s");
+                logger::warn("MCM did not bind {} keys picked for hotkeys of '{}': its log says why", _pickedKeys.size(), _modName);
+            }
+        }
         sendEvent("OnMCMClose");
         sendEvent("OnMCMOpen");
         waitForPauseMenu();
         _lastSave = 0;
         model::publishSaved(_modName, {});
+        if (!_saveFailure.empty()) {
+            return std::unexpected(_saveFailure);
+        }
         return {};
+    }
+
+    /**
+     * Binds a key picked for a hotkey, with MCM's own calls in the order its menu makes them: the key is taken from
+     * whatever holds it first, then no key clears the hotkey's, and a key moves the hotkey's own, or binds one to a hotkey
+     * with none, which MCM looks up in the mod's keybinds.json. Returns false where MCM refused it.
+     */
+    bool McmStore::bindPicked(const PickedKey& picked) const
+    {
+        const auto& mod = picked.mcmModName;
+        if (picked.key.keyCode == 0) {
+            const bool cleared = clearKeybind(mod, picked.mcmId);
+            logger::info("Cleared the key of the hotkey '{}' of '{}': {}", picked.mcmId, mod, cleared ? "done" : "it had none");
+            return true;
+        }
+        clearKeybind(picked.key);
+        const auto name = keyName(picked.key.keyCode, picked.key.modifiers);
+        if (remapKeybind(mod, picked.mcmId, picked.key) || setKeybind(mod, picked.mcmId, picked.key)) {
+            logger::info("Bound {} to the hotkey '{}' of '{}'", name, picked.mcmId, mod);
+            return true;
+        }
+        logger::warn("MCM did not bind {} to the hotkey '{}' of '{}'", name, picked.mcmId, mod);
+        return false;
     }
 
     /**
@@ -717,6 +755,7 @@ namespace mods_config::mcm
             change(*setting, baseline);
         }
         _pickedKeys.clear();
+        _saveFailure.clear();
         _lastSave.reset();
         model::publishDiscarded(_modName);
     }
@@ -743,6 +782,7 @@ namespace mods_config::mcm
         _changes.erase(found);
         change(setting, baseline);
         _lastSave.reset();
+        _saveFailure.clear();
         model::publishDiscarded(_modName, &setting);
     }
 
@@ -822,7 +862,8 @@ namespace mods_config::mcm
         if (picked == _pickedKeys.end()) {
             return { .value = *name, .available = true, .reason = {} };
         }
-        return { .value = keyName(picked->key.keyCode, picked->key.modifiers), .available = true, .reason = heldBy(*picked) };
+        auto reason = picked->refused ? std::string("MCM did not bind it at the Save: MCM's log says why.") : heldBy(*picked);
+        return { .value = keyName(picked->key.keyCode, picked->key.modifiers), .available = true, .reason = std::move(reason) };
     }
 
     /**
@@ -849,9 +890,16 @@ namespace mods_config::mcm
             return picked.id == id || (key.keyCode != 0 && picked.key == key);
         });
         if (key != *bound) {
-            _pickedKeys.push_back({ .id = id, .key = key, .holder = key.keyCode != 0 ? keyHolder(key) : std::nullopt });
+            const auto* mcmId = _keybinds.mcmId(hotkey.id);
+            _pickedKeys.push_back({ .id = id,
+                .key = key,
+                .holder = key.keyCode != 0 ? keyHolder(key) : std::nullopt,
+                .refused = false,
+                .mcmId = mcmId ? *mcmId : hotkey.id,
+                .mcmModName = _keybinds.modName() });
         }
         _lastSave.reset();
+        _saveFailure.clear();
         return true;
     }
 
@@ -863,6 +911,7 @@ namespace mods_config::mcm
         if (const auto picked = pickedKey(hotkey.id); picked != _pickedKeys.end()) {
             _pickedKeys.erase(picked);
             _lastSave.reset();
+            _saveFailure.clear();
         }
     }
 

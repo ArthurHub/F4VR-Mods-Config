@@ -1,34 +1,88 @@
 #include "TestKeybinds.h"
 
+#include <format>
+
 namespace
 {
     /**
-     * The keys MCM holds, of all the tests.
+     * MCM's keybinds, of all the tests.
      */
-    std::map<mods_config::model::HotkeyKey, mods_config::mcm::KeyHolder>& heldKeys()
+    struct Keybinds
     {
-        static std::map<mods_config::model::HotkeyKey, mods_config::mcm::KeyHolder> held;
-        return held;
+        std::map<mods_config::model::HotkeyKey, mods_config::mcm::KeyHolder> held;
+        std::set<std::string> noKey;
+        std::set<std::string> refused;
+        std::vector<std::string> calls;
+        std::function<void()> onCommit;
+    };
+
+    Keybinds& keybinds()
+    {
+        static Keybinds instance;
+        return instance;
     }
 }
 
 namespace test_keybinds
 {
     TestKeybinds::TestKeybinds()
-        : held(heldKeys())
+        : held(keybinds().held),
+          noKey(keybinds().noKey),
+          refused(keybinds().refused),
+          calls(keybinds().calls),
+          onCommit(keybinds().onCommit)
     {
-        held.clear();
+        keybinds() = {};
     }
 }
 
+// the tests' own, which are linked in place of the mod's
 namespace mods_config::mcm
 {
     /**
-     * What the test has a key held by, in place of asking MCM: the tests' own, which is linked in place of the mod's.
+     * What the test has a key held by, in place of asking MCM.
      */
     std::optional<KeyHolder> keyHolder(const model::HotkeyKey key)
     {
-        const auto found = heldKeys().find(key);
-        return found != heldKeys().end() ? std::optional(found->second) : std::nullopt;
+        const auto found = keybinds().held.find(key);
+        return found != keybinds().held.end() ? std::optional(found->second) : std::nullopt;
+    }
+
+    /**
+     * Records the call, and gives what MCM would: true for a key the test has held.
+     */
+    bool clearKeybind(const model::HotkeyKey key)
+    {
+        keybinds().calls.push_back(std::format("ClearKeybind({}, {})", key.keyCode, key.modifiers));
+        return keybinds().held.contains(key);
+    }
+
+    bool clearKeybind(const std::string& modName, const std::string& id)
+    {
+        keybinds().calls.push_back(std::format("ClearKeybind({}, {})", modName, id));
+        return !keybinds().noKey.contains(id);
+    }
+
+    /**
+     * Records the call, and gives what MCM would: false for a hotkey with no key, or one it refuses.
+     */
+    bool remapKeybind(const std::string& modName, const std::string& id, const model::HotkeyKey key)
+    {
+        keybinds().calls.push_back(std::format("RemapKeybind({}, {}, {}, {})", modName, id, key.keyCode, key.modifiers));
+        return !keybinds().noKey.contains(id) && !keybinds().refused.contains(id);
+    }
+
+    bool setKeybind(const std::string& modName, const std::string& id, const model::HotkeyKey key)
+    {
+        keybinds().calls.push_back(std::format("SetKeybind({}, {}, {}, {})", modName, id, key.keyCode, key.modifiers));
+        return !keybinds().refused.contains(id);
+    }
+
+    void commitKeybinds()
+    {
+        keybinds().calls.emplace_back("OnMCMClose");
+        if (keybinds().onCommit) {
+            keybinds().onCommit();
+        }
     }
 }

@@ -130,6 +130,26 @@ namespace mods_config::mcm
     }
 
     /**
+     * Calls one of MCM's functions on the hidden movie, `root.mcm.<function>`, with its arguments. Returns what it returns,
+     * which is whether it did what it was asked, and false while the hidden movie has no calls. A function that returns
+     * nothing, as OnMCMClose, gives true once it is called.
+     */
+    bool McmHost::call(const char* function, const GFxValue* args, const std::uint32_t count)
+    {
+        auto* movie = mcmMovie();
+        if (!movie) {
+            logger::warn("MCM's {} is not called: the hidden movie has no MCM calls", function);
+            return false;
+        }
+        GFxValue result;
+        if (!movie->Invoke(std::format("root.mcm.{}", function).c_str(), &result, args, count)) {
+            logger::warn("MCM's {} could not be called", function);
+            return false;
+        }
+        return !result.IsBoolean() || result.GetBoolean();
+    }
+
+    /**
      * The hidden movie, while its menu is open and MCM added its calls to it. None else.
      */
     RE::Scaleform::GFx::Movie* McmHost::mcmMovie() const
