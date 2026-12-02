@@ -122,15 +122,20 @@ namespace mods_config::spec
          * type of its control: a bool for a switcher, a number for a slider, the place of an option for a choice,
          * and a text for a text input. One that is not a type is a warning. A binding, a color and a transform are the text
          * of their table and a haptic the name of its pattern, so their `valueType` is a string, and a key is the whole
-         * number of its code, so its `valueType` is an int: another is a warning too.
+         * number of its code, or the text of it with its modifiers, so its `valueType` is an int, its default, or a string:
+         * another is a warning too.
          */
         model::StoredType loadValueType(const Json& row, const model::SettingType type, ConfigSpecReading& reading)
         {
             const auto name = getText(row, "valueType");
             if (type == model::SettingType::KeyBinding) {
+                if (name == "string") {
+                    return model::StoredType::String;
+                }
                 if (row.contains("valueType") && name != "int") {
                     const Into into(reading, "valueType");
-                    reading.report(model::Severity::Warning, std::format("Its valueType {} is not int, which a key binding is: it is read as int.", row["valueType"].dump()));
+                    reading.report(model::Severity::Warning,
+                        std::format("Its valueType {} is not int or string, which a key binding is: it is read as int.", row["valueType"].dump()));
                 }
                 return model::StoredType::Int;
             }
@@ -240,7 +245,7 @@ namespace mods_config::spec
             case model::SettingType::Transform:
                 return R"(It has no default transform, an object as { "pos": [0, 0, 0], "rot": [0, 0, 0], "scale": 1 }: it has no Reset.)";
             case model::SettingType::KeyBinding:
-                return "It has no default key binding, the whole number of its code as 121 for F10, or 0 for none: it has no Reset.";
+                return R"(It has no default key binding, the whole number of its code as 121 for F10, or with a valueType of string its text as "Ctrl+121", 0 or "" for none: it has no Reset.)";
             default:
                 return "It has no default of the type of its value: it has no Reset.";
             }

@@ -2,7 +2,10 @@
 
 #include <algorithm>
 #include <array>
+#include <cctype>
+#include <charconv>
 #include <format>
+#include <ranges>
 #include <string_view>
 #include <utility>
 
@@ -11,7 +14,7 @@ namespace
     using KeyName = std::pair<std::uint32_t, std::string_view>;
 
     // the keys MCM's menu has a name for, beside the letters, the digits, the function keys and the digits of the number
-    // pad, and the locks and Pause, which it prints as their codes
+    // pad, and the locks, Pause and the left and right mouse buttons, which it prints as their codes
     constexpr std::array KEY_NAMES{
         KeyName{ 8, "Backspace" },
         KeyName{ 9, "Tab" },
@@ -57,6 +60,8 @@ namespace
         KeyName{ 220, "\\" },
         KeyName{ 221, "]" },
         KeyName{ 222, "'" },
+        KeyName{ 256, "Left click" },
+        KeyName{ 257, "Right click" },
         KeyName{ 258, "Mouse3" },
         KeyName{ 259, "Mouse4" },
         KeyName{ 260, "Mouse5" },
@@ -164,14 +169,21 @@ namespace
         ScanCode{ 0xDE, 0x28 }, // '
     };
 
-    // the codes of the keys a key takes beside the keyboard's: mouse buttons 3 to 8, as MCM's menu takes them. The left
-    // and right buttons press the panel, and the wheel scrolls it
+    // the codes of the keys a hotkey takes beside the keyboard's: mouse buttons 3 to 8, as MCM's menu takes them. MCM
+    // runs no hotkey on the left and right buttons, and the wheel scrolls the panel
+    constexpr std::uint32_t LEFT_MOUSE_BUTTON = 256;
+    constexpr std::uint32_t RIGHT_MOUSE_BUTTON = 257;
     constexpr std::uint32_t FIRST_MOUSE_BUTTON = 258;
     constexpr std::uint32_t LAST_MOUSE_BUTTON = 263;
     constexpr std::uint32_t KEYBOARD_KEYS = 256;
 
     // Esc, which is Back and cancels the wait for a key
     constexpr std::uint32_t ESCAPE = 0x1B;
+
+    // the Shift, Ctrl and Alt of a key, as bits of its modifiers, and their words in a key binding's text, in the order
+    // the text has them
+    using ModifierWord = std::pair<std::uint32_t, std::string_view>;
+    constexpr std::array MODIFIER_WORDS{ ModifierWord{ 2, "Ctrl" }, ModifierWord{ 4, "Alt" }, ModifierWord{ 1, "Shift" } };
 
     /**
      * Whether a key is Shift, Ctrl or Alt, of either side, which are held with a hotkey's key and are none alone.
@@ -180,13 +192,95 @@ namespace
     {
         return (keyCode >= 0x10 && keyCode <= 0x12) || (keyCode >= 0xA0 && keyCode <= 0xA5);
     }
+
+    /**
+     * A text without the spaces around it.
+     */
+    std::string_view trimmed(std::string_view text)
+    {
+        while (!text.empty() && std::isspace(static_cast<unsigned char>(text.front()))) {
+            text.remove_prefix(1);
+        }
+        while (!text.empty() && std::isspace(static_cast<unsigned char>(text.back()))) {
+            text.remove_suffix(1);
+        }
+        return text;
+    }
+
+    /**
+     * The bit of a modifier's word, in any letter case. None for a text that is no modifier's word.
+     */
+    std::optional<std::uint32_t> modifierOf(const std::string_view word)
+    {
+        for (const auto& [bit, name] : MODIFIER_WORDS) {
+            if (word.size() == name.size() && std::ranges::equal(word, name, [](const char a, const char b) {
+                    return std::tolower(static_cast<unsigned char>(a)) == std::tolower(static_cast<unsigned char>(b));
+                })) {
+                return bit;
+            }
+        }
+        return std::nullopt;
+    }
+
+    /**
+     * A part of a key binding's text that is a code: a whole number of digits alone. None for any other.
+     */
+    std::optional<int> codeOf(const std::string_view part)
+    {
+        int code = 0;
+        const auto* end = part.data() + part.size();
+        const auto [read, error] = std::from_chars(part.data(), end, code);
+        return !part.empty() && error == std::errc() && read == end && code >= 0 ? std::optional(code) : std::nullopt;
+    }
+
+    /**
+     * A key binding's text as it is written, read with no check of its codes: its modifiers, the codes held, and the
+     * code of the key, as `Ctrl+Shift+121` writes them. An empty text is no key. Else why it is no key binding.
+     */
+    struct KeyText
+    {
+        std::uint32_t modifiers = 0;
+        std::vector<int> held;
+        int key = 0;
+    };
+
+    std::expected<KeyText, std::string> readKeyText(const std::string_view text)
+    {
+        KeyText read;
+        const auto whole = trimmed(text);
+        if (whole.empty()) {
+            return read;
+        }
+        std::vector<std::string_view> parts;
+        for (const auto part : std::views::split(whole, '+')) {
+            parts.push_back(trimmed(std::string_view(part.begin(), part.end())));
+        }
+        for (std::size_t i = 0; i < parts.size(); ++i) {
+            const bool last = i + 1 == parts.size();
+            if (const auto bit = modifierOf(parts[i]); bit && !last) {
+                read.modifiers |= *bit;
+                continue;
+            }
+            const auto code = codeOf(parts[i]);
+            if (!code) {
+                return std::unexpected(
+                    last ? std::format("it ends with \"{}\", which is no key's code", parts[i]) : std::format("\"{}\" is not Ctrl, Alt, Shift or a code", parts[i]));
+            }
+            if (last) {
+                read.key = *code;
+            } else {
+                read.held.push_back(*code);
+            }
+        }
+        return read;
+    }
 }
 
 namespace mods_config::model
 {
     /**
-     * The name of one key by its virtual-key code, as MCM's menu names it. A key the menu has no name for, which it binds
-     * no hotkey to, is its code.
+     * The name of one key by its F4SE code, as MCM's menu names it, and the left and right mouse buttons, which it does
+     * not name. A key the menu has no name for is its code.
      */
     std::string keyName(const std::uint32_t virtualKey)
     {
@@ -204,8 +298,8 @@ namespace mods_config::model
     }
 
     /**
-     * Whether a hotkey and a key setting take a key, by its virtual-key code: a key of the keyboard but Esc and a
-     * modifier, or mouse button 3 to 8.
+     * Whether a hotkey takes a key, by its F4SE code, as MCM runs hotkeys: a key of the keyboard but Esc and a modifier,
+     * or mouse button 3 to 8.
      */
     bool isBindableKey(const std::uint32_t virtualKey)
     {
@@ -216,8 +310,17 @@ namespace mods_config::model
     }
 
     /**
-     * The virtual-key code of a key setting's code. None for 0, which is no key, and for a code of no key the setting
-     * takes. A mouse button is the same code in both kinds.
+     * Whether a key binding takes a key, by its F4SE code: what a hotkey takes, and the left and right mouse buttons, as
+     * the mod reads its own input.
+     */
+    bool isKeyBindingKey(const std::uint32_t virtualKey)
+    {
+        return isBindableKey(virtualKey) || virtualKey == LEFT_MOUSE_BUTTON || virtualKey == RIGHT_MOUSE_BUTTON;
+    }
+
+    /**
+     * The F4SE code of a key binding's code, in the codes it keeps. None for 0, which is no key, and for a code of no key
+     * it takes. A mouse button is the same code in both kinds.
      */
     std::optional<std::uint32_t> virtualKeyOf(const KeyCodes codes, const int code)
     {
@@ -232,16 +335,16 @@ namespace mods_config::model
             }
             virtualKey = found->first;
         }
-        return isBindableKey(virtualKey) ? std::optional(virtualKey) : std::nullopt;
+        return isKeyBindingKey(virtualKey) ? std::optional(virtualKey) : std::nullopt;
     }
 
     /**
-     * A key's code in the kind a key setting keeps, by its virtual-key code. None for a key the setting does not take,
-     * and in scan codes for a key with no scan code.
+     * A key's code in the kind a key binding keeps, by its F4SE code. None for a key it does not take, and in scan codes
+     * for a key with no scan code.
      */
     std::optional<int> keyCodeOf(const KeyCodes codes, const std::uint32_t virtualKey)
     {
-        if (!isBindableKey(virtualKey)) {
+        if (!isKeyBindingKey(virtualKey)) {
             return std::nullopt;
         }
         if (codes == KeyCodes::VirtualKey || virtualKey >= KEYBOARD_KEYS) {
@@ -252,28 +355,149 @@ namespace mods_config::model
     }
 
     /**
-     * A key setting's value as its row shows it: `None` for 0, the key's name, and `Key` and its code for a code of no
-     * key it takes.
+     * A key binding's value as its key: a whole number is a key alone, and a text its modifiers, the codes held and the
+     * key, as `Ctrl+Shift+121`, each code in the kind it keeps. 0 and an empty text are no key. Else why it is no key
+     * binding, as the end of a sentence of the value.
      */
-    std::string keyCodeName(const KeyCodes codes, const int code)
+    std::expected<KeyCombo, std::string> keyComboOf(const KeyCodes codes, const Value& value)
     {
-        if (code == 0) {
-            return "None";
+        const auto untaken = [codes](const int code) {
+            return std::unexpected(codes == KeyCodes::ScanCode ? std::format("has {}, which is the scan code of no key it takes", code)
+                                                               : std::format("has {}, which is the code of no key it takes", code));
+        };
+        if (const auto* code = std::get_if<int>(&value)) {
+            if (*code == 0) {
+                return KeyCombo{};
+            }
+            const auto key = virtualKeyOf(codes, *code);
+            if (!key) {
+                return std::unexpected(codes == KeyCodes::ScanCode ? "is not the scan code of a key it takes" : "is not the code of a key it takes");
+            }
+            return KeyCombo{ .modifiers = 0, .held = {}, .key = *key };
         }
-        const auto virtualKey = virtualKeyOf(codes, code);
-        return virtualKey ? keyName(*virtualKey) : std::format("Key {}", code);
+        const auto* text = std::get_if<std::string>(&value);
+        if (!text) {
+            return std::unexpected("is not a key binding");
+        }
+        const auto read = readKeyText(*text);
+        if (!read) {
+            return std::unexpected(std::format("is not a key binding, as {}", read.error()));
+        }
+        KeyCombo combo{ .modifiers = read->modifiers, .held = {}, .key = 0 };
+        for (const int held : read->held) {
+            const auto key = virtualKeyOf(codes, held);
+            if (!key) {
+                return untaken(held);
+            }
+            combo.held.push_back(*key);
+        }
+        if (read->key != 0) {
+            const auto key = virtualKeyOf(codes, read->key);
+            if (!key) {
+                return untaken(read->key);
+            }
+            combo.key = *key;
+        }
+        return combo;
     }
 
     /**
-     * What is wrong with a key setting's value, as the end of a sentence of the value: a code of no key it takes. Empty
-     * for 0, a key's code, and a value that is no whole number, which a check of its type finds.
+     * A key as a key binding keeps it: its code alone for a whole number, which keeps no modifiers, and the text of its
+     * modifiers, the codes held and its code for a text, in the order `Ctrl+Alt+Shift+...+code`. No key is 0 and an empty
+     * text. A code it has none for is 0.
+     */
+    Value keyValue(const KeyCodes codes, const StoredType valueType, const KeyCombo& combo)
+    {
+        const auto codeOfKey = [codes](const std::uint32_t key) {
+            return key == 0 ? 0 : keyCodeOf(codes, key).value_or(0);
+        };
+        if (valueType != StoredType::String) {
+            return codeOfKey(combo.key);
+        }
+        if (combo.key == 0) {
+            return std::string();
+        }
+        std::string text;
+        for (const auto& [bit, word] : MODIFIER_WORDS) {
+            if (combo.modifiers & bit) {
+                text += std::format("{}+", word);
+            }
+        }
+        for (const auto held : combo.held) {
+            text += std::format("{}+", codeOfKey(held));
+        }
+        return text + std::format("{}", codeOfKey(combo.key));
+    }
+
+    /**
+     * A key as its row shows it, as MCM's menu names a hotkey's: the keys held with it, then its name, as `Ctrl-Shift-F10`,
+     * and `None` for no key.
+     */
+    std::string keyComboName(const KeyCombo& combo)
+    {
+        if (combo.key == 0) {
+            return "None";
+        }
+        std::string name;
+        for (const auto& [bit, word] : MODIFIER_WORDS) {
+            if (combo.modifiers & bit) {
+                name += std::format("{}-", word);
+            }
+        }
+        for (const auto held : combo.held) {
+            name += std::format("{}-", keyName(held));
+        }
+        return name + keyName(combo.key);
+    }
+
+    /**
+     * A key binding's value as its row shows it: its key's name, and for no key binding, the value as it is, a code as
+     * `Key 27`.
+     */
+    std::string keyValueName(const KeyCodes codes, const Value& value)
+    {
+        if (const auto combo = keyComboOf(codes, value)) {
+            return keyComboName(*combo);
+        }
+        if (const auto* code = std::get_if<int>(&value)) {
+            return std::format("Key {}", *code);
+        }
+        const auto* text = std::get_if<std::string>(&value);
+        return text ? *text : std::string();
+    }
+
+    /**
+     * What is wrong with a key binding's value, as the end of a sentence of the value: a text that is no key binding, and
+     * a code of no key it takes. Empty for no key and a key it takes.
      */
     std::string keyProblem(const KeyCodes codes, const Value& value)
     {
-        const auto* code = std::get_if<int>(&value);
-        if (!code || *code == 0 || virtualKeyOf(codes, *code)) {
-            return {};
+        const auto combo = keyComboOf(codes, value);
+        return combo ? std::string() : combo.error();
+    }
+
+    /**
+     * A key binding's text as its menu writes it, so two texts of one key are the same text: the modifiers first, in
+     * their order and case, and no spaces. None for a text that is no key binding, which stays as it is.
+     */
+    std::optional<std::string> canonicalKeyText(const std::string_view text)
+    {
+        const auto read = readKeyText(text);
+        if (!read) {
+            return std::nullopt;
         }
-        return codes == KeyCodes::ScanCode ? "is not the scan code of a key it takes" : "is not the code of a key it takes";
+        if (read->key == 0) {
+            return std::string();
+        }
+        std::string canonical;
+        for (const auto& [bit, word] : MODIFIER_WORDS) {
+            if (read->modifiers & bit) {
+                canonical += std::format("{}+", word);
+            }
+        }
+        for (const int held : read->held) {
+            canonical += std::format("{}+", held);
+        }
+        return canonical + std::format("{}", read->key);
     }
 }

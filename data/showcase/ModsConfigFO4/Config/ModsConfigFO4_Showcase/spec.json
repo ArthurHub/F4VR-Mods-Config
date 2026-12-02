@@ -166,9 +166,10 @@
             {
               "type": "keyBinding",
               "text": "Key binding",
-              "help": "A key of the keyboard the mod reads, by its code. In flat Fallout 4, press the row, then the key.",
-              "default": 45,
-              "storage": { "path": ["Main", "iKey"] }
+              "help": "A key the mod reads, with the Shift, Ctrl and Alt held, as the text \"Ctrl+45\". In flat Fallout 4, press the row, then the key.",
+              "valueType": "string",
+              "default": "45",
+              "storage": { "path": ["Main", "sKey"] }
             },
             {
               "type": "button",
@@ -1515,19 +1516,19 @@
             {
               "type": "section",
               "text": "Key bindings (flat)",
-              "help": "A key of the keyboard or a mouse button the mod reads, by its code. A press on the row waits for the next key, and a right click or Del clears it.",
+              "help": "A key of the keyboard or a mouse button the mod reads, by its code: a whole number of one key, or a text of it with the Shift, Ctrl and Alt held. A press on the row waits for the next key, and a right click or Del clears it.",
               "content": [
                 {
                   "type": "keyBinding",
                   "text": "Key",
-                  "help": "By its virtual-key code, as Fallout 4, F4SE and MCM have it: 45 is Insert.",
+                  "help": "A whole number, by its virtual-key code, as Fallout 4, F4SE and MCM have it: 45 is Insert. It keeps one key: the Shift, Ctrl and Alt held are left out.",
                   "default": 45,
                   "storage": { "path": ["Bindings", "iKey"] }
                 },
                 {
                   "type": "keyBinding",
                   "text": "Scan code",
-                  "help": "By its DirectInput scan code, as some mods' files have it: 48 is B.",
+                  "help": "A whole number, by its DirectInput scan code, as some mods' files have it: 48 is B.",
                   "default": 48,
                   "valueOptions": { "keyCodes": "scanCode" },
                   "storage": { "path": ["Bindings", "iScanCode"] }
@@ -1535,23 +1536,63 @@
                 {
                   "type": "keyBinding",
                   "text": "Mouse button",
-                  "help": "A mouse button is from 256, 259 is the fourth. Buttons 3 to 8 are taken: the left and right press the menu.",
+                  "help": "A mouse button is from 256: 259 is the fourth. While the row waits, a click is the key.",
                   "default": 259,
                   "storage": { "path": ["Bindings", "iMouse"] }
                 },
                 {
                   "type": "keyBinding",
+                  "text": "Left click",
+                  "help": "256, the left button, which the game uses for Attack: picking it asks first, and both run on it.",
+                  "default": 256,
+                  "storage": { "path": ["Bindings", "iLeftClick"] }
+                },
+                {
+                  "type": "keyBinding",
                   "text": "None",
-                  "help": "A key binding with no key: 0.",
+                  "help": "A whole number of no key: 0.",
                   "default": 0,
                   "storage": { "path": ["Bindings", "iNone"] }
+                },
+                {
+                  "type": "keyBinding",
+                  "text": "With modifiers",
+                  "help": "A text keeps the Shift, Ctrl and Alt held: \"Ctrl+Shift+72\" is Ctrl-Shift-H.",
+                  "valueType": "string",
+                  "default": "Ctrl+Shift+72",
+                  "storage": { "path": ["Bindings", "sCombo"] }
+                },
+                {
+                  "type": "keyBinding",
+                  "text": "Modifiers and a scan code",
+                  "help": "A text in scan codes: \"Alt+48\" is Alt-B.",
+                  "valueType": "string",
+                  "default": "Alt+48",
+                  "valueOptions": { "keyCodes": "scanCode" },
+                  "storage": { "path": ["Bindings", "sScanCombo"] }
+                },
+                {
+                  "type": "keyBinding",
+                  "text": "A chord",
+                  "help": "The codes before the last are held: \"258+259\" is the fourth mouse button with the middle one held. Its file has it; the menu does not pick one.",
+                  "valueType": "string",
+                  "default": "258+259",
+                  "storage": { "path": ["Bindings", "sChord"] }
+                },
+                {
+                  "type": "keyBinding",
+                  "text": "No key, as a text",
+                  "help": "A text of no key: \"\".",
+                  "valueType": "string",
+                  "default": "",
+                  "storage": { "path": ["Bindings", "sNone"] }
                 }
               ]
             },
             {
               "type": "section",
               "text": "Invalid",
-              "help": "A table the framework cannot read: its text in red, and the framework's reason in the help line.",
+              "help": "A value the menu cannot read: its text in red, and why in the help line.",
               "defaultFile": "invalid",
               "content": [
                 {
@@ -1575,6 +1616,22 @@
                   "help": "Its file has 27, Esc, which is Back in the menu.",
                   "default": 45,
                   "storage": { "path": ["Bindings", "iEscape"] }
+                },
+                {
+                  "type": "keyBinding",
+                  "text": "A text that is no key binding",
+                  "help": "Its file has \"Ctl+45\", a typo of Ctrl.",
+                  "valueType": "string",
+                  "default": "Ctrl+45",
+                  "storage": { "path": ["Bindings", "sTypo"] }
+                },
+                {
+                  "type": "keyBinding",
+                  "text": "A text of a key it does not take",
+                  "help": "Its file has \"Ctrl+27\": Esc, with Ctrl.",
+                  "valueType": "string",
+                  "default": "Ctrl+45",
+                  "storage": { "path": ["Bindings", "sEscape"] }
                 }
               ]
             }
@@ -3910,6 +3967,37 @@
                   "help": "Its default turns accelerate off, which the line of an INI file cannot have, so it has no Reset.",
                   "default": { "hand": "primary", "type": "axis", "direction": "up", "accelerate": false },
                   "storage": { "file": "ini", "section": "Mistakes", "key": "sBinding" }
+                },
+                {
+                  "type": "keyBinding",
+                  "text": "A key binding's default it does not take",
+                  "help": "Its default is 27, Esc, which is Back in the menu, so it has no Reset.",
+                  "default": 27,
+                  "storage": { "path": ["Mistakes", "iEscapeDefault"] }
+                },
+                {
+                  "type": "keyBinding",
+                  "text": "A key binding's text that is no key",
+                  "help": "Its default \"Ctl+45\" has a typo of Ctrl, so it has no Reset.",
+                  "valueType": "string",
+                  "default": "Ctl+45",
+                  "storage": { "path": ["Mistakes", "sKeyTypo"] }
+                },
+                {
+                  "type": "keyBinding",
+                  "text": "A key binding's valueType that is none",
+                  "help": "Its valueType is float, which a key binding is not: it is read as int.",
+                  "valueType": "float",
+                  "default": 45,
+                  "storage": { "path": ["Mistakes", "iKeyFloat"] }
+                },
+                {
+                  "type": "keyBinding",
+                  "text": "A key binding's keyCodes that is none",
+                  "help": "Its keyCodes is \"dx\", which is not virtualKey or scanCode: it is read as virtualKey.",
+                  "default": 45,
+                  "valueOptions": { "keyCodes": "dx" },
+                  "storage": { "path": ["Mistakes", "iKeyCodes"] }
                 },
                 {
                   "type": "cf.inputBinding",

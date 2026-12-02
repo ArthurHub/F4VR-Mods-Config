@@ -196,6 +196,9 @@ namespace mods_config::model
      */
     std::optional<Value> canonicalValue(const SettingType type, const TableForm form, const Value& value)
     {
+        if (const auto* text = std::get_if<std::string>(&value); text && type == SettingType::KeyBinding) {
+            return canonicalKeyText(*text).value_or(*text);
+        }
         if (!isFrameworkType(type)) {
             return value;
         }
@@ -228,7 +231,7 @@ namespace mods_config::model
         case SettingType::Slider:
             return std::holds_alternative<float>(value);
         case SettingType::KeyBinding:
-            return std::holds_alternative<int>(value);
+            return std::holds_alternative<int>(value) || std::holds_alternative<std::string>(value);
         case SettingType::Stepper:
         case SettingType::Dropdown:
         case SettingType::Haptic:
@@ -424,6 +427,9 @@ namespace mods_config::model
         }
         if (auto problem = valueProblem(type, valueType, form, valueOptions, valueOptions.options, *typed); !problem.empty()) {
             return fail(Kind::NotValue, std::move(problem));
+        }
+        if (type == SettingType::KeyBinding) {
+            return *canonicalValue(type, form, *typed);
         }
         return std::move(*typed);
     }

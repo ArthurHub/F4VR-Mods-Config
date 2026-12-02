@@ -99,6 +99,19 @@ namespace
     }
 
     /**
+     * A key binding's value as MCM keeps a key: its F4SE code and its Shift, Ctrl and Alt. None for no key, for a value
+     * that is no key binding, and for a chord, which MCM has none of.
+     */
+    std::optional<model::HotkeyKey> mcmKeyOf(const model::Setting& setting, const model::Value& value)
+    {
+        const auto combo = model::keyComboOf(setting.valueOptions.keyCodes, value);
+        if (!combo || combo->key == 0 || !combo->held.empty()) {
+            return std::nullopt;
+        }
+        return model::HotkeyKey{ .keyCode = combo->key, .modifiers = combo->modifiers };
+    }
+
+    /**
      * The name of a config spec's file, which names it in a reason, as a reason of its file does.
      */
     std::string fileName(const model::File& file)
@@ -139,8 +152,9 @@ namespace
             }
             return stored;
         case model::SettingType::KeyBinding:
-            if (std::holds_alternative<int>(stored)) {
-                return stored;
+            // a code, or the text of a key with its modifiers, as its value type keeps it
+            if (setting.valueType == model::StoredType::String ? std::holds_alternative<std::string>(stored) : std::holds_alternative<int>(stored)) {
+                return model::canonicalValue(setting.type, setting.tableForm, stored);
             }
             break;
         case model::SettingType::TextInput:
@@ -234,8 +248,8 @@ namespace
             }
             break;
         case model::SettingType::KeyBinding:
-            if (std::holds_alternative<int>(value)) {
-                return value;
+            if (value.index() == zeroOf(setting.valueType).index()) {
+                return model::canonicalValue(setting.type, setting.tableForm, value);
             }
             break;
         case model::SettingType::TextInput:
@@ -1567,7 +1581,7 @@ namespace mods_config::spec
     }
 
     /**
-     * Takes the key of each key setting a Save wrote from another mod's hotkey that holds it in MCM, as MCM's Replace
+     * Takes the key of each key binding a Save wrote from another mod's hotkey that holds it in MCM, as MCM's Replace
      * does, and has MCM write its file where it took any. A control of the game keeps its key, so both run on it.
      */
     void ConfigSpecStore::takeKeysFromHotkeys(const SettingsWritten& written) const
@@ -1577,15 +1591,14 @@ namespace mods_config::spec
             if (setting->type != model::SettingType::KeyBinding || !written.contains(setting)) {
                 continue;
             }
-            const auto* code = std::get_if<int>(&*_entries.at(setting).baseline);
-            const auto virtualKey = code ? model::virtualKeyOf(setting->valueOptions.keyCodes, *code) : std::nullopt;
-            if (!virtualKey) {
-                continue;
-            }
-            const model::HotkeyKey key{ .keyCode = *virtualKey, .modifiers = 0 };
-            const auto holder = mcm::keyHolder(key);
-            if (holder && !holder->game && mcm::clearKeybind(key)) {
-                logger::info("Took {} from the hotkey '{}' of '{}' for '{}'", model::keyName(*virtualKey), holder->id, holder->modName, _modName);
+            const auto key = mcmKeyOf(*setting, *_entries.at(setting).baseline);
+            const auto holder = key ? mcm::keyHolder(*key) : std::nullopt;
+            if (holder && !holder->game && mcm::clearKeybind(*key)) {
+                logger::info("Took {} from the hotkey '{}' of '{}' for '{}'",
+                    model::keyComboName({ .modifiers = key->modifiers, .held = {}, .key = key->keyCode }),
+                    holder->id,
+                    holder->modName,
+                    _modName);
                 taken = true;
             }
         }
@@ -1772,19 +1785,22 @@ namespace mods_config::spec
     }
 
     /**
-     * What MCM has a key setting's key bound to, as a hotkey's row asks it: a control of the game, or another mod's
-     * hotkey, which a Save takes the key from. A key has no Shift, Ctrl or Alt. None for no key, a free one, and where
-     * MCM cannot be asked: outside a loaded game, without MCM, and in VR.
+     * What MCM has a key binding's key bound to, as a hotkey's row asks it, with its Shift, Ctrl and Alt: a control of the
+     * game, or another mod's hotkey, which a Save takes the key from. None for no key, a free one, a chord, which MCM has
+     * none of, and where MCM cannot be asked: outside a loaded game, without MCM, and in VR.
      */
-    std::optional<model::HotkeyHolder> ConfigSpecStore::keyHolder(const model::Setting& setting, const int code)
+    std::optional<model::HotkeyHolder> ConfigSpecStore::keyHolder(const model::Setting& setting, const model::Value& value)
     {
-        const auto virtualKey = model::virtualKeyOf(setting.valueOptions.keyCodes, code);
-        const auto holder = virtualKey ? mcm::keyHolder({ .keyCode = *virtualKey, .modifiers = 0 }) : std::nullopt;
+        const auto key = mcmKeyOf(setting, value);
+        const auto holder = key ? mcm::keyHolder(*key) : std::nullopt;
         if (!holder) {
             return std::nullopt;
         }
         auto name = holder->game || !holder->name.empty() ? holder->name : std::format("{}: {}", holder->modName, holder->id);
-        return model::HotkeyHolder{ .game = holder->game, .name = std::move(name), .modName = holder->modName, .keyName = model::keyName(*virtualKey) };
+        return model::HotkeyHolder{ .game = holder->game,
+            .name = std::move(name),
+            .modName = holder->modName,
+            .keyName = model::keyComboName({ .modifiers = key->modifiers, .held = {}, .key = key->keyCode }) };
     }
 
     /**

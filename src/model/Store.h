@@ -328,11 +328,11 @@ namespace mods_config::model
         }
 
         /**
-         * What a key would take from if it were picked for a key setting, by its code in the setting's kind, as a
+         * What a key would take from if it were picked for a key binding, by its value as the binding keeps it, as a
          * hotkey's does: a control of the game, which keeps the key too, or another mod's hotkey, which loses it at the
-         * Save. None for a free key, for no key, where it cannot be asked, and for a store with no key settings.
+         * Save. None for a free key, for no key, where it cannot be asked, and for a store with no key bindings.
          */
-        virtual std::optional<HotkeyHolder> keyHolder(const Setting&, int)
+        virtual std::optional<HotkeyHolder> keyHolder(const Setting&, const Value&)
         {
             return std::nullopt;
         }

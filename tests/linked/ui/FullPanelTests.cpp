@@ -1901,6 +1901,12 @@ TEST_CASE("FullPanel: a press on a hotkey's row waits for a key, which waits for
     point(panel, pageRow(0));
     CHECK(panel.helpLine().text() == "Open the menu: F10 opens this menu, so it can't be a hotkey's key. Press another.");
 
+    // and the left and right mouse buttons, which MCM runs no hotkey on
+    pressKeys({ { .keyCode = 256, .modifiers = 0 } });
+    point(panel, pageRow(0));
+    CHECK(panel.helpLine().text() == "Open the menu: Left click can't be a hotkey's key: MCM runs no hotkey on it. Press another.");
+    CHECK(panel.isWaitingForHotkey());
+
     // the next key is picked, without the modifiers held, as the hotkey does not allow them
     pressKeys({ { .keyCode = 72, .modifiers = 2 } });
     CHECK_FALSE(panel.isWaitingForHotkey());
@@ -3726,7 +3732,7 @@ TEST_CASE("FullPanel: a key is picked in flat Fallout 4 as a hotkey's is, asked 
     // a press waits for a key: a modifier alone and Esc are passed over, and the open key is refused
     CHECK(pressActs(panel, pageRow(0)));
     CHECK(panel.isWaitingForHotkey());
-    CHECK(helpOf(0) == "Open: Press the key to bind. Esc cancels.");
+    CHECK(helpOf(0) == "Open: Press the key to bind. Shift, Ctrl and Alt are not kept. Esc cancels.");
     pressKeys({ { .keyCode = 0x10, .modifiers = 1 }, { .keyCode = 0x1B, .modifiers = 0 } });
     CHECK(panel.isWaitingForHotkey());
     pressKeys({ { .keyCode = 0x79, .modifiers = 0 } });
@@ -3789,6 +3795,127 @@ TEST_CASE("FullPanel: a key is picked in flat Fallout 4 as a hotkey's is, asked 
     CHECK_FALSE(panel.isWaitingForHotkey());
 #endif
 }
+
+#ifndef ENABLE_FALLOUT_VR
+TEST_CASE("FullPanel: a key binding of a text keeps the Shift, Ctrl and Alt held, and one of a code leaves them out")
+{
+    const test_panel::PanelContext context;
+    const test_keybinds::TestKeybinds mcmKeys;
+    const test_files::TempFolder myGames;
+    spec::ConfigSpecStore store({}, myGames.path);
+    auto mod = spec::loadConfigSpec(R"({
+        "minSchemaVersion": 1, "modName": "MyMod", "displayName": "My Mod", "applies": "live",
+        "files": { "main": { "format": "toml", "root": "myGames", "path": "Mods_Config/MyMod/MyMod.toml" } },
+        "defaultFile": "main",
+        "content": [
+            { "type": "keyBinding", "text": "Combo", "valueType": "string", "default": "Ctrl+120", "storage": { "path": ["Main", "sCombo"] } },
+            { "type": "keyBinding", "text": "Code", "default": 45, "storage": { "path": ["Main", "iCode"] } }
+        ]
+    })");
+    REQUIRE(mod);
+    FullPanel panel;
+    panel.setStore(model::Source::ConfigSpec, &store);
+    panel.setMods({ std::move(*mod) });
+    panel.select(selectionOf(0));
+    const auto& combo = std::get<model::Setting>(panel.mods()[0].frontPage.items[0]);
+    const auto& code = std::get<model::Setting>(panel.mods()[0].frontPage.items[1]);
+    const auto input = [](std::vector<model::HotkeyKey> presses = {}) {
+        return ui::HotkeyInput{ .bindable = false, .notBindable = {}, .presses = std::move(presses), .openKey = 0x79, .openKeyName = "F10" };
+    };
+    const auto pressKeys = [&](std::vector<model::HotkeyKey> presses) {
+        panel.setHotkeyInput(input(std::move(presses)));
+        drawFrames(panel, 1);
+        panel.setHotkeyInput(input());
+        drawFrames(panel, 2);
+    };
+    panel.setHotkeyInput(input());
+    drawFrames(panel, 2);
+
+    point(panel, pageRow(0));
+    CHECK(panel.helpLine().text() == "Combo: Right click or Del clears the key. (Default: Ctrl-F9)");
+    CHECK(pressActs(panel, pageRow(0)));
+    point(panel, pageRow(0));
+    CHECK(panel.helpLine().text() == "Combo: Press the key to bind, with Shift, Ctrl or Alt held as you like. Esc cancels.");
+    pressKeys({ { .keyCode = 72, .modifiers = 3 } });
+    CHECK(store.value(combo).value == model::Value(std::string("Ctrl+Shift+72")));
+    CHECK(pressActs(panel, pageRow(1)));
+    pressKeys({ { .keyCode = 72, .modifiers = 3 } });
+    CHECK(store.value(code).value == model::Value(72));
+
+    // a right click on a text clears it to an empty one
+    panel.setHotkeyInput(input({ { .keyCode = 257, .modifiers = 0 } }));
+    point(panel, pageRow(0));
+    panel.setHotkeyInput(input());
+    CHECK(store.value(combo).value == model::Value(std::string()));
+}
+
+TEST_CASE("FullPanel: a key binding takes a left or right click, which the game's dialog asks about, and while it waits a click presses nothing else")
+{
+    constexpr auto CONFLICT = "##hotkeyConflict";
+    const test_panel::PanelContext context;
+    const test_keybinds::TestKeybinds mcmKeys;
+    mcmKeys.held[{ .keyCode = 256, .modifiers = 0 }] = { .game = true, .modName = "Fallout4.esm", .id = {}, .name = "Attack" };
+    const test_files::TempFolder myGames;
+    spec::ConfigSpecStore store({}, myGames.path);
+    auto mod = spec::loadConfigSpec(R"({
+        "minSchemaVersion": 1, "modName": "MyMod", "displayName": "My Mod", "applies": "live",
+        "files": { "main": { "format": "toml", "root": "myGames", "path": "Mods_Config/MyMod/MyMod.toml" } },
+        "defaultFile": "main",
+        "content": [
+            { "type": "keyBinding", "text": "Shoot", "default": 45, "storage": { "path": ["Main", "iShoot"] } },
+            { "type": "keyBinding", "text": "Other", "default": 46, "storage": { "path": ["Main", "iOther"] } }
+        ]
+    })");
+    REQUIRE(mod);
+    FullPanel panel;
+    panel.setStore(model::Source::ConfigSpec, &store);
+    panel.setMods({ std::move(*mod) });
+    panel.select(selectionOf(0));
+    const auto& shoot = std::get<model::Setting>(panel.mods()[0].frontPage.items[0]);
+    const auto& other = std::get<model::Setting>(panel.mods()[0].frontPage.items[1]);
+    const auto input = [](std::vector<model::HotkeyKey> presses = {}) {
+        return ui::HotkeyInput{ .bindable = true, .notBindable = {}, .presses = std::move(presses), .openKey = 0x79, .openKeyName = "F10" };
+    };
+    // a left click on a row, its press in the frame the mouse goes down
+    const auto clickOn = [&](const int row) {
+        test_panel::drawFrame(panel, pageRow(row));
+        test_panel::drawFrame(panel, pageRow(row));
+        panel.setHotkeyInput(input({ { .keyCode = 256, .modifiers = 0 } }));
+        test_panel::drawFrame(panel, pageRow(row), true);
+        panel.setHotkeyInput(input());
+        test_panel::drawFrame(panel, pageRow(row));
+        drawFrames(panel, 2);
+    };
+    panel.setHotkeyInput(input());
+    drawFrames(panel, 2);
+
+    // the click on another row is the key, which the game uses for Attack, and the other row is not pressed
+    CHECK(pressActs(panel, pageRow(0)));
+    clickOn(1);
+    REQUIRE(isDialogShown(CONFLICT));
+    CHECK(pressActs(panel, dialogButton(0, CONFLICT)));
+    CHECK(store.value(shoot).value == model::Value(256));
+    CHECK_FALSE(panel.isWaitingForHotkey());
+    CHECK(store.value(other).value == model::Value(46));
+    point(panel, pageRow(0));
+    CHECK(panel.helpLine().text() == "Shoot: Right click or Del clears the key. (Default: Insert)");
+
+    // a free click is taken at once, and still presses nothing else
+    mcmKeys.held.clear();
+    CHECK(pressActs(panel, pageRow(1)));
+    clickOn(0);
+    CHECK(store.value(other).value == model::Value(256));
+    CHECK_FALSE(panel.isWaitingForHotkey());
+
+    // a right click while it waits is the key too, and does not clear it
+    CHECK(pressActs(panel, pageRow(1)));
+    panel.setHotkeyInput(input({ { .keyCode = 257, .modifiers = 0 } }));
+    drawFrames(panel, 1);
+    panel.setHotkeyInput(input());
+    drawFrames(panel, 2);
+    CHECK(store.value(other).value == model::Value(257));
+}
+#endif
 
 TEST_CASE("FullPanel: a config spec's setting and button tell the first warning that holds on the pending values before their help, and an invalid value tells none")
 {

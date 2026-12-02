@@ -702,6 +702,8 @@ TEST_CASE("ConfigSpecLoader: the config spec showcase is loaded, and its shipped
                                "A default outside its range",
                                "A binding's default it does not take",
                                "A slow binding in an INI file",
+                               "A key binding's default it does not take",
+                               "A key binding's text that is no key",
                                "A haptic's default that is no pattern",
                                "A color's default that is no color",
                                "A transform's default that is no transform",

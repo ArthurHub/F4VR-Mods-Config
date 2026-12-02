@@ -657,9 +657,12 @@ namespace mods_config::devbench
             case model::SettingType::TextInput:
                 return value.is_string() ? value.get<std::string>() : value.dump();
             case model::SettingType::KeyBinding:
-                // the key's code, in the codes the setting keeps
+                // the key's code, in the codes the setting keeps, or the text of it with its modifiers
+                if (setting.valueType == model::StoredType::String) {
+                    return given.is_string() ? given.get<std::string>() : value.dump();
+                }
                 if (!value.is_number_integer()) {
-                    throw std::runtime_error("a key's value is the whole number of its code");
+                    throw std::runtime_error("a key binding's value is the whole number of its code");
                 }
                 return value.get<int>();
             case model::SettingType::InputBinding:

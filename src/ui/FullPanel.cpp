@@ -899,6 +899,8 @@ namespace mods_config::ui
         F4CF_PERF_FUNCTION();
         _pressActed = false;
         _hapticPlayed.reset();
+        // while a row waits for a key, a click goes to its picker alone
+        _modPage.lockClicks();
         {
             // the states of the mod's client are asked again in each frame
             F4CF_PERF_SCOPE("startFrame");

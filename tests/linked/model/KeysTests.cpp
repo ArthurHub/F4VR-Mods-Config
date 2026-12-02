@@ -62,14 +62,55 @@ TEST_CASE("Keys: every key with a scan code is that code's key, both ways")
     }
 }
 
-TEST_CASE("Keys: a key setting's value is named None for 0, by its key, and by its code for no key it takes, which is its problem")
+TEST_CASE("Keys: a key binding takes what a hotkey takes, and the left and right mouse buttons, which MCM runs no hotkey on")
 {
-    CHECK(model::keyCodeName(KeyCodes::VirtualKey, 0) == "None");
-    CHECK(model::keyCodeName(KeyCodes::VirtualKey, 0x79) == "F10");
-    CHECK(model::keyCodeName(KeyCodes::ScanCode, 0x44) == "F10");
-    CHECK(model::keyCodeName(KeyCodes::VirtualKey, 27) == "Key 27");
+    CHECK(model::isKeyBindingKey(256));
+    CHECK(model::isKeyBindingKey(257));
+    CHECK(model::isKeyBindingKey(0x79));
+    CHECK_FALSE(model::isKeyBindingKey(0x1B));
+    CHECK_FALSE(model::isKeyBindingKey(264));
+    CHECK(model::virtualKeyOf(KeyCodes::ScanCode, 256) == 256u);
+    CHECK(model::keyName(256) == "Left click");
+}
+
+TEST_CASE("Keys: a whole number is a key alone, named None for 0, by its key, and by its code for no key it takes, which is its problem")
+{
+    CHECK(model::keyValueName(KeyCodes::VirtualKey, 0) == "None");
+    CHECK(model::keyValueName(KeyCodes::VirtualKey, 0x79) == "F10");
+    CHECK(model::keyValueName(KeyCodes::ScanCode, 0x44) == "F10");
+    CHECK(model::keyValueName(KeyCodes::VirtualKey, 27) == "Key 27");
     CHECK(model::keyProblem(KeyCodes::VirtualKey, 0).empty());
     CHECK(model::keyProblem(KeyCodes::VirtualKey, 0x79).empty());
     CHECK(model::keyProblem(KeyCodes::VirtualKey, 27) == "is not the code of a key it takes");
     CHECK(model::keyProblem(KeyCodes::ScanCode, 0xFA) == "is not the scan code of a key it takes");
+}
+
+TEST_CASE("Keys: a text is a key with its modifiers and the codes held, read in any case and spacing, and written in one order")
+{
+    using model::KeyCombo;
+    using namespace std::string_literals;
+    CHECK(model::keyComboOf(KeyCodes::VirtualKey, "Ctrl+Shift+121"s) == KeyCombo{ .modifiers = 3, .held = {}, .key = 0x79 });
+    CHECK(model::keyComboOf(KeyCodes::VirtualKey, " shift + CTRL +121 "s) == KeyCombo{ .modifiers = 3, .held = {}, .key = 0x79 });
+    CHECK(model::keyComboOf(KeyCodes::VirtualKey, "258+259"s) == KeyCombo{ .modifiers = 0, .held = { 258 }, .key = 259 });
+    CHECK(model::keyComboOf(KeyCodes::ScanCode, "Alt+68"s) == KeyCombo{ .modifiers = 4, .held = {}, .key = 0x79 });
+    CHECK(model::keyComboOf(KeyCodes::VirtualKey, ""s) == KeyCombo{});
+    CHECK(model::keyComboOf(KeyCodes::VirtualKey, "0"s) == KeyCombo{});
+
+    // written as the menu writes it, in the binding's codes, and named as MCM names a hotkey's key
+    const KeyCombo combo{ .modifiers = 7, .held = {}, .key = 0x79 };
+    CHECK(model::keyValue(KeyCodes::VirtualKey, model::StoredType::String, combo) == model::Value("Ctrl+Alt+Shift+121"s));
+    CHECK(model::keyValue(KeyCodes::ScanCode, model::StoredType::String, combo) == model::Value("Ctrl+Alt+Shift+68"s));
+    CHECK(model::keyValue(KeyCodes::VirtualKey, model::StoredType::Int, combo) == model::Value(0x79));
+    CHECK(model::keyValue(KeyCodes::VirtualKey, model::StoredType::String, {}) == model::Value(""s));
+    CHECK(model::keyComboName(combo) == "Ctrl-Alt-Shift-F10");
+    CHECK(model::keyValueName(KeyCodes::VirtualKey, "Shift+257"s) == "Shift-Right click");
+    CHECK(model::canonicalKeyText(" shift+ctrl + 121") == "Ctrl+Shift+121");
+    CHECK_FALSE(model::canonicalKeyText("Ctl+121"));
+
+    // a text that is no key binding says why
+    CHECK(model::keyProblem(KeyCodes::VirtualKey, "Ctl+121"s) == R"(is not a key binding, as "Ctl" is not Ctrl, Alt, Shift or a code)");
+    CHECK(model::keyProblem(KeyCodes::VirtualKey, "Ctrl+F10"s) == R"(is not a key binding, as it ends with "F10", which is no key's code)");
+    CHECK(model::keyProblem(KeyCodes::VirtualKey, "Ctrl"s) == R"(is not a key binding, as it ends with "Ctrl", which is no key's code)");
+    CHECK(model::keyProblem(KeyCodes::VirtualKey, "Ctrl+27"s) == "has 27, which is the code of no key it takes");
+    CHECK(model::keyValueName(KeyCodes::VirtualKey, "Ctl+121"s) == "Ctl+121");
 }

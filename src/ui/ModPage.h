@@ -103,6 +103,11 @@ namespace mods_config::ui
             return _hotkeyRows.isWaiting();
         }
 
+        void lockClicks() const
+        {
+            _hotkeyRows.lockClicks();
+        }
+
         PageDrawn draw(const model::Page& page, model::Store* store, const PageSearch& search = {});
         std::optional<OpenEditor> openEditor() const;
         bool isEditing() const;

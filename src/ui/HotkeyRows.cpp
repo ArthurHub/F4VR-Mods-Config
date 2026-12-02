@@ -27,17 +27,22 @@ namespace
     // Delete, which clears the key of the row the pointer is on
     constexpr std::uint32_t DELETE_KEY = 0x2E;
 
-    // the right mouse button, which clears it too: the panel has no other use for it
+    // the left and right mouse buttons: a key binding takes them, a hotkey does not, as MCM runs none on them. The right
+    // one clears the key of the row the pointer is on, as the panel has no other use for it
+    constexpr std::uint32_t LEFT_MOUSE_BUTTON = 256;
     constexpr std::uint32_t RIGHT_MOUSE_BUTTON = 257;
 
+    // the mouse buttons a click of which goes to the picker alone while a row waits for a key
+    constexpr std::array LOCKED_MOUSE_KEYS{ ImGuiKey_MouseLeft, ImGuiKey_MouseRight, ImGuiKey_MouseMiddle, ImGuiKey_MouseX1, ImGuiKey_MouseX2 };
+
     /**
-     * Whether a key is the one a key setting has, by its virtual-key code: its value, or its saved one while it is dirty.
+     * Whether a key is the one a key binding has: its value, or its saved one while it is dirty.
      */
-    bool isOwnKey(const model::Setting& setting, model::Store& store, const std::uint32_t virtualKey)
+    bool isOwnKey(const model::Setting& setting, model::Store& store, const model::KeyCombo& combo)
     {
         const auto isKey = [&](const std::optional<model::Value>& value) {
-            const auto* code = value ? std::get_if<int>(&*value) : nullptr;
-            return code && model::virtualKeyOf(setting.valueOptions.keyCodes, *code) == virtualKey;
+            const auto own = value ? model::keyComboOf(setting.valueOptions.keyCodes, *value) : std::unexpected(std::string());
+            return own && *own == combo;
         };
         return isKey(store.value(setting).value) || isKey(store.savedValue(setting));
     }
@@ -189,6 +194,10 @@ namespace mods_config::ui
     bool HotkeyRows::takeKey(const model::Hotkey& hotkey, model::Store& store)
     {
         for (const auto& press : _input.presses) {
+            if (press.keyCode == LEFT_MOUSE_BUTTON || press.keyCode == RIGHT_MOUSE_BUTTON) {
+                _refused = std::format("{} can't be a hotkey's key: MCM runs no hotkey on it. Press another.", model::keyName(press.keyCode));
+                continue;
+            }
             if (!model::isBindableKey(press.keyCode)) {
                 continue;
             }
@@ -222,6 +231,21 @@ namespace mods_config::ui
     }
 
     /**
+     * Takes the frame's clicks of the mouse from the panel while a row waits for a key, so a click goes to the row's
+     * picker alone, as the key it takes or refuses, and presses nothing under the pointer. Called before the panel's
+     * items, each frame; the dialog that asks about a key is pressed as any.
+     */
+    void HotkeyRows::lockClicks() const
+    {
+        if (!_waiting && !_waitingKey) {
+            return;
+        }
+        for (const auto key : LOCKED_MOUSE_KEYS) {
+            ImGui::SetKeyOwner(key, ImGui::GetID("##waitingForKey"), ImGuiInputFlags_LockThisFrame);
+        }
+    }
+
+    /**
      * Edits the key of a key setting, as a hotkey's box does: a press on its row waits for the next key pressed, which
      * is taken in a later frame, also while the row is scrolled out, and a right click or Del while the pointer is on a
      * row that does not wait clears its key. A row that cannot be edited stops waiting, and its dialog closes. Returns whether a press or a
@@ -246,41 +270,45 @@ namespace mods_config::ui
             return true;
         }
         if (_waitingKey != &setting && pointed && clearPressed()) {
-            const auto value = store->value(setting).value;
-            const auto* code = std::get_if<int>(&value);
-            return code && *code != 0 && store->set(setting, model::Value(0));
+            const auto& codes = setting.valueOptions.keyCodes;
+            const auto combo = model::keyComboOf(codes, store->value(setting).value);
+            return combo && combo->key != 0 && store->set(setting, model::keyValue(codes, setting.valueType, {}));
         }
         return _waitingKey == &setting && takeKey(setting, *store);
     }
 
     /**
-     * Takes the first key of the frame a waiting key setting takes, which ends the wait: into the store, or into the
+     * Takes the first key of the frame a waiting key binding takes, which ends the wait: into the store, or into the
      * dialog first where a control of the game or another mod's hotkey holds it. Its own key is taken as it is. The Shift,
-     * Ctrl and Alt held are left out, as a key has none, and a modifier alone and Esc are passed over. A key with no code
-     * of the setting's kind and the menu's open key are refused with why. Returns whether a key was taken.
+     * Ctrl and Alt held are kept by a binding kept as a text, and left out of one kept as a code. A modifier alone and Esc
+     * are passed over, and a key with no code of the binding's kind and the menu's open key are refused with why. Returns
+     * whether a key was taken.
      */
     bool HotkeyRows::takeKey(const model::Setting& setting, model::Store& store)
     {
+        const auto& codes = setting.valueOptions.keyCodes;
+        const bool keepsModifiers = setting.valueType == model::StoredType::String;
         for (const auto& press : _input.presses) {
-            if (!model::isBindableKey(press.keyCode)) {
+            if (!model::isKeyBindingKey(press.keyCode)) {
                 continue;
             }
-            const auto code = model::keyCodeOf(setting.valueOptions.keyCodes, press.keyCode);
-            if (!code) {
+            if (!model::keyCodeOf(codes, press.keyCode)) {
                 _refused = std::format("{} has no scan code, so it can't be this key. Press another.", model::keyName(press.keyCode));
                 continue;
             }
-            const bool own = isOwnKey(setting, store, press.keyCode);
+            const model::KeyCombo combo{ .modifiers = keepsModifiers ? press.modifiers : 0, .held = {}, .key = press.keyCode };
+            const bool own = isOwnKey(setting, store, combo);
             if (press.keyCode == _input.openKey && !own) {
                 _refused = std::format("{} opens this menu, so it can't be this key. Press another.", _input.openKeyName);
                 continue;
             }
             _waitingKey = nullptr;
             _refused.clear();
-            if (auto holder = own ? std::nullopt : store.keyHolder(setting, *code)) {
-                _asking = Asking{ .hotkey = nullptr, .setting = &setting, .key = {}, .code = *code, .holder = std::move(*holder) };
+            auto value = model::keyValue(codes, setting.valueType, combo);
+            if (auto holder = own ? std::nullopt : store.keyHolder(setting, value)) {
+                _asking = Asking{ .hotkey = nullptr, .setting = &setting, .key = {}, .value = std::move(value), .holder = std::move(*holder) };
             } else {
-                store.set(setting, model::Value(*code));
+                store.set(setting, value);
             }
             return true;
         }
@@ -296,7 +324,12 @@ namespace mods_config::ui
         if (_waitingKey != &setting) {
             return {};
         }
-        return !_refused.empty() ? _refused : std::string("Press the key to bind. Esc cancels.");
+        if (!_refused.empty()) {
+            return _refused;
+        }
+        // one kept as a code keeps one key alone, so the modifiers held are said to be left out
+        return setting.valueType == model::StoredType::String ? "Press the key to bind, with Shift, Ctrl or Alt held as you like. Esc cancels."
+                                                              : "Press the key to bind. Shift, Ctrl and Alt are not kept. Esc cancels.";
     }
 
     /**
@@ -367,7 +400,7 @@ namespace mods_config::ui
             return false;
         }
         if (pressed == 0 && _asking->setting) {
-            store->set(*_asking->setting, model::Value(_asking->code));
+            store->set(*_asking->setting, _asking->value);
         } else if (pressed == 0) {
             store->setHotkey(*_asking->hotkey, _asking->key);
         }

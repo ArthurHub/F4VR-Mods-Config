@@ -84,6 +84,8 @@ namespace mods_config::ui
             return _waiting != nullptr || _waitingKey != nullptr || _asking.has_value();
         }
 
+        void lockClicks() const;
+
         // the row of a key setting waits for a key
         bool isWaitingFor(const model::Setting& setting) const
         {
@@ -109,15 +111,15 @@ namespace mods_config::ui
         std::string _refused;
 
         /**
-         * A key pressed for a hotkey or a key setting that the dialog asks about, as something else holds it: the key of
-         * a hotkey, and the code of a key setting's.
+         * A key pressed for a hotkey or a key binding that the dialog asks about, as something else holds it: the key of
+         * a hotkey, and the value of a key binding's, as it keeps it.
          */
         struct Asking
         {
             const model::Hotkey* hotkey = nullptr;
             const model::Setting* setting = nullptr;
             model::HotkeyKey key;
-            int code = 0;
+            model::Value value;
             model::HotkeyHolder holder;
         };
 

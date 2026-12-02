@@ -177,32 +177,53 @@ TEST_CASE("ConfigSpecLoader: a key is the whole number of its code, in virtual-k
     CHECK(mod.problems.empty());
 }
 
-TEST_CASE("ConfigSpecLoader: a key's valueType is int, its keyCodes one of the two, and its default a code of a key it takes")
+TEST_CASE("ConfigSpecLoader: a key binding's valueType is int or string, its keyCodes one of the two, and its default a key it takes")
 {
     const auto mod = loaded(configSpecOf(R"(
-        { "type": "keyBinding", "text": "Text", "valueType": "string", "default": 121, "storage": { "path": ["Main", "iText"] } },
+        { "type": "keyBinding", "text": "Float", "valueType": "float", "default": 121, "storage": { "path": ["Main", "iText"] } },
         { "type": "keyBinding", "text": "Codes", "default": 121, "valueOptions": { "keyCodes": "dx" }, "storage": { "path": ["Main", "iCodes"] } },
         { "type": "keyBinding", "text": "Escape", "default": 27, "storage": { "path": ["Main", "iEscape"] } },
         { "type": "keyBinding", "text": "No scan code", "default": 250, "valueOptions": { "keyCodes": "scanCode" }, "storage": { "path": ["Main", "iScan"] } },
-        { "type": "keyBinding", "text": "Named", "default": "F10", "storage": { "path": ["Main", "iNamed"] } }
+        { "type": "keyBinding", "text": "Named", "default": "F10", "storage": { "path": ["Main", "iNamed"] } },
+        { "type": "keyBinding", "text": "Typo", "valueType": "string", "default": "Ctl+121", "storage": { "path": ["Main", "sTypo"] } }
     )"));
     const auto settings = settingsOf(mod);
-    REQUIRE(settings.size() == 5);
+    REQUIRE(settings.size() == 6);
     CHECK(settings[0].valueType == model::StoredType::Int);
     CHECK(settings[0].defaultValue == model::Value(121));
     CHECK(settings[1].valueOptions.keyCodes == model::KeyCodes::VirtualKey);
     CHECK_FALSE(settings[2].defaultValue);
     CHECK_FALSE(settings[3].defaultValue);
     CHECK_FALSE(settings[4].defaultValue);
+    CHECK_FALSE(settings[5].defaultValue);
     Lines messages;
     for (const auto& problem : mod.problems) {
         messages.push_back(problem.message);
     }
-    CHECK(messages == Lines{ R"(Its valueType "string" is not int, which a key binding is: it is read as int.)",
-                          R"(Its keyCodes "dx" is not "virtualKey" or "scanCode": it is read as "virtualKey".)",
-                          "Its default 27 is not the code of a key it takes: it has no Reset.",
-                          "Its default 250 is not the scan code of a key it takes: it has no Reset.",
-                          "It has no default key binding, the whole number of its code as 121 for F10, or 0 for none: it has no Reset." });
+    CHECK(
+        messages ==
+        Lines{ R"(Its valueType "float" is not int or string, which a key binding is: it is read as int.)",
+            R"(Its keyCodes "dx" is not "virtualKey" or "scanCode": it is read as "virtualKey".)",
+            "Its default 27 is not the code of a key it takes: it has no Reset.",
+            "Its default 250 is not the scan code of a key it takes: it has no Reset.",
+            R"(It has no default key binding, the whole number of its code as 121 for F10, or with a valueType of string its text as "Ctrl+121", 0 or "" for none: it has no Reset.)",
+            R"(Its default "Ctl+121" is not a key binding, as "Ctl" is not Ctrl, Alt, Shift or a code: it has no Reset.)" });
+}
+
+TEST_CASE("ConfigSpecLoader: a key binding of a string is the text of its key with its modifiers, as the menu writes it")
+{
+    const auto mod = loaded(configSpecOf(R"(
+        { "type": "keyBinding", "text": "Combo", "valueType": "string", "default": " shift + ctrl+121", "storage": { "path": ["Main", "sCombo"] } },
+        { "type": "keyBinding", "text": "Scan", "valueType": "string", "default": "Alt+68", "valueOptions": { "keyCodes": "scanCode" }, "storage": { "path": ["Main", "sScan"] } },
+        { "type": "keyBinding", "text": "None", "valueType": "string", "default": "", "storage": { "path": ["Main", "sNone"] } }
+    )"));
+    const auto settings = settingsOf(mod);
+    REQUIRE(settings.size() == 3);
+    CHECK(settings[0].valueType == model::StoredType::String);
+    CHECK(settings[0].defaultValue == model::Value(std::string("Ctrl+Shift+121")));
+    CHECK(settings[1].defaultValue == model::Value(std::string("Alt+68")));
+    CHECK(settings[2].defaultValue == model::Value(std::string()));
+    CHECK(mod.problems.empty());
 }
 
 TEST_CASE("ConfigSpecLoader: a number's display has its decimals from 0 to 6, its unit, which is a text, and whether it is a percentage")

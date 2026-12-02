@@ -115,7 +115,7 @@ namespace mods_config::spec
         void discard(const model::Setting& setting) override;
         std::optional<model::Value> savedValue(const model::Setting& setting) override;
         model::StoredValue hotkey(const model::Hotkey& hotkey) override;
-        std::optional<model::HotkeyHolder> keyHolder(const model::Setting& setting, int code) override;
+        std::optional<model::HotkeyHolder> keyHolder(const model::Setting& setting, const model::Value& value) override;
         model::StoredValue clientState(std::string_view name) override;
         model::StoredValue gameIniSetting(std::string_view name) override;
         void startFrame() override;

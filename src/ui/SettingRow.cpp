@@ -71,8 +71,7 @@ namespace
     std::string valueName(const model::Setting& setting, const std::vector<model::Option>& options, const model::Value& value, const bool leftHanded)
     {
         if (setting.type == model::SettingType::KeyBinding) {
-            const auto* code = std::get_if<int>(&value);
-            return code ? model::keyCodeName(setting.valueOptions.keyCodes, *code) : std::string();
+            return model::keyValueName(setting.valueOptions.keyCodes, value);
         }
         if (setting.type == model::SettingType::InputBinding) {
             return ui::bindingValueName(setting, value, leftHanded);
@@ -462,8 +461,8 @@ namespace
         } else {
             const auto defaultText = state.view.resetValue ? std::format("(Default: {})", nameOf(*state.view.resetValue)) : std::string();
             // a key binding with a key is cleared by a right click or Del
-            const auto* code = std::get_if<int>(&stored.value);
-            const auto clearText = edited.key && code && *code != 0 ? std::string(ui::CLEAR_KEY_HELP) : std::string();
+            const auto combo = edited.key ? model::keyComboOf(setting.valueOptions.keyCodes, stored.value) : std::unexpected(std::string());
+            const auto clearText = combo && combo->key != 0 ? std::string(ui::CLEAR_KEY_HELP) : std::string();
             const auto settingHelp = model::resolveClientText(setting.help, context.store);
             const auto ownHelp = state.view.otherGameOnly != model::OnlyIn::Any ? ui::onlyInHelp(state.view.otherGameOnly, settingHelp)
                                  : setting.readOnly                             ? ui::readOnlyHelp({}, settingHelp)
@@ -562,9 +561,10 @@ namespace
         }
         case model::SettingType::KeyBinding: {
             // one whose value is not available has an empty box
-            const auto* code = std::get_if<int>(&stored.value);
             const bool waiting = context.hotkeyRows.isWaitingFor(setting);
-            const auto name = waiting ? std::string(ui::WAITING_FOR_KEY) : state.showsValue && code ? model::keyCodeName(setting.valueOptions.keyCodes, *code) : std::string();
+            const auto name = waiting                                ? std::string(ui::WAITING_FOR_KEY)
+                              : state.showsValue && stored.available ? model::keyValueName(setting.valueOptions.keyCodes, stored.value)
+                                                                     : std::string();
             left = ui::drawKeyBox(right,
                 top,
                 name,

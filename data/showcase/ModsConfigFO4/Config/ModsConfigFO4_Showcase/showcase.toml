@@ -8,7 +8,7 @@ iStepper = 1
 sDropdown = "offhand"
 sText = "Hello"
 fNumber = 1.5
-iKey = 45
+sKey = "45"
 fReadOnly = 1.78
 kBinding = { hand = "offhand", type = "longpress", button = "a" }
 sHaptic = "DoubleClick"
@@ -86,7 +86,12 @@ kLimited = { hand = "primary", type = "press", button = "grip" }
 iKey = 45
 iScanCode = 48
 iMouse = 259
+iLeftClick = 256
 iNone = 0
+sCombo = "Ctrl+Shift+72"
+sScanCombo = "Alt+48"
+sChord = "258+259"
+sNone = ""
 
 [Haptics]
 sTick = "Tick"
@@ -252,6 +257,10 @@ bFallback = true
 bToken = true
 
 [Mistakes]
+iEscapeDefault = 45
+sKeyTypo = "Ctrl+45"
+iKeyFloat = 45
+iKeyCodes = 45
 fNoDefault = 5.0
 iWrongDefault = 2
 fOutsideDefault = 5.0
