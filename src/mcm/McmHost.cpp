@@ -85,12 +85,14 @@ namespace mods_config::mcm
             f4cf::game::showMenu(HOST_MENU);
         }
         _playerFileHasKeys = McmKeybinds::playerFileHasKeys(MCM_FOLDER);
+        _heldKeys = false;
     }
 
     /**
      * Why a hotkey's key cannot be picked now, as the help line of its row says: not before a game is loaded, not where
      * MCM gave the hidden movie no calls, and not while MCM holds no keys though its file has some, as in a new game before
-     * a save is loaded, where a Save would write the file with the new key alone. Empty while a key can be picked.
+     * a save is loaded, where a Save would write the file with the new key alone. Once MCM held a key in the session, it
+     * holding none is the player's doing, which binds as any other. Empty while a key can be picked.
      */
     std::string McmHost::whyNotBindable()
     {
@@ -101,8 +103,12 @@ namespace mods_config::mcm
         if (!mcmMovie()) {
             return "MCM's calls are not there: bind its key in MCM's menu.";
         }
-        if (_playerFileHasKeys && keybindCount() == 0) {
-            return "Load a save first: MCM reads the player's hotkeys as a save loads.";
+        if (_playerFileHasKeys && !_heldKeys) {
+            const auto count = keybindCount();
+            _heldKeys = count && *count > 0;
+            if (count == 0u) {
+                return "Load a save first: MCM reads the player's hotkeys as a save loads.";
+            }
         }
         return {};
     }

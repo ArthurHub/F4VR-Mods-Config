@@ -40,5 +40,9 @@ namespace mods_config::mcm
 
         // the player's file of MCM had keys as the session started, read once a session
         bool _playerFileHasKeys = false;
+
+        // MCM held a key in this session: it read the player's keys, so it holding none later is the player's doing, as
+        // a key taken from its last hotkey, and not a new game's
+        bool _heldKeys = false;
     };
 }
