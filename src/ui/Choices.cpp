@@ -65,10 +65,11 @@ namespace
     /**
      * A haptic that ends at the right: its frame, as a dropdown's, with its text and the shape of its option's pattern
      * before the arrow, and its Play button after it. The text and the shape are in the color of its value's look, and
-     * a value that is no option has its text alone. Play is disabled for None and for no option. Returns its left edge.
+     * a value that is no option has its text alone. Play is disabled for None, for no option and for a row that cannot
+     * play, as a read-only one. Returns its left edge.
      */
     float drawHaptic(const ui::HapticBoxes& boxes, const std::string_view text, const model::Option* option, const ui::ValueLook look, const bool listOpen,
-        const controls::ChoiceRow& row)
+        const controls::ChoiceRow& row, const bool canPlay)
     {
         const auto& box = boxes.frame;
         const float arrowLeft = box.Max.x - ui::look().space4 - controls::ARROW_SIZE;
@@ -83,7 +84,7 @@ namespace
         }
         controls::drawControlArrow(ImVec2(arrowLeft + controls::ARROW_SIZE * 0.5f, box.GetCenter().y), controls::Arrow::Down);
 
-        const bool plays = option && patternOf(option->value).has_value();
+        const bool plays = canPlay && option && patternOf(option->value).has_value();
         const bool onPlay = boxes.onPlay(ImGui::GetIO().MousePos.x);
         ImGui::BeginDisabled(!plays);
         controls::drawButtonFrame(boxes.play, plays && row.pointed && onPlay, plays && row.held && onPlay);
@@ -205,15 +206,16 @@ namespace mods_config::ui
      * A stepper and a dropdown are the framework's: the box of a dropdown has its outline in the full color while its list
      * is open. A haptic is a dropdown with its pattern's shape before the arrow, and a Play button after its box. A value
      * that is at no option shows the text given for it, as a haptic shows a name the framework does not have. A choice of
-     * files shows a file's name with its extension muted, or none where its mask names it (`shownFileName`).
+     * files shows a file's name with its extension muted, or none where its mask names it (`shownFileName`). A haptic's
+     * Play is disabled where it `plays` nothing, as in a read-only row.
      */
     float Choices::draw(const model::Setting& setting, const std::vector<model::Option>& options, const float right, const float top, const controls::ChoiceRow& row,
-        const std::optional<std::size_t> chosen, const ValueLook look, const std::string_view unchosenText) const
+        const std::optional<std::size_t> chosen, const ValueLook look, const std::string_view unchosenText, const bool plays) const
     {
         const auto option = chosen ? std::string_view(options[*chosen].text) : unchosenText;
 
         if (setting.type == model::SettingType::Haptic) {
-            return drawHaptic(HapticBoxes(right, top), option, chosen ? &options[*chosen] : nullptr, look, isListOpen(setting), row);
+            return drawHaptic(HapticBoxes(right, top), option, chosen ? &options[*chosen] : nullptr, look, isListOpen(setting), row, plays);
         }
         if (setting.type == model::SettingType::Dropdown) {
             const auto box = dropdownBox(setting, right, top);

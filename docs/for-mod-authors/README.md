@@ -2,7 +2,7 @@
 
 How to give your mod a page in Mods Config FO4 VR: why a config spec, your first one, how it ships with your mod, and how you test it in the game.
 
-Flat Fallout 4 has the same menu, Mods Config FO4, and reads the same config spec from the same place, so one `spec.json` gives your mod its page in both games. Where a path differs, flat's is `My Games\Fallout4` for `My Games\Fallout4VR`, and `ModsConfigFO4` for `ModsConfigFO4VR`.
+Flat Fallout 4 has the same menu, Mods Config FO4, and reads the same config spec from the same place, so one `spec.json` gives your mod its page in both games. Where a path differs, flat's is `My Games\Fallout4` for `My Games\Fallout4VR`, and `ModsConfigFO4` for `ModsConfigFO4VR`. A controller binding, a haptic and an activation sphere are VR only: flat shows them read-only, marked "(VR only)", and a transform's editor has no Adjust in world there.
 
 - [Why a Config Spec](#why-a-config-spec)
 - [Your First Config Spec](#your-first-config-spec)

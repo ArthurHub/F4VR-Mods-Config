@@ -262,7 +262,11 @@ Sections and pages both nest.
 
 ### CommonFramework values
 
-A `cf.` type edits a value in CommonFramework's TOML form ([CommonFramework types](model.md#commonframework-types)); its words and checks are the framework's. `cf.inputBinding`, `cf.color` and `cf.transform` share these rules:
+A `cf.` type edits a value in CommonFramework's TOML form ([CommonFramework types](model.md#commonframework-types)); its words and checks are the framework's.
+
+In flat Fallout 4 a `cf.inputBinding`, a `cf.haptic` and every row of a `cf.activationSphere` are VR only: the row shows its value read-only, its help starts with "(VR only)", and a Save keeps it as the file has it. A `cf.transform`'s editor has no Adjust in world there, and a `cf.color` and a `cf.transform` are edited as in VR.
+
+`cf.inputBinding`, `cf.color` and `cf.transform` share these rules:
 
 - Kept in a TOML value as the framework keeps it, or an INI line ([In an INI file](#in-an-ini-file)). `valueType` is `string`: the table's TOML text or the line.
 - `default` is the table as a JSON object, read as the framework reads its config.

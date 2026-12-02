@@ -747,6 +747,10 @@ namespace mods_config::model
         // its value is shown and not edited, and it has no Reset: a config spec's setting can be
         bool readOnly = false;
 
+        // it does something only in Fallout 4 VR: a controller's binding, a haptic, and a row of an activation sphere,
+        // as the loader marks it. The flat build shows its row read-only
+        bool vrOnly = false;
+
         // the row warns of the first whose condition holds: a config spec's setting can have them
         std::vector<Warning> warnings;
 

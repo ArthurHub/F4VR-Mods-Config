@@ -9,6 +9,13 @@ namespace
 {
     using namespace mods_config;
 
+    // the build's game: a VR-only setting is only shown in flat Fallout 4
+#ifdef ENABLE_FALLOUT_VR
+    constexpr bool VR_GAME = true;
+#else
+    constexpr bool VR_GAME = false;
+#endif
+
     /**
      * The store's default of a setting when its control can show it: a choice's must be one of its options, and a
      * slider needs a range. Unsupported values have none either.
@@ -38,7 +45,9 @@ namespace mods_config::ui
         view.stored = store ? store->value(setting) : model::StoredValue{};
         view.limit = store ? store->limitReason(setting) : std::string();
         view.enabled = (!setting.enabledWhen || model::holds(*setting.enabledWhen, store)) && view.limit.empty();
-        view.editable = view.stored.available && view.enabled && !setting.readOnly;
+        view.vrOnly = setting.vrOnly && !VR_GAME;
+        view.readOnly = setting.readOnly || view.vrOnly;
+        view.editable = view.stored.available && view.enabled && !view.readOnly;
         view.dirty = view.stored.available && store->isDirty(setting);
         view.look = view.stored.invalid ? ValueLook::Invalid : view.dirty ? ValueLook::Pending : ValueLook::Saved;
         view.warning = view.stored.invalid ? std::string_view() : warningOf(setting.warnings, store);

@@ -22,7 +22,7 @@ A popup inside the content pane, 560 wide, under its row, over it, or as near as
   - The value box has the step's decimals, or the value's own where they are finer, so a file's 20.72° is `20.72°` with a step of 1°. Degrees have `°`.
   - A value outside the range is shown as it is, with the grab at its end and that end's arrow disabled.
   - A changed value is amber, its fill and grab too.
-- **Footer**, under a `rule` line: **Adjust in world** on the left, a button in the `important` style, the `accent` outline and text, with the `hand` icon before its text ([ButtonRow](../ButtonRow/README.md)); Cancel (quiet) and Done (primary) on the right.
+- **Footer**, under a `rule` line: **Adjust in world** on the left, in VR only, a button in the `important` style, the `accent` outline and text, with the `hand` icon before its text ([ButtonRow](../ButtonRow/README.md)); Cancel (quiet) and Done (primary) on the right.
 - Every change sets the pending value as it is made, and a `live` transform is previewed: the mesh or the light moves as it is changed.
 - Done, or a press beside the editor, closes it and keeps the value. Cancel and Back close it and give back the value it had when it opened.
 - While the ray is on a line, the help line says what it moves, its range and step, and the default: "Y: Moves the flashlight mesh along Y, -20 to 20, by 0.01 a step. Default -5.86."

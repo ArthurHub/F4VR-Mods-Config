@@ -314,6 +314,8 @@ namespace mods_config::ui
     {
         const float ruleY = frame.footerTop - look().space3 - look().frameBorderSize * 0.5f;
         ImGui::GetWindowDrawList()->AddLine(ImVec2(frame.contentLeft, ruleY), ImVec2(frame.contentRight, ruleY), ImGui::GetColorU32(colors().rule), look().frameBorderSize);
+#ifdef ENABLE_FALLOUT_VR
+        // flat Fallout 4 has no controllers to tune it with in the world
         const auto notPreviewed = frame.store.notPreviewed(frame.setting);
         const auto adjustBox = controls::controlBox(frame.contentLeft, frame.footerTop, controls::textWidth(ADJUST_TEXT) + BUTTON_ICON_SIZE + look().space2 + look().space4 * 2.0f);
         if (drawAdjustButton(adjustBox, notPreviewed.empty())) {
@@ -323,6 +325,7 @@ namespace mods_config::ui
         if (frame.hovered && adjustBox.Contains(frame.mouse)) {
             frame.point(ADJUST_TEXT, notPreviewed.empty() ? std::string(ADJUST_HELP) : notPreviewed);
         }
+#endif
         const float doneWidth = controls::textWidth("Done") + look().space4 * 2.0f;
         const float cancelWidth = controls::textWidth("Cancel") + look().space4 * 2.0f;
         const auto done = controls::controlBox(frame.contentRight - doneWidth, frame.footerTop, doneWidth);

@@ -43,6 +43,31 @@ namespace
         }
         return texts;
     }
+
+    /**
+     * The settings of a group, with those of its sections, in order.
+     */
+    std::vector<const model::Setting*> groupSettings(const model::Group& group)
+    {
+        std::vector<const model::Setting*> settings;
+        for (const auto& item : group.items) {
+            if (const auto* setting = std::get_if<model::Setting>(&item)) {
+                settings.push_back(setting);
+            } else if (const auto* section = std::get_if<model::Group>(&item)) {
+                std::ranges::copy(groupSettings(*section), std::back_inserter(settings));
+            }
+        }
+        return settings;
+    }
+}
+
+TEST_CASE("ConfigSpecLoader: every row of an activation sphere is VR only, as the hands it is for are VR's")
+{
+    const auto mod = loaded(sphereSpec(R"({ "type": "cf.activationSphere", "text": "Body grab", "storage": { "path": ["Spheres", "Body"] } })"));
+    REQUIRE(mod.frontPage.items.size() == 1);
+    const auto settings = groupSettings(std::get<model::Group>(mod.frontPage.items[0]));
+    REQUIRE_FALSE(settings.empty());
+    CHECK(std::ranges::all_of(settings, &model::Setting::vrOnly));
 }
 
 TEST_CASE("ConfigSpecLoader: an activation sphere is a group of its section's keys, its main rows and then Position and size, Activation and Visuals, folded")

@@ -166,9 +166,9 @@ namespace
             pos = ImGui::GetCursorScreenPos();
             width = controls::rowWidth();
             view = ui::rowViewOf(setting, context.store);
-            row = controls::addRow(view.enabled && !setting.readOnly && !context.textInputs.isEdited(setting));
+            row = controls::addRow(view.enabled && !view.readOnly && !context.textInputs.isEdited(setting));
             right = pos.x + width - look().controlHeight - look().space2;
-            showsValue = view.stored.available || !setting.readOnly;
+            showsValue = view.stored.available || !view.readOnly;
 
             // the slot is pressed a little beside it too, as a button of a stepper is. A press is its own when it began
             // there: a slider that is dragged and let go on it is not reset
@@ -442,7 +442,7 @@ namespace
         } else {
             const auto defaultText = state.view.resetValue ? std::format("(Default: {})", nameOf(*state.view.resetValue)) : std::string();
             const auto settingHelp = model::resolveClientText(setting.help, context.store);
-            const auto ownHelp = setting.readOnly ? ui::readOnlyHelp({}, settingHelp) : settingHelp;
+            const auto ownHelp = state.view.vrOnly ? ui::vrOnlyHelp(settingHelp) : setting.readOnly ? ui::readOnlyHelp({}, settingHelp) : settingHelp;
             // a binding is said in full first, as its row has no room for it
             const auto sentence = edited.binding ? nameOf(stored.value) + "." : std::string();
             help = joinHelp({ sentence, ownHelp, numberDetail(setting, stored, edited.sliderValue), defaultText });
@@ -506,7 +506,8 @@ namespace
             // a name the framework does not have shows as its file has it
             const auto* text = std::get_if<std::string>(&stored.value);
             const auto unchosen = stored.available && text ? std::string_view(*text) : std::string_view();
-            left = context.choices.draw(setting, state.choiceOptions, right, top, edited.choiceRow, state.showsValue ? edited.chosen : std::nullopt, look, unchosen);
+            left = context.choices
+                       .draw(setting, state.choiceOptions, right, top, edited.choiceRow, state.showsValue ? edited.chosen : std::nullopt, look, unchosen, state.view.editable);
             break;
         }
         case model::SettingType::TextInput: {
@@ -577,7 +578,7 @@ namespace mods_config::ui
     SettingRowDrawn drawSettingRow(const model::Setting& setting, const SettingRowContext& context)
     {
         SettingRowState state(setting, context);
-        if ((!state.view.enabled || setting.readOnly) && state.row.shown) {
+        if ((!state.view.enabled || state.view.readOnly) && state.row.shown) {
             controls::drawRowState();
         }
         SettingRowDrawn drawn;

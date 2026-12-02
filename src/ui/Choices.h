@@ -33,7 +33,7 @@ namespace mods_config::ui
         std::optional<std::size_t> edit(const model::Setting& setting, const std::vector<model::Option>& options, float right, float top, const controls::ChoiceRow& row,
             std::optional<std::size_t> chosen, bool& pulse);
         float draw(const model::Setting& setting, const std::vector<model::Option>& options, float right, float top, const controls::ChoiceRow& row,
-            std::optional<std::size_t> chosen, ValueLook look, std::string_view unchosenText = {}) const;
+            std::optional<std::size_t> chosen, ValueLook look, std::string_view unchosenText = {}, bool plays = true) const;
         void endFrame();
         bool isListOpen(const model::Setting& setting) const;
 

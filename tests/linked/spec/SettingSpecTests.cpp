@@ -138,6 +138,24 @@ TEST_CASE("ConfigSpecLoader: a read-only setting has no default, as it has no Re
     CHECK(settings[2].defaultValue == model::Value(true));
 }
 
+TEST_CASE("ConfigSpecLoader: a controller's binding and a haptic are VR only, and a setting of any game is not")
+{
+    const auto mod = loaded(configSpecOf(R"(
+        { "type": "cf.inputBinding", "text": "Grab", "default": { "hand": "offhand", "type": "tap", "button": "trigger" }, "storage": { "path": ["Main", "kGrab"] } },
+        { "type": "cf.haptic", "text": "Entry", "default": "Tick", "storage": { "path": ["Main", "sEntry"] } },
+        { "type": "cf.transform", "text": "Mesh", "default": {}, "storage": { "path": ["Main", "tMesh"] } },
+        { "type": "cf.color", "text": "Ray", "default": { "rgb": [1, 2, 3] }, "storage": { "path": ["Main", "cRay"] } },
+        { "type": "switcher", "text": "On", "default": true, "storage": { "path": ["Main", "bOn"] } }
+    )"));
+    const auto settings = settingsOf(mod);
+    REQUIRE(settings.size() == 5);
+    CHECK(settings[0].vrOnly);
+    CHECK(settings[1].vrOnly);
+    CHECK_FALSE(settings[2].vrOnly);
+    CHECK_FALSE(settings[3].vrOnly);
+    CHECK_FALSE(settings[4].vrOnly);
+}
+
 TEST_CASE("ConfigSpecLoader: a number's display has its decimals from 0 to 6, its unit, which is a text, and whether it is a percentage")
 {
     model::Translations translations;

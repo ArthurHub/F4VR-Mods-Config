@@ -3618,6 +3618,50 @@ TEST_CASE("FullPanel: a config spec's read-only setting is not changed by a pres
     CHECK(store.dirtyCount() == 0);
 }
 
+TEST_CASE("FullPanel: a controller's binding and a haptic are edited in VR, and shown read-only in flat Fallout 4 with why")
+{
+    const test_panel::PanelContext context;
+    const test_files::TempFolder myGames;
+    myGames.write(MY_MOD_FILE, "[Sphere]\r\nsEntry = \"Tick\"\r\n");
+    spec::ConfigSpecStore store({}, myGames.path);
+    auto mod = spec::loadConfigSpec(R"({
+        "minSchemaVersion": 1, "modName": "MyMod", "displayName": "My Mod", "applies": "live",
+        "files": { "main": { "format": "toml", "root": "myGames", "path": "Mods_Config/MyMod/MyMod.toml" } },
+        "defaultFile": "main",
+        "content": [
+            { "type": "cf.inputBinding", "text": "Grab", "help": "Takes the item.", "default": { "hand": "offhand", "type": "tap", "button": "trigger" },
+              "storage": { "path": ["Sphere", "kGrab"] } },
+            { "type": "cf.haptic", "text": "Entry", "help": "Plays as a hand enters.", "default": "Tick", "storage": { "path": ["Sphere", "sEntry"] } },
+            { "type": "slider", "text": "Reach", "default": 1.0, "valueOptions": { "min": 0.0, "max": 2.0, "step": 0.1 }, "storage": { "path": ["Sphere", "fReach"] } }
+        ]
+    })");
+    REQUIRE(mod);
+    FullPanel panel;
+    panel.setStore(model::Source::ConfigSpec, &store);
+    panel.setMods({ std::move(*mod) });
+    panel.select(selectionOf(0));
+    drawFrames(panel, 2);
+
+    const auto helpOf = [&panel](const int row) {
+        point(panel, pageRow(row));
+        return panel.helpLine().text();
+    };
+#ifdef ENABLE_FALLOUT_VR
+    CHECK_FALSE(helpOf(0).contains("(VR only)"));
+    CHECK_FALSE(helpOf(1).contains("(VR only)"));
+    // the binding's editor opens
+    CHECK(pressActs(panel, pageRow(0)));
+#else
+    CHECK(helpOf(0).contains("(VR only) Takes the item."));
+    CHECK(helpOf(1).contains("(VR only) Plays as a hand enters."));
+    CHECK_FALSE(pressActs(panel, pageRow(0)));
+    CHECK_FALSE(pressActs(panel, pageRow(1)));
+    CHECK_FALSE(pressActs(panel, resetButton(0)));
+#endif
+    // a setting of any game is edited in both
+    CHECK_FALSE(helpOf(2).contains("(VR only)"));
+}
+
 TEST_CASE("FullPanel: a config spec's setting and button tell the first warning that holds on the pending values before their help, and an invalid value tells none")
 {
     const test_panel::PanelContext context;
@@ -4991,6 +5035,8 @@ TEST_CASE("FullPanel: a quick launch entry says its own button text, tells the r
     CHECK(panel.helpLine().text() == "Immersive Flashlight: Not available: its mod's client failed, and is cut off until the game is restarted.");
 }
 
+// a controller's binding and a haptic are edited in VR alone: flat shows them read-only
+#ifdef ENABLE_FALLOUT_VR
 TEST_CASE("FullPanel: a binding is its icons and its sentence, which the help line says in full")
 {
     const test_panel::PanelContext context;
@@ -5025,12 +5071,7 @@ TEST_CASE("FullPanel: a binding is its icons and its sentence, which the help li
     // the A button of the off hand is X on its controller
     point(panel, pageRow(0));
     CHECK(panel.helpLine().text() == "Grab: Long press the X button on the off hand. Takes the item. (Default: Tap the trigger on the off hand)");
-#ifdef ENABLE_FALLOUT_VR
     CHECK(std::ranges::contains(icons, R"(ModsConfigFO4VR\f4cf\bindings\left-longpress-x.dds)"));
-#else
-    // flat has no controllers, so no icons
-    CHECK(icons.empty());
-#endif
     point(panel, resetButton(0));
     CHECK(panel.helpLine().text() == "Grab: Reset to Tap the trigger on the off hand");
 
@@ -5046,13 +5087,9 @@ TEST_CASE("FullPanel: a binding is its icons and its sentence, which the help li
     drawFrames(panel, 2);
     point(panel, pageRow(0));
     CHECK(panel.helpLine().text().starts_with("Grab: Long press the A button on the off hand."));
-#ifdef ENABLE_FALLOUT_VR
     CHECK(std::ranges::contains(icons, R"(ModsConfigFO4VR\f4cf\bindings\right-longpress-a.dds)"));
-#else
-    // flat has no controllers, so no icons
-    CHECK(icons.empty());
-#endif
 }
+#endif
 
 namespace
 {
@@ -5080,6 +5117,7 @@ namespace
     }
 }
 
+#ifdef ENABLE_FALLOUT_VR
 TEST_CASE("FullPanel: a haptic plays its pattern on Play and as an option is picked, and the help line has each option's help")
 {
     const test_panel::PanelContext context;
@@ -5136,6 +5174,7 @@ TEST_CASE("FullPanel: a haptic plays its pattern on Play and as an option is pic
     point(panel, pageRow(2));
     CHECK(panel.helpLine().text() == "Typo: Invalid: Tik is not a haptic pattern, so none plays. Pick one, or Reset it to Tick.");
 }
+#endif
 
 namespace
 {
@@ -5182,6 +5221,7 @@ namespace
     }
 }
 
+#ifdef ENABLE_FALLOUT_VR
 TEST_CASE("FullPanel: a press on a binding opens its editor, whose parts set it as they change, and Back closes a list and then gives the binding back")
 {
     const test_panel::PanelContext context;
@@ -5284,7 +5324,9 @@ TEST_CASE("FullPanel: a press on a binding opens its editor, whose parts set it 
     CHECK_FALSE(openPopup(BINDING_EDITOR_WIDTH));
     CHECK(value() == R"({ hand = "primary", type = "double", button = "trigger" })");
 }
+#endif
 
+#ifdef ENABLE_FALLOUT_VR
 TEST_CASE("FullPanel: the editor of a binding offers the types and the buttons its setting takes, and a button the binding's type does not fit changes it")
 {
     const test_panel::PanelContext context;
@@ -5336,6 +5378,7 @@ TEST_CASE("FullPanel: the editor of a binding offers the types and the buttons i
     drawFrames(panel, 2);
     CHECK(value() == R"({ hand = "primary", type = "hold", button = "a" })");
 }
+#endif
 
 namespace
 {
@@ -5609,6 +5652,7 @@ TEST_CASE("FullPanel: a line of a transform's editor keeps the ray while its ste
     test_panel::drawFrame(panel, arrow, false);
 }
 
+#ifdef ENABLE_FALLOUT_VR
 TEST_CASE("FullPanel: Adjust in world is for a live transform with a client, and the editor reads the value it leaves")
 {
     const test_panel::PanelContext context;
@@ -5696,6 +5740,53 @@ TEST_CASE("FullPanel: Adjust in world is for a live transform with a client, and
     CHECK(value() == "{ pos = [1.0, 2.0, 3.0] }");
     CHECK_FALSE(store.isDirty(mesh));
 }
+#else
+TEST_CASE("FullPanel: flat Fallout 4's editor of a transform has no Adjust in world, and edits it")
+{
+    const test_panel::PanelContext context;
+    const test_files::TempFolder myGames;
+    myGames.write(MY_MOD_FILE, "[Hand]\r\ntMesh = { pos = [1.0, 2.0, 3.0] }\r\n");
+    spec::ConfigSpecStore store({}, myGames.path);
+    auto mod = spec::loadConfigSpec(R"({
+        "minSchemaVersion": 1, "modName": "MyMod", "displayName": "My Mod", "applies": "live",
+        "files": { "main": { "format": "toml", "root": "myGames", "path": "Mods_Config/MyMod/MyMod.toml" } },
+        "defaultFile": "main",
+        "content": [
+            { "type": "cf.transform", "text": "Mesh", "default": {}, "storage": { "path": ["Hand", "tMesh"] } }
+        ]
+    })");
+    REQUIRE(mod);
+    FullPanel panel;
+    const model::Setting* adjusted = nullptr;
+    panel.setMenuActions({ .adjustTransform = [&adjusted](const model::Setting& setting, model::Store&) {
+        adjusted = &setting;
+    } });
+    panel.setStore(model::Source::ConfigSpec, &store);
+    panel.setMods({ std::move(*mod) });
+    panel.select(selectionOf(0));
+    store.clientCalls().addClient("MyMod", {});
+    drawFrames(panel, 2);
+    const auto& mesh = std::get<model::Setting>(panel.mods()[0].frontPage.items[0]);
+
+    // where VR's button is, at the left of the editor's footer, there is none
+    CHECK(pressActs(panel, pageRow(0)));
+    drawFrames(panel, 2);
+    const auto* editor = openPopup(TRANSFORM_EDITOR_WIDTH);
+    REQUIRE(editor);
+    const ImVec2 adjustPlace(editor->Pos.x + theme::SPACE_4 + 60.0f, editor->Pos.y + editor->Size.y - theme::SPACE_4 - theme::CONTROL_HEIGHT * 0.5f);
+    point(panel, adjustPlace);
+    CHECK_FALSE(panel.helpLine().text().starts_with("Adjust in world"));
+    pressActs(panel, adjustPlace);
+    drawFrames(panel, 2);
+    CHECK_FALSE(adjusted);
+
+    // its lines edit it
+    REQUIRE(openPopup(TRANSFORM_EDITOR_WIDTH));
+    CHECK(pressActs(panel, transformTrackAt(2, 1.0f)));
+    drawFrames(panel, 2);
+    CHECK(store.isDirty(mesh));
+}
+#endif
 
 TEST_CASE("FullPanel: a line of a color's editor keeps the ray while its track is held")
 {

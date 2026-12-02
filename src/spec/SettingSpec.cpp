@@ -680,6 +680,7 @@ namespace mods_config::spec
             .defaultValue = std::move(defaultValue),
             .display = std::move(display),
             .readOnly = readOnly,
+            .vrOnly = made || type == model::SettingType::InputBinding || type == model::SettingType::Haptic,
             .warnings = {},
             .omitDefault = omitDefault,
             .notSearched = !loadSearchable(row, reading),

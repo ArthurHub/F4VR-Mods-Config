@@ -26,6 +26,12 @@ namespace mods_config::ui
         // in place of its help. Empty for none
         std::string limit;
 
+        // it is only shown: read-only in its config spec, or a VR-only setting in flat Fallout 4
+        bool readOnly = false;
+
+        // a VR-only setting in flat Fallout 4, which its help line says
+        bool vrOnly = false;
+
         // the player can change it: it is available, enabled and not read-only
         bool editable = false;
 
