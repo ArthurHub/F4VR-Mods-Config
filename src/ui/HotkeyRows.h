@@ -18,7 +18,7 @@ namespace mods_config::ui
      */
     struct HotkeyInput
     {
-        // on flat, while the panel is over the pause menu in a loaded game, where MCM takes a key
+        // on flat, in a loaded game, where MCM's calls in the mod's hidden movie take a key
         bool bindable = false;
 
         // what the help line of a hotkey says while it is not bindable, where it is elsewhere: empty in VR

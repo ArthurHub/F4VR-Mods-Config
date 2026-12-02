@@ -13,7 +13,7 @@
 #include <vector>
 
 #include "core/imgui/controls/TextRange.h"
-#include "vr/input/VRControllersManager.h"
+#include "core/input/InputBinding.h"
 
 // The definition of the settings model: what a mod's menu holds, whatever it comes from. A loader fills it once,
 // and the UI draws it. See docs/design/model.md.

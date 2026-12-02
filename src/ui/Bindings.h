@@ -5,9 +5,9 @@
 
 #include "Drawing.h"
 #include "PageImages.h"
+#include "core/input/InputBinding.h"
 #include "model/ConfigDefinition.h"
 #include "model/Store.h"
-#include "vr/input/VRControllersManager.h"
 
 namespace mods_config::ui
 {

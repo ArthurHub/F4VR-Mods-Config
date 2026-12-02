@@ -5,7 +5,7 @@
 #include <string_view>
 
 #include "ConfigDefinition.h"
-#include "vr/input/VRControllersManager.h"
+#include "core/input/InputBinding.h"
 
 // The value of a binding setting, which is the TOML text of a CommonFramework binding's inline table, as the
 // framework reads and writes it, or in an INI file its line, as `primary longpress thumbstick 1.5 +offhand:thumbstick`.

@@ -5,7 +5,7 @@
 #include <string_view>
 #include <vector>
 
-#include "vr/input/VRControllersManager.h"
+#include "core/input/InputBinding.h"
 
 namespace mods_config::ui
 {

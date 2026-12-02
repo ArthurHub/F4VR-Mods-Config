@@ -8,7 +8,10 @@
 #include "MenuControls.h"
 #include "Theme.h"
 #include "model/InputBindings.h"
+
+#ifdef ENABLE_FALLOUT_VR
 #include "vr/vrui/BindingPrompt.h"
+#endif
 
 namespace
 {

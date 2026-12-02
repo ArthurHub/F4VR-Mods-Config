@@ -6,11 +6,11 @@
 #include <format>
 
 #include "Config.h"
+#include "core/imgui/ImGuiCanvas.h"
 #include "core/perf/Perf.h"
 #include "spec/ConfigSpecLoader.h"
 #include "ui/MenuControls.h"
 #include "ui/MinimizedBadge.h"
-#include "vr/imgui/UIImGuiPanel.h"
 
 namespace
 {
@@ -368,7 +368,7 @@ namespace mods_config::menu
             _developerToSave.reset();
         }
         if (_treeWidthToSave) {
-            // as the config keeps it, to two places
+            // as the config keeps it, rounded to two decimal places
             const float units = std::round(*_treeWidthToSave / imgui::CANVAS_PIXELS_PER_UNIT * 100.0f) / 100.0f;
             _treeWidthToSave.reset();
             _port.saveTreeWidth(units);

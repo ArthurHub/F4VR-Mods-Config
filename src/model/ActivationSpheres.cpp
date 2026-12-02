@@ -7,7 +7,7 @@
 #include <variant>
 
 #include "core/common/CommonUtils.h"
-#include "vr/game/WandActivationSphere.h"
+#include "core/game/ActivationSphereConfig.h"
 
 namespace
 {

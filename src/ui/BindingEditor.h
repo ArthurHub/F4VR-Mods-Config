@@ -12,9 +12,9 @@
 #include "HelpLine.h"
 #include "PageImages.h"
 #include "Sliders.h"
+#include "core/input/InputBinding.h"
 #include "model/ConfigDefinition.h"
 #include "model/Store.h"
-#include "vr/input/VRControllersManager.h"
 
 namespace mods_config::ui
 {

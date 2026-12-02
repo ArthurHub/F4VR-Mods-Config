@@ -129,10 +129,6 @@ namespace mods_config
     }
 
     /**
-     * Turns off the highlight of Help, as the player first opened the Help page, and writes it to the file at once:
-     * nothing else saves it.
-     */
-    /**
      * Keeps the flat panel's window as a drag of it left it, its size and its center, and writes them to the file at
      * once: a drag has no Save. The text size stays.
      */
@@ -147,7 +143,7 @@ namespace mods_config
 
     /**
      * Keeps the tree's width, in the panel's units, as a drag of the gap beside it left it, and writes it to the file at
-     * once, to two places: a drag has no Save.
+     * once, rounded to two decimal places: a drag has no Save.
      */
     void Config::saveTreeWidth(const float units)
     {
@@ -155,6 +151,10 @@ namespace mods_config
         saveConfigValue(PANEL_SECTION, "fTreeWidth", treeWidth);
     }
 
+    /**
+     * Turns off the highlight of Help, as the player first opened the Help page, and writes it to the file at once:
+     * nothing else saves it.
+     */
     void Config::saveHelpOpened()
     {
         highlightHelp = false;

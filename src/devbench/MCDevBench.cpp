@@ -18,7 +18,10 @@
 #include "ui/ButtonView.h"
 #include "ui/PageRows.h"
 #include "ui/RowView.h"
+
+#ifdef ENABLE_FALLOUT_VR
 #include "vr/imgui/ImGuiPointer.h"
+#endif
 
 namespace mods_config::devbench
 {
