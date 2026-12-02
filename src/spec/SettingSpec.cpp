@@ -44,7 +44,7 @@ namespace mods_config::spec
             "searchable",
             "parts" };
         // a setting's parts:
-        constexpr std::array<std::string_view, 23> VALUE_OPTIONS_FIELDS{ "min",
+        constexpr std::array<std::string_view, 24> VALUE_OPTIONS_FIELDS{ "min",
             "max",
             "step",
             "options",
@@ -66,7 +66,8 @@ namespace mods_config::spec
             "sharedPresets",
             "position",
             "rotation",
-            "scale" };
+            "scale",
+            "keyCodes" };
         constexpr std::array<std::string_view, 3> DISPLAY_FIELDS{ "decimals", "unit", "percent" };
 
         // the parts of a color kept in sliders, in the order of its value: red, green, blue, and its alpha
@@ -94,6 +95,7 @@ namespace mods_config::spec
             SettingTypeName{ "cf.haptic", model::SettingType::Haptic },
             SettingTypeName{ "cf.color", model::SettingType::Color },
             SettingTypeName{ "cf.transform", model::SettingType::Transform },
+            SettingTypeName{ "keyBinding", model::SettingType::KeyBinding },
         };
 
         /**
@@ -119,11 +121,19 @@ namespace mods_config::spec
          * What a setting's value is, by its `valueType`. One with none, or with one that is not a type, has the
          * type of its control: a bool for a switcher, a number for a slider, the place of an option for a choice,
          * and a text for a text input. One that is not a type is a warning. A binding, a color and a transform are the text
-         * of their table and a haptic the name of its pattern, so their `valueType` is a string, and another is a warning too.
+         * of their table and a haptic the name of its pattern, so their `valueType` is a string, and a key is the whole
+         * number of its code, so its `valueType` is an int: another is a warning too.
          */
         model::StoredType loadValueType(const Json& row, const model::SettingType type, ConfigSpecReading& reading)
         {
             const auto name = getText(row, "valueType");
+            if (type == model::SettingType::KeyBinding) {
+                if (row.contains("valueType") && name != "int") {
+                    const Into into(reading, "valueType");
+                    reading.report(model::Severity::Warning, std::format("Its valueType {} is not int, which a key binding is: it is read as int.", row["valueType"].dump()));
+                }
+                return model::StoredType::Int;
+            }
             if (model::isFrameworkType(type)) {
                 if (row.contains("valueType") && name != "string") {
                     const Into into(reading, "valueType");
@@ -153,13 +163,34 @@ namespace mods_config::spec
         }
 
         /**
+         * The codes a key keeps its key by, as its `keyCodes` names them: `virtualKey`, Windows' virtual-key codes, which
+         * are the default, or `scanCode`, DirectInput's scan codes. Any other is a warning, and is read as the default.
+         */
+        model::KeyCodes loadKeyCodes(const Json& valueOptions, ConfigSpecReading& reading)
+        {
+            const auto found = valueOptions.find("keyCodes");
+            if (found == valueOptions.end()) {
+                return model::KeyCodes::VirtualKey;
+            }
+            if (found->is_string() && found->get<std::string>() == "scanCode") {
+                return model::KeyCodes::ScanCode;
+            }
+            if (!found->is_string() || found->get<std::string>() != "virtualKey") {
+                const Into into(reading, "keyCodes");
+                reading.report(model::Severity::Warning, std::format("Its keyCodes {} is not \"virtualKey\" or \"scanCode\": it is read as \"virtualKey\".", found->dump()));
+            }
+            return model::KeyCodes::VirtualKey;
+        }
+
+        /**
          * The `valueOptions` of a setting: the least, the most and the step of a number, the fewest and the most
          * characters of a text input of a text and of a typed value of a choice (`allowTyped`), the hands, the ways and the buttons a binding takes, and the options of a
          * choice: its own `options`, the shared list
          * its `sharedOptions` names, where it reads them in the game, the folder whose files they are, or that its mod's
          * client gives them, with a `listFromClientCallback` that is true. An `allowEmpty` of false is a least of one character. A length that
          * is no whole number above 0 is none. A haptic's options are the menu's: None and the framework's patterns. A color
-         * has an alpha unless its `alpha` is false, and a transform has the ranges of its parts that are on.
+         * has an alpha unless its `alpha` is false, and a transform has the ranges of its parts that are on. A key keeps
+         * the codes its `keyCodes` names (`loadKeyCodes`).
          * A choice with none of them has no options, and is reported, so it is disabled.
          */
         model::ValueOptions loadValueOptions(const Json& row, const model::SettingType type, const model::StoredType valueType, ConfigSpecReading& reading)
@@ -176,6 +207,9 @@ namespace mods_config::spec
                 valueOptions.step = getNumber(*found, "step", valueOptions.step);
             }
             loadFrameworkValueOptions(type, hasOptions ? &*found : nullptr, valueOptions, reading);
+            if (type == model::SettingType::KeyBinding && hasOptions) {
+                valueOptions.keyCodes = loadKeyCodes(*found, reading);
+            }
             if (listsOptions(type)) {
                 loadChoiceOptions(type, valueType, hasOptions ? &*found : nullptr, valueOptions, reading);
             }
@@ -205,6 +239,8 @@ namespace mods_config::spec
                 return R"(It has no default color, an object as { "rgb": [255, 255, 255], "alpha": 255 }: it has no Reset.)";
             case model::SettingType::Transform:
                 return R"(It has no default transform, an object as { "pos": [0, 0, 0], "rot": [0, 0, 0], "scale": 1 }: it has no Reset.)";
+            case model::SettingType::KeyBinding:
+                return "It has no default key binding, the whole number of its code as 121 for F10, or 0 for none: it has no Reset.";
             default:
                 return "It has no default of the type of its value: it has no Reset.";
             }
@@ -247,11 +283,25 @@ namespace mods_config::spec
                 reading.report(model::Severity::Error, std::format("Its default is not a {}: {}. It has no Reset.", model::valueKindName(type), error.reason));
             } else if (type == model::SettingType::Haptic) {
                 reading.report(model::Severity::Error, std::format("Its default {} is not a haptic pattern of the framework: it has no Reset.", written.dump()));
+            } else if (type == model::SettingType::KeyBinding) {
+                reading.report(model::Severity::Error, std::format("Its default {} {}: it has no Reset.", written.dump(), error.reason));
             } else {
                 reading.report(model::Severity::Error,
                     "Its default is not one of its values: outside its limits, of a length it does not allow, or none of its options. It has no Reset.");
             }
             return std::nullopt;
+        }
+
+        /**
+         * The one game a setting does something in: Fallout 4 VR for a controller's binding, a haptic and a row an
+         * activation sphere makes, as they need VR's controllers, and flat Fallout 4 for a key, which only it reads.
+         */
+        model::OnlyIn onlyInOf(const model::SettingType type, const bool made)
+        {
+            if (made || type == model::SettingType::InputBinding || type == model::SettingType::Haptic) {
+                return model::OnlyIn::Vr;
+            }
+            return type == model::SettingType::KeyBinding ? model::OnlyIn::Flat : model::OnlyIn::Any;
         }
 
         /**
@@ -680,7 +730,7 @@ namespace mods_config::spec
             .defaultValue = std::move(defaultValue),
             .display = std::move(display),
             .readOnly = readOnly,
-            .vrOnly = made || type == model::SettingType::InputBinding || type == model::SettingType::Haptic,
+            .onlyIn = onlyInOf(type, made),
             .warnings = {},
             .omitDefault = omitDefault,
             .notSearched = !loadSearchable(row, reading),

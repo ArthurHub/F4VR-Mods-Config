@@ -328,6 +328,16 @@ namespace mods_config::model
         }
 
         /**
+         * What a key would take from if it were picked for a key setting, by its code in the setting's kind, as a
+         * hotkey's does: a control of the game, which keeps the key too, or another mod's hotkey, which loses it at the
+         * Save. None for a free key, for no key, where it cannot be asked, and for a store with no key settings.
+         */
+        virtual std::optional<HotkeyHolder> keyHolder(const Setting&, int)
+        {
+            return std::nullopt;
+        }
+
+        /**
          * The page of the selected mod that is shown, after its session starts and as another is shown, which a store
          * tells its mod's client: the mod's front page for none.
          */

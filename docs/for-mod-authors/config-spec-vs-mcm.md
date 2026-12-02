@@ -47,7 +47,8 @@ A config spec is written as an MCM config is, so most of yours carries over: `mo
 | A switcher with no storage that shows hidden rows | A section that folds: `"isCollapsible": true` |
 | `textinputInt`, `textinputFloat` | A `textinput` whose `valueType` is `int` or `float` |
 | `dropdownFiles` | A `dropdown` with a `listFromFolder` |
-| `hotkey`, `keyinput` | A `cf.inputBinding`, for a CommonFramework mod |
+| `keyinput` | A `keyBinding`, which the player picks in flat Fallout 4 |
+| `hotkey` | A `keyBinding` for a key your DLL reads itself, or a `cf.inputBinding` for a CommonFramework mod |
 | An image in `lib.swf` | An `image` of a texture under `Data\Textures` |
 | `positioner`, `CallExternalFunction` | None: they are of MCM's own Flash menu |
 | `ownerModName` | None: a config spec's pages are its mod's alone |

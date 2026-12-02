@@ -164,6 +164,13 @@
               "storage": { "path": ["Main", "fNumber"] }
             },
             {
+              "type": "keyBinding",
+              "text": "Key binding",
+              "help": "A key of the keyboard the mod reads, by its code. In flat Fallout 4, press the row, then the key.",
+              "default": 45,
+              "storage": { "path": ["Main", "iKey"] }
+            },
+            {
               "type": "button",
               "text": "Button",
               "help": "Runs its action at once: this one shows a notification.",
@@ -1418,11 +1425,12 @@
         },
         {
           "pageDisplayName": "Bindings",
-          "help": "Controller bindings of a CommonFramework mod: each is its icons and a sentence, and the help line says it in full.",
+          "help": "Controller bindings of a CommonFramework mod, edited in VR, and key bindings, edited in flat Fallout 4. Each game shows the other's read-only.",
           "content": [
             {
               "type": "section",
-              "text": "Bindings",
+              "text": "Controller bindings (VR)",
+              "help": "Each is its icons and a sentence, and the help line says it in full.",
               "content": [
                 {
                   "type": "cf.inputBinding",
@@ -1506,6 +1514,42 @@
             },
             {
               "type": "section",
+              "text": "Key bindings (flat)",
+              "help": "A key of the keyboard or a mouse button the mod reads, by its code. A press on the row waits for the next key, and a right click or Del clears it.",
+              "content": [
+                {
+                  "type": "keyBinding",
+                  "text": "Key",
+                  "help": "By its virtual-key code, as Fallout 4, F4SE and MCM have it: 45 is Insert.",
+                  "default": 45,
+                  "storage": { "path": ["Bindings", "iKey"] }
+                },
+                {
+                  "type": "keyBinding",
+                  "text": "Scan code",
+                  "help": "By its DirectInput scan code, as some mods' files have it: 48 is B.",
+                  "default": 48,
+                  "valueOptions": { "keyCodes": "scanCode" },
+                  "storage": { "path": ["Bindings", "iScanCode"] }
+                },
+                {
+                  "type": "keyBinding",
+                  "text": "Mouse button",
+                  "help": "A mouse button is from 256, 259 is the fourth. Buttons 3 to 8 are taken: the left and right press the menu.",
+                  "default": 259,
+                  "storage": { "path": ["Bindings", "iMouse"] }
+                },
+                {
+                  "type": "keyBinding",
+                  "text": "None",
+                  "help": "A key binding with no key: 0.",
+                  "default": 0,
+                  "storage": { "path": ["Bindings", "iNone"] }
+                }
+              ]
+            },
+            {
+              "type": "section",
               "text": "Invalid",
               "help": "A table the framework cannot read: its text in red, and the framework's reason in the help line.",
               "defaultFile": "invalid",
@@ -1524,6 +1568,13 @@
                   "default": { "hand": "primary", "type": "press", "button": "grip" },
                   "valueOptions": { "types": ["press", "longpress"] },
                   "storage": { "path": ["Bindings", "kUntaken"] }
+                },
+                {
+                  "type": "keyBinding",
+                  "text": "A key it does not take",
+                  "help": "Its file has 27, Esc, which is Back in the menu.",
+                  "default": 45,
+                  "storage": { "path": ["Bindings", "iEscape"] }
                 }
               ]
             }

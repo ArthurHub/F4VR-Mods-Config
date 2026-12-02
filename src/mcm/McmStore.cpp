@@ -893,7 +893,7 @@ namespace mods_config::mcm
             const auto* mcmId = _keybinds.mcmId(hotkey.id);
             _pickedKeys.push_back({ .id = id,
                 .key = key,
-                .holder = key.keyCode != 0 ? keyHolder(key) : std::nullopt,
+                .holder = key.keyCode != 0 ? mcm::keyHolder(key) : std::nullopt,
                 .refused = false,
                 .mcmId = mcmId ? *mcmId : hotkey.id,
                 .mcmModName = _keybinds.modName() });
@@ -957,7 +957,7 @@ namespace mods_config::mcm
      */
     std::optional<model::HotkeyHolder> McmStore::hotkeyHolder(const model::Hotkey& hotkey, const model::HotkeyKey key)
     {
-        return key.keyCode != 0 ? holderOf(lowerText(hotkey.id), key, keyHolder(key)) : std::nullopt;
+        return key.keyCode != 0 ? holderOf(lowerText(hotkey.id), key, mcm::keyHolder(key)) : std::nullopt;
     }
 
     /**

@@ -11,6 +11,7 @@
 #include "FileChoices.h"
 #include "Haptics.h"
 #include "InputBindings.h"
+#include "Keys.h"
 #include "Transforms.h"
 #include "core/common/CommonUtils.h"
 
@@ -215,9 +216,9 @@ namespace mods_config::model
     }
 
     /**
-     * Whether a value is of the type its setting's control shows: a bool of a switcher, a number of a slider, and a
-     * text of a text input and of a binding, a color and a transform. Any value of a choice is, which shows it as long
-     * as one of its options has it.
+     * Whether a value is of the type its setting's control shows: a bool of a switcher, a number of a slider, a whole
+     * number of a key, and a text of a text input and of a binding, a color and a transform. Any value of a choice is,
+     * which shows it as long as one of its options has it.
      */
     bool isControlValue(const SettingType type, const Value& value)
     {
@@ -226,6 +227,8 @@ namespace mods_config::model
             return std::holds_alternative<bool>(value);
         case SettingType::Slider:
             return std::holds_alternative<float>(value);
+        case SettingType::KeyBinding:
+            return std::holds_alternative<int>(value);
         case SettingType::Stepper:
         case SettingType::Dropdown:
         case SettingType::Haptic:
@@ -241,7 +244,7 @@ namespace mods_config::model
      * the options of a choice, which of a choice of files names its folder. A choice that takes a typed value
      * (`typedOption`) takes one that is none of its options, of a length it allows. A framework type's is a sentence of its own
      * (`isFrameworkType`): the framework's reason for a table, a binding's untaken part, and a name of no haptic pattern.
-     * A number field's value is its number or its text. A check a value of another alternative has no part in passes.
+     * A key's is a code of no key it takes. A number field's value is its number or its text. A check a value of another alternative has no part in passes.
      * Empty for a value that is one.
      */
     std::string valueProblem(const SettingType type, const StoredType valueType, const TableForm form, const ValueOptions& valueOptions, const std::vector<Option>& options,
@@ -249,6 +252,9 @@ namespace mods_config::model
     {
         if (isFrameworkType(type)) {
             return frameworkProblem(type, form, valueOptions, value);
+        }
+        if (type == SettingType::KeyBinding) {
+            return keyProblem(valueOptions.keyCodes, value);
         }
         const bool numberField = isNumberField(type, valueType);
         if (type == SettingType::Slider || numberField) {

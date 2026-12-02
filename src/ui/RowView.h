@@ -26,11 +26,11 @@ namespace mods_config::ui
         // in place of its help. Empty for none
         std::string limit;
 
-        // it is only shown: read-only in its config spec, or a VR-only setting in flat Fallout 4
+        // it is only shown: read-only in its config spec, or a setting of the other game only
         bool readOnly = false;
 
-        // a VR-only setting in flat Fallout 4, which its help line says
-        bool vrOnly = false;
+        // the game a setting of the other game only does something in, which its help line says: Any for one of this game
+        model::OnlyIn otherGameOnly = model::OnlyIn::Any;
 
         // the player can change it: it is available, enabled and not read-only
         bool editable = false;

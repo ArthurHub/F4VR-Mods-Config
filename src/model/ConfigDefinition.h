@@ -44,6 +44,29 @@ namespace mods_config::model
         Color,
         // a transform of a CommonFramework mod: its value is the TOML text of the transform's inline table
         Transform,
+        // a key of the keyboard or a button of the mouse bound to what a mod does, which flat Fallout 4 reads: its value
+        // is the key's code, of the kind its `keyCodes` says, and 0 for no key
+        KeyBinding,
+    };
+
+    /**
+     * The codes a key setting keeps its key by: Windows' virtual-key codes, as Fallout 4, F4SE and MCM have them, or
+     * DirectInput's scan codes, as some mods' files do. A button of the mouse is from 256 in both, as F4SE has it.
+     */
+    enum class KeyCodes : std::uint8_t
+    {
+        VirtualKey,
+        ScanCode,
+    };
+
+    /**
+     * The game a setting does something in, where it is not both: the other one shows its row read-only.
+     */
+    enum class OnlyIn : std::uint8_t
+    {
+        Any,
+        Vr,
+        Flat,
     };
 
     /**
@@ -286,6 +309,9 @@ namespace mods_config::model
 
         // the framework's words a dropdown of an activation sphere's key has
         SphereWords sphereWords = SphereWords::None;
+
+        // the codes a key setting keeps its key by
+        KeyCodes keyCodes = KeyCodes::VirtualKey;
     };
 
     /**
@@ -747,9 +773,9 @@ namespace mods_config::model
         // its value is shown and not edited, and it has no Reset: a config spec's setting can be
         bool readOnly = false;
 
-        // it does something only in Fallout 4 VR: a controller's binding, a haptic, and a row of an activation sphere,
-        // as the loader marks it. The flat build shows its row read-only
-        bool vrOnly = false;
+        // the one game it does something in, as the loader marks it: Fallout 4 VR for a controller's binding, a haptic
+        // and a row of an activation sphere, and flat Fallout 4 for a key. The other build shows its row read-only
+        OnlyIn onlyIn = OnlyIn::Any;
 
         // the row warns of the first whose condition holds: a config spec's setting can have them
         std::vector<Warning> warnings;

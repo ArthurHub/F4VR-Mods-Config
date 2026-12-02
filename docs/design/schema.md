@@ -230,6 +230,7 @@ Every `content` entry has a `type` (MCM's names where MCM has the row):
 
 - `switcher`, `slider`, `stepper`, `dropdown`, `textinput`: a setting bound to a file, global, script property or client state; the type is its control.
 - `cf.inputBinding`, `cf.haptic`, `cf.color`, `cf.transform`: CommonFramework settings; `cf.activationSphere`: a TOML section drawn as one group ([CommonFramework values](#commonframework-values)).
+- `keyBinding`: a key of the keyboard or a mouse button the mod reads in flat Fallout 4 ([Key bindings](#key-bindings)).
 - `section`: a heading with its own rows ([Sections](#sections)).
 - `button`: runs an action ([Buttons](#buttons)).
 - `text`, `spacer`, `image`: no value ([Text, spacers and images](#text-spacers-and-images)).
@@ -421,6 +422,20 @@ A binding, color or transform can live in an INI file, for a mod without TOML, a
   The framework's other names are read too (`off` for `offhand`); an empty line is off. A line has no `accelerate`, so a `default` that turns it off is an error (no Reset).
 
 Spaces around numbers are read; none are written. Anything else, or an empty color or transform, is invalid with the expected form. The `default` stays the JSON table, so moving between INI and TOML changes only `storage`. The client is told the line and hands the line back ([Native API](../for-mod-authors/native-api.md)).
+
+### Key bindings
+
+**`keyBinding`**: a key the mod reads in flat Fallout 4, kept as the whole number of its code, in any storage that keeps an `int`. `valueType` is `int`; another is a warning. `0` is no key.
+
+- `valueOptions.keyCodes` names the codes: `"virtualKey"`, the default, is Windows' virtual-key codes, as Fallout 4, F4SE and MCM have them (`121` is F10); `"scanCode"` is DirectInput's scan codes (`68` is F10). A mouse button is from 256 in both. Another value is a warning, read as `"virtualKey"`.
+- It takes a key of the keyboard but Esc and Shift, Ctrl or Alt alone, and mouse buttons 3 to 8, with no Shift, Ctrl or Alt held. A `default` of another code is an error (no Reset), and such a code in the file is invalid.
+- In flat Fallout 4 a press on its box waits for the next key, as an [MCM hotkey's](design-system/project/components/Hotkey/README.md) does: a modifier alone keeps the wait, Esc cancels it, and the menu's open key is refused, unless it is the setting's own. In a loaded game MCM is asked what holds the key: a control of the game is asked about with **Bind anyway**, and both run on the key; another mod's hotkey with **Replace**, and the Save takes the key from it.
+- Its slot is Discard and Reset, as any setting's, and a right click or Del while the pointer is on its row sets `0`.
+- In Fallout 4 VR, which reads no keys, the row is read-only, its help starting with "(flat only)".
+
+```json
+{ "type": "keyBinding", "text": "Open key", "default": 121, "storage": { "path": ["Main", "iOpenKey"] } }
+```
 
 ### Read-only
 
@@ -1026,7 +1041,8 @@ What MCM has and what replaces it:
 | A storage-less switcher that shows hidden rows | A folding section |
 | `textinputInt`, `textinputFloat` | `textinput` with `valueType` `int` / `float` |
 | ModSetting storage | A file key, read by scripts through the Papyrus API |
-| `hotkey`, `keyinput` | [InputBinding](model.md#commonframework-types), for CommonFramework mods |
+| `keyinput` | `keyBinding` ([Key bindings](#key-bindings)) |
+| `hotkey` | `keyBinding` for a key the mod reads itself, or [InputBinding](model.md#commonframework-types) for CommonFramework mods |
 | `dropdownFiles` | A dropdown with [`listFromFolder`](#options-from-a-folder) |
 | `textFrom…` / `helpFrom…` | `{clientState:name}` in text or help ([Text, spacers and images](#text-spacers-and-images)); form names are written by the author and translated with `$` tokens |
 | `positioner`, `CallExternalFunction` | None: MCM's Flash menu only |

@@ -3,6 +3,7 @@
 
 #include "GameActions.h"
 #include "GameValues.h"
+#include "mcm/McmKeybindCalls.h"
 
 namespace mods_config
 {
@@ -57,5 +58,22 @@ namespace mods_config
     }
 
     void sendSavedMessage(const std::string&, const std::vector<std::string>&)
+    {}
+}
+
+// MCM is not there: no key is held, and none is taken
+namespace mods_config::mcm
+{
+    std::optional<KeyHolder> keyHolder(model::HotkeyKey)
+    {
+        return std::nullopt;
+    }
+
+    bool clearKeybind(model::HotkeyKey)
+    {
+        return false;
+    }
+
+    void commitKeybinds()
     {}
 }

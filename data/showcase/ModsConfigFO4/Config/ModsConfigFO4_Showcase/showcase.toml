@@ -8,6 +8,7 @@ iStepper = 1
 sDropdown = "offhand"
 sText = "Hello"
 fNumber = 1.5
+iKey = 45
 fReadOnly = 1.78
 kBinding = { hand = "offhand", type = "longpress", button = "a" }
 sHaptic = "DoubleClick"
@@ -82,6 +83,10 @@ kSystem = { hand = "primary", type = "press", button = "system" }
 kNone = { type = "none" }
 kSuppressed = { hand = "primary", type = "tap", button = "grip", suppress = true }
 kLimited = { hand = "primary", type = "press", button = "grip" }
+iKey = 45
+iScanCode = 48
+iMouse = 259
+iNone = 0
 
 [Haptics]
 sTick = "Tick"

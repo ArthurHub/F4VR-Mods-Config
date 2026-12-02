@@ -138,22 +138,71 @@ TEST_CASE("ConfigSpecLoader: a read-only setting has no default, as it has no Re
     CHECK(settings[2].defaultValue == model::Value(true));
 }
 
-TEST_CASE("ConfigSpecLoader: a controller's binding and a haptic are VR only, and a setting of any game is not")
+TEST_CASE("ConfigSpecLoader: a controller's binding and a haptic are VR only, a key is flat only, and a setting of any game is either")
 {
     const auto mod = loaded(configSpecOf(R"(
         { "type": "cf.inputBinding", "text": "Grab", "default": { "hand": "offhand", "type": "tap", "button": "trigger" }, "storage": { "path": ["Main", "kGrab"] } },
         { "type": "cf.haptic", "text": "Entry", "default": "Tick", "storage": { "path": ["Main", "sEntry"] } },
         { "type": "cf.transform", "text": "Mesh", "default": {}, "storage": { "path": ["Main", "tMesh"] } },
         { "type": "cf.color", "text": "Ray", "default": { "rgb": [1, 2, 3] }, "storage": { "path": ["Main", "cRay"] } },
-        { "type": "switcher", "text": "On", "default": true, "storage": { "path": ["Main", "bOn"] } }
+        { "type": "switcher", "text": "On", "default": true, "storage": { "path": ["Main", "bOn"] } },
+        { "type": "keyBinding", "text": "Open", "default": 121, "storage": { "path": ["Main", "iOpen"] } }
+    )"));
+    const auto settings = settingsOf(mod);
+    REQUIRE(settings.size() == 6);
+    CHECK(settings[0].onlyIn == model::OnlyIn::Vr);
+    CHECK(settings[1].onlyIn == model::OnlyIn::Vr);
+    CHECK(settings[2].onlyIn == model::OnlyIn::Any);
+    CHECK(settings[3].onlyIn == model::OnlyIn::Any);
+    CHECK(settings[4].onlyIn == model::OnlyIn::Any);
+    CHECK(settings[5].onlyIn == model::OnlyIn::Flat);
+}
+
+TEST_CASE("ConfigSpecLoader: a key is the whole number of its code, in virtual-key codes or the scan codes its keyCodes names, and 0 is no key")
+{
+    const auto mod = loaded(configSpecOf(R"(
+        { "type": "keyBinding", "text": "Open", "default": 121, "storage": { "path": ["Main", "iOpen"] } },
+        { "type": "keyBinding", "text": "Scan", "valueType": "int", "default": 68, "valueOptions": { "keyCodes": "scanCode" }, "storage": { "path": ["Main", "iScan"] } },
+        { "type": "keyBinding", "text": "None", "default": 0, "storage": { "path": ["Main", "iNone"] } }
+    )"));
+    const auto settings = settingsOf(mod);
+    REQUIRE(settings.size() == 3);
+    CHECK(settings[0].type == model::SettingType::KeyBinding);
+    CHECK(settings[0].valueType == model::StoredType::Int);
+    CHECK(settings[0].valueOptions.keyCodes == model::KeyCodes::VirtualKey);
+    CHECK(settings[0].defaultValue == model::Value(121));
+    CHECK(settings[1].valueOptions.keyCodes == model::KeyCodes::ScanCode);
+    CHECK(settings[1].defaultValue == model::Value(68));
+    CHECK(settings[2].defaultValue == model::Value(0));
+    CHECK(mod.problems.empty());
+}
+
+TEST_CASE("ConfigSpecLoader: a key's valueType is int, its keyCodes one of the two, and its default a code of a key it takes")
+{
+    const auto mod = loaded(configSpecOf(R"(
+        { "type": "keyBinding", "text": "Text", "valueType": "string", "default": 121, "storage": { "path": ["Main", "iText"] } },
+        { "type": "keyBinding", "text": "Codes", "default": 121, "valueOptions": { "keyCodes": "dx" }, "storage": { "path": ["Main", "iCodes"] } },
+        { "type": "keyBinding", "text": "Escape", "default": 27, "storage": { "path": ["Main", "iEscape"] } },
+        { "type": "keyBinding", "text": "No scan code", "default": 250, "valueOptions": { "keyCodes": "scanCode" }, "storage": { "path": ["Main", "iScan"] } },
+        { "type": "keyBinding", "text": "Named", "default": "F10", "storage": { "path": ["Main", "iNamed"] } }
     )"));
     const auto settings = settingsOf(mod);
     REQUIRE(settings.size() == 5);
-    CHECK(settings[0].vrOnly);
-    CHECK(settings[1].vrOnly);
-    CHECK_FALSE(settings[2].vrOnly);
-    CHECK_FALSE(settings[3].vrOnly);
-    CHECK_FALSE(settings[4].vrOnly);
+    CHECK(settings[0].valueType == model::StoredType::Int);
+    CHECK(settings[0].defaultValue == model::Value(121));
+    CHECK(settings[1].valueOptions.keyCodes == model::KeyCodes::VirtualKey);
+    CHECK_FALSE(settings[2].defaultValue);
+    CHECK_FALSE(settings[3].defaultValue);
+    CHECK_FALSE(settings[4].defaultValue);
+    Lines messages;
+    for (const auto& problem : mod.problems) {
+        messages.push_back(problem.message);
+    }
+    CHECK(messages == Lines{ R"(Its valueType "string" is not int, which a key binding is: it is read as int.)",
+                          R"(Its keyCodes "dx" is not "virtualKey" or "scanCode": it is read as "virtualKey".)",
+                          "Its default 27 is not the code of a key it takes: it has no Reset.",
+                          "Its default 250 is not the scan code of a key it takes: it has no Reset.",
+                          "It has no default key binding, the whole number of its code as 121 for F10, or 0 for none: it has no Reset." });
 }
 
 TEST_CASE("ConfigSpecLoader: a number's display has its decimals from 0 to 6, its unit, which is a text, and whether it is a percentage")

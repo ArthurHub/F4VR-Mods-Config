@@ -19,11 +19,13 @@
 #include "TomlFile.h"
 #include "core/common/CommonUtils.h"
 #include "core/perf/Perf.h"
+#include "mcm/McmKeybindCalls.h"
 #include "model/ActivationSpheres.h"
 #include "model/Colors.h"
 #include "model/FileChoices.h"
 #include "model/Haptics.h"
 #include "model/InputBindings.h"
+#include "model/Keys.h"
 #include "model/OptionSets.h"
 #include "model/SessionEvents.h"
 #include "model/SettingValues.h"
@@ -111,8 +113,8 @@ namespace
      * pattern's name as the framework writes them, a color and a transform their table's text with the keys it has, each
      * of the three its line in an INI file, and a dropdown of an activation sphere's key the option of a word the
      * framework reads.
-     * None for a value its control does not show: a switcher of anything but true or false, a slider of a text, and a
-     * binding, a haptic, a color and a transform of anything but a text.
+     * None for a value its control does not show: a switcher of anything but true or false, a slider of a text, a key of
+     * anything but a whole number, and a binding, a haptic, a color and a transform of anything but a text.
      */
     std::optional<model::Value> controlValue(const model::Setting& setting, const model::Value& stored)
     {
@@ -136,6 +138,11 @@ namespace
                 return model::canonicalSphereWord(setting.valueOptions.sphereWords, setting.valueOptions.options, *text);
             }
             return stored;
+        case model::SettingType::KeyBinding:
+            if (std::holds_alternative<int>(stored)) {
+                return stored;
+            }
+            break;
         case model::SettingType::TextInput:
             if (const auto* whole = std::get_if<int>(&stored)) {
                 return std::format("{}", *whole);
@@ -203,7 +210,7 @@ namespace
 
     /**
      * A value the player sets, as its control has it, if it is of the type its control shows: a bool of a
-     * switcher, a number of a slider, a value of its type of a choice, and a text of a text input. A number of
+     * switcher, a number of a slider, a value of its type of a choice, a whole number of a key, and a text of a text input. A number of
      * a whole number setting is the nearest whole number, and the text of a number is written as short as it
      * can be. None for a value of another type. It can still be no value of its setting (`model::valueProblem`).
      */
@@ -223,6 +230,11 @@ namespace
         case model::SettingType::Stepper:
         case model::SettingType::Dropdown:
             if (value.index() == zeroOf(setting.valueType).index()) {
+                return value;
+            }
+            break;
+        case model::SettingType::KeyBinding:
+            if (std::holds_alternative<int>(value)) {
                 return value;
             }
             break;
@@ -1414,6 +1426,7 @@ namespace mods_config::spec
         SettingsWritten written;
         const auto saved = applySaved(*saves, written);
         announceSave(*saves, written);
+        takeKeysFromHotkeys(written);
         if (!saved) {
             return failed(saved.error());
         }
@@ -1551,6 +1564,34 @@ namespace mods_config::spec
             }
         }
         return saved;
+    }
+
+    /**
+     * Takes the key of each key setting a Save wrote from another mod's hotkey that holds it in MCM, as MCM's Replace
+     * does, and has MCM write its file where it took any. A control of the game keeps its key, so both run on it.
+     */
+    void ConfigSpecStore::takeKeysFromHotkeys(const SettingsWritten& written) const
+    {
+        bool taken = false;
+        for (const auto* setting : _settingList) {
+            if (setting->type != model::SettingType::KeyBinding || !written.contains(setting)) {
+                continue;
+            }
+            const auto* code = std::get_if<int>(&*_entries.at(setting).baseline);
+            const auto virtualKey = code ? model::virtualKeyOf(setting->valueOptions.keyCodes, *code) : std::nullopt;
+            if (!virtualKey) {
+                continue;
+            }
+            const model::HotkeyKey key{ .keyCode = *virtualKey, .modifiers = 0 };
+            const auto holder = mcm::keyHolder(key);
+            if (holder && !holder->game && mcm::clearKeybind(key)) {
+                logger::info("Took {} from the hotkey '{}' of '{}' for '{}'", model::keyName(*virtualKey), holder->id, holder->modName, _modName);
+                taken = true;
+            }
+        }
+        if (taken) {
+            mcm::commitKeybinds();
+        }
     }
 
     /**
@@ -1728,6 +1769,22 @@ namespace mods_config::spec
     model::StoredValue ConfigSpecStore::hotkey(const model::Hotkey&)
     {
         return { .value = std::string(), .available = false, .invalid = false, .reason = "Not available: a config spec has no hotkeys." };
+    }
+
+    /**
+     * What MCM has a key setting's key bound to, as a hotkey's row asks it: a control of the game, or another mod's
+     * hotkey, which a Save takes the key from. A key has no Shift, Ctrl or Alt. None for no key, a free one, and where
+     * MCM cannot be asked: outside a loaded game, without MCM, and in VR.
+     */
+    std::optional<model::HotkeyHolder> ConfigSpecStore::keyHolder(const model::Setting& setting, const int code)
+    {
+        const auto virtualKey = model::virtualKeyOf(setting.valueOptions.keyCodes, code);
+        const auto holder = virtualKey ? mcm::keyHolder({ .keyCode = *virtualKey, .modifiers = 0 }) : std::nullopt;
+        if (!holder) {
+            return std::nullopt;
+        }
+        auto name = holder->game || !holder->name.empty() ? holder->name : std::format("{}: {}", holder->modName, holder->id);
+        return model::HotkeyHolder{ .game = holder->game, .name = std::move(name), .modName = holder->modName, .keyName = model::keyName(*virtualKey) };
     }
 
     /**

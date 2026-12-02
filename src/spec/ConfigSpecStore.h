@@ -115,6 +115,7 @@ namespace mods_config::spec
         void discard(const model::Setting& setting) override;
         std::optional<model::Value> savedValue(const model::Setting& setting) override;
         model::StoredValue hotkey(const model::Hotkey& hotkey) override;
+        std::optional<model::HotkeyHolder> keyHolder(const model::Setting& setting, int code) override;
         model::StoredValue clientState(std::string_view name) override;
         model::StoredValue gameIniSetting(std::string_view name) override;
         void startFrame() override;
@@ -162,6 +163,7 @@ namespace mods_config::spec
         std::expected<void, std::string> commitFiles(const std::vector<FileSave>& saves) const;
         std::expected<void, std::string> applySaved(const std::vector<FileSave>& saves, SettingsWritten& written);
         void announceSave(const std::vector<FileSave>& saves, const SettingsWritten& written);
+        void takeKeysFromHotkeys(const SettingsWritten& written) const;
 
         /**
          * What the session has of a setting. A value is in the type of the setting's control, as the UI has it.

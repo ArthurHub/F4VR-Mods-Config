@@ -9,11 +9,11 @@ namespace
 {
     using namespace mods_config;
 
-    // the build's game: a VR-only setting is only shown in flat Fallout 4
+    // the build's game: a setting of the other game only is only shown
 #ifdef ENABLE_FALLOUT_VR
-    constexpr bool VR_GAME = true;
+    constexpr auto THIS_GAME = model::OnlyIn::Vr;
 #else
-    constexpr bool VR_GAME = false;
+    constexpr auto THIS_GAME = model::OnlyIn::Flat;
 #endif
 
     /**
@@ -45,8 +45,8 @@ namespace mods_config::ui
         view.stored = store ? store->value(setting) : model::StoredValue{};
         view.limit = store ? store->limitReason(setting) : std::string();
         view.enabled = (!setting.enabledWhen || model::holds(*setting.enabledWhen, store)) && view.limit.empty();
-        view.vrOnly = setting.vrOnly && !VR_GAME;
-        view.readOnly = setting.readOnly || view.vrOnly;
+        view.otherGameOnly = setting.onlyIn != THIS_GAME ? setting.onlyIn : model::OnlyIn::Any;
+        view.readOnly = setting.readOnly || view.otherGameOnly != model::OnlyIn::Any;
         view.editable = view.stored.available && view.enabled && !view.readOnly;
         view.dirty = view.stored.available && store->isDirty(setting);
         view.look = view.stored.invalid ? ValueLook::Invalid : view.dirty ? ValueLook::Pending : ValueLook::Saved;

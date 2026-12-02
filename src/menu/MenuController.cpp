@@ -646,17 +646,14 @@ namespace mods_config::menu
     }
 
     /**
-     * What the hotkey rows are drawn with in this frame: whether the game side can bind a key now, and why not, the keys
-     * pressed while it can, and on flat the open key, which no hotkey takes. In VR none is bound.
+     * What the hotkey rows and the key settings are drawn with in this frame: whether the game side can bind a hotkey's
+     * key now, and why not, the keys pressed, which a key setting takes also while it cannot, and on flat the open key,
+     * which no hotkey takes. In VR no key is pressed.
      */
     ui::HotkeyInput MenuController::hotkeyInput()
     {
         auto binding = _port.hotkeyBinding();
-        ui::HotkeyInput input{ .bindable = binding.bindable,
-            .notBindable = std::move(binding.why),
-            .presses = binding.bindable ? _port.keyPresses() : std::vector<model::HotkeyKey>(),
-            .openKey = 0,
-            .openKeyName = {} };
+        ui::HotkeyInput input{ .bindable = binding.bindable, .notBindable = std::move(binding.why), .presses = _port.keyPresses(), .openKey = 0, .openKeyName = {} };
 #ifndef ENABLE_FALLOUT_VR
         input.openKey = static_cast<std::uint32_t>(g_config.openMenuKey);
         input.openKeyName = ui::keyName(g_config.openMenuKey);

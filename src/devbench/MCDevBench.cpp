@@ -319,6 +319,8 @@ namespace mods_config::devbench
                 return "cf.color";
             case model::SettingType::Transform:
                 return "cf.transform";
+            case model::SettingType::KeyBinding:
+                return "keyBinding";
             }
             return "unknown";
         }
@@ -626,7 +628,7 @@ namespace mods_config::devbench
 
         /**
          * A value of the request in the type of a setting: a bool for a switcher, a number for a slider, a text
-         * for a text input, the TOML text of a binding's, a color's and a transform's table or its INI line, the name of a haptic's pattern, and for
+         * for a text input, a key's code, the TOML text of a binding's, a color's and a transform's table or its INI line, the name of a haptic's pattern, and for
          * a choice the value of one of the options its store has, or its text. A choice that takes a typed value also
          * takes any other text, as the keyboard's entry types it.
          */
@@ -654,6 +656,12 @@ namespace mods_config::devbench
                 return value.get<float>();
             case model::SettingType::TextInput:
                 return value.is_string() ? value.get<std::string>() : value.dump();
+            case model::SettingType::KeyBinding:
+                // the key's code, in the codes the setting keeps
+                if (!value.is_number_integer()) {
+                    throw std::runtime_error("a key's value is the whole number of its code");
+                }
+                return value.get<int>();
             case model::SettingType::InputBinding:
             case model::SettingType::Color:
             case model::SettingType::Transform:

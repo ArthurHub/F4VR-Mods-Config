@@ -29,6 +29,7 @@ add_executable(${PROJECT_NAME}_linked_tests
   linked/model/ConditionsTests.cpp
   linked/model/FileChoicesTests.cpp
   linked/model/InputBindingsTests.cpp
+  linked/model/KeysTests.cpp
   linked/model/OptionSetsTests.cpp
   linked/model/ParseCacheTests.cpp
   linked/model/SearchTests.cpp
@@ -112,6 +113,7 @@ add_executable(${PROJECT_NAME}_linked_tests
   ${SOURCE_DIR}/model/FileChoices.cpp
   ${SOURCE_DIR}/model/Haptics.cpp
   ${SOURCE_DIR}/model/InputBindings.cpp
+  ${SOURCE_DIR}/model/Keys.cpp
   ${SOURCE_DIR}/model/OptionSets.cpp
   ${SOURCE_DIR}/model/Search.cpp
   ${SOURCE_DIR}/model/SettingValues.cpp

@@ -3662,6 +3662,134 @@ TEST_CASE("FullPanel: a controller's binding and a haptic are edited in VR, and 
     CHECK_FALSE(helpOf(2).contains("(VR only)"));
 }
 
+TEST_CASE("FullPanel: a key is picked in flat Fallout 4 as a hotkey's is, asked about where the game or another mod's hotkey holds it, and read-only in VR")
+{
+    const test_panel::PanelContext context;
+    const test_keybinds::TestKeybinds mcmKeys;
+    mcmKeys.held[{ .keyCode = 116, .modifiers = 0 }] = { .game = true, .modName = "Fallout4.esm", .id = {}, .name = "Quicksave" };
+    mcmKeys.held[{ .keyCode = 71, .modifiers = 0 }] = { .game = false, .modName = "Alpha", .id = "open", .name = "Opens Alpha" };
+    const test_files::TempFolder myGames;
+    spec::ConfigSpecStore store({}, myGames.path);
+    auto mod = spec::loadConfigSpec(R"({
+        "minSchemaVersion": 1, "modName": "MyMod", "displayName": "My Mod", "applies": "live",
+        "files": { "main": { "format": "toml", "root": "myGames", "path": "Mods_Config/MyMod/MyMod.toml" } },
+        "defaultFile": "main",
+        "content": [
+            { "type": "keyBinding", "text": "Open", "help": "Opens it.", "default": 120, "storage": { "path": ["Main", "iOpen"] } },
+            { "type": "keyBinding", "text": "Scan", "default": 68, "valueOptions": { "keyCodes": "scanCode" }, "storage": { "path": ["Main", "iScan"] } }
+        ]
+    })");
+    REQUIRE(mod);
+    FullPanel panel;
+    panel.setStore(model::Source::ConfigSpec, &store);
+    panel.setMods({ std::move(*mod) });
+    panel.select(selectionOf(0));
+    const auto& open = std::get<model::Setting>(panel.mods()[0].frontPage.items[0]);
+    const auto& scan = std::get<model::Setting>(panel.mods()[0].frontPage.items[1]);
+    // a key setting takes the keys pressed also while a hotkey's key cannot be bound
+    const auto input = [](std::vector<model::HotkeyKey> presses = {}) {
+        return ui::HotkeyInput{ .bindable = false, .notBindable = "Bind its key from the pause menu.", .presses = std::move(presses), .openKey = 0x79, .openKeyName = "F10" };
+    };
+    const auto pressKeys = [&](std::vector<model::HotkeyKey> presses) {
+        panel.setHotkeyInput(input(std::move(presses)));
+        drawFrames(panel, 1);
+        panel.setHotkeyInput(input());
+        drawFrames(panel, 2);
+    };
+    const auto helpOf = [&panel](const int row) {
+        point(panel, pageRow(row));
+        return panel.helpLine().text();
+    };
+    // Del, or a right click, while the pointer is on a row
+    const auto clearOn = [&](const int row, const std::uint32_t key) {
+        panel.setHotkeyInput(input({ { .keyCode = key, .modifiers = 0 } }));
+        point(panel, pageRow(row));
+        panel.setHotkeyInput(input());
+        drawFrames(panel, 2);
+    };
+    panel.setHotkeyInput(input());
+    drawFrames(panel, 2);
+
+#ifdef ENABLE_FALLOUT_VR
+    // shown, and a press and a key do nothing
+    CHECK(helpOf(0) == "Open: (flat only) Opens it. (Default: F9)");
+    CHECK(helpOf(1) == "Scan: (flat only) (Default: F10)");
+    CHECK_FALSE(pressActs(panel, pageRow(0)));
+    CHECK_FALSE(panel.isWaitingForHotkey());
+    pressKeys({ { .keyCode = 72, .modifiers = 0 } });
+    CHECK(store.value(open).value == model::Value(120));
+    CHECK(store.value(scan).value == model::Value(68));
+#else
+    constexpr auto CONFLICT = "##hotkeyConflict";
+    CHECK(helpOf(0) == "Open: Opens it. Right click or Del clears the key. (Default: F9)");
+
+    // a press waits for a key: a modifier alone and Esc are passed over, and the open key is refused
+    CHECK(pressActs(panel, pageRow(0)));
+    CHECK(panel.isWaitingForHotkey());
+    CHECK(helpOf(0) == "Open: Press the key to bind. Esc cancels.");
+    pressKeys({ { .keyCode = 0x10, .modifiers = 1 }, { .keyCode = 0x1B, .modifiers = 0 } });
+    CHECK(panel.isWaitingForHotkey());
+    pressKeys({ { .keyCode = 0x79, .modifiers = 0 } });
+    CHECK(helpOf(0) == "Open: F10 opens this menu, so it can't be this key. Press another.");
+
+    // the next key is set, without the modifiers held, and waits for a Save
+    pressKeys({ { .keyCode = 72, .modifiers = 2 } });
+    CHECK_FALSE(panel.isWaitingForHotkey());
+    CHECK(store.value(open).value == model::Value(72));
+    CHECK(store.isDirty(open));
+
+    // a control of the game is asked about, and Bind anyway sets its key, which a Save takes from nothing
+    CHECK(pressActs(panel, pageRow(0)));
+    pressKeys({ { .keyCode = 116, .modifiers = 0 } });
+    REQUIRE(isDialogShown(CONFLICT));
+    CHECK(pressActs(panel, dialogButton(0, CONFLICT)));
+    CHECK(store.value(open).value == model::Value(116));
+    CHECK(store.save().has_value());
+    CHECK(mcmKeys.calls.empty());
+
+    // another mod's hotkey: Back leaves the key, and Replace sets it, which a Save takes from the hotkey
+    CHECK(pressActs(panel, pageRow(0)));
+    pressKeys({ { .keyCode = 71, .modifiers = 0 } });
+    REQUIRE(isDialogShown(CONFLICT));
+    CHECK(panel.back());
+    drawFrames(panel, 2);
+    CHECK_FALSE(isDialogShown(CONFLICT));
+    CHECK(store.value(open).value == model::Value(116));
+    CHECK(pressActs(panel, pageRow(0)));
+    pressKeys({ { .keyCode = 71, .modifiers = 0 } });
+    CHECK(pressActs(panel, dialogButton(0, CONFLICT)));
+    CHECK(store.value(open).value == model::Value(71));
+    CHECK(store.save().has_value());
+    CHECK(mcmKeys.calls == std::vector<std::string>{ "ClearKeybind(71, 0)", "OnMCMClose" });
+
+    // Del on the row clears the key, which Discard takes back, and Reset sets its default
+    CHECK(helpOf(0) == "Open: Opens it. Right click or Del clears the key. (Default: F9)");
+    clearOn(0, 0x2E);
+    CHECK(store.value(open).value == model::Value(0));
+    CHECK(helpOf(0) == "Open: Opens it. (Default: F9)");
+    CHECK(pressActs(panel, resetButton(0)));
+    CHECK(store.value(open).value == model::Value(71));
+    CHECK(pressActs(panel, resetButton(0)));
+    CHECK(store.value(open).value == model::Value(120));
+
+    // a right click clears the row the pointer is on alone
+    clearOn(1, 257);
+    CHECK(store.value(scan).value == model::Value(0));
+    CHECK(store.value(open).value == model::Value(120));
+
+    // a key kept by its scan code: 68 is F10, which it has, and F11 is 87
+    CHECK(helpOf(1) == "Scan: (Default: F10)");
+    CHECK(pressActs(panel, pageRow(1)));
+    pressKeys({ { .keyCode = 0x7A, .modifiers = 0 } });
+    CHECK(store.value(scan).value == model::Value(87));
+
+    // Back stops a wait
+    CHECK(pressActs(panel, pageRow(1)));
+    CHECK(panel.back());
+    CHECK_FALSE(panel.isWaitingForHotkey());
+#endif
+}
+
 TEST_CASE("FullPanel: a config spec's setting and button tell the first warning that holds on the pending values before their help, and an invalid value tells none")
 {
     const test_panel::PanelContext context;

@@ -3,8 +3,10 @@
 #include <cstdint>
 #include <optional>
 #include <string>
+#include <string_view>
 #include <vector>
 
+#include "Drawing.h"
 #include "HelpLine.h"
 #include "model/ConfigDefinition.h"
 #include "model/Search.h"
@@ -13,18 +15,19 @@
 namespace mods_config::ui
 {
     /**
-     * What the hotkey rows are drawn with in a frame, from the game: whether a key can be bound now, why not where it can
-     * be elsewhere, the keys pressed, and the menu's own open key, which no hotkey takes.
+     * What the hotkey rows and the key settings are drawn with in a frame, from the game: whether a hotkey's key can be
+     * bound now, why not where it can be elsewhere, the keys pressed, and the menu's own open key, which no hotkey takes.
      */
     struct HotkeyInput
     {
-        // on flat, in a loaded game, where MCM's calls in the mod's hidden movie take a key
+        // on flat, in a loaded game, where MCM's calls in the mod's hidden movie take a hotkey's key
         bool bindable = false;
 
         // what the help line of a hotkey says while it is not bindable, where it is elsewhere: empty in VR
         std::string notBindable;
 
-        // the keys and mouse buttons pressed in this frame, with the Shift, Ctrl and Alt held
+        // the keys and mouse buttons pressed in this frame, with the Shift, Ctrl and Alt held: on flat, a key setting
+        // takes them also while a hotkey is not bindable
         std::vector<model::HotkeyKey> presses;
 
         // the key that opens the menu, and its name
@@ -32,11 +35,33 @@ namespace mods_config::ui
         std::string openKeyName;
     };
 
+    // what the box of a key says while it waits for one
+    constexpr std::string_view WAITING_FOR_KEY = "Press a key...";
+
+    // what the help line of a key with a key says: a right click or Del on its row clears it
+    constexpr std::string_view CLEAR_KEY_HELP = "Right click or Del clears the key.";
+
     /**
-     * The hotkey rows of the page that is shown: the key of each in a box, and while a key can be bound, a press on the box
-     * waits for the next key pressed, which the store keeps for a Save. The slot after the box is Discard while a key is
-     * picked, and Clear for a hotkey with a key. A key a control of the game or another hotkey holds is asked about
-     * first, in a dialog, as MCM's menu asks. It points into the page, so it is reset as another page is.
+     * How the box of a key is drawn: whether it can be pressed, the pointer on it and held on it, whether it waits for a
+     * key, and the look of its value.
+     */
+    struct KeyBox
+    {
+        bool editable = false;
+        bool pointed = false;
+        bool held = false;
+        bool waiting = false;
+        ValueLook look = ValueLook::Saved;
+    };
+
+    float drawKeyBox(float right, float top, std::string_view name, const KeyBox& box);
+
+    /**
+     * The hotkey rows of the page that is shown, and the key of its key settings: the key of each in a box, and while a
+     * key can be bound, a press on the box waits for the next key pressed, which the store keeps for a Save. The slot
+     * after a hotkey's box is Discard while a key is picked, and Clear for a hotkey with a key. A key a control of the
+     * game or another hotkey holds is asked about first, in a dialog, as MCM's menu asks. It points into the page, so it
+     * is reset as another page is.
      */
     class HotkeyRows
     {
@@ -47,6 +72,8 @@ namespace mods_config::ui
         }
 
         std::optional<PointedRow> draw(const model::Hotkey& hotkey, model::Store* store, bool& pressActed, const model::SearchQuery* query);
+        bool editKey(const model::Setting& setting, model::Store* store, bool editable, bool pressed, bool pointed);
+        std::string keyHelp(const model::Setting& setting) const;
         bool drawDialog(model::Store* store);
         bool cancel();
         void reset();
@@ -54,25 +81,43 @@ namespace mods_config::ui
         // a row waits for a key, or the dialog asks about the one pressed
         bool isWaiting() const
         {
-            return _waiting != nullptr || _asking.has_value();
+            return _waiting != nullptr || _waitingKey != nullptr || _asking.has_value();
+        }
+
+        // the row of a key setting waits for a key
+        bool isWaitingFor(const model::Setting& setting) const
+        {
+            return _waitingKey == &setting;
+        }
+
+        // the row of a key setting waits for a key, and refused the last one pressed
+        bool isKeyRefused(const model::Setting& setting) const
+        {
+            return _waitingKey == &setting && !_refused.empty();
         }
 
     private:
+        bool clearPressed() const;
         bool takeKey(const model::Hotkey& hotkey, model::Store& store);
+        bool takeKey(const model::Setting& setting, model::Store& store);
 
         HotkeyInput _input;
 
-        // the hotkey whose row waits for a key, and why the last key pressed for it was refused
+        // the hotkey or the key setting whose row waits for a key, and why the last key pressed for it was refused
         const model::Hotkey* _waiting = nullptr;
+        const model::Setting* _waitingKey = nullptr;
         std::string _refused;
 
         /**
-         * A key pressed for a hotkey that the dialog asks about, as something else holds it.
+         * A key pressed for a hotkey or a key setting that the dialog asks about, as something else holds it: the key of
+         * a hotkey, and the code of a key setting's.
          */
         struct Asking
         {
             const model::Hotkey* hotkey = nullptr;
+            const model::Setting* setting = nullptr;
             model::HotkeyKey key;
+            int code = 0;
             model::HotkeyHolder holder;
         };
 

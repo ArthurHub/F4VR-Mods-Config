@@ -67,7 +67,9 @@ TEST_CASE("ConfigSpecLoader: every row of an activation sphere is VR only, as th
     REQUIRE(mod.frontPage.items.size() == 1);
     const auto settings = groupSettings(std::get<model::Group>(mod.frontPage.items[0]));
     REQUIRE_FALSE(settings.empty());
-    CHECK(std::ranges::all_of(settings, &model::Setting::vrOnly));
+    CHECK(std::ranges::all_of(settings, [](const model::Setting* setting) {
+        return setting->onlyIn == model::OnlyIn::Vr;
+    }));
 }
 
 TEST_CASE("ConfigSpecLoader: an activation sphere is a group of its section's keys, its main rows and then Position and size, Activation and Visuals, folded")

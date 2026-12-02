@@ -279,6 +279,7 @@ namespace
                     .bindingEditor = page.bindingEditor,
                     .colorEditor = page.colorEditor,
                     .transformEditor = page.transformEditor,
+                    .hotkeyRows = page.hotkeyRows,
                     .imageDrawer = page.imageDrawer,
                     .leftHanded = page.leftHanded,
                     .query = underlinedBy(item, page) });

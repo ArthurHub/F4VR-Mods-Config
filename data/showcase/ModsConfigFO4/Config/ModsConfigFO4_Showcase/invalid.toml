@@ -26,6 +26,7 @@ bSmart = true
 [Bindings]
 kTypo = { hand = "offhand", type = "tap", button = "thumbstik" }
 kUntaken = { hand = "primary", type = "tap", button = "grip" }
+iEscape = 27
 
 # a haptic of a name the framework does not have
 [Haptics]

@@ -6,6 +6,7 @@
 #include "Choices.h"
 #include "ColorEditor.h"
 #include "HelpLine.h"
+#include "HotkeyRows.h"
 #include "PageImages.h"
 #include "PageRows.h"
 #include "Sliders.h"
@@ -26,6 +27,9 @@ namespace mods_config::ui
         BindingEditor& bindingEditor;
         ColorEditor& colorEditor;
         TransformEditor& transformEditor;
+
+        // the wait for a key setting's key, and its dialog, which the page's hotkeys share
+        HotkeyRows& hotkeyRows;
 
         // what a binding's icons are drawn with, and the player's handedness, which says what a button of a hand is
         // printed as

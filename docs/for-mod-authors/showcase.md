@@ -9,7 +9,7 @@ The pictures are drawn by the menu's own code outside the game, so they show the
 ## Contents
 
 - **[The front page and General](#the-front-page-and-general)**
-- **Controls:** [Switchers](#switchers), [Sliders](#sliders), [Choices](#choices), [Text inputs](#text-inputs), [Buttons](#buttons)
+- **Controls:** [Switchers](#switchers), [Sliders](#sliders), [Choices](#choices), [Text inputs](#text-inputs), [Key bindings](#key-bindings), [Buttons](#buttons)
 - **CommonFramework values:** [Bindings](#bindings), [Haptics](#haptics), [Colors](#colors), [Transforms](#transforms), [Activation spheres](#activation-spheres)
 - **The look of a page:** [Text](#text), [Images](#images), [Numbers](#numbers), [Sections](#sections), [Limits](#limits), [Pages](#pages)
 - **How settings behave:** [Read-only](#read-only), [Files](#files), [In the game](#in-the-game), [When a change takes effect](#when-a-change-takes-effect), [Conditions](#conditions), [Warnings](#warnings), [Translations](#translations)
@@ -140,6 +140,16 @@ A text, or a number typed on the keyboard, with limits that make a value invalid
 A `valueType` of `int` or `float` takes a number, with `min` and `max` in its `valueOptions`.
 
 ![Text inputs](../assets/showcase/text-inputs.png)
+
+### Key bindings
+
+A key of the keyboard your mod reads, `keyBinding`, by its code: General's **Key binding** is Insert, and the Bindings page has one of each kind. In flat Fallout 4 a press on the row waits for the next key, the menu asks first about a key the game or another mod's hotkey uses, and a right click or Del clears it. VR shows it read-only.
+
+```json
+{ "type": "keyBinding", "text": "Key binding", "default": 45, "storage": { "path": ["Main", "iKey"] } }
+```
+
+`"valueOptions": { "keyCodes": "scanCode" }` keeps DirectInput's scan code in place of the virtual-key code.
 
 ### Buttons
 

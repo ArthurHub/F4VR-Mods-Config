@@ -27,6 +27,7 @@
 #include "model/Conditions.h"
 #include "model/FileChoices.h"
 #include "model/Haptics.h"
+#include "model/Keys.h"
 #include "model/SettingValues.h"
 #include "model/TextStates.h"
 
@@ -64,11 +65,15 @@ namespace
      * A value of a setting as the help line names it, its default or its saved value: on and off for a switcher, the
      * number of a slider as its display writes it, with its unit, and the text of the option of a stepper and a
      * dropdown. The text of a text input is in quotes, so an empty one shows, and a number is as its field shows it.
-     * A binding is its sentence, with the player's handedness, and a color and a transform their numbers. Empty for a
-     * value it has no name for, as one that is none of the options.
+     * A binding is its sentence, with the player's handedness, a color and a transform their numbers, and a key its
+     * name. Empty for a value it has no name for, as one that is none of the options.
      */
     std::string valueName(const model::Setting& setting, const std::vector<model::Option>& options, const model::Value& value, const bool leftHanded)
     {
+        if (setting.type == model::SettingType::KeyBinding) {
+            const auto* code = std::get_if<int>(&value);
+            return code ? model::keyCodeName(setting.valueOptions.keyCodes, *code) : std::string();
+        }
         if (setting.type == model::SettingType::InputBinding) {
             return ui::bindingValueName(setting, value, leftHanded);
         }
@@ -238,6 +243,9 @@ namespace
         // the control is a transform that can be edited, in its editor
         bool transform = false;
 
+        // the control is a key that can be edited, whose press waits for a key
+        bool key = false;
+
         // the value of a slider, as a drag has it
         float sliderValue = 0.0f;
         controls::SliderRow sliderRow;
@@ -295,13 +303,15 @@ namespace
         const bool isBinding = shown && setting.type == model::SettingType::InputBinding;
         const bool isColor = shown && setting.type == model::SettingType::Color;
         const bool isTransform = shown && setting.type == model::SettingType::Transform;
+        const bool isKey = shown && setting.type == model::SettingType::KeyBinding;
         const bool rowPressed = state.row.pressed && !state.onSlot;
 
-        ControlEdited edited{ .editable = isSwitcher || isSlider || isChoice || isText || isBinding || isColor || isTransform,
+        ControlEdited edited{ .editable = isSwitcher || isSlider || isChoice || isText || isBinding || isColor || isTransform || isKey,
             .binding = isBinding,
             .haptic = isHaptic && isChoice,
             .color = isColor,
             .transform = isTransform,
+            .key = isKey,
             .sliderValue = number ? *number : options.min,
             .chosen = ui::chosenOption(state.choiceOptions, state.view.stored),
             .choiceRow = { .pointed = isChoice && state.row.pointed, .held = isChoice && state.row.held, .pressed = isChoice && rowPressed } };
@@ -367,6 +377,11 @@ namespace
             state.refresh();
             edited.pulse = edited.pulse || edited.transformEdited.pulse;
         }
+        // a key's wait ends where its row cannot be edited, so it is told every frame
+        if (setting.type == model::SettingType::KeyBinding && context.hotkeyRows.editKey(setting, context.store, isKey, rowPressed, state.row.pointed)) {
+            state.refresh();
+            edited.pulse = true;
+        }
         return edited;
     }
 
@@ -411,8 +426,13 @@ namespace
         std::string help;
         bool invalid = false;
         const auto playing = edited.haptic && state.onPlay ? hapticPattern(stored.value) : std::nullopt;
+        const auto keyHelp = edited.key ? context.hotkeyRows.keyHelp(setting) : std::string();
         if (!stored.available && !stored.reason.empty()) {
             help = std::move(stored.reason);
+        } else if (!keyHelp.empty()) {
+            // while its row waits for a key: what to press, or why the last key was refused
+            help = keyHelp;
+            invalid = context.hotkeyRows.isKeyRefused(setting);
         } else if (!state.view.limit.empty()) {
             help = state.view.limit;
         } else if (state.discards() && state.onSlot) {
@@ -441,11 +461,16 @@ namespace
             }
         } else {
             const auto defaultText = state.view.resetValue ? std::format("(Default: {})", nameOf(*state.view.resetValue)) : std::string();
+            // a key binding with a key is cleared by a right click or Del
+            const auto* code = std::get_if<int>(&stored.value);
+            const auto clearText = edited.key && code && *code != 0 ? std::string(ui::CLEAR_KEY_HELP) : std::string();
             const auto settingHelp = model::resolveClientText(setting.help, context.store);
-            const auto ownHelp = state.view.vrOnly ? ui::vrOnlyHelp(settingHelp) : setting.readOnly ? ui::readOnlyHelp({}, settingHelp) : settingHelp;
+            const auto ownHelp = state.view.otherGameOnly != model::OnlyIn::Any ? ui::onlyInHelp(state.view.otherGameOnly, settingHelp)
+                                 : setting.readOnly                             ? ui::readOnlyHelp({}, settingHelp)
+                                                                                : settingHelp;
             // a binding is said in full first, as its row has no room for it
             const auto sentence = edited.binding ? nameOf(stored.value) + "." : std::string();
-            help = joinHelp({ sentence, ownHelp, numberDetail(setting, stored, edited.sliderValue), defaultText });
+            help = joinHelp({ sentence, ownHelp, numberDetail(setting, stored, edited.sliderValue), clearText, defaultText });
         }
         // the tag of when it takes effect is told as it is changed
         return ui::PointedRow{ .text = model::resolveClientText(setting.text, context.store),
@@ -533,6 +558,17 @@ namespace
             // one whose value is not available has an empty frame
             const auto* text = std::get_if<std::string>(&stored.value);
             left = ui::drawTransform(setting, right, top, stored.available ? text : nullptr, look, context.transformEditor.isOpen(setting));
+            break;
+        }
+        case model::SettingType::KeyBinding: {
+            // one whose value is not available has an empty box
+            const auto* code = std::get_if<int>(&stored.value);
+            const bool waiting = context.hotkeyRows.isWaitingFor(setting);
+            const auto name = waiting ? std::string(ui::WAITING_FOR_KEY) : state.showsValue && code ? model::keyCodeName(setting.valueOptions.keyCodes, *code) : std::string();
+            left = ui::drawKeyBox(right,
+                top,
+                name,
+                { .editable = edited.key, .pointed = state.row.pointed && !state.onSlot, .held = state.row.held, .waiting = waiting, .look = look });
             break;
         }
         }

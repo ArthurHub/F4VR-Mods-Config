@@ -8,6 +8,8 @@
 
 #include <nlohmann/json.hpp>
 
+#include "model/Keys.h"
+
 using namespace mods_config;
 
 namespace
@@ -18,79 +20,6 @@ namespace
     constexpr std::uint32_t MODIFIER_SHIFT = 1 << 0;
     constexpr std::uint32_t MODIFIER_CONTROL = 1 << 1;
     constexpr std::uint32_t MODIFIER_ALT = 1 << 2;
-
-    using KeyName = std::pair<std::uint32_t, std::string_view>;
-
-    // the keys MCM's menu has a name for, beside the letters, the digits, the function keys and the digits of
-    // the number pad. A key of the keyboard is by its virtual-key code of Windows, and a button of the mouse
-    // is from 256
-    constexpr std::array KEY_NAMES{
-        KeyName{ 8, "Backspace" },
-        KeyName{ 9, "Tab" },
-        KeyName{ 13, "Enter" },
-        KeyName{ 16, "Shift" },
-        KeyName{ 17, "Ctrl" },
-        KeyName{ 18, "Alt" },
-        KeyName{ 27, "Escape" },
-        KeyName{ 32, "Space" },
-        KeyName{ 33, "PgUp" },
-        KeyName{ 34, "PgDn" },
-        KeyName{ 35, "End" },
-        KeyName{ 36, "Home" },
-        KeyName{ 37, "Left" },
-        KeyName{ 38, "Up" },
-        KeyName{ 39, "Right" },
-        KeyName{ 40, "Down" },
-        KeyName{ 45, "Insert" },
-        KeyName{ 46, "Delete" },
-        KeyName{ 106, "NumPad*" },
-        KeyName{ 107, "NumPad+" },
-        KeyName{ 109, "NumPad-" },
-        KeyName{ 110, "NumPad." },
-        KeyName{ 111, "NumPad/" },
-        KeyName{ 160, "L Shift" },
-        KeyName{ 161, "R Shift" },
-        KeyName{ 162, "L Ctrl" },
-        KeyName{ 163, "R Ctrl" },
-        KeyName{ 164, "L Alt" },
-        KeyName{ 165, "R Alt" },
-        KeyName{ 186, ";" },
-        KeyName{ 187, "=" },
-        KeyName{ 188, "," },
-        KeyName{ 189, "-" },
-        KeyName{ 190, "." },
-        KeyName{ 191, "/" },
-        KeyName{ 192, "`" },
-        KeyName{ 219, "[" },
-        KeyName{ 220, "\\" },
-        KeyName{ 221, "]" },
-        KeyName{ 222, "'" },
-        KeyName{ 258, "Mouse3" },
-        KeyName{ 259, "Mouse4" },
-        KeyName{ 260, "Mouse5" },
-        KeyName{ 261, "Mouse6" },
-        KeyName{ 262, "Mouse7" },
-        KeyName{ 263, "Mouse8" },
-    };
-
-    /**
-     * The name of one key, as MCM's menu names it. A key the menu has no name for, which it binds no hotkey
-     * to, is its code.
-     */
-    std::string nameOfKey(const std::uint32_t keycode)
-    {
-        if ((keycode >= 'A' && keycode <= 'Z') || (keycode >= '0' && keycode <= '9')) {
-            return std::string(1, static_cast<char>(keycode));
-        }
-        if (keycode >= 112 && keycode <= 123) {
-            return std::format("F{}", keycode - 111);
-        }
-        if (keycode >= 96 && keycode <= 105) {
-            return std::format("NumPad{}", keycode - 96);
-        }
-        const auto named = std::ranges::find(KEY_NAMES, keycode, &KeyName::first);
-        return named != KEY_NAMES.end() ? std::string(named->second) : std::format("Key {}", keycode);
-    }
 
     /**
      * A text in small letters: MCM knows a mod and a hotkey by their names in any letter case.
@@ -169,7 +98,7 @@ namespace mods_config::mcm
         if (modifiers & MODIFIER_SHIFT) {
             name += "Shift-";
         }
-        return name + nameOfKey(keycode);
+        return name + model::keyName(keycode);
     }
 
     /**

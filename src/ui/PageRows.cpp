@@ -18,6 +18,7 @@ namespace
     // what the help line says of every row that is only shown, before its own help: it cannot be changed in the menu
     constexpr std::string_view READ_ONLY = "(Read-only)";
     constexpr std::string_view VR_ONLY = "(VR only)";
+    constexpr std::string_view FLAT_ONLY = "(flat only)";
 
 }
 
@@ -99,12 +100,13 @@ namespace mods_config::ui
     }
 
     /**
-     * The help of a setting that does something only in Fallout 4 VR, shown read-only in flat Fallout 4: that it is
-     * VR's, before the help of the row.
+     * The help of a setting that does something only in the other game, shown read-only: the game it is for, Fallout 4
+     * VR or flat Fallout 4, before the help of the row.
      */
-    std::string vrOnlyHelp(const std::string& help)
+    std::string onlyInHelp(const model::OnlyIn game, const std::string& help)
     {
-        return help.empty() ? std::string(VR_ONLY) : std::format("{} {}", VR_ONLY, help);
+        const auto tag = game == model::OnlyIn::Vr ? VR_ONLY : FLAT_ONLY;
+        return help.empty() ? std::string(tag) : std::format("{} {}", tag, help);
     }
 
 }
