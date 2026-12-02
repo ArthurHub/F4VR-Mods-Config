@@ -10,7 +10,7 @@ The product and architecture as they stand. What is left to build and the open q
 - [MCM support](mcm.md): every MCM and MCM VR feature and how the menu handles it, and the MCM test set.
 - [Design system](design-system/README.md): the look and behavior of every control, component and panel, with mocks (colors, type, sizes, the ImGui style); the source of the Design System artifact and of `src/Theme.h`.
 - [Work plan](mod-plan.md): the remaining milestones and the open questions.
-- [Flat Fallout 4](flat-fallout4.md): the second build of the same source, for flat Fallout 4, and its plan.
+- [Flat Fallout 4](flat-fallout4.md): the second build of the same source, for flat Fallout 4, and what differs there.
 
 The panel's generic controls are the framework's [`imgui::controls`](../../external/F4VR-CommonFramework/src/core/imgui/controls/README.md); the framework's subsystems are documented in its own READMEs.
 

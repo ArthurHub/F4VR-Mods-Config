@@ -26,4 +26,4 @@ _Avoid_: non-VR, flatscreen, pancake
 The two DLLs of the mod made from one source: `ModsConfigFO4.dll` for flat Fallout 4, `ModsConfigFO4VR.dll` for Fallout 4 VR.
 
 **Menu controller**:
-The config menu's game-free decisions: what a press, a native client's request and a live copy's save do in the frame update, and in which order. It owns the stores and the panel, and asks the game side of everything else through its port, `MenuPort`, which `GameMenu` implements in the mod (`menu/MenuController.h`).
+The config menu's game-free decisions: what a press, a native client's request and a live copy's save do in the frame update, and in which order. It owns the stores and the panel, and asks the game side of everything else through its port, `MenuPort`, which `GameMenu` (VR) and `FlatGameMenu` implement in the mod (`menu/MenuController.h`).
