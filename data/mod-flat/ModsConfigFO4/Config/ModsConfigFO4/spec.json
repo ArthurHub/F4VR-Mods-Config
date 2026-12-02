@@ -63,7 +63,7 @@
   "pages": [
     {
       "pageDisplayName": "Panel",
-      "help": "The menu's text, its window, and the key that opens it.",
+      "help": "The menu's text, its window, the key that opens it, and the gamepad's speeds.",
       "content": [
         {
           "type": "slider",
@@ -170,6 +170,32 @@
               "help": "Puts the window back in the middle of the screen at its first size, and the list of mods at its first width. Save keeps it.",
               "buttonText": "Reset",
               "action": { "type": "CallNativeFunction", "function": "resetWindow" }
+            }
+          ]
+        },
+        { "type": "spacer" },
+        {
+          "type": "section",
+          "text": "Gamepad",
+          "help": "With a gamepad, the right stick moves the cursor, A or RT presses, B goes back, and the left stick scrolls, and steps a slider pushed to a side.",
+          "content": [
+            {
+              "type": "slider",
+              "valueType": "float",
+              "text": "Cursor speed",
+              "help": "How fast the right stick moves the cursor pushed all the way, in the screen's heights a second. A smaller push moves it slower.",
+              "default": 0.8,
+              "valueOptions": { "min": 0.0, "max": 3.0, "step": 0.05 },
+              "storage": { "path": ["Gamepad", "fCursorSpeed"] }
+            },
+            {
+              "type": "slider",
+              "valueType": "float",
+              "text": "Scroll speed",
+              "help": "How fast the left stick scrolls pushed all the way, in lines of text a second.",
+              "default": 50.0,
+              "valueOptions": { "min": 0.0, "max": 100.0, "step": 1.0 },
+              "storage": { "path": ["Gamepad", "fScrollSpeed"] }
             }
           ]
         }

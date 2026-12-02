@@ -87,6 +87,11 @@ namespace mods_config
         // and how fast the thumbstick scrolls
         imgui::PointerStyle pointerStyle;
 
+        // Flat: how fast the gamepad's right stick moves the cursor, in the screen's heights a second, and its left stick
+        // scrolls, in lines of text a second, each at a full push. 0 for none.
+        float gamepadCursorSpeed = 0.0f;
+        float gamepadScrollSpeed = 0.0f;
+
         // The pulse the hand that points gets as its press does something in the menu. Nothing for no pulse.
         std::optional<input::HapticPattern> pressHaptic;
 

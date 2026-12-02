@@ -11,6 +11,7 @@ namespace
     const char* PANEL_SECTION = "Panel";
     const char* POINTER_SECTION = "Pointer";
     const char* DEVELOPER_SECTION = "Developer";
+    const char* GAMEPAD_SECTION = "Gamepad";
 
     // the shipped Back and move, as the TOML has them: a tap is shorter than 0.3 s, and the move takes hold after it
     constexpr input::InputBinding BACK_BINDING{ .hand = input::Hand::Any, .type = input::ActivationType::Tap, .button = vr::k_EButton_Grip };
@@ -100,6 +101,10 @@ namespace mods_config
         pointerStyle.markBorderColor = getColorValue(config, POINTER_SECTION, "cMarkBorderColor", defaults.markBorderColor);
         pointerStyle.markBorderWidth = pointer["fMarkBorderWidth"].value_or(defaults.markBorderWidth);
         pointerStyle.scrollSpeed = pointer["fScrollSpeed"].value_or(defaults.scrollSpeed);
+
+        const auto gamepad = config[GAMEPAD_SECTION];
+        gamepadCursorSpeed = (std::max)(gamepad["fCursorSpeed"].value_or(0.8f), 0.0f);
+        gamepadScrollSpeed = (std::max)(gamepad["fScrollSpeed"].value_or(50.0f), 0.0f);
 
         // "none" is no pulse, and so is a word that is not a pattern
         pressHaptic = input::parseHapticPattern(pointer["sPressHaptic"].value_or("Tick"sv));

@@ -12,6 +12,7 @@ A modern configuration menu for Fallout 4 mods. Access your existing MCM menus a
 [*][size=3]In game, press [b][color=#ffd966]F10[/color][/b] to open the menu, or pick [b][color=#ffd966]MODS CONFIG FO4[/color][/b] in the pause menu's Settings.[/size][/*]
 [*][size=3]Use the [b][color=#ffd966]mouse[/color][/b] to select and the [b][color=#ffd966]wheel[/color][/b] to scroll.[/size][/*]
 [*][size=3]Press [b][color=#ffd966]Esc[/color][/b] to go back.[/size][/*]
+[*][size=3]With a gamepad: the [b][color=#ffd966]right stick[/color][/b] moves the cursor, [b][color=#ffd966]A[/color][/b] or [b][color=#ffd966]RT[/color][/b] presses, [b][color=#ffd966]B[/color][/b] goes back, and the [b][color=#ffd966]left stick[/color][/b] scrolls, and steps a slider pushed to a side.[/size][/*]
 [*][size=3]Select a mod from the list and start configuring it.[/size][/*]
 [/list]
 
@@ -83,7 +84,7 @@ Mods Config also displays your existing MCM menus in the same interface, without
 [size=3]Playing in VR? [url=https://www.nexusmods.com/fallout4/mods/110945]Mods Config FO4 VR[/url] is the same menu, standing in the world and worked with your controllers.[/size]
 
 [size=4][b]First Release — Feedback Welcome[/b][/size]
-[size=3]This is the first release for flat Fallout 4, and I'd particularly appreciate feedback on how the menu feels to use. Are the controls intuitive? Is anything confusing or awkward? Gamepad support is not there yet.
+[size=3]This is the first release for flat Fallout 4, and I'd particularly appreciate feedback on how the menu feels to use. Are the controls intuitive? Is anything confusing or awkward?
 
 If you encounter a bug, please report it on [url=https://github.com/ArthurHub/F4VR-Mods-Config/issues]GitHub[/url] or in the Nexus Bugs tab.[/size]
 

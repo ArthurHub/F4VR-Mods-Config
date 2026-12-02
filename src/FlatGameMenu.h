@@ -1,5 +1,6 @@
 #pragma once
 
+#include <functional>
 #include <memory>
 
 #include "GameMenuBase.h"
@@ -80,5 +81,8 @@ namespace mods_config
         float _scale = 1.0f;
 
         bool _badgeShown = false;
+
+        // whether a row waits for a key, which a press of B picks rather than goes Back
+        std::function<bool()> _waitingForKey;
     };
 }

@@ -8,6 +8,7 @@
 #include "core/imgui/controls/Controls.h"
 #include "flat/game/GameInput.h"
 #include "flat/imgui/CanvasWindow.h"
+#include "flat/imgui/GamepadCursor.h"
 #include "flat/render/ScreenSize.h"
 #include "mcm/McmHost.h"
 #include "menu/FlatPlacement.h"
@@ -37,6 +38,7 @@ namespace mods_config
         // the menu's one large canvas: at this size it needs a texture of its own, and a dropdown's list or a dialog opens inside it
         _panel->setDedicated(true);
         _panel->setInteractive(true);
+        _waitingForKey = std::move(handlers.waitingForKey);
         imgui::setWindow(*_panel,
             { .minSize = { .width = menu::FLAT_PANEL_MIN_WIDTH, .height = menu::FLAT_PANEL_MIN_HEIGHT },
                 .onChanged =
@@ -47,8 +49,8 @@ namespace mods_config
                         }
                     },
                 .dragsAllowed =
-                    [waitingForKey = std::move(handlers.waitingForKey)] {
-                        return !waitingForKey || !waitingForKey();
+                    [this] {
+                        return !_waitingForKey || !_waitingForKey();
                     } });
         _panel->setContent(std::move(handlers.draw));
         _panel->setPlacement([this](imgui::CanvasPlacement& out) {
@@ -94,15 +96,20 @@ namespace mods_config
         controls::get().setTheme(look);
         imgui::dressCanvas(*_panel, look);
         imgui::dressCanvas(*_badge, look);
+        imgui::setGamepadCursor({ .cursorSpeed = g_config.gamepadCursorSpeed, .scrollSpeed = g_config.gamepadScrollSpeed });
     }
 
     /**
-     * A press of Esc while the panel is shown: the framework keeps it from the game then, so it does not open the pause
-     * menu as well.
+     * A press of Esc or of the gamepad's B while the panel is shown: the framework keeps it from the game then, so it does
+     * not open the pause menu as well. While a row waits for a key, B is the key and not Back; Esc cancels the wait.
      */
     bool FlatGameMenu::backPressed()
     {
-        return _panel && _panel->isVisible() && game::GameInput::get().wasPressed(ESCAPE_KEY);
+        if (!_panel || !_panel->isVisible()) {
+            return false;
+        }
+        const auto& input = game::GameInput::get();
+        return input.wasPressed(ESCAPE_KEY) || (input.wasPressed(game::GameInput::GAMEPAD_B) && !(_waitingForKey && _waitingForKey()));
     }
 
     bool FlatGameMenu::isGameMenuTakingInput()
