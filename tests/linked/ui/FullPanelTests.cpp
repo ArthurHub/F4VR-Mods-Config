@@ -3937,6 +3937,96 @@ TEST_CASE("FullPanel: a key binding of a text takes a gamepad's chord as its fir
     CHECK(store.value(code).value == model::Value(274));
 }
 
+TEST_CASE("FullPanel: a key binding's gamepad box is shown while a gamepad is connected, takes its buttons alone, and the row's Discard and Reset are of both")
+{
+    const test_panel::PanelContext context;
+    const test_keybinds::TestKeybinds mcmKeys;
+    const test_files::TempFolder myGames;
+    spec::ConfigSpecStore store({}, myGames.path);
+    auto mod = spec::loadConfigSpec(R"({
+        "minSchemaVersion": 1, "modName": "MyMod", "displayName": "My Mod", "applies": "live",
+        "files": { "main": { "format": "toml", "root": "myGames", "path": "Mods_Config/MyMod/MyMod.toml" } },
+        "defaultFile": "main",
+        "content": [
+            { "type": "keyBinding", "id": "open", "text": "Open", "default": 121, "storage": { "path": ["Main", "iOpen"] }, "gamepad": "openPad" },
+            { "type": "keyBinding", "id": "openPad", "text": "Open on a gamepad", "valueType": "string", "default": "274+276", "storage": { "path": ["Main", "sOpenPad"] } }
+        ]
+    })");
+    REQUIRE(mod);
+    FullPanel panel;
+    panel.setStore(model::Source::ConfigSpec, &store);
+    panel.setMods({ std::move(*mod) });
+    panel.select(selectionOf(0));
+    const auto& open = std::get<model::Setting>(panel.mods()[0].frontPage.items[0]);
+    const auto& pad = std::get<model::Setting>(panel.mods()[0].frontPage.items[1]);
+    bool connected = false;
+    // a frame of presses and of releases after them, then a frame of none
+    const auto frame = [&](std::vector<std::uint32_t> presses, std::vector<std::uint32_t> releases = {}) {
+        std::vector<model::HotkeyKey> keys;
+        for (const auto press : presses) {
+            keys.push_back({ .keyCode = press, .modifiers = 0 });
+        }
+        panel.setHotkeyInput({ .bindable = false,
+            .notBindable = {},
+            .presses = std::move(keys),
+            .openKey = 0x79,
+            .openKeyName = "F10",
+            .releases = std::move(releases),
+            .gamepadConnected = connected });
+        drawFrames(panel, 1);
+        panel.setHotkeyInput({ .bindable = false, .notBindable = {}, .presses = {}, .openKey = 0x79, .openKeyName = "F10", .releases = {}, .gamepadConnected = connected });
+        drawFrames(panel, 1);
+    };
+    // the gamepad box at the right of the control, and the key binding's own before it, each at its least width
+    const ImVec2 padBox{ controlRight() - 48.0f, pageRow(0).y };
+    const ImVec2 ownBox{ controlRight() - 96.0f - theme::SPACE_2 - 48.0f, pageRow(0).y };
+    frame({});
+
+    // with no gamepad, the row is the key binding's own box, which a gamepad's button is not
+    CHECK(pressActs(panel, padBox));
+    frame({ 276 });
+    point(panel, padBox);
+    CHECK(panel.helpLine().text() == "Open: Pad A is a gamepad's button: press it in the gamepad's box.");
+    CHECK(panel.back());
+
+    // with one, the gamepad box takes a chord of its buttons
+    connected = true;
+    frame({});
+    point(panel, padBox);
+    CHECK(panel.helpLine().text() == "Open: Right click or Del clears the key. (Default: F10 and Pad LB-A)");
+    CHECK(pressActs(panel, padBox));
+    frame({ 72 });
+    point(panel, padBox);
+    CHECK(panel.helpLine().text() == "Open: H is not a gamepad's button: press one of the gamepad.");
+    frame({ 274 });
+    frame({ 275 }, { 274 });
+    CHECK_FALSE(panel.isWaitingForHotkey());
+    CHECK(store.value(pad).value == model::Value(std::string("274+275")));
+    CHECK(store.value(open).value == model::Value(121));
+
+    // and the key binding's own box the keyboard's keys
+    CHECK(pressActs(panel, ownBox));
+    frame({ 72 });
+    CHECK(store.value(open).value == model::Value(72));
+
+    // the row's Discard takes back both
+    point(panel, resetButton(0));
+    CHECK(panel.helpLine().text() == "Open: Discard the change, back to F10 and Pad LB-A.");
+    CHECK(pressActs(panel, resetButton(0)));
+    CHECK(store.value(open).value == model::Value(121));
+    CHECK(store.value(pad).value == model::Value(std::string("274+276")));
+
+    // and its Reset sets each that is not at its default
+    CHECK(pressActs(panel, padBox));
+    frame({ 277 }, { 277 });
+    REQUIRE(store.save());
+    point(panel, resetButton(0));
+    CHECK(panel.helpLine().text() == "Open: Reset to F10 and Pad LB-A");
+    CHECK(pressActs(panel, resetButton(0)));
+    CHECK(store.value(open).value == model::Value(121));
+    CHECK(store.value(pad).value == model::Value(std::string("274+276")));
+}
+
 TEST_CASE("FullPanel: a key binding takes a left or right click, which the game's dialog asks about, and while it waits a click presses nothing else")
 {
     constexpr auto CONFLICT = "##hotkeyConflict";

@@ -438,9 +438,16 @@ The codes held before the key are a chord, as `"274+276"`, LB held and A pressed
 - Its slot is Discard and Reset, as any setting's, and a right click or Del while the pointer is on its row that does not wait sets no key.
 - In Fallout 4 VR, which reads no keys, the row is read-only, its help starting with "(flat only)".
 
+A mod that reads a key and a gamepad's button for the same thing keeps them in two `keyBinding` rows, and the first names the second by its `id` in `gamepad`, as a color names its sliders in `parts`. The named row is hidden, and the first row shows it as its second box: the first box takes keys of the keyboard and the mouse, and the second a gamepad's buttons, a chord of them where its `valueType` is `string`. The gamepad box is shown while a gamepad is connected. The row is one setting to the player: its Discard takes back both boxes, its Reset sets each that is not at its default, and it is pending or invalid where either is. Each row keeps its own default, storage and conditions, and a condition names either by its id.
+
+- The named row is a `keyBinding` of the same content, the same page or section, not the row itself, not named by another row, and with no `gamepad` of its own. A `gamepad` that is not so is an error, and its row has one box.
+- Another type's `gamepad` is a warning, and is ignored.
+
 ```json
 { "type": "keyBinding", "text": "Open key", "default": 121, "storage": { "path": ["Main", "iOpenKey"] } }
 { "type": "keyBinding", "text": "Quick save", "valueType": "string", "default": "Ctrl+83", "storage": { "path": ["Main", "sQuickSave"] } }
+{ "type": "keyBinding", "id": "openMenu", "text": "Open menu", "default": 121, "storage": { "path": ["Main", "iOpenKey"] }, "gamepad": "openMenuPad" }
+{ "type": "keyBinding", "id": "openMenuPad", "text": "Open menu (gamepad)", "valueType": "string", "default": "274+276", "storage": { "path": ["Main", "sOpenPad"] } }
 ```
 
 ### Read-only

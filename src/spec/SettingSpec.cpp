@@ -23,7 +23,7 @@ namespace mods_config::spec
     namespace
     {
         // the fields of a setting row and of its parts, as the schema has them (docs/design/schema.md)
-        constexpr std::array<std::string_view, 20> SETTING_FIELDS{ "type",
+        constexpr std::array<std::string_view, 21> SETTING_FIELDS{ "type",
             "id",
             "text",
             "help",
@@ -42,7 +42,8 @@ namespace mods_config::spec
             "enabledWhen",
             "countsAs",
             "searchable",
-            "parts" };
+            "parts",
+            "gamepad" };
         // a setting's parts:
         constexpr std::array<std::string_view, 24> VALUE_OPTIONS_FIELDS{ "min",
             "max",

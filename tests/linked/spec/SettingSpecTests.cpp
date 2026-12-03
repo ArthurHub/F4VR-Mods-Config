@@ -210,6 +210,60 @@ TEST_CASE("ConfigSpecLoader: a key binding's valueType is int or string, its key
             R"(Its default "Ctl+121" is not a key binding, as "Ctl" is not Ctrl, Alt, Shift or a code: it has no Reset.)" });
 }
 
+TEST_CASE("ConfigSpecLoader: a key binding's gamepad names the keyBinding row of the same content that is its gamepad box, which is hidden then")
+{
+    const auto mod = loaded(configSpecOf(R"(
+        { "type": "keyBinding", "id": "open", "text": "Open", "default": 121, "storage": { "path": ["Main", "iOpen"] }, "gamepad": "openPad" },
+        { "type": "switcher", "text": "On", "default": true, "storage": { "path": ["Main", "bOn"] } },
+        { "type": "keyBinding", "id": "openPad", "text": "Open on a gamepad", "valueType": "string", "default": "274+276", "storage": { "path": ["Main", "sOpenPad"] } }
+    )"));
+    const auto settings = settingsOf(mod);
+    REQUIRE(settings.size() == 3);
+    CHECK(settings[0].valueOptions.gamepadPart == "openPad");
+    CHECK_FALSE(settings[0].visibleWhen.has_value());
+    CHECK_FALSE(settings[1].visibleWhen.has_value());
+    const auto& part = settings[2];
+    CHECK(part.visibleWhen.has_value());
+    CHECK(part.notSearched);
+    CHECK(part.valueOptions.gamepadPart.empty());
+    CHECK(part.defaultValue == model::Value(std::string("274+276")));
+    CHECK(mod.problems.empty());
+}
+
+TEST_CASE("ConfigSpecLoader: a gamepad box is a key binding's alone, and names another keyBinding row of the same content that no other row names")
+{
+    const auto mod = loaded(configSpecOf(R"(
+        { "type": "switcher", "id": "on", "text": "On", "default": true, "storage": { "path": ["Main", "bOn"] }, "gamepad": "pad" },
+        { "type": "keyBinding", "id": "notText", "text": "Not a text", "default": 121, "storage": { "path": ["Main", "iNotText"] }, "gamepad": 276 },
+        { "type": "keyBinding", "id": "missing", "text": "Missing", "default": 121, "storage": { "path": ["Main", "iMissing"] }, "gamepad": "nothing" },
+        { "type": "keyBinding", "id": "switcherPad", "text": "Switcher", "default": 121, "storage": { "path": ["Main", "iSwitcher"] }, "gamepad": "on" },
+        { "type": "keyBinding", "id": "self", "text": "Itself", "default": 121, "storage": { "path": ["Main", "iSelf"] }, "gamepad": "self" },
+        { "type": "keyBinding", "id": "first", "text": "First", "default": 121, "storage": { "path": ["Main", "iFirst"] }, "gamepad": "pad" },
+        { "type": "keyBinding", "id": "second", "text": "Second", "default": 121, "storage": { "path": ["Main", "iSecond"] }, "gamepad": "pad" },
+        { "type": "keyBinding", "id": "pad", "text": "Pad", "default": 276, "storage": { "path": ["Main", "iPad"] } },
+        { "type": "keyBinding", "id": "chain", "text": "Chain", "default": 121, "storage": { "path": ["Main", "iChain"] }, "gamepad": "first" }
+    )"));
+    const auto settings = settingsOf(mod);
+    REQUIRE(settings.size() == 9);
+    CHECK(settings[5].valueOptions.gamepadPart == "pad");
+    CHECK(settings[7].visibleWhen.has_value());
+    for (const auto place : { 0, 1, 2, 3, 4, 6, 8 }) {
+        CHECK(settings[place].valueOptions.gamepadPart.empty());
+        CHECK_FALSE(settings[place].visibleWhen.has_value());
+    }
+    Lines messages;
+    for (const auto& problem : mod.problems) {
+        messages.push_back(problem.message);
+    }
+    CHECK(messages == Lines{ "Only a keyBinding has a gamepad box: it is ignored.",
+                          "It is not the id of the keyBinding row of the same content that is its gamepad box: the row has one box.",
+                          R"("nothing" names no keyBinding row of the same content: the row has one box.)",
+                          R"("on" names no keyBinding row of the same content: the row has one box.)",
+                          R"("self" is this row: the row has one box.)",
+                          R"("pad" is the gamepad box of another row: the row has one box.)",
+                          R"("first" has a gamepad box of its own: the row has one box.)" });
+}
+
 TEST_CASE("ConfigSpecLoader: a key binding of a string is the text of its key with its modifiers, as the menu writes it")
 {
     const auto mod = loaded(configSpecOf(R"(

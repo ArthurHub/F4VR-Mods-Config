@@ -155,6 +155,15 @@ namespace mods_config
     }
 
     /**
+     * Whether the game has a gamepad connected, as its input devices say.
+     */
+    bool FlatGameMenu::isGamepadConnected()
+    {
+        const auto* devices = RE::BSInputDeviceManager::GetSingleton();
+        return devices && devices->IsGamepadConnected();
+    }
+
+    /**
      * The panel's window from the config's shares of the screen, and its layout's size from it at the scale of its text
      * size, worked out each frame from the screen's size: the framework keeps it on the screen and at its least size.
      * The canvases are rasterized at that scale, so the text is sharp: the framework follows a change of it.

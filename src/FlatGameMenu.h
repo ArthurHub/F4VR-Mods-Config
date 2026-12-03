@@ -27,6 +27,7 @@ namespace mods_config
         menu::HotkeyBinding hotkeyBinding() override;
         std::vector<model::HotkeyKey> keyPresses() override;
         std::vector<std::uint32_t> keyReleases() override;
+        bool isGamepadConnected() override;
 
         void recenterPanel() override
         {}

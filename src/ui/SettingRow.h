@@ -38,6 +38,9 @@ namespace mods_config::ui
 
         // while searching, for a row the search shows: the query, whose match its name has underlined
         const model::SearchQuery* query = nullptr;
+
+        // a key binding's gamepad box: the hidden setting it keeps, of the same content. None for a row of one box
+        const model::Setting* gamepadPart = nullptr;
     };
 
     // Hover help and whether an input acted while drawing and editing a setting row.

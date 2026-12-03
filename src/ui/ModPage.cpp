@@ -270,6 +270,27 @@ namespace
         // how many sections the item is in
         int depth = 0;
 
+        // the items of the content the item is in, where a key binding's gamepad box keeps its setting
+        const std::vector<model::Item>* items = nullptr;
+
+        /**
+         * The hidden setting a key binding's gamepad box keeps, by its id, among the items of the same content. None for
+         * a row of one box.
+         */
+        const model::Setting* gamepadPartOf(const model::Setting& setting) const
+        {
+            const auto& id = setting.valueOptions.gamepadPart;
+            if (id.empty() || !items) {
+                return nullptr;
+            }
+            for (const auto& other : *items) {
+                if (const auto* part = std::get_if<model::Setting>(&other); part && part->id == id) {
+                    return part;
+                }
+            }
+            return nullptr;
+        }
+
         void operator()(const model::Setting& setting) const
         {
             auto drawn = ui::drawSettingRow(setting,
@@ -282,7 +303,8 @@ namespace
                     .hotkeyRows = page.hotkeyRows,
                     .imageDrawer = page.imageDrawer,
                     .leftHanded = page.leftHanded,
-                    .query = underlinedBy(item, page) });
+                    .query = underlinedBy(item, page),
+                    .gamepadPart = gamepadPartOf(setting) });
             if (drawn.pointed) {
                 page.drawn.pointed = std::move(drawn.pointed);
                 page.drawn.pointedItem = &item;
@@ -395,11 +417,11 @@ namespace
             const auto top = ImGui::GetCursorScreenPos();
             const auto* hidden = page.search.filtered && page.search.hidden && page.search.hidden->contains(&item) ? &page.search.hidden->at(&item) : nullptr;
             if (ui::isShown(item, page.store)) {
-                std::visit(ItemDrawer{ .page = page, .item = item, .depth = depth }, item);
+                std::visit(ItemDrawer{ .page = page, .item = item, .depth = depth, .items = &items }, item);
                 addRowTarget(item, top, page.store);
             } else if (hidden) {
                 ImGui::BeginDisabled();
-                std::visit(ItemDrawer{ .page = page, .item = item, .depth = depth }, item);
+                std::visit(ItemDrawer{ .page = page, .item = item, .depth = depth, .items = &items }, item);
                 ImGui::EndDisabled();
                 addRowTarget(item, top, page.store);
                 drawHiddenNote(hiddenNote(*hidden, page.shown, page.store));

@@ -43,6 +43,11 @@ namespace mods_config
             return {};
         }
 
+        bool isGamepadConnected() override
+        {
+            return false;
+        }
+
         void playHaptic(const input::HapticPattern& pattern) override;
         void startAdjust(const model::Setting& setting, model::Store& store) override;
         bool isAdjusting() const override;

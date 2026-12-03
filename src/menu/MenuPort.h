@@ -109,6 +109,9 @@ namespace mods_config::menu
         // the keys and buttons let go of in this frame: none in VR
         virtual std::vector<std::uint32_t> keyReleases() = 0;
 
+        // a gamepad is connected to the game: none in VR, where a key binding is read-only
+        virtual bool isGamepadConnected() = 0;
+
         // plays a pattern on the hand that points at the panel
         virtual void playHaptic(const input::HapticPattern& pattern) = 0;
 

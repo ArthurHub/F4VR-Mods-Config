@@ -118,6 +118,63 @@ namespace
     }
 
     /**
+     * Pairs the key bindings of a `content` with their gamepad boxes, once its rows and their conditions are read: a
+     * row's `gamepad` names the id of another keyBinding row of the same content, which is hidden then, and not searched,
+     * as the first row edits it in its second box (`valueOptions.gamepadPart`). One that names no keyBinding row of the
+     * content, the row itself, a row another names or one with a gamepad box of its own is reported, and the row keeps
+     * one box; another type's `gamepad` is reported and ignored.
+     */
+    void loadGamepadBoxes(const Json& rows, const std::string_view key, std::vector<model::Item>& items, ConfigSpecReading& reading)
+    {
+        std::set<std::string, std::less<>> claimed;
+        std::vector<model::Setting*> parts;
+        for (std::size_t place = 0; place < rows.size() && place < items.size(); ++place) {
+            const auto& row = readRow(rows[place], reading);
+            auto* setting = std::get_if<model::Setting>(&items[place]);
+            const auto written = row.find("gamepad");
+            if (!setting || written == row.end()) {
+                continue;
+            }
+            const auto into = intoRow(reading, row, key, place);
+            reading.at.row = rowName(row, reading.translations);
+            reading.at.itemPlaces.push_back(place);
+            const Into intoGamepad(reading, "gamepad");
+            if (setting->type != model::SettingType::KeyBinding) {
+                reading.report(model::Severity::Warning, "Only a keyBinding has a gamepad box: it is ignored.");
+                continue;
+            }
+            if (!written->is_string()) {
+                reading.report(model::Severity::Error, "It is not the id of the keyBinding row of the same content that is its gamepad box: the row has one box.");
+                continue;
+            }
+            const auto id = written->get<std::string>();
+            const auto lower = common::str_tolower(id);
+            std::size_t targetPlace = items.size();
+            for (std::size_t other = 0; other < items.size(); ++other) {
+                if (const auto* candidate = std::get_if<model::Setting>(&items[other]); candidate && common::str_tolower(candidate->id) == lower) {
+                    targetPlace = other;
+                }
+            }
+            auto* target = targetPlace < items.size() ? std::get_if<model::Setting>(&items[targetPlace]) : nullptr;
+            const auto* problem = !target || target->type != model::SettingType::KeyBinding                              ? "names no keyBinding row of the same content"
+                                  : target == setting                                                                    ? "is this row"
+                                  : targetPlace < rows.size() && readRow(rows[targetPlace], reading).contains("gamepad") ? "has a gamepad box of its own"
+                                  : !claimed.insert(lower).second                                                        ? "is the gamepad box of another row"
+                                                                                                                         : nullptr;
+            if (problem) {
+                reading.report(model::Severity::Error, std::format("\"{}\" {}: the row has one box.", id, problem));
+                continue;
+            }
+            setting->valueOptions.gamepadPart = target->id;
+            parts.push_back(target);
+        }
+        for (auto* part : parts) {
+            part->visibleWhen = model::Condition{ .kind = model::Condition::Kind::Any, .setting = {}, .conditions = {} };
+            part->notSearched = true;
+        }
+    }
+
+    /**
      * A section's `maxOn`: a whole number of 1 or more, and 0 for none. Any other is an error, and the section has
      * no limit.
      */
@@ -314,6 +371,7 @@ namespace mods_config::spec
                 loadConditions(row, group->items, own, reading);
             }
         }
+        loadGamepadBoxes(rows, key, items, reading);
     }
 
     /**

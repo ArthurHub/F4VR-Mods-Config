@@ -169,7 +169,9 @@ namespace
         {
             pos = ImGui::GetCursorScreenPos();
             width = controls::rowWidth();
-            view = ui::rowViewOf(setting, context.store);
+            pad = setting.type == model::SettingType::KeyBinding ? context.gamepadPart : nullptr;
+            padShown = pad && context.hotkeyRows.gamepadConnected();
+            refresh();
             row = controls::addRow(view.enabled && !view.readOnly && !context.textInputs.isEdited(setting));
             right = pos.x + width - look().controlHeight - look().space2;
             showsValue = view.stored.available || !view.readOnly;
@@ -178,17 +180,47 @@ namespace
             // there: a slider that is dragged and let go on it is not reset
             const auto& io = ImGui::GetIO();
             slotBox = controls::controlBox(right + look().space2, pos.y, look().controlHeight);
-            onSlot = (view.dirty || view.resetValue) && row.pointed && io.MousePos.x >= slotBox.Min.x - look().space1;
+            onSlot = (view.dirty || view.resetValue || (pad && padView.resetValue)) && row.pointed && io.MousePos.x >= slotBox.Min.x - look().space1;
             slotHeld = onSlot && io.MouseClickedPos[ImGuiMouseButton_Left].x >= slotBox.Min.x - look().space1;
             onPlay = setting.type == model::SettingType::Haptic && row.pointed && !onSlot && ui::HapticBoxes(right, pos.y).onPlay(io.MousePos.x);
+            padLeft = padShown ? right - ui::keyBoxWidth(padName()) : right;
+            onPad = padShown && row.pointed && !onSlot && io.MousePos.x >= padLeft - look().space1;
         }
 
         /**
-         * Reads the row view again after a change set in the store.
+         * Reads the row view again after a change set in the store. A key binding with a gamepad box is one row of both:
+         * dirty, pending or invalid where either is, and its Reset sets each that is not at its default.
          */
         void refresh()
         {
             view = ui::rowViewOf(setting, context.store);
+            ownLook = view.look;
+            ownResets = view.resets;
+            if (!pad) {
+                return;
+            }
+            padView = ui::rowViewOf(*pad, context.store);
+            padResets = padView.resets;
+            view.dirty = view.dirty || padView.dirty;
+            if (padView.look == ui::ValueLook::Invalid || (padView.look == ui::ValueLook::Pending && view.look == ui::ValueLook::Saved)) {
+                view.look = padView.look;
+            }
+            if (padView.mark == controls::Mark::Error) {
+                view.mark = controls::Mark::Error;
+            }
+            view.resets = view.editable && !view.dirty && (ownResets || padResets);
+        }
+
+        /**
+         * What the gamepad box says: the buttons held so far while it waits, else its key's name, and nothing for a value
+         * that is not available.
+         */
+        std::string padName() const
+        {
+            if (context.hotkeyRows.isWaitingFor(*pad)) {
+                return context.hotkeyRows.waitingName(*pad);
+            }
+            return padView.stored.available ? model::keyValueName(pad->valueOptions.keyCodes, padView.stored.value) : std::string();
         }
 
         /**
@@ -220,6 +252,19 @@ namespace
 
         // the ray is on the Play button of a haptic
         bool onPlay = false;
+
+        // a key binding's gamepad box: the setting it keeps and its view, whether it is shown, as a gamepad is connected,
+        // where it starts on the left, and the pointer on it
+        const model::Setting* pad = nullptr;
+        ui::RowView padView;
+        bool padShown = false;
+        float padLeft = 0.0f;
+        bool onPad = false;
+
+        // the key binding's own look and Reset, before the gamepad box's are taken into the row's
+        ui::ValueLook ownLook = ui::ValueLook::Saved;
+        bool ownResets = false;
+        bool padResets = false;
     };
 
     /**
@@ -273,8 +318,16 @@ namespace
         bool acted = true;
         if (state.view.dirty) {
             state.context.store->discard(state.setting);
-        } else {
+            if (state.pad) {
+                state.context.store->discard(*state.pad);
+            }
+        } else if (!state.pad) {
             acted = state.context.store->set(state.setting, *state.view.resetValue);
+        } else {
+            // each box that is not at its default
+            const bool own = state.ownResets && state.context.store->set(state.setting, *state.view.resetValue);
+            const bool pad = state.padResets && state.context.store->set(*state.pad, *state.padView.resetValue);
+            acted = own || pad;
         }
         state.refresh();
         return acted;
@@ -376,10 +429,20 @@ namespace
             state.refresh();
             edited.pulse = edited.pulse || edited.transformEdited.pulse;
         }
-        // a key's wait ends where its row cannot be edited, so it is told every frame
-        if (setting.type == model::SettingType::KeyBinding && context.hotkeyRows.editKey(setting, context.store, isKey, rowPressed, state.row.pointed)) {
+        // a key's wait ends where its row cannot be edited, so it is told every frame. In a row of two boxes, the first
+        // takes the keyboard's and the mouse's keys, and the gamepad box the gamepad's buttons, while it is shown
+        const auto takes = state.pad ? ui::KeyKinds::NotGamepad : ui::KeyKinds::Any;
+        if (setting.type == model::SettingType::KeyBinding &&
+            context.hotkeyRows.editKey(setting, context.store, isKey, rowPressed && !state.onPad, state.row.pointed && !state.onPad, takes)) {
             state.refresh();
             edited.pulse = true;
+        }
+        if (state.pad) {
+            const bool padKey = isKey && state.padShown && state.padView.stored.available;
+            if (context.hotkeyRows.editKey(*state.pad, context.store, padKey, rowPressed && state.onPad, state.row.pointed && state.onPad, ui::KeyKinds::Gamepad)) {
+                state.refresh();
+                edited.pulse = true;
+            }
         }
         return edited;
     }
@@ -398,6 +461,12 @@ namespace
         auto& stored = state.view.stored;
         const auto nameOf = [&](const model::Value& value) {
             return valueName(setting, state.choiceOptions, value, context.leftHanded);
+        };
+        // a key binding with a gamepad box names both of its values
+        const auto namesOf = [&](const std::optional<model::Value>& own, const std::optional<model::Value>& pad) {
+            const auto ownName = own ? nameOf(*own) : std::string();
+            const auto padName = state.pad && pad ? model::keyValueName(state.pad->valueOptions.keyCodes, *pad) : std::string();
+            return ownName.empty() || padName.empty() ? ownName + padName : std::format("{} and {}", ownName, padName);
         };
         if (edited.haptic && context.choices.isListOpen(setting)) {
             if (const auto option = context.choices.pointedOption(); option && *option < state.choiceOptions.size()) {
@@ -425,22 +494,23 @@ namespace
         std::string help;
         bool invalid = false;
         const auto playing = edited.haptic && state.onPlay ? hapticPattern(stored.value) : std::nullopt;
-        const auto keyHelp = edited.key ? context.hotkeyRows.keyHelp(setting) : std::string();
+        const bool padWaits = state.pad && context.hotkeyRows.isWaitingFor(*state.pad);
+        const auto keyHelp = !edited.key ? std::string() : padWaits ? context.hotkeyRows.keyHelp(*state.pad) : context.hotkeyRows.keyHelp(setting);
         if (!stored.available && !stored.reason.empty()) {
             help = std::move(stored.reason);
         } else if (!keyHelp.empty()) {
             // while its row waits for a key: what to press, or why the last key was refused
             help = keyHelp;
-            invalid = context.hotkeyRows.isKeyRefused(setting);
+            invalid = padWaits ? context.hotkeyRows.isKeyRefused(*state.pad) : context.hotkeyRows.isKeyRefused(setting);
         } else if (!state.view.limit.empty()) {
             help = state.view.limit;
         } else if (state.discards() && state.onSlot) {
             const auto saved = context.store->savedValue(setting);
-            const auto savedName = saved ? nameOf(*saved) : std::string();
+            const auto savedName = namesOf(saved, state.pad ? context.store->savedValue(*state.pad) : std::nullopt);
             const auto* discard = context.store->writesChangesAtOnce() ? "Revert" : "Discard";
             help = savedName.empty() ? std::format("{} the change.", discard) : std::format("{} the change, back to {}.", discard, savedName);
         } else if (state.view.resets && state.onSlot) {
-            help = std::format("Reset to {}", nameOf(*state.view.resetValue));
+            help = std::format("Reset to {}", state.pad ? namesOf(state.view.resetValue, state.padView.resetValue) : nameOf(*state.view.resetValue));
         } else if (playing) {
             help = std::format("Plays {} on the hand that points.", nameOf(stored.value));
         } else if (!stored.reason.empty()) {
@@ -458,11 +528,20 @@ namespace
             if (edited.transform && invalid) {
                 help += state.view.resetValue ? std::format(" Change the transform, or Reset it to {}.", nameOf(*state.view.resetValue)) : std::string(" Change the transform.");
             }
+        } else if (state.pad && !state.padView.stored.reason.empty()) {
+            // the gamepad box's value that is invalid, or not available
+            help = std::format("Gamepad: {}", state.padView.stored.reason);
+            invalid = state.padView.stored.invalid;
         } else {
-            const auto defaultText = state.view.resetValue ? std::format("(Default: {})", nameOf(*state.view.resetValue)) : std::string();
+            const auto defaultName = state.pad ? namesOf(state.view.resetValue, state.padView.resetValue) : state.view.resetValue ? nameOf(*state.view.resetValue) : std::string();
+            const auto defaultText = defaultName.empty() ? std::string() : std::format("(Default: {})", defaultName);
             // a key binding with a key is cleared by a right click or Del
-            const auto combo = edited.key ? model::keyComboOf(setting.valueOptions.keyCodes, stored.value) : std::unexpected(std::string());
-            const auto clearText = combo && combo->key != 0 ? std::string(ui::CLEAR_KEY_HELP) : std::string();
+            const auto hasKey = [&](const model::Setting& keyed, const model::StoredValue& value) {
+                const auto combo = model::keyComboOf(keyed.valueOptions.keyCodes, value.value);
+                return combo && combo->key != 0;
+            };
+            const bool keyed = edited.key && (hasKey(setting, stored) || (state.padShown && hasKey(*state.pad, state.padView.stored)));
+            const auto clearText = keyed ? std::string(ui::CLEAR_KEY_HELP) : std::string();
             const auto settingHelp = model::resolveClientText(setting.help, context.store);
             const auto ownHelp = state.view.otherGameOnly != model::OnlyIn::Any ? ui::onlyInHelp(state.view.otherGameOnly, settingHelp)
                                  : setting.readOnly                             ? ui::readOnlyHelp({}, settingHelp)
@@ -560,15 +639,23 @@ namespace
             break;
         }
         case model::SettingType::KeyBinding: {
+            // the gamepad box, while a gamepad is connected, after the key binding's own
+            float ownRight = right;
+            if (state.padShown) {
+                const bool padWaiting = context.hotkeyRows.isWaitingFor(*state.pad);
+                ownRight = ui::drawKeyBox(right,
+                               top,
+                               state.padName(),
+                               { .editable = edited.key, .pointed = state.onPad, .held = state.onPad && state.row.held, .waiting = padWaiting, .look = state.padView.look }) -
+                           ui::look().space2;
+            }
             // one whose value is not available has an empty box
             const bool waiting = context.hotkeyRows.isWaitingFor(setting);
             const auto name = waiting                                ? context.hotkeyRows.waitingName(setting)
                               : state.showsValue && stored.available ? model::keyValueName(setting.valueOptions.keyCodes, stored.value)
                                                                      : std::string();
-            left = ui::drawKeyBox(right,
-                top,
-                name,
-                { .editable = edited.key, .pointed = state.row.pointed && !state.onSlot, .held = state.row.held, .waiting = waiting, .look = look });
+            const bool onOwn = state.row.pointed && !state.onSlot && !state.onPad;
+            left = ui::drawKeyBox(ownRight, top, name, { .editable = edited.key, .pointed = onOwn, .held = onOwn && state.row.held, .waiting = waiting, .look = state.ownLook });
             break;
         }
         }

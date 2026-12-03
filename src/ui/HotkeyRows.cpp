@@ -51,13 +51,21 @@ namespace
 namespace mods_config::ui
 {
     /**
+     * How wide the box of a key is: as wide as its name, at the least width.
+     */
+    float keyBoxWidth(const std::string_view name)
+    {
+        return (std::max)(KEY_MIN_WIDTH, std::ceil(controls::textWidth(name)) + look().space3 * 2.0f);
+    }
+
+    /**
      * Draws the box of a key, whose right edge is at `right`: as wide as its name, at the least width, centered in it,
      * a button while it can be pressed and a frame else. While it waits for a key it says so, in the text's color, and
      * else the key is in the color of its value's look. Returns where the box starts on the left.
      */
     float drawKeyBox(const float right, const float top, const std::string_view name, const KeyBox& box)
     {
-        const float boxWidth = (std::max)(KEY_MIN_WIDTH, std::ceil(controls::textWidth(name)) + look().space3 * 2.0f);
+        const float boxWidth = keyBoxWidth(name);
         const auto frame = controls::controlBox(right - boxWidth, top, boxWidth);
         if (box.editable) {
             controls::drawButtonFrame(frame, box.pointed || box.waiting, box.pointed && box.held);
@@ -251,7 +259,7 @@ namespace mods_config::ui
      * row that does not wait clears its key. A row that cannot be edited stops waiting, and its dialog closes. Returns whether a press or a
      * key acted.
      */
-    bool HotkeyRows::editKey(const model::Setting& setting, model::Store* store, const bool editable, const bool pressed, const bool pointed)
+    bool HotkeyRows::editKey(const model::Setting& setting, model::Store* store, const bool editable, const bool pressed, const bool pointed, const KeyKinds takes)
     {
         if (!editable || !store) {
             if (_waitingKey == &setting) {
@@ -265,6 +273,7 @@ namespace mods_config::ui
         if (pressed) {
             _waiting = nullptr;
             _waitingKey = &setting;
+            _waitingTakes = takes;
             _refused.clear();
             _chord.clear();
             return true;
@@ -293,11 +302,20 @@ namespace mods_config::ui
             if (!model::isKeyBindingKey(press.keyCode)) {
                 continue;
             }
+            const bool pad = model::isGamepadButton(press.keyCode);
+            if (_waitingTakes == KeyKinds::NotGamepad && pad) {
+                _refused = std::format("{} is a gamepad's button: press it in the gamepad's box.", model::keyName(press.keyCode));
+                continue;
+            }
+            if (_waitingTakes == KeyKinds::Gamepad && !pad) {
+                _refused = std::format("{} is not a gamepad's button: press one of the gamepad.", model::keyName(press.keyCode));
+                continue;
+            }
             if (!model::keyCodeOf(codes, press.keyCode)) {
                 _refused = std::format("{} has no scan code, so it can't be this key. Press another.", model::keyName(press.keyCode));
                 continue;
             }
-            if (keepsText && model::isGamepadButton(press.keyCode)) {
+            if (keepsText && pad) {
                 if (std::ranges::find(_chord, press.keyCode) == _chord.end()) {
                     _chord.push_back(press.keyCode);
                 }
@@ -391,9 +409,15 @@ namespace mods_config::ui
             return _refused;
         }
         // one kept as a code keeps one key alone, so the modifiers held are said to be left out
-        return setting.valueType == model::StoredType::String
-                   ? "Press the key to bind, with Shift, Ctrl or Alt held as you like, or a gamepad's buttons together, bound as you let go. Esc cancels."
-                   : "Press the key to bind. Shift, Ctrl and Alt are not kept. Esc cancels.";
+        const bool text = setting.valueType == model::StoredType::String;
+        if (_waitingTakes == KeyKinds::Gamepad) {
+            return text ? "Press the gamepad's button to bind, or its buttons together, bound as you let go. Esc cancels." : "Press the gamepad's button to bind. Esc cancels.";
+        }
+        if (_waitingTakes == KeyKinds::NotGamepad) {
+            return text ? "Press the key to bind, with Shift, Ctrl or Alt held as you like. Esc cancels." : "Press the key to bind. Shift, Ctrl and Alt are not kept. Esc cancels.";
+        }
+        return text ? "Press the key to bind, with Shift, Ctrl or Alt held as you like, or a gamepad's buttons together, bound as you let go. Esc cancels."
+                    : "Press the key to bind. Shift, Ctrl and Alt are not kept. Esc cancels.";
     }
 
     /**

@@ -658,7 +658,8 @@ namespace mods_config::menu
             .presses = _port.keyPresses(),
             .openKey = 0,
             .openKeyName = {},
-            .releases = _port.keyReleases() };
+            .releases = _port.keyReleases(),
+            .gamepadConnected = _port.isGamepadConnected() };
 #ifndef ENABLE_FALLOUT_VR
         input.openKey = static_cast<std::uint32_t>(g_config.openMenuKey);
         input.openKeyName = ui::keyName(g_config.openMenuKey);

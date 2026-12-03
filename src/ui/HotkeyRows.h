@@ -37,6 +37,9 @@ namespace mods_config::ui
 
         // the keys and buttons let go of in this frame, after its presses: a gamepad's chord is taken as the first is
         std::vector<std::uint32_t> releases;
+
+        // a gamepad is connected, so a key binding's gamepad box is shown
+        bool gamepadConnected = false;
     };
 
     // what the box of a key says while it waits for one
@@ -58,6 +61,18 @@ namespace mods_config::ui
         ValueLook look = ValueLook::Saved;
     };
 
+    /**
+     * What a box of a key binding takes while it waits: any key, or, in a row of two boxes, the keyboard's and the mouse's
+     * alone, or the gamepad's buttons alone.
+     */
+    enum class KeyKinds : std::uint8_t
+    {
+        Any,
+        NotGamepad,
+        Gamepad,
+    };
+
+    float keyBoxWidth(std::string_view name);
     float drawKeyBox(float right, float top, std::string_view name, const KeyBox& box);
 
     /**
@@ -76,7 +91,7 @@ namespace mods_config::ui
         }
 
         std::optional<PointedRow> draw(const model::Hotkey& hotkey, model::Store* store, bool& pressActed, const model::SearchQuery* query);
-        bool editKey(const model::Setting& setting, model::Store* store, bool editable, bool pressed, bool pointed);
+        bool editKey(const model::Setting& setting, model::Store* store, bool editable, bool pressed, bool pointed, KeyKinds takes = KeyKinds::Any);
         std::string keyHelp(const model::Setting& setting) const;
         std::string waitingName(const model::Setting& setting) const;
         static std::string waitingName(bool keepsModifiers, const std::vector<std::uint32_t>& chord);
@@ -91,6 +106,11 @@ namespace mods_config::ui
         }
 
         void lockClicks() const;
+
+        bool gamepadConnected() const
+        {
+            return _input.gamepadConnected;
+        }
 
         // the row of a key setting waits for a key
         bool isWaitingFor(const model::Setting& setting) const
@@ -116,6 +136,7 @@ namespace mods_config::ui
         // the hotkey or the key setting whose row waits for a key, and why the last key pressed for it was refused
         const model::Hotkey* _waiting = nullptr;
         const model::Setting* _waitingKey = nullptr;
+        KeyKinds _waitingTakes = KeyKinds::Any;
         std::string _refused;
 
         // the gamepad's buttons pressed for a key binding kept as a text, in their order, and the Shift, Ctrl and Alt

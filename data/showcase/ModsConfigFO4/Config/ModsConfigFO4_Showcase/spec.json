@@ -1563,6 +1563,23 @@
                 },
                 {
                   "type": "keyBinding",
+                  "id": "both",
+                  "text": "Keyboard and gamepad",
+                  "help": "Two boxes, the gamepad's shown while one is connected: Insert in the first, and A with LB held in the second, the row after it, which its gamepad names and the menu hides.",
+                  "default": 45,
+                  "storage": { "path": ["Bindings", "iBoth"] },
+                  "gamepad": "bothPad"
+                },
+                {
+                  "type": "keyBinding",
+                  "id": "bothPad",
+                  "text": "Keyboard and gamepad (gamepad)",
+                  "valueType": "string",
+                  "default": "274+276",
+                  "storage": { "path": ["Bindings", "sBothPad"] }
+                },
+                {
+                  "type": "keyBinding",
                   "text": "With modifiers",
                   "help": "A text keeps the Shift, Ctrl and Alt held: \"Ctrl+Shift+72\" is Ctrl-Shift-H.",
                   "valueType": "string",

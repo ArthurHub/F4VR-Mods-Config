@@ -312,6 +312,10 @@ namespace mods_config::model
 
         // the codes a key setting keeps its key by
         KeyCodes keyCodes = KeyCodes::VirtualKey;
+
+        // a key binding's gamepad box: the id of the setting it keeps, a hidden setting of its own after the rows of the
+        // same content (`gamepad`). Empty for a key binding of one box
+        std::string gamepadPart;
     };
 
     /**
