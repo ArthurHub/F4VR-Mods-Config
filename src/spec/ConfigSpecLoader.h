@@ -3,6 +3,7 @@
 #include <expected>
 #include <filesystem>
 #include <functional>
+#include <optional>
 #include <string>
 #include <string_view>
 #include <vector>
@@ -26,8 +27,19 @@ namespace mods_config::spec
     using PluginCheck = std::function<bool(std::string_view name)>;
 
     /**
-     * What a config spec's requirements and its conditions on a loaded plugin are answered with. With no check every
-     * plugin is loaded.
+     * The game a config spec's conditions on the game are answered by.
+     */
+    struct RunningGame
+    {
+        bool isVR = true;
+
+        // the game's version, as `1.10.984.0`
+        std::string version;
+    };
+
+    /**
+     * What a config spec's requirements, and its conditions on a loaded plugin and on the game, are answered with. With
+     * no check every plugin is loaded, and with no game every condition on the game holds.
      */
     struct PluginChecks
     {
@@ -36,6 +48,8 @@ namespace mods_config::spec
 
         // an F4SE plugin, by the name it registers with F4SE, as `F4VRBody`
         PluginCheck isF4sePluginLoaded;
+
+        std::optional<RunningGame> game;
     };
 
     // the folders a config spec's files and its choices of files are read from as it is read. With none, as in a test of

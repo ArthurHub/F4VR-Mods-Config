@@ -242,9 +242,81 @@ namespace mods_config::spec
         }
 
         /**
+         * Whether a version starts with a version's start by whole parts: `1.10` is the start of `1.10.984.0`, and not of
+         * `1.100.2.0`. A start of no parts is the start of none.
+         */
+        bool versionStartsWith(const std::string_view version, const std::string_view start)
+        {
+            if (start.empty() || !version.starts_with(start)) {
+                return false;
+            }
+            return version.size() == start.size() || version[start.size()] == '.';
+        }
+
+        /**
+         * The texts of a list of versions of a game condition, by its key: none for a condition without the key. Or the
+         * reason it is not one: a list that is not a list of texts.
+         */
+        std::expected<std::vector<std::string>, std::string> readVersions(const Json& condition, const char* key)
+        {
+            std::vector<std::string> versions;
+            const auto found = condition.find(key);
+            if (found == condition.end()) {
+                return versions;
+            }
+            if (!found->is_array()) {
+                return std::unexpected(std::format("its {} is not a list", key));
+            }
+            for (const auto& version : *found) {
+                if (!version.is_string() || version.get_ref<const std::string&>().empty()) {
+                    return std::unexpected(std::format("its {} has a value that is not a version, as \"1.10.984\"", key));
+                }
+                versions.push_back(version.get<std::string>());
+            }
+            return versions;
+        }
+
+        /**
+         * A condition on the game the mod runs in: its `game`, `vr` or `flat`, which holds in that game, and in it only at
+         * the `versions` given, and not at the `excludeVersions`. A version is matched by its start, by whole parts, so
+         * `1.10` is every 1.10 version. The game does not change while it runs, so it is answered here, as a plugin is.
+         * With no game to ask, as in a test or the config spec checker, it holds. Or the reason it is not one.
+         */
+        std::expected<model::Condition, std::string> loadGame(const Json& condition, const ConfigSpecReading& reading)
+        {
+            for (const auto& [key, value] : condition.items()) {
+                if (key != "game" && key != "versions" && key != "excludeVersions") {
+                    return std::unexpected(std::format("'{}' is not of a game condition, which has game, versions and excludeVersions", key));
+                }
+            }
+            const auto& named = condition.at("game");
+            const auto game = named.is_string() ? common::str_tolower(named.get<std::string>()) : std::string();
+            if (game != "vr" && game != "flat") {
+                return std::unexpected(std::format("its game is {}, which is neither \"vr\" nor \"flat\"", named.dump()));
+            }
+            auto versions = readVersions(condition, "versions");
+            if (!versions) {
+                return std::unexpected(std::move(versions.error()));
+            }
+            auto excluded = readVersions(condition, "excludeVersions");
+            if (!excluded) {
+                return std::unexpected(std::move(excluded.error()));
+            }
+
+            bool holds = true;
+            if (const auto& running = reading.plugins.game) {
+                const auto isVersion = [&running](const std::string& start) {
+                    return versionStartsWith(running->version, start);
+                };
+                holds = running->isVR == (game == "vr") && (versions->empty() || std::ranges::any_of(*versions, isVersion)) && std::ranges::none_of(*excluded, isVersion);
+            }
+            return model::Condition{ .kind = holds ? Kind::All : Kind::Any, .setting = {}, .conditions = {} };
+        }
+
+        /**
          * A condition of a config spec, or the reason it is not one: a comparison of a setting's value, `all` and
-         * `any` of a list of conditions, `not` of one, a state of the mod's client, a setting of the game's INI, or whether
-         * a `plugin` or an `f4sePlugin` is loaded.
+         * `any` of a list of conditions, `not` of one, a state of the mod's client, a setting of the game's INI, whether
+         * a `plugin` or an `f4sePlugin` is loaded, or the `game` the mod runs in.
          * Whether a plugin is loaded does not change while the game runs, so it is answered here, as an `all` of
          * none, which holds, or an `any` of none, which does not.
          * A condition with a part that is not one is not one as a whole.
@@ -262,6 +334,9 @@ namespace mods_config::spec
             }
             if (condition.size() <= 2 && condition.contains("gameIniSetting")) {
                 return loadGameIniSetting(condition);
+            }
+            if (condition.contains("game")) {
+                return loadGame(condition, reading);
             }
             if (condition.size() != 1) {
                 return std::unexpected(std::format("{} is not one condition", condition.dump()));

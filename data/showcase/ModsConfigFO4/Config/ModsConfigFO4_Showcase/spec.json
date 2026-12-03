@@ -3636,6 +3636,24 @@
             },
             {
               "type": "section",
+              "text": "The game",
+              "content": [
+                { "type": "text", "text": "Shown in Fallout 4 VR: { \"game\": \"vr\" }.", "visibleWhen": { "game": "vr" } },
+                { "type": "text", "text": "Shown in flat Fallout 4: { \"game\": \"flat\" }.", "visibleWhen": { "game": "flat" } },
+                {
+                  "type": "text",
+                  "text": "Shown in flat Fallout 4 at 1.10.984 and at every 1.11 version: { \"game\": \"flat\", \"versions\": [\"1.10.984\", \"1.11\"] }.",
+                  "visibleWhen": { "game": "flat", "versions": ["1.10.984", "1.11"] }
+                },
+                {
+                  "type": "text",
+                  "text": "Shown in flat Fallout 4 at any version but 1.10.163: { \"game\": \"flat\", \"excludeVersions\": [\"1.10.163\"] }.",
+                  "visibleWhen": { "game": "flat", "excludeVersions": ["1.10.163"] }
+                }
+              ]
+            },
+            {
+              "type": "section",
               "text": "The game's settings",
               "content": [
                 {

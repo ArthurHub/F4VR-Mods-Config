@@ -292,6 +292,73 @@ TEST_CASE("ConfigSpecLoader: a condition on a plugin is answered as the config s
     CHECK(std::get<model::Text>(unchecked.frontPage.items[3]).visibleWhen == holds);
 }
 
+TEST_CASE("ConfigSpecLoader: a condition on the game is answered as the config spec is read, by the game and the starts of its version")
+{
+    const auto text = configSpecOf(R"(
+        { "type": "text", "text": "VR", "visibleWhen": { "game": "vr" } },
+        { "type": "text", "text": "Flat", "visibleWhen": { "game": "Flat" } },
+        { "type": "text", "text": "Flat 1.10", "visibleWhen": { "game": "flat", "versions": ["1.10"] } },
+        { "type": "text", "text": "Flat 1.10.98", "visibleWhen": { "game": "flat", "versions": ["1.10.98"] } },
+        { "type": "text", "text": "Flat 1.11 or 1.10.984", "visibleWhen": { "game": "flat", "versions": ["1.11", "1.10.984"] } },
+        { "type": "text", "text": "Flat but 1.10.984", "visibleWhen": { "game": "flat", "excludeVersions": ["1.10.984"] } },
+        { "type": "text", "text": "Flat 1.10 but 1.10.163", "visibleWhen": { "game": "flat", "versions": ["1.10"], "excludeVersions": ["1.10.163"] } }
+    )");
+    using Condition = model::Condition;
+    using Kind = Condition::Kind;
+    const Condition holds{ .kind = Kind::All, .setting = {}, .conditions = {} };
+    const Condition fails{ .kind = Kind::Any, .setting = {}, .conditions = {} };
+    const auto visibleWhen = [](const model::Mod& mod, const std::size_t place) {
+        return std::get<model::Text>(mod.frontPage.items[place]).visibleWhen;
+    };
+
+    const auto flat = spec::loadConfigSpec(text, {}, { .game = spec::RunningGame{ .isVR = false, .version = "1.10.984.0" } });
+    REQUIRE(flat);
+    CHECK(visibleWhen(*flat, 0) == fails);
+    CHECK(visibleWhen(*flat, 1) == holds);
+    CHECK(visibleWhen(*flat, 2) == holds);
+    // a start is matched by whole parts: 1.10.98 is not the start of 1.10.984
+    CHECK(visibleWhen(*flat, 3) == fails);
+    CHECK(visibleWhen(*flat, 4) == holds);
+    CHECK(visibleWhen(*flat, 5) == fails);
+    CHECK(visibleWhen(*flat, 6) == holds);
+
+    const auto vr = spec::loadConfigSpec(text, {}, { .game = spec::RunningGame{ .isVR = true, .version = "1.2.72.0" } });
+    REQUIRE(vr);
+    CHECK(visibleWhen(*vr, 0) == holds);
+    for (std::size_t place = 1; place < 7; ++place) {
+        INFO(place);
+        CHECK(visibleWhen(*vr, place) == fails);
+    }
+
+    // with no game, as in the config spec checker, every condition on the game holds
+    const auto unchecked = loaded(text);
+    for (std::size_t place = 0; place < 7; ++place) {
+        INFO(place);
+        CHECK(visibleWhen(unchecked, place) == holds);
+    }
+}
+
+TEST_CASE("ConfigSpecLoader: a condition on the game that is not one is reported and left out")
+{
+    const auto mod = loaded(configSpecOf(R"(
+        { "type": "text", "text": "No such game", "visibleWhen": { "game": "flatvr" } },
+        { "type": "text", "text": "Not a text", "visibleWhen": { "game": true } },
+        { "type": "text", "text": "Versions not a list", "visibleWhen": { "game": "flat", "versions": "1.10" } },
+        { "type": "text", "text": "A version not a text", "visibleWhen": { "game": "flat", "excludeVersions": [1.10] } },
+        { "type": "text", "text": "An empty version", "visibleWhen": { "game": "flat", "versions": [""] } },
+        { "type": "text", "text": "An unknown key", "visibleWhen": { "game": "flat", "minVersion": "1.10" } }
+    )"));
+    const auto& items = mod.frontPage.items;
+    REQUIRE(items.size() == 6);
+    for (std::size_t place = 0; place < items.size(); ++place) {
+        INFO(place);
+        CHECK_FALSE(std::get<model::Text>(items[place]).visibleWhen);
+    }
+    CHECK(std::ranges::count_if(mod.problems, [](const model::Problem& problem) {
+        return problem.message.contains("visibleWhen is left out");
+    }) == 6);
+}
+
 TEST_CASE("ConfigSpecLoader: a condition asks a state of the mod's client by its name, on, or with an operator of a value of any type")
 {
     const auto mod = loaded(configSpecOf(R"(

@@ -417,11 +417,14 @@ namespace mods_config::spec
     }
 
     /**
-     * The checks of the running game: a game plugin it loaded, and an F4SE plugin F4SE loaded.
+     * The checks of the running game: a game plugin it loaded, an F4SE plugin F4SE loaded, and the game itself, VR or
+     * flat, and its version.
      */
     PluginChecks gamePluginChecks()
     {
-        return { .isGamePluginLoaded = isGamePluginLoaded, .isF4sePluginLoaded = isF4sePluginLoaded };
+        return { .isGamePluginLoaded = isGamePluginLoaded,
+            .isF4sePluginLoaded = isF4sePluginLoaded,
+            .game = RunningGame{ .isVR = REL::Module::IsVR(), .version = REL::Module::get().version().string() } };
     }
 
     /**

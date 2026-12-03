@@ -691,6 +691,18 @@ Hiding or disabling a setting doesn't reset it or drop its pending edit. A condi
 - `plugin`: a game plugin file name, holds while loaded. `f4sePlugin`: an F4SE plugin's registered name.
 - Answered once at game start; they compose (`{ "not": { "plugin": "..." } }`).
 
+**The game**, for one config spec that ships with both a VR and a flat build:
+
+```json
+{ "type": "slider", "text": "Ray width", "visibleWhen": { "game": "vr" }, "...": "..." }
+{ "type": "text", "text": "Needs the next-gen update.", "visibleWhen": { "game": "flat", "versions": ["1.10.984", "1.11"], "excludeVersions": ["1.11.137"] } }
+```
+
+- `game`: `vr` or `flat`, any case, holds in that game.
+- `versions` (optional): it holds only at one of them. `excludeVersions` (optional): never at one of them. Each matches the game's version by its start, by whole parts: `1.10` is every 1.10.x, and `1.10.98` is not `1.10.984`.
+- Answered once at game start, as a plugin is. With no game, as in `ModsConfigSpecCheck.exe`, it holds, so every row is checked.
+- A hidden row's storage is still read: the other game's keys stay in the file, unused.
+
 **Client states**, for what only the mod's code knows and changes at runtime:
 
 ```json

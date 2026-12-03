@@ -535,7 +535,7 @@ See [When a change takes effect](../design/schema.md#when-a-change-takes-effect)
 
 ### Conditions
 
-`visibleWhen` shows a row, a section or a page while its condition holds, and `enabledWhen` lets it be edited. A condition asks a setting, named by its `id`, a game plugin or an F4SE plugin, a setting of the game's INI, or a state of the mod's DLL, and combines them with `any`, `all` and `not`:
+`visibleWhen` shows a row, a section or a page while its condition holds, and `enabledWhen` lets it be edited. A condition asks a setting, named by its `id`, a game plugin or an F4SE plugin, the game, VR or flat, and its version, a setting of the game's INI, or a state of the mod's DLL, and combines them with `any`, `all` and `not`:
 
 ```json
 {
@@ -555,6 +555,8 @@ See [When a change takes effect](../design/schema.md#when-a-change-takes-effect)
 ```
 
 A setting is compared with `equals`, `oneOf`, `lessThan`, `greaterThan` and the others the page has, one row each.
+
+A config spec that ships with both a VR and a flat build shows a row in one game only with `{ "game": "vr" }` or `{ "game": "flat" }`, and at some versions with `"versions": ["1.10.984"]` or `"excludeVersions"`, each matched by its start, so `1.10` is every 1.10 version. The page's section The game has a row for each.
 
 A condition can also ask a setting of the game's INI, which the game's settings change, with no DLL: `{ "gameIniSetting": "bUseWandDirectionalMovement:VRInput" }`. Its first letter is its type. A text shows its value with `{gameIniSetting:bUseWandDirectionalMovement:VRInput}`. In the page's section The game's settings, change the game's movement by controller direction with the menu open, and the row and the text follow it. See [Conditions](../design/schema.md#conditions).
 
