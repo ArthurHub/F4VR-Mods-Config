@@ -141,6 +141,14 @@ In VR, in MCM's own menu: the menu shows a mod's hotkeys, as MCM keeps them, and
 </details>
 
 <details>
+  <summary>MCM shows my gamepad hotkey as "(", and its menu won't take a gamepad button</summary>
+&#10240;
+
+In flat Fallout 4, bind a gamepad button to an MCM hotkey in this menu: press the hotkey's key, then the button, and Save. MCM keeps it and runs the hotkey on it. MCM's own menu only takes keys of the keyboard and the mouse, and has no name for a gamepad button, so it shows one as "(". This menu shows it as `Pad A`, `Pad LB` and so on.
+
+</details>
+
+<details>
   <summary>An MCM button asked nothing and ran at once</summary>
 &#10240;
 
