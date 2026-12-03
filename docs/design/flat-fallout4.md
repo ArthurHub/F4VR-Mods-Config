@@ -51,7 +51,7 @@ The data root `Data/ModsConfigFO4`, the Papyrus script `ModsConfigFO4`, the name
 
 ### MCM hotkeys
 
-- MCM mods show through the same bridge as in VR. Their hotkeys, keyboard keys on flat, are bound in the menu; VR's stay read-only.
+- MCM mods show through the same bridge as in VR. Their hotkeys, keys, mouse buttons and gamepad buttons on flat, are bound in the menu; VR's stay read-only. The framework's `GameInput` reads a gamepad's buttons as F4SE's codes 266 to 281, by CommonLibF4's `F4SE::InputMap::GamepadMaskToKeycode`.
 - MCM adds its keybind calls, `root.mcm`, to any `MainMenu.swf` F4SE sees load. `McmHost` is a hidden menu of the mod's with `MainMenu.swf`, loaded by the game's own `LoadMovie`, which F4SE hooks (CommonLib's `LoadMovieEx` loads past F4SE, and gets no `root.mcm`). It is opened as each game session starts, as a load closes every menu, so the calls work with the pause menu closed.
 - A key can be picked in a loaded game: not at the title screen, not without `root.mcm`, and not in a new game while MCM holds none of the keys its file has, where a Save would write the file with the new key alone. A press on a hotkey's box waits for the next key or mouse button 3 to 8, with its modifiers unless the hotkey's `allowModifierKeys` says no, as MCM's menu reads it. A modifier alone keeps the wait, and Esc cancels it. While a row waits, `HotkeyRows::lockClicks` takes the frame's mouse buttons from ImGui (`SetKeyOwner` with `LockThisFrame`), so a click is the picker's key and presses nothing else.
 - A key MCM holds, asked with `GetKeybind`, is asked about in a warning dialog before it is picked: a control of the game, found by the key alone, with **Bind anyway**, and another hotkey with **Replace**.

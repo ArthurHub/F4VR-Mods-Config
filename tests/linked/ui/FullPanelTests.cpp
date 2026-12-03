@@ -1932,6 +1932,11 @@ TEST_CASE("FullPanel: a press on a hotkey's row waits for a key, which waits for
     CHECK(pressActs(panel, pageRow(1)));
     pressKeys({ { .keyCode = 260, .modifiers = 3 } });
     CHECK(store.hotkey(mods).value == model::Value("Ctrl-Shift-Mouse5"s));
+
+    // a gamepad's button, which MCM runs a hotkey on
+    CHECK(pressActs(panel, pageRow(1)));
+    pressKeys({ { .keyCode = 276, .modifiers = 0 } });
+    CHECK(store.hotkey(mods).value == model::Value("Pad A"s));
     CHECK(pressActs(panel, pageRow(1)));
     CHECK(panel.back());
     CHECK_FALSE(panel.isWaitingForHotkey());
@@ -3841,6 +3846,13 @@ TEST_CASE("FullPanel: a key binding of a text keeps the Shift, Ctrl and Alt held
     CHECK(pressActs(panel, pageRow(1)));
     pressKeys({ { .keyCode = 72, .modifiers = 3 } });
     CHECK(store.value(code).value == model::Value(72));
+
+    // a gamepad's button is a key too, by its F4SE code: LB held is a modifier of no kind, so it is left out
+    CHECK(pressActs(panel, pageRow(0)));
+    pressKeys({ { .keyCode = 276, .modifiers = 0 } });
+    CHECK(store.value(combo).value == model::Value(std::string("276")));
+    point(panel, pageRow(0));
+    CHECK(panel.helpLine().text().starts_with("Combo: Right click or Del clears the key."));
 
     // a right click on a text clears it to an empty one
     panel.setHotkeyInput(input({ { .keyCode = 257, .modifiers = 0 } }));

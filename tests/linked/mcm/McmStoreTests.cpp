@@ -862,7 +862,7 @@ TEST_CASE("McmStore: a hotkey has the key the player's file has for it, by the n
         { "keycode": 116, "modifiers": 0, "modName": "MyMod", "id": "OpenMenu" },
         { "keycode": 96, "modifiers": 7, "modName": "mymod", "id": "console" },
         { "keycode": 260, "modifiers": 2, "modName": "MyMod", "id": "Mouse" },
-        { "keycode": 270, "modifiers": 1, "modName": "MyMod", "id": "Unnamed" },
+        { "keycode": 290, "modifiers": 1, "modName": "MyMod", "id": "Unnamed" },
         { "keycode": 90, "modifiers": 0, "modName": "MyMod", "id": "TwoKeys" },
         { "keycode": 65, "modifiers": 4, "modName": "MyMod", "id": "TwoKeys" },
         { "keycode": 66, "modifiers": 0, "modName": "Another", "id": "NoKey" }
@@ -882,7 +882,7 @@ TEST_CASE("McmStore: a hotkey has the key the player's file has for it, by the n
     CHECK(keyOf("openmenu") == "F5");
     CHECK(keyOf("Mouse") == "Ctrl-Mouse5");
     // a key MCM's menu has no name for is its code
-    CHECK(keyOf("Unnamed") == "Shift-Key 270");
+    CHECK(keyOf("Unnamed") == "Shift-Key 290");
     // the lower of two keys, as MCM's menu shows it
     CHECK(keyOf("TwoKeys") == "Alt-A");
     // the key of another mod's hotkey of that id is not this one's

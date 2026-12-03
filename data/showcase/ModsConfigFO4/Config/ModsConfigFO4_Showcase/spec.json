@@ -1549,6 +1549,13 @@
                 },
                 {
                   "type": "keyBinding",
+                  "text": "Gamepad button",
+                  "help": "A gamepad's button is from 266 to 281: 276 is A. While the row waits, press a button of the pad.",
+                  "default": 276,
+                  "storage": { "path": ["Bindings", "iPad"] }
+                },
+                {
+                  "type": "keyBinding",
                   "text": "None",
                   "help": "A whole number of no key: 0.",
                   "default": 0,
@@ -1574,9 +1581,9 @@
                 {
                   "type": "keyBinding",
                   "text": "A chord",
-                  "help": "The codes before the last are held: \"258+259\" is the fourth mouse button with the middle one held. Its file has it; the menu does not pick one.",
+                  "help": "The codes before the last are held: \"274+276\" is A with LB held. Its file has it; the menu does not pick one.",
                   "valueType": "string",
-                  "default": "258+259",
+                  "default": "274+276",
                   "storage": { "path": ["Bindings", "sChord"] }
                 },
                 {

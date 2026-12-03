@@ -425,15 +425,15 @@ Spaces around numbers are read; none are written. Anything else, or an empty col
 
 ### Key bindings
 
-**`keyBinding`**: a key the mod reads in flat Fallout 4, by F4SE's codes: a key's code, a mouse button from 256 (256 the left, 257 the right). Its `valueType` is how the mod keeps it; another is a warning, read as `int`:
+**`keyBinding`**: a key the mod reads in flat Fallout 4, by F4SE's codes: a key's code, a mouse button from 256 (256 the left, 257 the right), a gamepad's button from 266 to 281 (the D-pad's up, down, left, right, Start, Back, LS, RS, LB, RB, A, B, X, Y, LT, RT), named `Pad A`, `Pad LB`, `Pad DPad Up`, so a gamepad's A is not taken for the A key. Its `valueType` is how the mod keeps it; another is a warning, read as `int`:
 
 - `int`, the default: the whole number of its code alone, with no Shift, Ctrl or Alt. `0` is no key.
 - `string`: the text of the key with its modifiers, `"Ctrl+Shift+121"`: the words `Ctrl`, `Alt` and `Shift` held, either side's, then the codes held before it, then the key's code, each part joined by `+`. A mod reads it by splitting at `+`: a word is a modifier, and the last number the key. Words are read in any case and spaces are ignored; the menu writes them in the order `Ctrl+Alt+Shift+` and no spaces. `""` and `"0"` are no key. A text of another word, or ending in no code, is invalid with why.
 
-The codes held before the key are a chord, as of a gamepad's buttons, which the format keeps and the menu does not pick yet.
+The codes held before the key are a chord, as `"274+276"`, LB held and A pressed, which the format keeps and the menu does not pick yet.
 
 - `valueOptions.keyCodes` names the codes of the keyboard: `"virtualKey"`, the default, is Windows' virtual-key codes, as Fallout 4, F4SE and MCM have them (`121` is F10); `"scanCode"` is DirectInput's scan codes (`68` is F10). A mouse button is the same code in both. Another value is a warning, read as `"virtualKey"`.
-- It takes a key of the keyboard but Esc and Shift, Ctrl or Alt alone, and mouse buttons 1 to 8. A `default` of another code is an error (no Reset), and such a code in the file is invalid.
+- It takes a key of the keyboard but Esc and Shift, Ctrl or Alt alone, mouse buttons 1 to 8, and a gamepad's buttons; a stick's push is not one. A `default` of another code is an error (no Reset), and such a code in the file is invalid.
 - In flat Fallout 4 a press on its box waits for the next key, as an [MCM hotkey's](design-system/project/components/Hotkey/README.md) does: a modifier alone keeps the wait, Esc cancels it, and the menu's open key is refused, unless it is the setting's own. While it waits, a click of the mouse is the key and presses nothing else in the menu. In a loaded game MCM is asked what holds the key, with its modifiers: a control of the game is asked about with **Bind anyway**, as the left click, the game's Attack, and both run on the key; another mod's hotkey with **Replace**, and the Save takes the key from it.
 - Its slot is Discard and Reset, as any setting's, and a right click or Del while the pointer is on its row that does not wait sets no key.
 - In Fallout 4 VR, which reads no keys, the row is read-only, its help starting with "(flat only)".

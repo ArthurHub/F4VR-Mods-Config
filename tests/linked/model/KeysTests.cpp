@@ -30,6 +30,15 @@ TEST_CASE("Keys: a key takes a key of the keyboard but Esc and a modifier alone,
     CHECK_FALSE(model::isBindableKey(256));
     CHECK_FALSE(model::isBindableKey(257));
     CHECK_FALSE(model::isBindableKey(264));
+    CHECK_FALSE(model::isBindableKey(265));
+
+    // a gamepad's buttons, from the D-pad's up to RT, which MCM runs a hotkey on
+    CHECK(model::isBindableKey(266));
+    CHECK(model::isBindableKey(281));
+    CHECK_FALSE(model::isBindableKey(282));
+    CHECK(model::keyName(266) == "Pad DPad Up");
+    CHECK(model::keyName(276) == "Pad A");
+    CHECK(model::keyName(281) == "Pad RT");
 }
 
 TEST_CASE("Keys: a key setting's code is the key's virtual-key code, or its DirectInput scan code, and a mouse button's is the same in both")
@@ -92,6 +101,9 @@ TEST_CASE("Keys: a text is a key with its modifiers and the codes held, read in 
     CHECK(model::keyComboOf(KeyCodes::VirtualKey, "Ctrl+Shift+121"s) == KeyCombo{ .modifiers = 3, .held = {}, .key = 0x79 });
     CHECK(model::keyComboOf(KeyCodes::VirtualKey, " shift + CTRL +121 "s) == KeyCombo{ .modifiers = 3, .held = {}, .key = 0x79 });
     CHECK(model::keyComboOf(KeyCodes::VirtualKey, "258+259"s) == KeyCombo{ .modifiers = 0, .held = { 258 }, .key = 259 });
+    CHECK(model::keyComboOf(KeyCodes::ScanCode, "274+276"s) == KeyCombo{ .modifiers = 0, .held = { 274 }, .key = 276 });
+    CHECK(model::keyValueName(KeyCodes::VirtualKey, "274+276"s) == "Pad LB-A");
+    CHECK(model::keyValueName(KeyCodes::VirtualKey, "Ctrl+65+276"s) == "Ctrl-A-Pad A");
     CHECK(model::keyComboOf(KeyCodes::ScanCode, "Alt+68"s) == KeyCombo{ .modifiers = 4, .held = {}, .key = 0x79 });
     CHECK(model::keyComboOf(KeyCodes::VirtualKey, ""s) == KeyCombo{});
     CHECK(model::keyComboOf(KeyCodes::VirtualKey, "0"s) == KeyCombo{});

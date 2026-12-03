@@ -14,7 +14,8 @@ namespace
     using KeyName = std::pair<std::uint32_t, std::string_view>;
 
     // the keys MCM's menu has a name for, beside the letters, the digits, the function keys and the digits of the number
-    // pad, and the locks, Pause and the left and right mouse buttons, which it prints as their codes
+    // pad, and the locks, Pause, the left and right mouse buttons and a gamepad's buttons, which it prints as their codes.
+    // A gamepad's are an Xbox pad's, as Fallout 4 shows them on a PC
     constexpr std::array KEY_NAMES{
         KeyName{ 8, "Backspace" },
         KeyName{ 9, "Tab" },
@@ -68,6 +69,22 @@ namespace
         KeyName{ 261, "Mouse6" },
         KeyName{ 262, "Mouse7" },
         KeyName{ 263, "Mouse8" },
+        KeyName{ 266, "Pad DPad Up" },
+        KeyName{ 267, "Pad DPad Down" },
+        KeyName{ 268, "Pad DPad Left" },
+        KeyName{ 269, "Pad DPad Right" },
+        KeyName{ 270, "Pad Start" },
+        KeyName{ 271, "Pad Back" },
+        KeyName{ 272, "Pad LS" },
+        KeyName{ 273, "Pad RS" },
+        KeyName{ 274, "Pad LB" },
+        KeyName{ 275, "Pad RB" },
+        KeyName{ 276, "Pad A" },
+        KeyName{ 277, "Pad B" },
+        KeyName{ 278, "Pad X" },
+        KeyName{ 279, "Pad Y" },
+        KeyName{ 280, "Pad LT" },
+        KeyName{ 281, "Pad RT" },
     };
 
     using ScanCode = std::pair<std::uint32_t, int>;
@@ -169,13 +186,19 @@ namespace
         ScanCode{ 0xDE, 0x28 }, // '
     };
 
-    // the codes of the keys a hotkey takes beside the keyboard's: mouse buttons 3 to 8, as MCM's menu takes them. MCM
-    // runs no hotkey on the left and right buttons, and the wheel scrolls the panel
+    // the codes of the keys a hotkey takes beside the keyboard's: mouse buttons 3 to 8, as MCM's menu takes them, and a
+    // gamepad's 16 buttons, which MCM runs a hotkey on. MCM runs none on the left and right buttons, and the wheel scrolls
+    // the panel
     constexpr std::uint32_t LEFT_MOUSE_BUTTON = 256;
     constexpr std::uint32_t RIGHT_MOUSE_BUTTON = 257;
     constexpr std::uint32_t FIRST_MOUSE_BUTTON = 258;
     constexpr std::uint32_t LAST_MOUSE_BUTTON = 263;
+    constexpr std::uint32_t FIRST_GAMEPAD_BUTTON = 266;
+    constexpr std::uint32_t LAST_GAMEPAD_BUTTON = 281;
     constexpr std::uint32_t KEYBOARD_KEYS = 256;
+
+    // the word before a gamepad button's name, so its A is not taken for the A key
+    constexpr std::string_view PAD_PREFIX = "Pad ";
 
     // Esc, which is Back and cancels the wait for a key
     constexpr std::uint32_t ESCAPE = 0x1B;
@@ -299,14 +322,14 @@ namespace mods_config::model
 
     /**
      * Whether a hotkey takes a key, by its F4SE code, as MCM runs hotkeys: a key of the keyboard but Esc and a modifier,
-     * or mouse button 3 to 8.
+     * mouse button 3 to 8, or a gamepad's button.
      */
     bool isBindableKey(const std::uint32_t virtualKey)
     {
         if (virtualKey < KEYBOARD_KEYS) {
             return virtualKey != 0 && virtualKey != ESCAPE && !isModifier(virtualKey);
         }
-        return virtualKey >= FIRST_MOUSE_BUTTON && virtualKey <= LAST_MOUSE_BUTTON;
+        return (virtualKey >= FIRST_MOUSE_BUTTON && virtualKey <= LAST_MOUSE_BUTTON) || (virtualKey >= FIRST_GAMEPAD_BUTTON && virtualKey <= LAST_GAMEPAD_BUTTON);
     }
 
     /**
@@ -431,7 +454,7 @@ namespace mods_config::model
 
     /**
      * A key as its row shows it, as MCM's menu names a hotkey's: the keys held with it, then its name, as `Ctrl-Shift-F10`,
-     * and `None` for no key.
+     * and `None` for no key. A gamepad's button after another says `Pad` once, as `Pad LB-A`.
      */
     std::string keyComboName(const KeyCombo& combo)
     {
@@ -444,10 +467,20 @@ namespace mods_config::model
                 name += std::format("{}-", word);
             }
         }
+        bool afterPad = false;
+        const auto partName = [&afterPad](const std::uint32_t code) {
+            const bool pad = code >= FIRST_GAMEPAD_BUTTON && code <= LAST_GAMEPAD_BUTTON;
+            auto part = keyName(code);
+            if (pad && afterPad && part.starts_with(PAD_PREFIX)) {
+                part.erase(0, PAD_PREFIX.size());
+            }
+            afterPad = pad;
+            return part;
+        };
         for (const auto held : combo.held) {
-            name += std::format("{}-", keyName(held));
+            name += std::format("{}-", partName(held));
         }
-        return name + keyName(combo.key);
+        return name + partName(combo.key);
     }
 
     /**

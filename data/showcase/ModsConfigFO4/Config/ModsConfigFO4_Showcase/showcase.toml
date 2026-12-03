@@ -87,10 +87,11 @@ iKey = 45
 iScanCode = 48
 iMouse = 259
 iLeftClick = 256
+iPad = 276
 iNone = 0
 sCombo = "Ctrl+Shift+72"
 sScanCombo = "Alt+48"
-sChord = "258+259"
+sChord = "274+276"
 sNone = ""
 
 [Haptics]
