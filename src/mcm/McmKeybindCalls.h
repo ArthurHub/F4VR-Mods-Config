@@ -26,6 +26,11 @@ namespace mods_config::mcm
     // MCM through its calls in a hidden movie on flat, and the tests' in tests/linked/TestKeybinds.cpp.
     std::optional<KeyHolder> keyHolder(model::HotkeyKey key);
 
+    // The control of the game's gameplay a key is mapped to, by the key alone, read from the game's own control map as
+    // MCM names one, so it is found for a key a hotkey has too, which MCM's keyHolder answers with the hotkey. None for a
+    // key of no control, and in VR. The mod's is in McmKeybindCalls.cpp, and the tests' in tests/linked/TestKeybinds.cpp.
+    std::optional<std::string> gameControlOf(model::HotkeyKey key);
+
     // MCM's own keybind calls, as its menu makes them, each false where MCM refuses it or cannot be asked: the key taken
     // from whatever holds it, a mod's hotkey left with no key, its key moved, and a key bound to a hotkey with none, which
     // MCM looks up in the mod's keybinds.json. `commitKeybinds` has MCM write its player's file, as its menu does as it

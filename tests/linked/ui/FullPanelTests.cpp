@@ -29,6 +29,7 @@
 #include "spec/ConfigSpecLoader.h"
 #include "spec/ConfigSpecStore.h"
 #include "ui/FullPanel.h"
+#include "ui/RowView.h"
 
 using namespace mods_config;
 using test_panel::CONTENT_START;
@@ -3758,7 +3759,7 @@ TEST_CASE("FullPanel: a key is picked in flat Fallout 4 as a hotkey's is, asked 
     CHECK(store.save().has_value());
     CHECK(mcmKeys.calls.empty());
 
-    // another mod's hotkey: Back leaves the key, and Replace sets it, which a Save takes from the hotkey
+    // another mod's hotkey: Back leaves the key, and Bind anyway sets it, which both keep, as the mod reads its own file
     CHECK(pressActs(panel, pageRow(0)));
     pressKeys({ { .keyCode = 71, .modifiers = 0 } });
     REQUIRE(isDialogShown(CONFLICT));
@@ -3771,10 +3772,12 @@ TEST_CASE("FullPanel: a key is picked in flat Fallout 4 as a hotkey's is, asked 
     CHECK(pressActs(panel, dialogButton(0, CONFLICT)));
     CHECK(store.value(open).value == model::Value(71));
     CHECK(store.save().has_value());
-    CHECK(mcmKeys.calls == std::vector<std::string>{ "ClearKeybind(71, 0)", "OnMCMClose" });
+    CHECK(mcmKeys.calls.empty());
+
+    // the key it shares with the hotkey is warned of, before its help
+    CHECK(helpOf(0) == "Open: Used by Alpha: Opens Alpha too. Opens it. Right click or Del clears the key. (Default: F9)");
 
     // Del on the row clears the key, which Discard takes back, and Reset sets its default
-    CHECK(helpOf(0) == "Open: Opens it. Right click or Del clears the key. (Default: F9)");
     clearOn(0, 0x2E);
     CHECK(store.value(open).value == model::Value(0));
     CHECK(helpOf(0) == "Open: Opens it. (Default: F9)");
@@ -4033,6 +4036,7 @@ TEST_CASE("FullPanel: a key binding takes a left or right click, which the game'
     const test_panel::PanelContext context;
     const test_keybinds::TestKeybinds mcmKeys;
     mcmKeys.held[{ .keyCode = 256, .modifiers = 0 }] = { .game = true, .modName = "Fallout4.esm", .id = {}, .name = "Attack" };
+    mcmKeys.gameControls[256] = "Attack";
     const test_files::TempFolder myGames;
     spec::ConfigSpecStore store({}, myGames.path);
     auto mod = spec::loadConfigSpec(R"({
@@ -4076,10 +4080,16 @@ TEST_CASE("FullPanel: a key binding takes a left or right click, which the game'
     CHECK_FALSE(panel.isWaitingForHotkey());
     CHECK(store.value(other).value == model::Value(46));
     point(panel, pageRow(0));
-    CHECK(panel.helpLine().text() == "Shoot: Right click or Del clears the key. (Default: Insert)");
+    // the game's control it shares is a note of its help, marked while the change is pending, as an MCM hotkey's is
+    CHECK(panel.helpLine().text() == "Shoot: Also the game's Attack. Right click or Del clears the key. (Default: Insert)");
+    CHECK(ui::rowViewOf(shoot, &store).mark == controls::Mark::Warning);
+    REQUIRE(store.save());
+    CHECK(ui::rowViewOf(shoot, &store).mark == controls::Mark::None);
+    CHECK(ui::rowViewOf(shoot, &store).gameKey == "Also the game's Attack.");
 
-    // a free click is taken at once, and still presses nothing else
+    // a free click is taken at once, and still presses nothing else: no hotkey of MCM holds it, and Shoot lets it go
     mcmKeys.held.clear();
+    REQUIRE(store.set(shoot, 45));
     CHECK(pressActs(panel, pageRow(1)));
     clickOn(0);
     CHECK(store.value(other).value == model::Value(256));
@@ -4092,6 +4102,18 @@ TEST_CASE("FullPanel: a key binding takes a left or right click, which the game'
     panel.setHotkeyInput(input());
     drawFrames(panel, 2);
     CHECK(store.value(other).value == model::Value(257));
+
+    // a key another key binding holds is asked about, and bound anyway: both keep it
+    REQUIRE(store.set(other, 72));
+    CHECK(pressActs(panel, pageRow(0)));
+    panel.setHotkeyInput(input({ { .keyCode = 72, .modifiers = 0 } }));
+    drawFrames(panel, 1);
+    panel.setHotkeyInput(input());
+    drawFrames(panel, 2);
+    REQUIRE(isDialogShown(CONFLICT));
+    CHECK(pressActs(panel, dialogButton(0, CONFLICT)));
+    CHECK(store.value(shoot).value == model::Value(72));
+    CHECK(store.value(other).value == model::Value(72));
 }
 #endif
 

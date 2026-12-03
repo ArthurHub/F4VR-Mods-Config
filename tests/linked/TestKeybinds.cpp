@@ -10,6 +10,7 @@ namespace
     struct Keybinds
     {
         std::map<mods_config::model::HotkeyKey, mods_config::mcm::KeyHolder> held;
+        std::map<std::uint32_t, std::string> gameControls;
         std::set<std::string> noKey;
         std::set<std::string> refused;
         std::vector<std::string> calls;
@@ -27,6 +28,7 @@ namespace test_keybinds
 {
     TestKeybinds::TestKeybinds()
         : held(keybinds().held),
+          gameControls(keybinds().gameControls),
           noKey(keybinds().noKey),
           refused(keybinds().refused),
           calls(keybinds().calls),
@@ -46,6 +48,15 @@ namespace mods_config::mcm
     {
         const auto found = keybinds().held.find(key);
         return found != keybinds().held.end() ? std::optional(found->second) : std::nullopt;
+    }
+
+    /**
+     * What the test has a key mapped to in the game's gameplay controls, by the key alone.
+     */
+    std::optional<std::string> gameControlOf(const model::HotkeyKey key)
+    {
+        const auto found = keybinds().gameControls.find(key.keyCode);
+        return found != keybinds().gameControls.end() ? std::optional(found->second) : std::nullopt;
     }
 
     /**

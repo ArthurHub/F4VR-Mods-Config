@@ -19,6 +19,7 @@
 #include "model/ChoiceOptions.h"
 #include "model/ClientCalls.h"
 #include "model/ConfigDefinition.h"
+#include "model/Keys.h"
 #include "model/Store.h"
 
 namespace mods_config::spec
@@ -78,6 +79,18 @@ namespace mods_config::spec
             _translations = translations;
             _plugins = std::move(plugins);
         }
+
+        // the mods of the menu, whose config specs' key bindings a key picked is checked against
+        void setAllMods(const std::vector<model::Mod>* mods)
+        {
+            _allMods = mods;
+            _savedKeys.reset();
+            _keyNotes.reset();
+        }
+
+        std::optional<model::HotkeyHolder> keyBindingHolder(const model::KeyCombo& combo, const model::Setting* except);
+        std::string sharedKey(const model::Setting& setting) override;
+        std::string gameKey(const model::Setting& setting) override;
 
         void open(const model::Mod& mod) override;
         void close() override;
@@ -163,7 +176,6 @@ namespace mods_config::spec
         std::expected<void, std::string> commitFiles(const std::vector<FileSave>& saves) const;
         std::expected<void, std::string> applySaved(const std::vector<FileSave>& saves, SettingsWritten& written);
         void announceSave(const std::vector<FileSave>& saves, const SettingsWritten& written);
-        void takeKeysFromHotkeys(const SettingsWritten& written) const;
 
         /**
          * What the session has of a setting. A value is in the type of the setting's control, as the UI has it.
@@ -291,6 +303,41 @@ namespace mods_config::spec
         // its folder of `Documents\My Games`
         std::filesystem::path _dataFolder;
         std::filesystem::path _myGamesFolder;
+
+        // the mods of the menu, for the key bindings of the config specs that are not selected
+        const std::vector<model::Mod>* _allMods = nullptr;
+
+        /**
+         * A key binding of a config spec as its file has it, or its default where the file has none.
+         */
+        struct SavedKey
+        {
+            model::KeyCombo combo;
+            std::string modName;
+            std::string modDisplayName;
+            std::string text;
+        };
+
+        // the saved key bindings of every config spec of the menu, read as a key is first checked, and again after a
+        // Save, as the selected mod is read again and as the mods change
+        std::optional<std::vector<SavedKey>> _savedKeys;
+
+        /**
+         * What a key binding says of its key that something else has too: another mod's warning, and the game's note.
+         */
+        struct KeyNotes
+        {
+            std::string shared;
+            std::string game;
+        };
+
+        // the notes of each key binding of the selected mod whose key something else has, made as one is first asked
+        // for, and again after a change of any value
+        std::optional<std::map<const model::Setting*, KeyNotes>> _keyNotes;
+
+        const KeyNotes* keyNotes(const model::Setting& setting);
+
+        const std::vector<SavedKey>& savedKeys();
 
         // the name of the mod that is selected, for the log
         std::string _modName;

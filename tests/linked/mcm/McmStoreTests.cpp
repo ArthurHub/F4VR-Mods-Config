@@ -1028,6 +1028,49 @@ TEST_CASE("McmStore: a key picked for a hotkey waits for a Save, and Discard tak
     CHECK_FALSE(store.isHotkeyDirty(other));
 }
 
+TEST_CASE("McmStore: a key picked for a hotkey that a config spec's key binding holds, and MCM does not, is bound anyway")
+{
+    const test_keybinds::TestKeybinds mcmKeys;
+    const test_files::TempFolder mcm;
+    mcm.write("Config/MyMod/keybinds.json", R"({ "modName": "MyMod", "keybinds": [
+        { "id": "OpenMenu", "desc": "Open the menu", "action": { "type": "RunConsoleCommand", "command": "tgm" } }
+    ] })");
+    mcm.write("Settings/Keybinds.json", R"({ "version": 1, "keybinds": [{ "keycode": 71, "modifiers": 0, "modName": "MyMod", "id": "OpenMenu" }] })");
+    mcmKeys.held[{ .keyCode = 76, .modifiers = 0 }] = { .game = false, .modName = "Another", .id = "Lamp", .name = "Another: the lamp" };
+    const model::Hotkey openMenu{ .id = "OpenMenu", .text = "Open the menu" };
+    McmStore store(mcm.path);
+    store.setKeyBindingHolder([](const model::HotkeyKey key) -> std::optional<model::HotkeyHolder> {
+        if (key.keyCode != 71 && key.keyCode != 76 && key.keyCode != 90) {
+            return std::nullopt;
+        }
+        return model::HotkeyHolder{ .game = false, .shared = true, .name = "Lantern", .modName = "Other Mod", .keyName = "Z" };
+    });
+    store.open({ .name = "MyMod", .displayName = {}, .frontPage = {}, .pages = {} });
+
+    // its bound key, which the key binding has too, is warned of while nothing is picked, and a control of the game is a
+    // note of its help
+    CHECK(store.hotkey(openMenu).reason == "Used by Other Mod: Lantern too.");
+    CHECK(store.hotkeyGameKey(openMenu).empty());
+    // MCM answers the hotkey's own key with the hotkey, so the game's control is read from the game's control map
+    mcmKeys.held[{ .keyCode = 71, .modifiers = 0 }] = { .game = false, .modName = "MyMod", .id = "OpenMenu", .name = "Open the menu" };
+    mcmKeys.gameControls[71] = "Grenade";
+    store.open({ .name = "MyMod", .displayName = {}, .frontPage = {}, .pages = {} });
+    CHECK(store.hotkeyGameKey(openMenu) == "Also the game's Grenade.");
+
+    const auto shared = store.hotkeyHolder(openMenu, { .keyCode = 90, .modifiers = 0 });
+    REQUIRE(shared);
+    CHECK(shared->shared);
+    CHECK(shared->name == "Lantern");
+    REQUIRE(store.setHotkey(openMenu, { .keyCode = 90, .modifiers = 0 }));
+    CHECK(store.hotkey(openMenu).reason == "Used by Other Mod: Lantern too. Save binds it anyway.");
+
+    // MCM's own holder comes first, as MCM takes the key from it
+    const auto mcmHolder = store.hotkeyHolder(openMenu, { .keyCode = 76, .modifiers = 0 });
+    REQUIRE(mcmHolder);
+    CHECK_FALSE(mcmHolder->shared);
+    CHECK(mcmHolder->name == "Another: the lamp");
+}
+
 TEST_CASE("McmStore: a key picked for a hotkey that MCM holds says what for: another hotkey, or a control of the game")
 {
     const test_keybinds::TestKeybinds mcmKeys;

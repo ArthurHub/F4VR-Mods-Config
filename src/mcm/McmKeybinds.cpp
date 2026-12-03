@@ -185,6 +185,18 @@ namespace mods_config::mcm
     }
 
     /**
+     * The ids of the mod's hotkeys, as its keybinds.json has them.
+     */
+    std::vector<std::string> McmKeybinds::ids() const
+    {
+        std::vector<std::string> ids;
+        for (const auto& bound : _keys | std::views::values) {
+            ids.push_back(bound.id);
+        }
+        return ids;
+    }
+
+    /**
      * The key of a hotkey, with a code of 0 for one with no key, and none for a hotkey the mod does not have.
      */
     std::optional<model::HotkeyKey> McmKeybinds::key(const std::string_view id) const

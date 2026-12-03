@@ -205,8 +205,14 @@ namespace
             if (padView.look == ui::ValueLook::Invalid || (padView.look == ui::ValueLook::Pending && view.look == ui::ValueLook::Saved)) {
                 view.look = padView.look;
             }
-            if (padView.mark == controls::Mark::Error) {
-                view.mark = controls::Mark::Error;
+            if (padView.mark == controls::Mark::Error || (padView.mark == controls::Mark::Warning && view.mark == controls::Mark::None)) {
+                view.mark = padView.mark;
+            }
+            if (view.sharedKey.empty()) {
+                view.sharedKey = padView.sharedKey;
+            }
+            if (view.gameKey.empty()) {
+                view.gameKey = padView.gameKey;
             }
             view.resets = view.editable && !view.dirty && (ownResets || padResets);
         }
@@ -553,7 +559,10 @@ namespace
         // the tag of when it takes effect is told as it is changed
         return ui::PointedRow{ .text = model::resolveClientText(setting.text, context.store),
             .help = std::move(help),
-            .warning = state.view.warning,
+            // a control of the game the key is too is said in the warning's color, with no mark on the row
+            .warning = !state.view.warning.empty()     ? std::string(state.view.warning)
+                       : !state.view.sharedKey.empty() ? state.view.sharedKey
+                                                       : state.view.gameKey,
             .invalid = invalid,
             .applies = state.view.applies,
             .overridden = overriddenText(stored.overrides, nameOf) };

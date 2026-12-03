@@ -53,7 +53,13 @@ namespace mods_config::ui
         view.warning = view.stored.invalid ? std::string_view() : warningOf(setting.warnings, store);
         // an overridden setting's change takes effect when the override ends, which the help line says instead
         view.applies = view.dirty && view.stored.overrides.empty() ? store->applies(setting) : std::nullopt;
-        view.mark = view.stored.invalid ? controls::Mark::Error : !view.warning.empty() || !view.stored.overrides.empty() ? controls::Mark::Warning : controls::Mark::None;
+        view.sharedKey = store && setting.type == model::SettingType::KeyBinding ? store->sharedKey(setting) : std::string();
+        view.gameKey = store && setting.type == model::SettingType::KeyBinding ? store->gameKey(setting) : std::string();
+        // a control of the game the key is too is marked while the change is pending, as an MCM hotkey's picked key is
+        const bool gameKeyPending = view.dirty && !view.gameKey.empty();
+        view.mark = view.stored.invalid                                                                                    ? controls::Mark::Error
+                    : !view.warning.empty() || !view.stored.overrides.empty() || !view.sharedKey.empty() || gameKeyPending ? controls::Mark::Warning
+                                                                                                                           : controls::Mark::None;
         view.resetValue = view.stored.available ? shownDefault(setting, *store) : std::nullopt;
         view.resets = view.editable && !view.dirty && view.resetValue && (view.stored.invalid || !model::sameValue(view.stored.value, *view.resetValue));
         return view;

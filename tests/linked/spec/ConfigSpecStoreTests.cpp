@@ -17,6 +17,7 @@
 #include "TestClients.h"
 #include "TestFiles.h"
 #include "TestGlobals.h"
+#include "TestKeybinds.h"
 #include "TestProperties.h"
 #include "core/common/CommonUtils.h"
 #include "model/Categories.h"
@@ -1970,6 +1971,78 @@ TEST_CASE("ConfigSpecStore: a Save that fails is no last Save, and counts no cha
     CHECK_FALSE(session.store.lastSave());
     CHECK(session.store.savedRestartCount(session.mod) == 0);
     CHECK(session.store.dirtyRestartCount() == 1);
+}
+
+TEST_CASE("ConfigSpecStore: a key binding's key held by another key binding, of the mod or of another config spec, is shared")
+{
+    // MCM holds none of the keys
+    const test_keybinds::TestKeybinds mcmKeys;
+    const test_files::TempFolder myGames;
+    const auto modOf = [](const std::string& name, const std::string& display, const std::string& content) {
+        auto mod = spec::loadConfigSpec(std::format(R"({{
+            "minSchemaVersion": 1, "modName": "{}", "displayName": "{}", "applies": "live",
+            "files": {{ "main": {{ "format": "toml", "root": "myGames", "path": "Mods_Config/{}/{}.toml" }} }},
+            "defaultFile": "main", "content": [ {} ]
+        }})",
+            name,
+            display,
+            name,
+            name,
+            content));
+        REQUIRE(mod);
+        return std::move(*mod);
+    };
+    std::vector<model::Mod> mods;
+    mods.push_back(modOf("MyMod",
+        "My Mod",
+        R"({ "type": "keyBinding", "text": "Open", "default": 121, "storage": { "path": ["Main", "iOpen"] } },
+           { "type": "keyBinding", "text": "Jump", "valueType": "string", "default": "Ctrl+72", "storage": { "path": ["Main", "sJump"] } })"));
+    mods.push_back(modOf("Other",
+        "Other Mod",
+        R"({ "type": "keyBinding", "text": "Lamp", "default": 76, "storage": { "path": ["Main", "iLamp"] } },
+           { "type": "keyBinding", "text": "Radio", "default": 82, "storage": { "path": ["Main", "iRadio"] } })"));
+    myGames.write("Mods_Config/Other/Other.toml", "[Main]\niLamp = 45\n");
+    ConfigSpecStore store({}, myGames.path);
+    store.setAllMods(&mods);
+    store.open(mods[0]);
+    const auto& open = std::get<model::Setting>(mods[0].frontPage.items[0]);
+    const auto& jump = std::get<model::Setting>(mods[0].frontPage.items[1]);
+
+    // another config spec's, by its file, or its default where the file has none
+    const auto lamp = store.keyHolder(open, 45);
+    REQUIRE(lamp);
+    CHECK(lamp->shared);
+    CHECK_FALSE(lamp->game);
+    CHECK(lamp->modName == "Other Mod");
+    CHECK(lamp->name == "Lamp");
+    CHECK(lamp->keyName == "Insert");
+    REQUIRE(store.keyHolder(open, 82));
+    CHECK(store.keyHolder(open, 82)->name == "Radio");
+    INFO((store.keyHolder(open, 76) ? store.keyHolder(open, 76)->modName + "/" + store.keyHolder(open, 76)->name : std::string("none")));
+    CHECK_FALSE(store.keyHolder(open, 76));
+
+    // the mod's own other one, by its value now, and with its modifiers alike
+    CHECK_FALSE(store.keyHolder(open, 72));
+    CHECK(store.keyHolder(jump, "Ctrl+121"s) == std::nullopt);
+    REQUIRE(store.set(jump, "Ctrl+120"s));
+    const auto own = store.keyBindingHolder({ .modifiers = 2, .held = {}, .key = 120 }, &open);
+    REQUIRE(own);
+    CHECK(own->modName == "My Mod");
+    CHECK(own->name == "Jump");
+    // the setting asked for is not its own holder
+    CHECK_FALSE(store.keyHolder(open, 121));
+
+#ifndef ENABLE_FALLOUT_VR
+    // a key binding warns while its key is shared, also by a saved value, and no more once it is changed; VR reads no keys
+    CHECK(store.sharedKey(open).empty());
+    REQUIRE(store.set(open, 45));
+    CHECK(store.sharedKey(open) == "Used by Other Mod: Lamp too.");
+    REQUIRE(store.set(jump, "45"s));
+    CHECK(store.sharedKey(jump) == "Used by My Mod: Open too.");
+    REQUIRE(store.set(open, 46));
+    CHECK(store.sharedKey(open).empty());
+    CHECK(store.sharedKey(jump) == "Used by Other Mod: Lamp too.");
+#endif
 }
 
 TEST_CASE("ConfigSpecStore: every setting of the mod's own config spec is available, valid and clean with the shipped config")

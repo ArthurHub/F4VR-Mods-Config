@@ -22,7 +22,7 @@ namespace mods_config::ui
     {
         std::string text;
         std::string help;
-        std::string_view warning;
+        std::string warning;
         bool invalid = false;
         std::string_view result = {};
         std::optional<model::Applies> applies = {};

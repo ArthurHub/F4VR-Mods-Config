@@ -643,6 +643,8 @@ namespace mods_config::spec
      */
     void ConfigSpecStore::readValues(const model::Mod& mod)
     {
+        _savedKeys.reset();
+        _keyNotes.reset();
         const auto files = openFiles(mod);
         _options.read(mod, &_clientCalls, { .data = _dataFolder, .myGames = _myGamesFolder });
         addSettings(mod.frontPage.items, _settingList);
@@ -923,6 +925,7 @@ namespace mods_config::spec
         _limitsOf.clear();
         _saveFailure.clear();
         _lastSave.reset();
+        _keyNotes.reset();
     }
 
     /**
@@ -1092,6 +1095,7 @@ namespace mods_config::spec
     bool ConfigSpecStore::set(const model::Setting& setting, const model::Value& value)
     {
         F4CF_PERF_FUNCTION();
+        _keyNotes.reset();
         if (model::setsOthers(setting)) {
             return pickSets(setting, value);
         }
@@ -1440,7 +1444,6 @@ namespace mods_config::spec
         SettingsWritten written;
         const auto saved = applySaved(*saves, written);
         announceSave(*saves, written);
-        takeKeysFromHotkeys(written);
         if (!saved) {
             return failed(saved.error());
         }
@@ -1581,33 +1584,6 @@ namespace mods_config::spec
     }
 
     /**
-     * Takes the key of each key binding a Save wrote from another mod's hotkey that holds it in MCM, as MCM's Replace
-     * does, and has MCM write its file where it took any. A control of the game keeps its key, so both run on it.
-     */
-    void ConfigSpecStore::takeKeysFromHotkeys(const SettingsWritten& written) const
-    {
-        bool taken = false;
-        for (const auto* setting : _settingList) {
-            if (setting->type != model::SettingType::KeyBinding || !written.contains(setting)) {
-                continue;
-            }
-            const auto key = mcmKeyOf(*setting, *_entries.at(setting).baseline);
-            const auto holder = key ? mcm::keyHolder(*key) : std::nullopt;
-            if (holder && !holder->game && mcm::clearKeybind(*key)) {
-                logger::info("Took {} from the hotkey '{}' of '{}' for '{}'",
-                    model::keyComboName({ .modifiers = key->modifiers, .held = {}, .key = key->keyCode }),
-                    holder->id,
-                    holder->modName,
-                    _modName);
-                taken = true;
-            }
-        }
-        if (taken) {
-            mcm::commitKeybinds();
-        }
-    }
-
-    /**
      * What follows the settings a Save wrote, in the order of the config spec: each one's action runs with its value, and
      * one that takes effect after a restart is kept for the mod and counted as the last Save. Then, where it wrote any,
      * the mod's client is told once what it wrote, with the files, and each F4SE plugin of the config spec is sent the
@@ -1648,6 +1624,8 @@ namespace mods_config::spec
     std::expected<void, std::string> ConfigSpecStore::save()
     {
         auto saved = saveChanges();
+        _savedKeys.reset();
+        _keyNotes.reset();
         model::publishSaved(_modName, saved);
         return saved;
     }
@@ -1659,6 +1637,7 @@ namespace mods_config::spec
      */
     void ConfigSpecStore::discard()
     {
+        _keyNotes.reset();
         rollBack();
         _saveFailure.clear();
         _lastSave.reset();
@@ -1681,6 +1660,7 @@ namespace mods_config::spec
      */
     void ConfigSpecStore::discard(const model::Setting& setting)
     {
+        _keyNotes.reset();
         if (model::setsOthers(setting)) {
             for (const auto* target : setTargets(setting)) {
                 discard(*target);
@@ -1785,22 +1765,163 @@ namespace mods_config::spec
     }
 
     /**
-     * What MCM has a key binding's key bound to, as a hotkey's row asks it, with its Shift, Ctrl and Alt: a control of the
-     * game, or another mod's hotkey, which a Save takes the key from. None for no key, a free one, a chord, which MCM has
-     * none of, and where MCM cannot be asked: outside a loaded game, without MCM, and in VR.
+     * What holds a key binding's key: what MCM has it bound to, as a hotkey's row asks it, with its Shift, Ctrl and Alt, a
+     * control of the game or another mod's hotkey, and else another key binding (`keyBindingHolder`). Each keeps the key,
+     * as the mod reads its own file and MCM never hears of it, so both run on it. MCM is not asked for a chord, which it
+     * has none of, nor outside a loaded game, without MCM, and in VR.
      */
     std::optional<model::HotkeyHolder> ConfigSpecStore::keyHolder(const model::Setting& setting, const model::Value& value)
     {
         const auto key = mcmKeyOf(setting, value);
         const auto holder = key ? mcm::keyHolder(*key) : std::nullopt;
         if (!holder) {
-            return std::nullopt;
+            const auto combo = model::keyComboOf(setting.valueOptions.keyCodes, value);
+            return combo ? keyBindingHolder(*combo, &setting) : std::nullopt;
         }
         auto name = holder->game || !holder->name.empty() ? holder->name : std::format("{}: {}", holder->modName, holder->id);
         return model::HotkeyHolder{ .game = holder->game,
+            .shared = !holder->game,
             .name = std::move(name),
             .modName = holder->modName,
             .keyName = model::keyComboName({ .modifiers = key->modifiers, .held = {}, .key = key->keyCode }) };
+    }
+
+    /**
+     * The key binding of a config spec that has a key, with its Shift, Ctrl, Alt and the buttons held, all the same: of
+     * the mod that is selected, by its value now, but the setting asked for, and of the other config specs of the menu,
+     * by their saved values, read from their files, or their defaults where a file has none. Each mod reads its own file,
+     * so both keep the key (`shared`). None for no key and a free one.
+     */
+    std::optional<model::HotkeyHolder> ConfigSpecStore::keyBindingHolder(const model::KeyCombo& combo, const model::Setting* except)
+    {
+        if (combo.key == 0) {
+            return std::nullopt;
+        }
+        const auto holderOf = [&combo](const model::Setting& setting, const std::string& modName) {
+            return model::HotkeyHolder{ .game = false, .shared = true, .name = setting.text, .modName = modName, .keyName = model::keyComboName(combo) };
+        };
+        const auto holds = [&combo](const model::Setting& setting, const model::Value& value) {
+            const auto held = model::keyComboOf(setting.valueOptions.keyCodes, value);
+            return held && *held == combo;
+        };
+        for (const auto* setting : _settingList) {
+            if (setting != except && setting->type == model::SettingType::KeyBinding) {
+                if (const auto stored = value(*setting); stored.available && holds(*setting, stored.value)) {
+                    return holderOf(*setting, _modDisplayName);
+                }
+            }
+        }
+        for (const auto& saved : savedKeys()) {
+            if (saved.combo == combo && !(_mod && saved.modName == _modName)) {
+                return model::HotkeyHolder{ .game = false, .shared = true, .name = saved.text, .modName = saved.modDisplayName, .keyName = model::keyComboName(combo) };
+            }
+        }
+        return std::nullopt;
+    }
+
+    /**
+     * The saved key bindings of every config spec of the menu that have a key, kept until a Save or the next read of the
+     * selected mod: each file is read once, and a setting its file has no value of has its default.
+     */
+    const std::vector<ConfigSpecStore::SavedKey>& ConfigSpecStore::savedKeys()
+    {
+        if (_savedKeys) {
+            return *_savedKeys;
+        }
+        auto& keys = _savedKeys.emplace();
+        if (!_allMods) {
+            return keys;
+        }
+        for (const auto& mod : *_allMods) {
+            if (mod.source != model::Source::ConfigSpec) {
+                continue;
+            }
+            std::vector<const model::Setting*> settings;
+            addSettings(mod.frontPage.items, settings);
+            addSettings(mod.pages, settings);
+            std::map<std::string, std::unique_ptr<ModFile>, std::less<>> files;
+            for (const auto* setting : settings) {
+                const auto* storage = std::get_if<model::FileStorage>(&setting->storage);
+                const auto file = storage ? mod.files.find(storage->file) : mod.files.end();
+                if (setting->type != model::SettingType::KeyBinding || file == mod.files.end()) {
+                    continue;
+                }
+                auto& read = files[storage->file];
+                if (!read) {
+                    const auto path = (file->second.root == model::FileRoot::Data ? _dataFolder : _myGamesFolder) / filePath(file->second);
+                    read = file->second.format == model::FileFormat::Toml ? std::unique_ptr<ModFile>(std::make_unique<TomlFile>(path)) : std::make_unique<IniFile>(path);
+                    if (std::filesystem::exists(path)) {
+                        (void)read->read();
+                    }
+                }
+                const auto saved = read->contains(storage->path) ? read->value(storage->path, setting->valueType) : std::unexpected(std::string());
+                const auto keyValue = saved ? std::optional(*saved) : setting->defaultValue;
+                const auto combo = keyValue ? model::keyComboOf(setting->valueOptions.keyCodes, *keyValue) : std::unexpected(std::string());
+                if (combo && combo->key != 0) {
+                    keys.push_back({ .combo = *combo, .modName = mod.name, .modDisplayName = mod.displayName, .text = setting->text });
+                }
+            }
+        }
+        return keys;
+    }
+
+    /**
+     * What a key binding of the selected mod warns while another mod's key binding or MCM hotkey has its key too, as both
+     * run on it: `Used by My Mod: Open too.`. A control of the game is a note of its help line (`gameKey`), as most keys
+     * are one.
+     */
+    std::string ConfigSpecStore::sharedKey(const model::Setting& setting)
+    {
+        const auto* notes = keyNotes(setting);
+        return notes ? notes->shared : std::string();
+    }
+
+    /**
+     * What a key binding of the selected mod's help line notes while its key is a control of the game too, as both run on
+     * it: `Also the game's Activate.`.
+     */
+    std::string ConfigSpecStore::gameKey(const model::Setting& setting)
+    {
+        const auto* notes = keyNotes(setting);
+        return notes ? notes->game : std::string();
+    }
+
+    /**
+     * What a key binding of the selected mod says of its key that something else has too, made for every key binding of
+     * the mod at once, as one is first asked for after a change: an MCM hotkey or another key binding (`shared`), else
+     * a control of the game (`game`). None for a key no other has, and in VR, where no key is read.
+     */
+    const ConfigSpecStore::KeyNotes* ConfigSpecStore::keyNotes(const model::Setting& setting)
+    {
+#ifdef ENABLE_FALLOUT_VR
+        (void)setting;
+        return nullptr;
+#else
+        if (!_keyNotes) {
+            auto& notes = _keyNotes.emplace();
+            for (const auto* keyed : _settingList) {
+                if (keyed->type != model::SettingType::KeyBinding) {
+                    continue;
+                }
+                const auto stored = value(*keyed);
+                const auto combo = stored.available ? model::keyComboOf(keyed->valueOptions.keyCodes, stored.value) : std::unexpected(std::string());
+                if (!combo || combo->key == 0) {
+                    continue;
+                }
+                const auto key = mcmKeyOf(*keyed, stored.value);
+                const auto mcmHolder = key ? mcm::keyHolder(*key) : std::nullopt;
+                if (mcmHolder && !mcmHolder->game) {
+                    notes[keyed].shared = std::format("Used by {}: {} too.", mcmHolder->modName, mcmHolder->name.empty() ? mcmHolder->id : mcmHolder->name);
+                } else if (const auto holder = keyBindingHolder(*combo, keyed)) {
+                    notes[keyed].shared = std::format("Used by {}: {} too.", holder->modName, holder->name);
+                } else if (const auto control = key ? mcm::gameControlOf(*key) : std::nullopt) {
+                    notes[keyed].game = std::format("Also the game's {}.", *control);
+                }
+            }
+        }
+        const auto found = _keyNotes->find(&setting);
+        return found != _keyNotes->end() ? &found->second : nullptr;
+#endif
     }
 
     /**
@@ -1880,6 +2001,8 @@ namespace mods_config::spec
      */
     void ConfigSpecStore::readAgain()
     {
+        _savedKeys.reset();
+        _keyNotes.reset();
         if (!_mod) {
             return;
         }

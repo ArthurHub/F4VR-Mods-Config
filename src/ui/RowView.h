@@ -49,6 +49,13 @@ namespace mods_config::ui
         // is overridden
         std::optional<model::Applies> applies;
 
+        // what its warning says while another mod's key binding or MCM hotkey has its key too: empty for none
+        std::string sharedKey;
+
+        // what its help line notes while its key is a control of the game too, with the warning mark while it is pending:
+        // empty for none
+        std::string gameKey;
+
         // the mark after its name: invalid, warning, which an overridden setting has too, or none
         controls::Mark mark = controls::Mark::None;
 

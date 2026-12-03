@@ -142,7 +142,8 @@ namespace mods_config::ui
         const bool pending = stored.available && store->isHotkeyDirty(hotkey);
         key = std::get_if<std::string>(&stored.value);
         const std::string name = waiting ? waitingName(hotkey.allowModifierKeys, {}) : key ? *key : std::string("None");
-        const bool held = pending && !stored.reason.empty();
+        // a picked key that something else holds, or a bound one a config spec's key binding has too
+        const bool held = stored.available && !stored.reason.empty();
 
         controls::drawRowState();
         ImGui::BeginDisabled(!editable);
@@ -183,9 +184,18 @@ namespace mods_config::ui
             const auto saved = store->savedHotkey(hotkey);
             pointed.help = pending ? std::format("Discard the change, back to {}.", saved.value_or("None")) : std::string("Clear the key: the hotkey has none.");
         } else if (held) {
-            pointed.help = std::format("{} {}", stored.reason, hotkey.help);
+            // in the warning's color, as the row has the warning mark
+            pointed.warning = std::move(stored.reason);
+            pointed.help = hotkey.help;
+            if (!pending && key && *key != "None") {
+                pointed.help += pointed.help.empty() ? std::string(CLEAR_KEY_HELP) : std::format(" {}", CLEAR_KEY_HELP);
+            }
         } else {
             pointed.help = hotkey.help.empty() ? std::string("Press to pick its key.") : hotkey.help;
+            // a control of the game the key is too, in the warning's color, with no mark on the row
+            if (!pending) {
+                pointed.warning = store->hotkeyGameKey(hotkey);
+            }
             if (key && *key != "None") {
                 pointed.help += std::format(" {}", CLEAR_KEY_HELP);
             }
@@ -469,6 +479,13 @@ namespace mods_config::ui
             controls::dialogText(std::format("{} is the game's key for:", holder.keyName));
             controls::dialogHighlight(holder.name, controls::Tone::Warning);
             controls::dialogText("Binding will result in both actions being performed.");
+        } else if (holder.shared) {
+            controls::dialogTitle("Key used elsewhere", controls::Tone::Error);
+            controls::dialogText(std::format("{} is used by the mod:", holder.keyName));
+            controls::dialogHighlight(holder.modName, controls::Tone::Warning);
+            controls::dialogText("for:");
+            controls::dialogHighlight(holder.name, controls::Tone::Warning);
+            controls::dialogText("Binding will result in both actions being performed.");
         } else {
             controls::dialogTitle("Key held by another hotkey", controls::Tone::Error);
             controls::dialogText(std::format("{} is used by the mod:", holder.keyName));
@@ -478,7 +495,7 @@ namespace mods_config::ui
             controls::dialogText("Replacing will unbind the other hotkey.");
         }
 
-        const std::array buttons{ controls::DialogButton{ .label = holder.game ? "Bind anyway" : "Replace", .look = controls::ButtonLook::Danger },
+        const std::array buttons{ controls::DialogButton{ .label = holder.game || holder.shared ? "Bind anyway" : "Replace", .look = controls::ButtonLook::Danger },
             controls::DialogButton{ .label = "Cancel", .look = controls::ButtonLook::Quiet } };
         const int pressed = controls::dialogButtons(buttons);
         if (pressed < 0) {

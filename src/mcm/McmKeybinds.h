@@ -26,6 +26,7 @@ namespace mods_config::mcm
         void load(const std::filesystem::path& mcmFolder, std::string_view modName);
         const std::string* find(std::string_view id) const;
         std::optional<model::HotkeyKey> key(std::string_view id) const;
+        std::vector<std::string> ids() const;
         const std::string* mcmId(std::string_view id) const;
 
         // the mod's name as its keybinds.json has it, which MCM's calls take. Empty with no hotkeys

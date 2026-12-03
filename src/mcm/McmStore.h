@@ -142,6 +142,14 @@ namespace mods_config::mcm
         bool isHotkeyDirty(const model::Hotkey& hotkey) const override;
         bool setHotkey(const model::Hotkey& hotkey, model::HotkeyKey key) override;
         std::optional<model::HotkeyHolder> hotkeyHolder(const model::Hotkey& hotkey, model::HotkeyKey key) override;
+        std::string hotkeyGameKey(const model::Hotkey& hotkey) override;
+
+        // what else holds a key, which MCM does not know of: a config spec's key binding
+        void setKeyBindingHolder(std::function<std::optional<model::HotkeyHolder>(model::HotkeyKey)> holder)
+        {
+            _keyBindingHolder = std::move(holder);
+        }
+
         void discardHotkey(const model::Hotkey& hotkey) override;
         std::optional<std::string> savedHotkey(const model::Hotkey& hotkey) override;
         model::ActionResult run(const model::Action& action) override;
@@ -161,6 +169,9 @@ namespace mods_config::mcm
             std::string id;
             model::HotkeyKey key;
             std::optional<KeyHolder> holder;
+
+            // a config spec's key binding that keeps the key too, where MCM has nothing on it
+            std::optional<model::HotkeyHolder> shared;
             bool refused = false;
 
             // the hotkey's id and its mod's name as its keybinds.json has them, which MCM's calls take
@@ -214,6 +225,24 @@ namespace mods_config::mcm
 
         // the keys the player picked for hotkeys of the mod that is selected, in the order they were picked
         std::vector<PickedKey> _pickedKeys;
+        std::function<std::optional<model::HotkeyHolder>(model::HotkeyKey)> _keyBindingHolder;
+
+        /**
+         * What a hotkey says of its bound key that something else has too: a config spec's key binding's warning, and the
+         * game's note.
+         */
+        struct KeyNotes
+        {
+            std::string shared;
+            std::string game;
+        };
+
+        // the notes of each hotkey of the mod whose key something else has, by its id in small letters, made as one is
+        // first asked for, and again as the mod is read or saved
+        std::optional<std::map<std::string, KeyNotes, std::less<>>> _keyNotes;
+
+        std::string sharedKey(std::string_view id);
+        const KeyNotes* keyNotes(std::string_view id);
 
         // why the last Save did not bind every picked key, until the next change, Save or Discard. Empty with none
         std::string _saveFailure;

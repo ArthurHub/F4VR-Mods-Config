@@ -454,6 +454,8 @@ namespace mods_config::devbench
                 { "text", model::resolveClientText(setting.text, &store) },
                 { "help", model::resolveClientText(setting.help, &store) },
                 { "warning", textOrNull(view.warning) },
+                { "sharedKey", textOrNull(view.sharedKey) },
+                { "gameKey", textOrNull(view.gameKey) },
                 { "tag", textOrNull(view.applies ? ui::appliesTag(*view.applies) : std::string_view()) },
                 { "value", valueToJson(stored.value) },
                 { "available", stored.available },

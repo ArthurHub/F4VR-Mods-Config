@@ -130,7 +130,7 @@ namespace mods_config::ui
 
         PointedRow pointed{ .text = model::resolveClientText(button.text, store),
             .help = view.reason.empty() ? model::resolveClientText(button.help, store) : std::move(view.reason),
-            .warning = warning };
+            .warning = std::string(warning) };
         if (view.asksToSaveFirst) {
             pointed.help += pointed.help.empty() ? SAVE_FIRST_HELP : std::string(" ") + SAVE_FIRST_HELP;
         }

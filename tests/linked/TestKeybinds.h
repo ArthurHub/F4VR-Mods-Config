@@ -24,6 +24,10 @@ namespace test_keybinds
         TestKeybinds();
 
         std::map<mods_config::model::HotkeyKey, mods_config::mcm::KeyHolder>& held;
+
+        // the game's gameplay controls by key code, which `gameControlOf` reads apart from what MCM holds: MCM answers a
+        // key a hotkey has with the hotkey, also where it is a game control too
+        std::map<std::uint32_t, std::string>& gameControls;
         std::set<std::string>& noKey;
         std::set<std::string>& refused;
         std::vector<std::string>& calls;

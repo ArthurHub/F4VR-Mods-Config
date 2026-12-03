@@ -68,11 +68,13 @@ namespace mods_config::model
 
     /**
      * What a key picked for a hotkey takes it from, which the player is asked about first: a control of the game, by its
-     * name, which keeps the key too, or another hotkey, by its name and its mod, which loses it. With the key's own name.
+     * name, which keeps the key too, another hotkey, by its name and its mod, which loses it, or another config spec's key
+     * binding (`shared`), which keeps it too, as its mod reads its own file. With the key's own name.
      */
     struct HotkeyHolder
     {
         bool game = false;
+        bool shared = false;
         std::string name;
         std::string modName;
         std::string keyName;
@@ -145,6 +147,26 @@ namespace mods_config::model
          * not available for a store whose mods cannot name one, and for a setting the game does not have.
          */
         virtual StoredValue gameIniSetting(std::string_view)
+        {
+            return {};
+        }
+
+        // what a key binding's warning says while another mod's key binding or MCM hotkey has its key too, as `Used by My
+        // Mod: Open too.`. Empty for none, and for any other setting
+        virtual std::string sharedKey(const Setting&)
+        {
+            return {};
+        }
+
+        // what a key binding's help line notes while its key is a control of the game too, as `Also the game's
+        // Activate.`. Empty for none, and for any other setting
+        virtual std::string gameKey(const Setting&)
+        {
+            return {};
+        }
+
+        // the same of an MCM hotkey's bound key
+        virtual std::string hotkeyGameKey(const Hotkey&)
         {
             return {};
         }

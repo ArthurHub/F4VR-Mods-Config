@@ -69,6 +69,11 @@ namespace mods_config::mcm
         return std::nullopt;
     }
 
+    std::optional<std::string> gameControlOf(model::HotkeyKey)
+    {
+        return std::nullopt;
+    }
+
     bool clearKeybind(model::HotkeyKey)
     {
         return false;

@@ -74,6 +74,10 @@ namespace mods_config::menu
     {
         _nativeClients.setTranslations(&_translations);
         _configSpecStore.setPageContentReading(&_translations, _setup.plugins);
+        // an MCM hotkey's key is checked against the config specs' key bindings too, which MCM does not know of
+        _store.setKeyBindingHolder([this](const model::HotkeyKey key) {
+            return _configSpecStore.keyBindingHolder({ .modifiers = key.modifiers, .held = {}, .key = key.keyCode }, nullptr);
+        });
         _nativeClients.setPendingValueAction([this](const std::string_view modName, const std::string_view id, const model::Value& value) -> std::expected<void, std::string> {
             if (_fullPanel.isAsking()) {
                 return std::unexpected(std::string("the menu asks what to do with the unsaved changes"));
@@ -291,6 +295,7 @@ namespace mods_config::menu
         }
         _fullPanel.modList().setCategoryTable(std::move(categories));
         _fullPanel.setMods(std::move(mods));
+        _configSpecStore.setAllMods(&_fullPanel.mods());
         readCategoryChoices();
         _translations = std::move(translations);
     }

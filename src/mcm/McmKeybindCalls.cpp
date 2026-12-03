@@ -44,6 +44,45 @@ namespace mods_config::mcm
     }
 
     /**
+     * The event of the game's gameplay controls a key is mapped to, as the control map has it for the key's device: a key
+     * by its code, a mouse button by its number and the wheel by its notch's id, and a gamepad button by its mask.
+     */
+    std::optional<std::string> gameControlOf(const model::HotkeyKey key)
+    {
+#ifdef ENABLE_FALLOUT_VR
+        (void)key;
+        return std::nullopt;
+#else
+        constexpr std::uint32_t MOUSE_BUTTONS = 256;
+        constexpr std::uint32_t WHEEL_UP = 264;
+        constexpr std::uint32_t GAMEPAD_BUTTONS = 266;
+        const auto* map = RE::ControlMap::GetSingleton();
+        const auto* context = map ? map->controlMaps[std::to_underlying(RE::UserEvents::INPUT_CONTEXT_ID::kMainGameplay)] : nullptr;
+        if (!context || key.keyCode == 0) {
+            return std::nullopt;
+        }
+        auto device = RE::INPUT_DEVICE::kKeyboard;
+        auto id = static_cast<std::int32_t>(key.keyCode);
+        if (key.keyCode >= GAMEPAD_BUTTONS) {
+            device = RE::INPUT_DEVICE::kGamepad;
+            id = static_cast<std::int32_t>(F4SE::InputMap::GamepadKeycodeToMask(key.keyCode));
+        } else if (key.keyCode >= WHEEL_UP) {
+            device = RE::INPUT_DEVICE::kMouse;
+            id = key.keyCode == WHEEL_UP ? 0x800 : 0x900;
+        } else if (key.keyCode >= MOUSE_BUTTONS) {
+            device = RE::INPUT_DEVICE::kMouse;
+            id = static_cast<std::int32_t>(key.keyCode - MOUSE_BUTTONS);
+        }
+        for (const auto& mapping : context->deviceMappings[std::to_underlying(device)]) {
+            if (mapping.inputKey == id && !mapping.eventID.empty()) {
+                return std::string(mapping.eventID.c_str());
+            }
+        }
+        return std::nullopt;
+#endif
+    }
+
+    /**
      * Takes a key from whatever holds it in MCM, by the key: false for a key nothing held.
      */
     bool clearKeybind(const model::HotkeyKey key)
