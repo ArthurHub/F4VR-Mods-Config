@@ -195,4 +195,5 @@ namespace mods_config::spec
     std::optional<model::Applies> findApplies(const Json& value);
     Inherited inherit(const Json& value, const Inherited& above, ConfigSpecReading& reading);
     bool isBefore(const model::Problem& problem, const model::Problem& other);
+    void pickGameTexts(Json& value, const std::optional<RunningGame>& game);
 }

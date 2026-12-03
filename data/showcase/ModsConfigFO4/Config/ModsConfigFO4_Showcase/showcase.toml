@@ -245,6 +245,7 @@ bNoGamePlugin = false
 bMissingGamePlugin = false
 bF4sePlugin = false
 bNoF4sePlugin = false
+bGameText = false
 bWandMovement = false
 
 [Warnings]

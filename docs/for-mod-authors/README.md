@@ -146,6 +146,7 @@ ModsConfigSpecCheck.exe data/mod/ModsConfigFO4/Config/MyMod --data data/mod --fi
 - The folder is the one of your `spec.json`.
 - `--data` is your mod's tree of the game's `Data` folder: a file of the config spec in `Data`, and a dropdown of files, are read from it.
 - `--file` gives the file you ship for a file of the config spec in `My Games`, by its name in `files`. One not given isn't checked.
+- `--game vr` or `--game flat` reads it as that game does, for a config spec with [conditions on the game or texts by game](../design/schema.md#texts-by-game): run it once for each. With none, every condition on the game holds and a text by game is the VR one.
 - It exits with 1 when it prints anything, so a pre-commit hook or a CI step fails on it.
 
 ## Shipping It

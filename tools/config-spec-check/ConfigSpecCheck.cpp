@@ -126,13 +126,18 @@ namespace mods_config::spec_check
      * Read a mod's config spec as Mods Config FO4 VR reads it in the game, with the mod's own files in the places the
      * config spec names, and say what is wrong: each problem the menu reports to the author, a key a file does not
      * have, and a setting whose file holds another value than its default. Empty when nothing is. A file of My Games the
-     * request does not give is not there, as before the mod first runs, and its settings are not checked.
+     * request does not give is not there, as before the mod first runs, and its settings are not checked. Read as the
+     * request's game, of no known version, where it gives one.
      */
     std::vector<std::string> checkConfigSpec(const Request& request)
     {
         std::vector<std::string> findings;
         const auto specFile = request.specFolder / "spec.json";
-        const auto alone = spec::loadConfigSpecFile(specFile);
+        spec::PluginChecks checks;
+        if (request.isVR) {
+            checks.game = spec::RunningGame{ .isVR = *request.isVR, .version = {} };
+        }
+        const auto alone = spec::loadConfigSpecFile(specFile, {}, checks);
         if (!alone) {
             findings.push_back(std::format("error: {}: {}", specFile.string(), alone.error()));
             return findings;
@@ -162,7 +167,7 @@ namespace mods_config::spec_check
             return findings;
         }
 
-        auto mod = spec::loadConfigSpecFile(specFile, {}, {}, folders);
+        auto mod = spec::loadConfigSpecFile(specFile, {}, checks, folders);
         if (!mod) {
             findings.push_back(std::format("error: {}: {}", specFile.string(), mod.error()));
             return findings;

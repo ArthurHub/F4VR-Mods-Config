@@ -280,7 +280,8 @@ namespace mods_config::spec
          * A condition on the game the mod runs in: its `game`, `vr` or `flat`, which holds in that game, and in it only at
          * the `versions` given, and not at the `excludeVersions`. A version is matched by its start, by whole parts, so
          * `1.10` is every 1.10 version. The game does not change while it runs, so it is answered here, as a plugin is.
-         * With no game to ask, as in a test or the config spec checker, it holds. Or the reason it is not one.
+         * With no game to ask, as in a test, it holds, and with a game of no known version, as in the config spec checker
+         * told the game, its versions are not asked. Or the reason it is not one.
          */
         std::expected<model::Condition, std::string> loadGame(const Json& condition, const ConfigSpecReading& reading)
         {
@@ -308,7 +309,9 @@ namespace mods_config::spec
                 const auto isVersion = [&running](const std::string& start) {
                     return versionStartsWith(running->version, start);
                 };
-                holds = running->isVR == (game == "vr") && (versions->empty() || std::ranges::any_of(*versions, isVersion)) && std::ranges::none_of(*excluded, isVersion);
+                const bool unknownVersion = running->version.empty();
+                holds = running->isVR == (game == "vr") && (unknownVersion || versions->empty() || std::ranges::any_of(*versions, isVersion)) &&
+                        (unknownVersion || std::ranges::none_of(*excluded, isVersion));
             }
             return model::Condition{ .kind = holds ? Kind::All : Kind::Any, .setting = {}, .conditions = {} };
         }

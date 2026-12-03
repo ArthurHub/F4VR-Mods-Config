@@ -292,6 +292,7 @@ namespace mods_config::spec
         if (!configSpec.is_object()) {
             return std::unexpected("Not a JSON object"s);
         }
+        pickGameTexts(configSpec, plugins.game);
 
         model::Mod mod;
         mod.name = getText(configSpec, "modName");

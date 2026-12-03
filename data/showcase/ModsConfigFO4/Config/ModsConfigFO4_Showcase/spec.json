@@ -3649,6 +3649,14 @@
                   "type": "text",
                   "text": "Shown in flat Fallout 4 at any version but 1.10.163: { \"game\": \"flat\", \"excludeVersions\": [\"1.10.163\"] }.",
                   "visibleWhen": { "game": "flat", "excludeVersions": ["1.10.163"] }
+                },
+                {
+                  "type": "switcher",
+                  "valueType": "bool",
+                  "text": { "vr": "A text by game, in VR", "flat": "A text by game, in flat Fallout 4" },
+                  "help": { "vr": "A help line in VR only: flat Fallout 4 has no text of it, so the row has no help there." },
+                  "default": false,
+                  "storage": { "path": ["Conditions", "bGameText"] }
                 }
               ]
             },

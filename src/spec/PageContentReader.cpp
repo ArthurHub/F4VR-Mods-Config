@@ -65,6 +65,7 @@ namespace mods_config::spec
         if (!rows.is_array()) {
             return std::unexpected("its mod's client gave content that is not a JSON array"s);
         }
+        pickGameTexts(rows, plugins.game);
 
         ConfigSpecReading reading{ .translations = translations,
             .files = reader.files,

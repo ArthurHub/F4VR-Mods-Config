@@ -132,6 +132,32 @@ TEST_CASE("ConfigSpecCheck: a file given by a name the config spec has no file o
     CHECK(anyContains(checkConfigSpec(request), "no file 'settings'"));
 }
 
+TEST_CASE("ConfigSpecCheck: told the game, it reads the config spec as that game does, and with none as VR")
+{
+    // one config spec for both games, whose key differs by game, and whose shipped file is flat's
+    const test_files::TempFolder folder;
+    folder.write("spec/spec.json", R"({
+        "minSchemaVersion": 1, "modName": "BothGames", "applies": "save",
+        "files": { "config": { "format": "toml", "root": "myGames", "path": "Mods_Config/BothGames/BothGames.toml" } },
+        "defaultFile": "config",
+        "content": [
+            { "type": "switcher", "valueType": "bool", "text": "On", "default": true, "storage": { "path": ["Main", { "vr": "bVR", "flat": "bFlat" }] } },
+            { "type": "switcher", "valueType": "bool", "text": "VR only", "default": true, "storage": { "path": ["Main", "bVROnly"] },
+              "visibleWhen": { "game": "vr" } }
+        ]
+    })");
+    folder.write("BothGames.toml", "[Main]\nbFlat = true\nbVROnly = true\n");
+    Request request{ .specFolder = folder.path / "spec", .files = { { "config", folder.path / "BothGames.toml" } }, .dataFolder = {} };
+
+    request.isVR = false;
+    const auto flat = checkConfigSpec(request);
+    INFO((flat.empty() ? std::string() : flat.front()));
+    CHECK(flat.empty());
+
+    request.isVR.reset();
+    CHECK(anyContains(checkConfigSpec(request), "Main.bVR"));
+}
+
 TEST_CASE("ConfigSpecCheck: a folder with no spec.json is an error")
 {
     const test_files::TempFolder empty;

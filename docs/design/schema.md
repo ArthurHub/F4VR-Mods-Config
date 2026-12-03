@@ -700,8 +700,9 @@ Hiding or disabling a setting doesn't reset it or drop its pending edit. A condi
 
 - `game`: `vr` or `flat`, any case, holds in that game.
 - `versions` (optional): it holds only at one of them. `excludeVersions` (optional): never at one of them. Each matches the game's version by its start, by whole parts: `1.10` is every 1.10.x, and `1.10.98` is not `1.10.984`.
-- Answered once at game start, as a plugin is. With no game, as in `ModsConfigSpecCheck.exe`, it holds, so every row is checked.
+- Answered once at game start, as a plugin is. With no game, as in `ModsConfigSpecCheck.exe` without `--game`, it holds, so every row is checked; with `--game`, the versions aren't asked.
 - A hidden row's storage is still read: the other game's keys stay in the file, unused.
+- A field that is not a row, as the root's `modName`, takes a [text by game](#texts-by-game) instead.
 
 **Client states**, for what only the mod's code knows and changes at runtime:
 
@@ -734,6 +735,21 @@ Hiding or disabling a setting doesn't reset it or drop its pending edit. A condi
 - Asked as the page draws, so rows follow the settings menu.
 - A setting the game lacks is not available (row shows, no warning), logged once.
 - GMSTs aren't supported: plugins set them, not players.
+
+## Texts by game
+
+Any text of a config spec, at any depth, can be an object of a text per game, for one config spec that ships with both a VR and a flat build:
+
+```json
+"modName": { "vr": "MyModVR", "flat": "MyMod" },
+"displayName": { "vr": "My Mod VR", "flat": "My Mod" },
+"help": { "vr": "Take off the headset to read it." }
+```
+
+- An object whose only keys are `vr` and `flat`, one or both, each a text, is the running game's text. A game it has no text for leaves the field out, as if the config spec didn't have it; in a list, the item.
+- A row that differs by more than a text is two rows, each with a [condition on the game](#conditions).
+- Picked once, as the config spec is read, before anything else, so it works where any text does: `modName`, `files` paths, a `texture`, a row's `text`, `help`, a `storage` path's parts. The content a mod's client gives a page too.
+- With no game, as in `ModsConfigSpecCheck.exe` without `--game`, the VR text is picked.
 
 ## Choices
 

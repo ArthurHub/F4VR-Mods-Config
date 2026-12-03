@@ -338,6 +338,61 @@ TEST_CASE("ConfigSpecLoader: a condition on the game is answered as the config s
     }
 }
 
+TEST_CASE("ConfigSpecLoader: a text by game is the running game's, at any depth, and a game with none leaves the field out")
+{
+    const auto text = R"({
+        "minSchemaVersion": 1, "modName": { "vr": "MyModVR", "flat": "MyMod" }, "displayName": { "vr": "My Mod VR", "flat": "My Mod" },
+        "help": { "vr": "Take off the headset." }, "applies": "live",
+        "files": { "main": { "format": "toml", "root": "myGames", "path": { "vr": "Mods_Config/MyModVR/MyModVR.toml", "flat": "Mods_Config/MyMod/MyMod.toml" } } },
+        "defaultFile": "main",
+        "content": [
+            { "type": "switcher", "valueType": "bool", "text": { "vr": "In the headset", "flat": "On the screen" }, "default": true,
+              "storage": { "path": ["Main", "bOn"] } },
+            { "type": "dropdown", "valueType": "int", "text": "Hand", "default": 0, "valueOptions": { "options": ["a", { "vr": "b" }, "c"] },
+              "storage": { "path": ["Main", "iHand"] } },
+            { "type": "switcher", "valueType": "bool", "text": "Not texts by game", "help": { "vr": "a", "other": "b" }, "default": true,
+              "storage": { "path": ["Main", "bOther"] } }
+        ]
+    })";
+    const auto read = [&text](const bool isVR) {
+        auto mod = spec::loadConfigSpec(text, {}, { .game = spec::RunningGame{ .isVR = isVR, .version = "1.0" } });
+        if (!mod) {
+            FAIL(mod.error());
+        }
+        return std::move(*mod);
+    };
+    const auto options = [](const model::Mod& mod) {
+        std::vector<std::string> texts;
+        for (const auto& option : std::get<model::Setting>(mod.frontPage.items[1]).valueOptions.options) {
+            texts.push_back(option.text);
+        }
+        return texts;
+    };
+
+    const auto vr = read(true);
+    CHECK(vr.name == "MyModVR");
+    CHECK(vr.displayName == "My Mod VR");
+    CHECK(vr.help == "Take off the headset.");
+    CHECK(vr.files.at("main").path == "Mods_Config/MyModVR/MyModVR.toml");
+    CHECK(std::get<model::Setting>(vr.frontPage.items[0]).text == "In the headset");
+    CHECK(options(vr) == std::vector<std::string>{ "a", "b", "c" });
+
+    const auto flat = read(false);
+    CHECK(flat.name == "MyMod");
+    CHECK(flat.displayName == "My Mod");
+    CHECK(flat.help.empty());
+    CHECK(flat.files.at("main").path == "Mods_Config/MyMod/MyMod.toml");
+    CHECK(std::get<model::Setting>(flat.frontPage.items[0]).text == "On the screen");
+    // a list's item with no text of the game is left out
+    CHECK(options(flat) == std::vector<std::string>{ "a", "c" });
+
+    // an object with another key is no text by game, and is read as the field's own object, here no help
+    CHECK(std::get<model::Setting>(flat.frontPage.items[2]).help.empty());
+
+    // with no game, the VR text
+    CHECK(loaded(text).name == "MyModVR");
+}
+
 TEST_CASE("ConfigSpecLoader: a condition on the game that is not one is reported and left out")
 {
     const auto mod = loaded(configSpecOf(R"(

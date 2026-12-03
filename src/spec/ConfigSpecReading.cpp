@@ -254,4 +254,36 @@ namespace mods_config::spec
     {
         return getBool(row, "html") ? model::markupRuns(getShownText(row, "text", translations)) : std::vector<model::TextRun>{};
     }
+
+    /**
+     * Puts the running game's text in place of each text by game in a config spec, at any depth: an object whose only
+     * keys are `vr` and `flat`, one or both, each a text, as `{ "vr": "Mods Config FO4 VR", "flat": "Mods Config FO4" }`.
+     * A field, or an item of a list, whose object has no text of the game is taken out, as if the config spec did not
+     * have it. With no game, as in the config spec checker, the VR text is taken.
+     */
+    void pickGameTexts(Json& value, const std::optional<RunningGame>& game)
+    {
+        if (!value.is_object() && !value.is_array()) {
+            return;
+        }
+        const auto isGameTexts = [](const Json& object) {
+            return object.is_object() && !object.empty() && std::ranges::all_of(object.items(), [](const auto& item) {
+                return (item.key() == "vr" || item.key() == "flat") && item.value().is_string();
+            });
+        };
+        const char* const key = !game || game->isVR ? "vr" : "flat";
+        // an object's fields and a list's items alike: the iterator of a JSON value walks both
+        for (auto part = value.begin(); part != value.end();) {
+            if (!isGameTexts(*part)) {
+                pickGameTexts(*part, game);
+                ++part;
+            } else if (part->contains(key)) {
+                auto text = part->at(key);
+                *part = std::move(text);
+                ++part;
+            } else {
+                part = value.erase(part);
+            }
+        }
+    }
 }

@@ -1,6 +1,6 @@
 // ModsConfigSpecCheck: checks a mod's config spec as Mods Config FO4 VR reads it, against the files the mod ships.
 //
-//     ModsConfigSpecCheck <config spec folder> [--data <folder>] [--file <name>=<path>]...
+//     ModsConfigSpecCheck <config spec folder> [--data <folder>] [--file <name>=<path>]... [--game vr|flat]
 //
 //     ModsConfigSpecCheck data/mod/ModsConfigFO4/Config/MyMod --data data/mod --file config=data/config/MyMod.toml
 //
@@ -21,10 +21,12 @@ namespace
     int usage(const std::string_view problem)
     {
         std::cerr << problem << "\n"
-                  << "usage: ModsConfigSpecCheck <config spec folder> [--data <folder>] [--file <name>=<path>]...\n"
+                  << "usage: ModsConfigSpecCheck <config spec folder> [--data <folder>] [--file <name>=<path>]... [--game vr|flat]\n"
                   << "  <config spec folder>  the folder of the mod's spec.json, as data/mod/ModsConfigFO4/Config/MyMod\n"
                   << "  --data <folder>       the mod's tree of the game's Data folder, as data/mod: its files of the Data folder and its choices of files\n"
-                  << "  --file <name>=<path>  the file the mod ships for the config spec's file of My Games of that name, as config=data/config/MyMod.toml\n";
+                  << "  --file <name>=<path>  the file the mod ships for the config spec's file of My Games of that name, as config=data/config/MyMod.toml\n"
+                  << "  --game vr|flat        read it as that game does: its conditions on the game and its texts by game. With none,\n"
+                  << "                        every condition on the game holds, and a text by game is the VR one\n";
         return 2;
     }
 
@@ -67,6 +69,11 @@ int wmain(const int argc, wchar_t* argv[])
                 return usage("--file needs <name>=<path>");
             }
             request.files.insert_or_assign(utf8(file.substr(0, equals)), std::filesystem::path(file.substr(equals + 1)));
+        } else if (argument == L"--game") {
+            if (++i == argc || (std::wstring_view(argv[i]) != L"vr" && std::wstring_view(argv[i]) != L"flat")) {
+                return usage("--game needs vr or flat");
+            }
+            request.isVR = std::wstring_view(argv[i]) == L"vr";
         } else if (request.specFolder.empty()) {
             request.specFolder = argument;
         } else {

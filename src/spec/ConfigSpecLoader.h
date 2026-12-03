@@ -27,13 +27,14 @@ namespace mods_config::spec
     using PluginCheck = std::function<bool(std::string_view name)>;
 
     /**
-     * The game a config spec's conditions on the game are answered by.
+     * The game a config spec's conditions on the game and its texts by game are answered by.
      */
     struct RunningGame
     {
         bool isVR = true;
 
-        // the game's version, as `1.10.984.0`
+        // the game's version, as `1.10.984.0`. Empty where it is not known, as in the config spec checker: a condition's
+        // versions are then not asked
         std::string version;
     };
 
