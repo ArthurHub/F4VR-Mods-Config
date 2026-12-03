@@ -653,7 +653,12 @@ namespace mods_config::menu
     ui::HotkeyInput MenuController::hotkeyInput()
     {
         auto binding = _port.hotkeyBinding();
-        ui::HotkeyInput input{ .bindable = binding.bindable, .notBindable = std::move(binding.why), .presses = _port.keyPresses(), .openKey = 0, .openKeyName = {} };
+        ui::HotkeyInput input{ .bindable = binding.bindable,
+            .notBindable = std::move(binding.why),
+            .presses = _port.keyPresses(),
+            .openKey = 0,
+            .openKeyName = {},
+            .releases = _port.keyReleases() };
 #ifndef ENABLE_FALLOUT_VR
         input.openKey = static_cast<std::uint32_t>(g_config.openMenuKey);
         input.openKeyName = ui::keyName(g_config.openMenuKey);

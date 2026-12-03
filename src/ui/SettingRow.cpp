@@ -562,7 +562,7 @@ namespace
         case model::SettingType::KeyBinding: {
             // one whose value is not available has an empty box
             const bool waiting = context.hotkeyRows.isWaitingFor(setting);
-            const auto name = waiting                                ? std::string(ui::WAITING_FOR_KEY)
+            const auto name = waiting                                ? context.hotkeyRows.waitingName(setting)
                               : state.showsValue && stored.available ? model::keyValueName(setting.valueOptions.keyCodes, stored.value)
                                                                      : std::string();
             left = ui::drawKeyBox(right,

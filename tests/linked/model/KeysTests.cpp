@@ -104,6 +104,13 @@ TEST_CASE("Keys: a text is a key with its modifiers and the codes held, read in 
     CHECK(model::keyComboOf(KeyCodes::ScanCode, "274+276"s) == KeyCombo{ .modifiers = 0, .held = { 274 }, .key = 276 });
     CHECK(model::keyValueName(KeyCodes::VirtualKey, "274+276"s) == "Pad LB-A");
     CHECK(model::keyValueName(KeyCodes::VirtualKey, "Ctrl+65+276"s) == "Ctrl-A-Pad A");
+
+    // what a box that waits says of the keys held so far
+    CHECK(model::keysHeldName(0, {}).empty());
+    CHECK(model::keysHeldName(3, {}) == "Ctrl-Shift-...");
+    const std::vector<std::uint32_t> chord{ 274, 275 };
+    CHECK(model::keysHeldName(0, chord) == "Pad LB-RB-...");
+    CHECK(model::keysHeldName(2, chord) == "Ctrl-Pad LB-RB-...");
     CHECK(model::keyComboOf(KeyCodes::ScanCode, "Alt+68"s) == KeyCombo{ .modifiers = 4, .held = {}, .key = 0x79 });
     CHECK(model::keyComboOf(KeyCodes::VirtualKey, ""s) == KeyCombo{});
     CHECK(model::keyComboOf(KeyCodes::VirtualKey, "0"s) == KeyCombo{});

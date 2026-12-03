@@ -133,7 +133,7 @@ namespace mods_config::ui
         const bool waiting = _waiting == &hotkey;
         const bool pending = stored.available && store->isHotkeyDirty(hotkey);
         key = std::get_if<std::string>(&stored.value);
-        const std::string_view name = waiting ? WAITING_FOR_KEY : key ? std::string_view(*key) : "None";
+        const std::string name = waiting ? waitingName(hotkey.allowModifierKeys, {}) : key ? *key : std::string("None");
         const bool held = pending && !stored.reason.empty();
 
         controls::drawRowState();
@@ -255,8 +255,7 @@ namespace mods_config::ui
     {
         if (!editable || !store) {
             if (_waitingKey == &setting) {
-                _waitingKey = nullptr;
-                _refused.clear();
+                stopWaiting();
             }
             if (_asking && _asking->setting == &setting) {
                 _asking.reset();
@@ -267,6 +266,7 @@ namespace mods_config::ui
             _waiting = nullptr;
             _waitingKey = &setting;
             _refused.clear();
+            _chord.clear();
             return true;
         }
         if (_waitingKey != &setting && pointed && clearPressed()) {
@@ -278,16 +278,17 @@ namespace mods_config::ui
     }
 
     /**
-     * Takes the first key of the frame a waiting key binding takes, which ends the wait: into the store, or into the
-     * dialog first where a control of the game or another mod's hotkey holds it. Its own key is taken as it is. The Shift,
-     * Ctrl and Alt held are kept by a binding kept as a text, and left out of one kept as a code. A modifier alone and Esc
-     * are passed over, and a key with no code of the binding's kind and the menu's open key are refused with why. Returns
-     * whether a key was taken.
+     * Takes the key a waiting key binding is given in this frame, which ends the wait. The Shift, Ctrl and Alt held are kept
+     * by a binding kept as a text, and left out of one kept as a code. A text takes a gamepad's chord too: its buttons are
+     * gathered as they are pressed, and the first let go of binds them, the last pressed the key and the others held, so a
+     * tap of one is that button alone. A key of the keyboard or the mouse pressed while buttons are held is the key, with
+     * them held. A modifier alone and Esc are passed over, and a key with no code of the binding's kind is refused with
+     * why. Returns whether a key was taken.
      */
     bool HotkeyRows::takeKey(const model::Setting& setting, model::Store& store)
     {
         const auto& codes = setting.valueOptions.keyCodes;
-        const bool keepsModifiers = setting.valueType == model::StoredType::String;
+        const bool keepsText = setting.valueType == model::StoredType::String;
         for (const auto& press : _input.presses) {
             if (!model::isKeyBindingKey(press.keyCode)) {
                 continue;
@@ -296,23 +297,85 @@ namespace mods_config::ui
                 _refused = std::format("{} has no scan code, so it can't be this key. Press another.", model::keyName(press.keyCode));
                 continue;
             }
-            const model::KeyCombo combo{ .modifiers = keepsModifiers ? press.modifiers : 0, .held = {}, .key = press.keyCode };
-            const bool own = isOwnKey(setting, store, combo);
-            if (press.keyCode == _input.openKey && !own) {
-                _refused = std::format("{} opens this menu, so it can't be this key. Press another.", _input.openKeyName);
+            if (keepsText && model::isGamepadButton(press.keyCode)) {
+                if (std::ranges::find(_chord, press.keyCode) == _chord.end()) {
+                    _chord.push_back(press.keyCode);
+                }
+                _chordModifiers = press.modifiers;
                 continue;
             }
-            _waitingKey = nullptr;
-            _refused.clear();
-            auto value = model::keyValue(codes, setting.valueType, combo);
-            if (auto holder = own ? std::nullopt : store.keyHolder(setting, value)) {
-                _asking = Asking{ .hotkey = nullptr, .setting = &setting, .key = {}, .value = std::move(value), .holder = std::move(*holder) };
-            } else {
-                store.set(setting, value);
+            const model::KeyCombo combo{ .modifiers = keepsText ? press.modifiers : 0, .held = keepsText ? _chord : std::vector<std::uint32_t>{}, .key = press.keyCode };
+            if (bindKey(setting, store, combo)) {
+                return true;
             }
-            return true;
         }
-        return false;
+        const bool released = std::ranges::any_of(_input.releases, [this](const std::uint32_t code) {
+            return std::ranges::find(_chord, code) != _chord.end();
+        });
+        if (!released) {
+            return false;
+        }
+        model::KeyCombo combo{ .modifiers = _chordModifiers, .held = _chord, .key = _chord.back() };
+        combo.held.pop_back();
+        _chord.clear();
+        return bindKey(setting, store, combo);
+    }
+
+    /**
+     * Binds the key a waiting key binding was given, which ends the wait: into the store, or into the dialog first where a
+     * control of the game or another mod's hotkey holds it. Its own key is taken as it is, and the menu's open key is
+     * refused with why, which keeps the wait. Returns whether it was taken.
+     */
+    bool HotkeyRows::bindKey(const model::Setting& setting, model::Store& store, const model::KeyCombo& combo)
+    {
+        const bool own = isOwnKey(setting, store, combo);
+        if (combo.key == _input.openKey && !own) {
+            _refused = std::format("{} opens this menu, so it can't be this key. Press another.", _input.openKeyName);
+            return false;
+        }
+        stopWaiting();
+        auto value = model::keyValue(setting.valueOptions.keyCodes, setting.valueType, combo);
+        if (auto holder = own ? std::nullopt : store.keyHolder(setting, value)) {
+            _asking = Asking{ .hotkey = nullptr, .setting = &setting, .key = {}, .value = std::move(value), .holder = std::move(*holder) };
+        } else {
+            store.set(setting, value);
+        }
+        return true;
+    }
+
+    /**
+     * The key binding's row waits no more, and forgets what was pressed for it.
+     */
+    void HotkeyRows::stopWaiting()
+    {
+        _waitingKey = nullptr;
+        _refused.clear();
+        _chord.clear();
+    }
+
+    /**
+     * What the box of a waiting key binding says: the Shift, Ctrl and Alt held now and the gamepad's buttons held so far
+     * for a chord, as `Ctrl-Shift-...` or `Pad LB-...`, where a binding kept as a text keeps them, or to press a key.
+     */
+    std::string HotkeyRows::waitingName(const model::Setting& setting) const
+    {
+        return waitingName(setting.valueType == model::StoredType::String, _waitingKey == &setting ? _chord : std::vector<std::uint32_t>{});
+    }
+
+    /**
+     * What the box of a row that waits for a key says: the Shift, Ctrl and Alt held now, where the key keeps them, and the
+     * gamepad's buttons held so far, before the key, or to press a key while none is. The modifiers are ImGui's, which
+     * the window's keys reach while the panel takes the input.
+     */
+    std::string HotkeyRows::waitingName(const bool keepsModifiers, const std::vector<std::uint32_t>& chord)
+    {
+        std::uint32_t modifiers = 0;
+        if (keepsModifiers && ImGui::GetCurrentContext()) {
+            const auto& io = ImGui::GetIO();
+            modifiers = (io.KeyShift ? model::MODIFIER_SHIFT : 0) | (io.KeyCtrl ? model::MODIFIER_CONTROL : 0) | (io.KeyAlt ? model::MODIFIER_ALT : 0);
+        }
+        auto name = model::keysHeldName(modifiers, chord);
+        return name.empty() ? std::string(WAITING_FOR_KEY) : name;
     }
 
     /**
@@ -328,8 +391,9 @@ namespace mods_config::ui
             return _refused;
         }
         // one kept as a code keeps one key alone, so the modifiers held are said to be left out
-        return setting.valueType == model::StoredType::String ? "Press the key to bind, with Shift, Ctrl or Alt held as you like. Esc cancels."
-                                                              : "Press the key to bind. Shift, Ctrl and Alt are not kept. Esc cancels.";
+        return setting.valueType == model::StoredType::String
+                   ? "Press the key to bind, with Shift, Ctrl or Alt held as you like, or a gamepad's buttons together, bound as you let go. Esc cancels."
+                   : "Press the key to bind. Shift, Ctrl and Alt are not kept. Esc cancels.";
     }
 
     /**
@@ -345,8 +409,7 @@ namespace mods_config::ui
             return false;
         }
         _waiting = nullptr;
-        _waitingKey = nullptr;
-        _refused.clear();
+        stopWaiting();
         return true;
     }
 
@@ -356,8 +419,7 @@ namespace mods_config::ui
     void HotkeyRows::reset()
     {
         _waiting = nullptr;
-        _waitingKey = nullptr;
-        _refused.clear();
+        stopWaiting();
         _asking.reset();
     }
 

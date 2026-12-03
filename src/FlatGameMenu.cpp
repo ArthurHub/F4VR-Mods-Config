@@ -141,6 +141,20 @@ namespace mods_config
     }
 
     /**
+     * The keys and buttons let go of in this frame, read from the game's input queue.
+     */
+    std::vector<std::uint32_t> FlatGameMenu::keyReleases()
+    {
+        std::vector<std::uint32_t> releases;
+        for (const auto& edge : game::GameInput::get().edges()) {
+            if (!edge.down) {
+                releases.push_back(edge.keyCode);
+            }
+        }
+        return releases;
+    }
+
+    /**
      * The panel's window from the config's shares of the screen, and its layout's size from it at the scale of its text
      * size, worked out each frame from the screen's size: the framework keeps it on the screen and at its least size.
      * The canvases are rasterized at that scale, so the text is sharp: the framework follows a change of it.

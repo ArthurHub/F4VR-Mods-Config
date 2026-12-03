@@ -3840,16 +3840,21 @@ TEST_CASE("FullPanel: a key binding of a text keeps the Shift, Ctrl and Alt held
     CHECK(panel.helpLine().text() == "Combo: Right click or Del clears the key. (Default: Ctrl-F9)");
     CHECK(pressActs(panel, pageRow(0)));
     point(panel, pageRow(0));
-    CHECK(panel.helpLine().text() == "Combo: Press the key to bind, with Shift, Ctrl or Alt held as you like. Esc cancels.");
+    CHECK(panel.helpLine().text() == "Combo: Press the key to bind, with Shift, Ctrl or Alt held as you like, or a gamepad's buttons together, bound as you let go. Esc cancels.");
     pressKeys({ { .keyCode = 72, .modifiers = 3 } });
     CHECK(store.value(combo).value == model::Value(std::string("Ctrl+Shift+72")));
     CHECK(pressActs(panel, pageRow(1)));
     pressKeys({ { .keyCode = 72, .modifiers = 3 } });
     CHECK(store.value(code).value == model::Value(72));
 
-    // a gamepad's button is a key too, by its F4SE code: LB held is a modifier of no kind, so it is left out
+    // a gamepad's button is a key too, by its F4SE code, bound as it is let go
     CHECK(pressActs(panel, pageRow(0)));
     pressKeys({ { .keyCode = 276, .modifiers = 0 } });
+    CHECK(panel.isWaitingForHotkey());
+    panel.setHotkeyInput({ .bindable = false, .notBindable = {}, .presses = {}, .openKey = 0x79, .openKeyName = "F10", .releases = { 276 } });
+    drawFrames(panel, 1);
+    panel.setHotkeyInput(input());
+    drawFrames(panel, 2);
     CHECK(store.value(combo).value == model::Value(std::string("276")));
     point(panel, pageRow(0));
     CHECK(panel.helpLine().text().starts_with("Combo: Right click or Del clears the key."));
@@ -3859,6 +3864,77 @@ TEST_CASE("FullPanel: a key binding of a text keeps the Shift, Ctrl and Alt held
     point(panel, pageRow(0));
     panel.setHotkeyInput(input());
     CHECK(store.value(combo).value == model::Value(std::string()));
+}
+
+TEST_CASE("FullPanel: a key binding of a text takes a gamepad's chord as its first button is let go, and one of a code the first button")
+{
+    const test_panel::PanelContext context;
+    const test_keybinds::TestKeybinds mcmKeys;
+    const test_files::TempFolder myGames;
+    spec::ConfigSpecStore store({}, myGames.path);
+    auto mod = spec::loadConfigSpec(R"({
+        "minSchemaVersion": 1, "modName": "MyMod", "displayName": "My Mod", "applies": "live",
+        "files": { "main": { "format": "toml", "root": "myGames", "path": "Mods_Config/MyMod/MyMod.toml" } },
+        "defaultFile": "main",
+        "content": [
+            { "type": "keyBinding", "text": "Combo", "valueType": "string", "default": "Ctrl+120", "storage": { "path": ["Main", "sCombo"] } },
+            { "type": "keyBinding", "text": "Code", "default": 45, "storage": { "path": ["Main", "iCode"] } }
+        ]
+    })");
+    REQUIRE(mod);
+    FullPanel panel;
+    panel.setStore(model::Source::ConfigSpec, &store);
+    panel.setMods({ std::move(*mod) });
+    panel.select(selectionOf(0));
+    const auto& combo = std::get<model::Setting>(panel.mods()[0].frontPage.items[0]);
+    const auto& code = std::get<model::Setting>(panel.mods()[0].frontPage.items[1]);
+    // a frame of presses and of releases after them, then frames of none
+    const auto frame = [&](std::vector<std::uint32_t> presses, std::vector<std::uint32_t> releases = {}) {
+        std::vector<model::HotkeyKey> keys;
+        for (const auto press : presses) {
+            keys.push_back({ .keyCode = press, .modifiers = 0 });
+        }
+        panel.setHotkeyInput({ .bindable = false, .notBindable = {}, .presses = std::move(keys), .openKey = 0x79, .openKeyName = "F10", .releases = std::move(releases) });
+        drawFrames(panel, 1);
+        panel.setHotkeyInput({ .bindable = false, .notBindable = {}, .presses = {}, .openKey = 0x79, .openKeyName = "F10" });
+        drawFrames(panel, 1);
+    };
+    frame({});
+
+    // LB held, then A: nothing is bound until one is let go, and then A is the key with LB held
+    CHECK(pressActs(panel, pageRow(0)));
+    frame({ 274 });
+    frame({ 276 });
+    CHECK(panel.isWaitingForHotkey());
+    CHECK(store.value(combo).value == model::Value(std::string("Ctrl+120")));
+    frame({}, { 274 });
+    CHECK_FALSE(panel.isWaitingForHotkey());
+    CHECK(store.value(combo).value == model::Value(std::string("274+276")));
+
+    // the release of a button pressed before the wait, as the A that pressed the row, binds nothing
+    CHECK(pressActs(panel, pageRow(0)));
+    frame({}, { 276 });
+    CHECK(panel.isWaitingForHotkey());
+
+    // a key of the keyboard pressed with a button held is the key, with the button held
+    frame({ 275 });
+    frame({ 75 });
+    CHECK_FALSE(panel.isWaitingForHotkey());
+    CHECK(store.value(combo).value == model::Value(std::string("275+75")));
+
+    // Back forgets the buttons gathered
+    CHECK(pressActs(panel, pageRow(0)));
+    frame({ 274 });
+    CHECK(panel.back());
+    CHECK(pressActs(panel, pageRow(0)));
+    frame({ 276 }, { 276 });
+    CHECK(store.value(combo).value == model::Value(std::string("276")));
+
+    // one kept as a code takes the first button as it is pressed
+    CHECK(pressActs(panel, pageRow(1)));
+    frame({ 274 });
+    CHECK_FALSE(panel.isWaitingForHotkey());
+    CHECK(store.value(code).value == model::Value(274));
 }
 
 TEST_CASE("FullPanel: a key binding takes a left or right click, which the game's dialog asks about, and while it waits a click presses nothing else")

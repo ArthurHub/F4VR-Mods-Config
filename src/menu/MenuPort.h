@@ -106,6 +106,9 @@ namespace mods_config::menu
         // the keys and mouse buttons pressed in this frame, with the Shift, Ctrl and Alt held: none in VR
         virtual std::vector<model::HotkeyKey> keyPresses() = 0;
 
+        // the keys and buttons let go of in this frame: none in VR
+        virtual std::vector<std::uint32_t> keyReleases() = 0;
+
         // plays a pattern on the hand that points at the panel
         virtual void playHaptic(const input::HapticPattern& pattern) = 0;
 

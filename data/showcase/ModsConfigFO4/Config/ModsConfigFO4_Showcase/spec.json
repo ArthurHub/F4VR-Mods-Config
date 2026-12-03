@@ -1581,7 +1581,7 @@
                 {
                   "type": "keyBinding",
                   "text": "A chord",
-                  "help": "The codes before the last are held: \"274+276\" is A with LB held. Its file has it; the menu does not pick one.",
+                  "help": "The codes before the last are held: \"274+276\" is A with LB held. To pick one, hold the gamepad's buttons and let go: the last pressed is the key.",
                   "valueType": "string",
                   "default": "274+276",
                   "storage": { "path": ["Bindings", "sChord"] }

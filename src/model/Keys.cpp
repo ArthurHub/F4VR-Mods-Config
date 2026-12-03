@@ -206,7 +206,9 @@ namespace
     // the Shift, Ctrl and Alt of a key, as bits of its modifiers, and their words in a key binding's text, in the order
     // the text has them
     using ModifierWord = std::pair<std::uint32_t, std::string_view>;
-    constexpr std::array MODIFIER_WORDS{ ModifierWord{ 2, "Ctrl" }, ModifierWord{ 4, "Alt" }, ModifierWord{ 1, "Shift" } };
+    constexpr std::array MODIFIER_WORDS{ ModifierWord{ mods_config::model::MODIFIER_CONTROL, "Ctrl" },
+        ModifierWord{ mods_config::model::MODIFIER_ALT, "Alt" },
+        ModifierWord{ mods_config::model::MODIFIER_SHIFT, "Shift" } };
 
     /**
      * Whether a key is Shift, Ctrl or Alt, of either side, which are held with a hotkey's key and are none alone.
@@ -453,34 +455,66 @@ namespace mods_config::model
     }
 
     /**
+     * Whether an F4SE code is a gamepad's button, 266 to 281.
+     */
+    bool isGamepadButton(const std::uint32_t code)
+    {
+        return code >= FIRST_GAMEPAD_BUTTON && code <= LAST_GAMEPAD_BUTTON;
+    }
+
+    /**
+     * The words of the modifiers, then the names of the keys, joined by `-`: a gamepad's button after another says `Pad`
+     * once, as `Pad LB-A`.
+     */
+    std::string joinedKeyNames(const std::uint32_t modifiers, const std::span<const std::uint32_t> codes)
+    {
+        std::vector<std::string> parts;
+        for (const auto& [bit, word] : MODIFIER_WORDS) {
+            if (modifiers & bit) {
+                parts.emplace_back(word);
+            }
+        }
+        bool afterPad = false;
+        for (const auto code : codes) {
+            const bool pad = isGamepadButton(code);
+            auto part = keyName(code);
+            if (pad && afterPad && part.starts_with(PAD_PREFIX)) {
+                part.erase(0, PAD_PREFIX.size());
+            }
+            afterPad = pad;
+            parts.push_back(std::move(part));
+        }
+        std::string name;
+        for (const auto& part : parts) {
+            name += name.empty() ? part : std::format("-{}", part);
+        }
+        return name;
+    }
+
+    /**
      * A key as its row shows it, as MCM's menu names a hotkey's: the keys held with it, then its name, as `Ctrl-Shift-F10`,
-     * and `None` for no key. A gamepad's button after another says `Pad` once, as `Pad LB-A`.
+     * and `None` for no key.
      */
     std::string keyComboName(const KeyCombo& combo)
     {
         if (combo.key == 0) {
             return "None";
         }
-        std::string name;
-        for (const auto& [bit, word] : MODIFIER_WORDS) {
-            if (combo.modifiers & bit) {
-                name += std::format("{}-", word);
-            }
+        std::vector<std::uint32_t> codes = combo.held;
+        codes.push_back(combo.key);
+        return joinedKeyNames(combo.modifiers, codes);
+    }
+
+    /**
+     * What a box that waits for a key says of the keys held so far, before the key: `Ctrl-Shift-...`, `Pad LB-...`. Empty
+     * while none is held.
+     */
+    std::string keysHeldName(const std::uint32_t modifiers, const std::span<const std::uint32_t> held)
+    {
+        if (modifiers == 0 && held.empty()) {
+            return {};
         }
-        bool afterPad = false;
-        const auto partName = [&afterPad](const std::uint32_t code) {
-            const bool pad = code >= FIRST_GAMEPAD_BUTTON && code <= LAST_GAMEPAD_BUTTON;
-            auto part = keyName(code);
-            if (pad && afterPad && part.starts_with(PAD_PREFIX)) {
-                part.erase(0, PAD_PREFIX.size());
-            }
-            afterPad = pad;
-            return part;
-        };
-        for (const auto held : combo.held) {
-            name += std::format("{}-", partName(held));
-        }
-        return name + partName(combo.key);
+        return joinedKeyNames(modifiers, held) + "-...";
     }
 
     /**

@@ -31,6 +31,7 @@ namespace test_menu_port
         bool gameMenuTakingInput = false;
         menu::HotkeyBinding hotkeys;
         std::vector<model::HotkeyKey> pressedKeys;
+        std::vector<std::uint32_t> releasedKeys;
         bool adjusting = false;
         bool adjustEnds = false;
         bool frikInstalled = false;
@@ -94,6 +95,11 @@ namespace test_menu_port
         std::vector<model::HotkeyKey> keyPresses() override
         {
             return std::exchange(pressedKeys, {});
+        }
+
+        std::vector<std::uint32_t> keyReleases() override
+        {
+            return std::exchange(releasedKeys, {});
         }
 
         void playHaptic(const input::HapticPattern&) override

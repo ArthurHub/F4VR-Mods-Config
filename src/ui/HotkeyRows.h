@@ -9,6 +9,7 @@
 #include "Drawing.h"
 #include "HelpLine.h"
 #include "model/ConfigDefinition.h"
+#include "model/Keys.h"
 #include "model/Search.h"
 #include "model/Store.h"
 
@@ -33,6 +34,9 @@ namespace mods_config::ui
         // the key that opens the menu, and its name
         std::uint32_t openKey = 0;
         std::string openKeyName;
+
+        // the keys and buttons let go of in this frame, after its presses: a gamepad's chord is taken as the first is
+        std::vector<std::uint32_t> releases;
     };
 
     // what the box of a key says while it waits for one
@@ -74,6 +78,8 @@ namespace mods_config::ui
         std::optional<PointedRow> draw(const model::Hotkey& hotkey, model::Store* store, bool& pressActed, const model::SearchQuery* query);
         bool editKey(const model::Setting& setting, model::Store* store, bool editable, bool pressed, bool pointed);
         std::string keyHelp(const model::Setting& setting) const;
+        std::string waitingName(const model::Setting& setting) const;
+        static std::string waitingName(bool keepsModifiers, const std::vector<std::uint32_t>& chord);
         bool drawDialog(model::Store* store);
         bool cancel();
         void reset();
@@ -102,6 +108,8 @@ namespace mods_config::ui
         bool clearPressed() const;
         bool takeKey(const model::Hotkey& hotkey, model::Store& store);
         bool takeKey(const model::Setting& setting, model::Store& store);
+        bool bindKey(const model::Setting& setting, model::Store& store, const model::KeyCombo& combo);
+        void stopWaiting();
 
         HotkeyInput _input;
 
@@ -109,6 +117,11 @@ namespace mods_config::ui
         const model::Hotkey* _waiting = nullptr;
         const model::Setting* _waitingKey = nullptr;
         std::string _refused;
+
+        // the gamepad's buttons pressed for a key binding kept as a text, in their order, and the Shift, Ctrl and Alt
+        // held with the last: the first let go of binds them, the last pressed the key and the others held
+        std::vector<std::uint32_t> _chord;
+        std::uint32_t _chordModifiers = 0;
 
         /**
          * A key pressed for a hotkey or a key binding that the dialog asks about, as something else holds it: the key of

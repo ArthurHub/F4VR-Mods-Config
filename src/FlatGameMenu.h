@@ -26,6 +26,7 @@ namespace mods_config
         bool isGameMenuTakingInput() override;
         menu::HotkeyBinding hotkeyBinding() override;
         std::vector<model::HotkeyKey> keyPresses() override;
+        std::vector<std::uint32_t> keyReleases() override;
 
         void recenterPanel() override
         {}
