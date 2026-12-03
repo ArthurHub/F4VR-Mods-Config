@@ -2,11 +2,12 @@
 
 How to give your mod a page in Mods Config FO4 VR: why a config spec, your first one, how it ships with your mod, and how you test it in the game.
 
-Flat Fallout 4 has the same menu, Mods Config FO4, and reads the same config spec from the same place, so one `spec.json` gives your mod its page in both games. Where a path differs, flat's is `My Games\Fallout4` for `My Games\Fallout4VR`, and `ModsConfigFO4` for `ModsConfigFO4VR`. A controller binding, a haptic and an activation sphere are VR only: flat shows them read-only, marked "(VR only)", and a transform's editor has no Adjust in world there. A `keyBinding`, a key of the keyboard your mod reads, is flat only: the player presses the new key, and VR shows it read-only, marked "(flat only)".
+Flat Fallout 4 has the same menu, Mods Config FO4, and reads the same config spec from the same place, so one `spec.json` gives your mod its page in both games. Where a path differs, flat's is `My Games\Fallout4` for `My Games\Fallout4VR`, and `ModsConfigFO4` for `ModsConfigFO4VR`. A controller binding, a haptic and an activation sphere are VR only: flat shows them read-only, marked "(VR only)", and a transform's editor has no Adjust in world there. A `keyBinding`, a key, mouse button or gamepad button your mod reads, is flat only: the player presses the new key, and VR shows it read-only, marked "(flat only)" ([Key Bindings](#key-bindings)).
 
 - [Why a Config Spec](#why-a-config-spec)
 - [Your First Config Spec](#your-first-config-spec)
 - [A Layout That Works](#a-layout-that-works)
+- [Key Bindings](#key-bindings)
 - [Testing It in the Game](#testing-it-in-the-game)
 - [Shipping It](#shipping-it)
 - More
@@ -97,6 +98,23 @@ A suggestion, not a rule: FRIK's and Immersive Flashlight VR's pages are laid ou
 - **A choice of up to a number of things,** as three perks: a switcher each, in a section with `"maxOn": 3`. At the limit, the menu holds off the rest and says why ([A limit on switchers](../design/schema.md#a-limit-on-switchers)).
 
 Both mods also use what only a DLL connected to the menu gives: a version line with `{clientState:modVersion}`, and `CallNativeFunction` buttons ([Native API](native-api.md)). Leave those out without one. A DLL can also give a whole page's rows, for settings that depend on the game right now, as a switcher for each item the player carries: [A Page's Rows](native-api.md#a-pages-rows).
+
+## Key Bindings
+
+A `keyBinding` is a key your DLL reads in flat Fallout 4, by F4SE's codes: a key's virtual-key code (`36` is Home), a mouse button from 256, and a gamepad's button from 266 to 281 (`274` LB, `276` A). The player presses the new key on its row, or the buttons of the pad.
+
+- **A whole number** keeps one key alone, with no Ctrl, Alt or Shift: `"default": 36`. `0` is none. `"valueOptions": { "keyCodes": "scanCode" }` keeps a key's DirectInput scan code instead.
+- **A text,** `"valueType": "string"`, keeps the Ctrl, Alt and Shift held, and the gamepad's chords: `"Ctrl+Shift+36"`, or `"274+276"`, A pressed while LB is held. `""` is none.
+- **Read the text** by splitting it at `+`: `Ctrl`, `Alt` and `Shift` are modifiers, in any case, and the last number is the key; the numbers before it are the buttons held. Act on the key's press while the modifiers and the held buttons are down.
+- **A gamepad box:** keep the key and the pad's button in two rows, and name the second by its `id` in the first's `gamepad`. The second row is hidden, and the first shows it as a second box while a gamepad is connected, with one Discard and one Reset for both.
+- **Shared keys:** a key the game, an MCM hotkey or another mod's key binding uses is asked about before it is picked, and a key shared with another mod's binding or hotkey puts a warning on the row. The menu's own open key is refused.
+
+```json
+{ "type": "keyBinding", "id": "openKey", "text": "Open key", "valueType": "string", "default": "Ctrl+36", "storage": { "path": ["Main", "sOpenKey"] }, "gamepad": "openPad" }
+{ "type": "keyBinding", "id": "openPad", "text": "Open key (gamepad)", "valueType": "string", "default": "274+276", "storage": { "path": ["Main", "sOpenPad"] } }
+```
+
+Every rule is in [Key bindings](../design/schema.md#key-bindings) of the schema.
 
 ## Testing It in the Game
 

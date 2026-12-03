@@ -143,7 +143,7 @@ A `valueType` of `int` or `float` takes a number, with `min` and `max` in its `v
 
 ### Key bindings
 
-A key of the keyboard or a mouse button your mod reads, `keyBinding`, by its code: General's **Key binding** is Insert, and the Bindings page has one of each kind. In flat Fallout 4 a press on the row waits for the next key, the menu asks first about a key the game or another mod's hotkey uses, and a right click or Del clears it. VR shows it read-only. A whole number keeps one key alone; with a `valueType` of `string`, as General's, it keeps the Shift, Ctrl and Alt held too, as `"Ctrl+Shift+45"`.
+A key of the keyboard, a mouse button or a gamepad's button your mod reads, `keyBinding`, by its code: General's **Key binding** is Insert, and the Bindings page has one of each kind. In flat Fallout 4 a press on the row waits for the next key, the menu asks first about a key the game, another mod's hotkey or another key binding uses, and a right click or Del clears it. VR shows it read-only. A whole number keeps one key alone; with a `valueType` of `string`, as General's, it keeps the Shift, Ctrl and Alt held too, as `"Ctrl+Shift+45"`, and a gamepad's chord, as `"274+276"`. The Bindings page's **Keyboard and gamepad** shows a second row as its gamepad box, named by its `gamepad`.
 
 ```json
 { "type": "keyBinding", "text": "Key binding", "valueType": "string", "default": "45", "storage": { "path": ["Main", "sKey"] } }

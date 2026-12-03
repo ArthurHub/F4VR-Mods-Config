@@ -48,7 +48,7 @@ A config spec is written as an MCM config is, so most of yours carries over: `mo
 | `textinputInt`, `textinputFloat` | A `textinput` whose `valueType` is `int` or `float` |
 | `dropdownFiles` | A `dropdown` with a `listFromFolder` |
 | `keyinput` | A `keyBinding`, which the player picks in flat Fallout 4 |
-| `hotkey` | A `keyBinding` for a key your DLL reads itself, or a `cf.inputBinding` for a CommonFramework mod |
+| `hotkey` | A `keyBinding` for a key your DLL reads itself, with Ctrl, Alt and Shift, and a gamepad's button or chord in a second box, or a `cf.inputBinding` for a CommonFramework mod |
 | An image in `lib.swf` | An `image` of a texture under `Data\Textures` |
 | `positioner`, `CallExternalFunction` | None: they are of MCM's own Flash menu |
 | `ownerModName` | None: a config spec's pages are its mod's alone |
