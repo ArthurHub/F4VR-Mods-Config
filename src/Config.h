@@ -8,6 +8,7 @@
 #include "core/config/ConfigBase.h"
 #include "core/input/HapticPatterns.h"
 #include "menu/FlatPlacement.h"
+#include "model/Keys.h"
 #include "ui/Developer.h"
 #include "vr/imgui/ImGuiPointer.h"
 #include "vr/input/VRControllersManager.h"
@@ -27,8 +28,10 @@ namespace mods_config
         // Back, on the hand that points at the menu's panel, where the binding is on that hand
         input::InputBinding backBinding;
 
-        // Flat: the key that opens and closes the config menu, by F4SE's code (a virtual-key code, 0x79 for F10)
-        int openMenuKey = 0;
+        // Flat: the key that opens and closes the config menu, with the Shift, Ctrl and Alt held with it, and the
+        // gamepad's button or chord that does, by F4SE's codes (Home is 0x24). A key of 0 is none.
+        model::KeyCombo openMenuKey;
+        model::KeyCombo openMenuPad;
 
         // Help in the menu's title bar stands out, until the player first opens the Help page
         bool highlightHelp = false;

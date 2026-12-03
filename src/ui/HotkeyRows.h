@@ -17,7 +17,7 @@ namespace mods_config::ui
 {
     /**
      * What the hotkey rows and the key settings are drawn with in a frame, from the game: whether a hotkey's key can be
-     * bound now, why not where it can be elsewhere, the keys pressed, and the menu's own open key, which no hotkey takes.
+     * bound now, why not where it can be elsewhere, the keys pressed, and the menu's own open keys, which no other key takes.
      */
     struct HotkeyInput
     {
@@ -31,9 +31,8 @@ namespace mods_config::ui
         // takes them also while a hotkey is not bindable
         std::vector<model::HotkeyKey> presses;
 
-        // the key that opens the menu, and its name
-        std::uint32_t openKey = 0;
-        std::string openKeyName;
+        // the keys that open the menu, the keyboard's and the gamepad's, each with what is held with it: none in VR
+        std::vector<model::KeyCombo> openKeys;
 
         // the keys and buttons let go of in this frame, after its presses: a gamepad's chord is taken as the first is
         std::vector<std::uint32_t> releases;

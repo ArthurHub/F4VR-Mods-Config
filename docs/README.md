@@ -81,17 +81,17 @@ They are kept in a file the running game reloads as you save it, so you can edit
 
 Mods Config FO4 runs in Fallout 4 1.10.163, 1.10.984 and 1.11.240. The menu is a window on the screen, and the game keeps running behind it.
 
-- **Open / Close:** press **F10**. It also restores a minimized menu.
+- **Open / Close:** press **Home**, or on a gamepad press **A** while the left stick is pressed in. It also restores a minimized menu. The **Panel** page sets other keys, with Ctrl, Alt or Shift, and another gamepad button or chord, as **LB** + **RB** + **Back**.
 - **From the pause menu:** **Settings**, then **MODS CONFIG FO4**, last in the list. The pause menu stays open behind the menu, and closing the menu returns to it.
 - **Select and scroll:** the mouse selects and the wheel scrolls. While the menu is open, the game gets neither the mouse buttons nor the keys.
 - **Back:** **Esc** closes a popup, cancels an edit, or goes back a page. From the front page it closes the menu.
 - **Gamepad:** the right stick moves the cursor, **A** or **RT** presses, **B** goes back, and the left stick scrolls, and steps a slider or a choice pushed to a side. The pause menu's **MODS CONFIG FO4** opens the menu.
 - **Type:** select a text field and type.
 - **Move and resize:** drag the window by its empty space to move it, and by its bottom corners to resize it. Drag the gap beside the mod list to widen the list.
-- **Minimize:** **–** in the title bar hides the menu and keeps your page and edits. A small badge at the top right says it is there, and F10 brings it back.
+- **Minimize:** **–** in the title bar hides the menu and keeps your page and edits. A small badge at the top right says it is there, and the open key brings it back.
 - **MCM hotkeys:** in a loaded game, press a hotkey's key in its row, then press the new key, and Save. MCM binds it, as its own menu does.
 
-The menu's own settings are under **Mods Config FO4**. Its **Panel** page has the text size, the background's opacity, the key that opens the menu, the window's size and place, with **Reset size and place**, and how fast the gamepad's sticks move the cursor and scroll. There are no controller bindings, pointer or wrist buttons. A mod's settings that only work in VR, its controller bindings, haptics and activation spheres, are shown but not changed, marked "(VR only)", and a transform has no **Adjust in world**.
+The menu's own settings are under **Mods Config FO4**. Its **Panel** page has the text size, the background's opacity, the keys that open the menu, the window's size and place, with **Reset size and place**, and how fast the gamepad's sticks move the cursor and scroll. There are no controller bindings, pointer or wrist buttons. A mod's settings that only work in VR, its controller bindings, haptics and activation spheres, are shown but not changed, marked "(VR only)", and a transform has no **Adjust in world**.
 
 - Config: `%USERPROFILE%\Documents\My Games\Fallout4\Mods_Config\ModsConfigFO4\ModsConfigFO4.toml`, with `Categories.toml` beside it
 - Log: `%USERPROFILE%\Documents\My Games\Fallout4\F4SE\ModsConfigFO4.log`

@@ -8,7 +8,7 @@ namespace mods_config::ui
 {
     /**
      * The badge's content, as ImGui items so its canvas is measured by them: the menu's title, the shown mod's changes
-     * that wait for a Save or are invalid, in the footer's colors, and the key that restores the menu.
+     * that wait for a Save or are invalid, in the footer's colors, and the keys that restore the menu.
      */
     void drawMinimizedBadge(const MinimizedBadge& badge)
     {
@@ -25,7 +25,8 @@ namespace mods_config::ui
         }
 
         ImGui::PushStyleColor(ImGuiCol_Text, colors().muted);
-        ImGui::TextUnformatted(std::format("{} to restore", badge.restoreKey).c_str());
+        const auto restore = badge.restoreKey.empty() ? std::string("Restore from the pause menu") : std::format("{} to restore", badge.restoreKey);
+        ImGui::TextUnformatted(restore.c_str());
         ImGui::PopStyleColor();
     }
 }

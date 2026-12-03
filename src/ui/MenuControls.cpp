@@ -259,12 +259,15 @@ namespace mods_config::ui
 
     /**
      * The Navigation section of the Help page on flat Fallout 4: the open key, the mouse and the wheel, Esc for Back,
-     * typing, the breadcrumbs and Minimize, which the open key restores.
+     * typing, the breadcrumbs and Minimize, which the open key restores. With no open key, the pause menu's entry does.
      */
     std::vector<ControlHelp> flatMenuControls(const std::string_view openKey)
     {
+        const auto press = openKey.empty() ? std::string("Select MODS CONFIG FO4 in the pause menu's Settings") : std::format("Press {}", openKey);
         return {
-            { .name = "Open / Close", .text = std::format("Press {} to open or close the menu. This also restores a minimized menu.", openKey) },
+            { .name = "Open / Close",
+                .text = openKey.empty() ? std::format("{} to open the menu. This also restores a minimized menu. Set a key to open or close it on the Panel page.", press)
+                                        : std::format("{} to open or close the menu. This also restores a minimized menu.", press) },
             { .name = "Point and select",
                 .text = "Use the mouse to select and the wheel to scroll. While the menu is open, the game does not get the mouse buttons or the keys, "
                         "and it keeps running." },
@@ -277,38 +280,24 @@ namespace mods_config::ui
                         "Select any earlier page to jump back, or MODS CONFIG FO4 to return to the front page." },
             { .name = "Minimize",
                 .text = std::format("Select \xE2\x80\x93 in the title bar to hide the menu while inspecting changes in-game. "
-                                    "Your current page and unsaved edits are preserved. Press {} to bring it back and refresh its values.",
-                    openKey) },
+                                    "Your current page and unsaved edits are preserved. {} to bring it back and refresh its values.",
+                    press) },
         };
     }
 
     /**
-     * A key by F4SE's code, its virtual-key code, as the keyboard prints it: the keys the menu's open key is chosen from
-     * by their names, and another as its code.
+     * The menu's open keys as the Help page and the badge say them, each as its row shows it, joined by "or": `Home`,
+     * `Ctrl-F10 or Pad LS-A`. A key of none is left out, and empty for none.
      */
-    std::string keyName(const int keyCode)
+    std::string openKeysName(const std::vector<model::KeyCombo>& keys)
     {
-        constexpr int F1 = 0x70;
-        constexpr int F12 = 0x7B;
-        if (keyCode >= F1 && keyCode <= F12) {
-            return std::format("F{}", keyCode - F1 + 1);
+        std::string name;
+        for (const auto& key : keys) {
+            if (key.key != 0) {
+                name += name.empty() ? model::keyComboName(key) : std::format(" or {}", model::keyComboName(key));
+            }
         }
-        switch (keyCode) {
-        case 0x13:
-            return "Pause";
-        case 0x21:
-            return "Page Up";
-        case 0x22:
-            return "Page Down";
-        case 0x23:
-            return "End";
-        case 0x24:
-            return "Home";
-        case 0x2D:
-            return "Insert";
-        default:
-            return std::format("key {}", keyCode);
-        }
+        return name;
     }
 
     /**

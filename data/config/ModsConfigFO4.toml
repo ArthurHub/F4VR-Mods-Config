@@ -7,9 +7,17 @@
 # Useful to modify advanced settings and seeing the effects without restarting the game.
 
 
-# The key that opens and closes the menu, and restores it when it is minimized, by its virtual-key code:
-# 121 is F10, 112 to 123 are F1 to F12, 45 Insert, 36 Home, 35 End, 33 Page Up, 34 Page Down, 19 Pause.
-iOpenMenuKey = 121
+# The key that opens and closes the menu, and restores it when it is minimized, by its virtual-key code, with
+# the Shift, Ctrl and Alt held before it: "36" is Home, "Ctrl+121" Ctrl-F10. 112 to 123 are F1 to F12, 45 Insert,
+# 36 Home, 35 End, 33 Page Up, 34 Page Down, 19 Pause. "" for none: the pause menu's Settings still opens it.
+# The menu's Panel page sets it by a press of the key.
+sOpenMenuKey = "36"
+
+# The gamepad's button that does, by its code from 266, with the buttons held before it, as the Panel page sets it
+# by pressing them: "272+276" is A while the left stick is pressed in, "274+275+271" Back while LB and RB are held. 266 to 269 are the D-pad's up, down, left and
+# right, 270 Start, 271 Back, 272 and 273 the sticks' presses, 274 LB, 275 RB, 276 A, 277 B, 278 X, 279 Y, 280 LT,
+# 281 RT. "" for none. The buttons still reach the game as well.
+sOpenMenuPad = "272+276"
 
 # Help in the menu's title bar stands out as "? Help", until you first open the Help page, which turns this
 # off. Turn it on to have it stand out again.

@@ -143,12 +143,24 @@ TEST_CASE("MenuControls: the Help page's Navigation on flat has the open key, th
           "Your current page and unsaved edits are preserved. Press F10 to bring it back and refresh its values.");
 }
 
-TEST_CASE("MenuControls: a key is named as the keyboard prints it, and one the open key is not chosen from by its code")
+TEST_CASE("MenuControls: on flat with no open key, the Help page opens the menu from the pause menu")
 {
-    CHECK(ui::keyName(0x79) == "F10");
-    CHECK(ui::keyName(0x70) == "F1");
-    CHECK(ui::keyName(0x7B) == "F12");
-    CHECK(ui::keyName(0x21) == "Page Up");
-    CHECK(ui::keyName(0x2D) == "Insert");
-    CHECK(ui::keyName(0x41) == "key 65");
+    const auto controls = ui::flatMenuControls("");
+    CHECK(controls[0].text ==
+          "Select MODS CONFIG FO4 in the pause menu's Settings to open the menu. This also restores a minimized menu. "
+          "Set a key to open or close it on the Panel page.");
+    CHECK(controls[5].text ==
+          "Select \xE2\x80\x93 in the title bar to hide the menu while inspecting changes in-game. "
+          "Your current page and unsaved edits are preserved. Select MODS CONFIG FO4 in the pause menu's Settings to bring it back and refresh its "
+          "values.");
+}
+
+TEST_CASE("MenuControls: the open keys are named as their rows show them, joined by or, and none is left out")
+{
+    const model::KeyCombo ctrlF10{ .modifiers = model::MODIFIER_CONTROL, .held = {}, .key = 0x79 };
+    const model::KeyCombo padChord{ .modifiers = 0, .held = { 274, 275 }, .key = 271 };
+    CHECK(ui::openKeysName({ ctrlF10, padChord }) == "Ctrl-F10 or Pad LB-RB-Back");
+    CHECK(ui::openKeysName({ ctrlF10, {} }) == "Ctrl-F10");
+    CHECK(ui::openKeysName({ {}, padChord }) == "Pad LB-RB-Back");
+    CHECK(ui::openKeysName({ {}, {} }).empty());
 }

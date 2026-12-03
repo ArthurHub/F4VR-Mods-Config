@@ -55,6 +55,9 @@ namespace
     // the distance from a row of the tree to the next, as ModTree.cpp has it
     constexpr float TREE_ROW_PITCH = theme::CONTROL_HEIGHT + theme::SPACE_1;
 
+    // the menu's open key on flat, as it ships
+    const model::KeyCombo F10{ .modifiers = 0, .held = {}, .key = 0x79 };
+
     // what the help line says of an MCM mod's row in the tree
     constexpr auto MCM_ROW_HELP = "An MCM menu: a change is made in the game as you make it. Keep accepts it, and Revert sets it back.";
 
@@ -1855,7 +1858,7 @@ TEST_CASE("FullPanel: the help line says that a hotkey is read-only while no key
     CHECK_FALSE(pressActs(panel, pageRow(0)));
 
     // on flat, where a key can be bound elsewhere, the help says where
-    panel.setHotkeyInput({ .bindable = false, .notBindable = "Bind its key from the pause menu.", .presses = {}, .openKey = 0x79, .openKeyName = "F10" });
+    panel.setHotkeyInput({ .bindable = false, .notBindable = "Bind its key from the pause menu.", .presses = {}, .openKeys = { F10 } });
     point(panel, pageRow(0));
     CHECK(panel.helpLine().text() == "Open the menu: (Read-only) Bind its key from the pause menu. Opens it.");
 }
@@ -1881,7 +1884,7 @@ TEST_CASE("FullPanel: a press on a hotkey's row waits for a key, which waits for
     const auto& open = std::get<model::Hotkey>(panel.mods()[0].frontPage.items[0]);
     const auto& mods = std::get<model::Hotkey>(panel.mods()[0].frontPage.items[1]);
     const auto input = [](std::vector<model::HotkeyKey> presses = {}) {
-        return ui::HotkeyInput{ .bindable = true, .notBindable = {}, .presses = std::move(presses), .openKey = 0x79, .openKeyName = "F10" };
+        return ui::HotkeyInput{ .bindable = true, .notBindable = {}, .presses = std::move(presses), .openKeys = { F10 } };
     };
     const auto pressKeys = [&](std::vector<model::HotkeyKey> presses) {
         panel.setHotkeyInput(input(std::move(presses)));
@@ -1969,7 +1972,7 @@ TEST_CASE("FullPanel: a key a control of the game or another hotkey holds is ask
     panel.select(selectionOf(0));
     const auto& open = std::get<model::Hotkey>(panel.mods()[0].frontPage.items[0]);
     const auto input = [](std::vector<model::HotkeyKey> presses = {}) {
-        return ui::HotkeyInput{ .bindable = true, .notBindable = {}, .presses = std::move(presses), .openKey = 0x79, .openKeyName = "F10" };
+        return ui::HotkeyInput{ .bindable = true, .notBindable = {}, .presses = std::move(presses), .openKeys = { F10 } };
     };
     const auto pickKey = [&](const model::HotkeyKey key) {
         CHECK(pressActs(panel, pageRow(0)));
@@ -3700,7 +3703,7 @@ TEST_CASE("FullPanel: a key is picked in flat Fallout 4 as a hotkey's is, asked 
     const auto& scan = std::get<model::Setting>(panel.mods()[0].frontPage.items[1]);
     // a key setting takes the keys pressed also while a hotkey's key cannot be bound
     const auto input = [](std::vector<model::HotkeyKey> presses = {}) {
-        return ui::HotkeyInput{ .bindable = false, .notBindable = "Bind its key from the pause menu.", .presses = std::move(presses), .openKey = 0x79, .openKeyName = "F10" };
+        return ui::HotkeyInput{ .bindable = false, .notBindable = "Bind its key from the pause menu.", .presses = std::move(presses), .openKeys = { F10 } };
     };
     const auto pressKeys = [&](std::vector<model::HotkeyKey> presses) {
         panel.setHotkeyInput(input(std::move(presses)));
@@ -3828,7 +3831,7 @@ TEST_CASE("FullPanel: a key binding of a text keeps the Shift, Ctrl and Alt held
     const auto& combo = std::get<model::Setting>(panel.mods()[0].frontPage.items[0]);
     const auto& code = std::get<model::Setting>(panel.mods()[0].frontPage.items[1]);
     const auto input = [](std::vector<model::HotkeyKey> presses = {}) {
-        return ui::HotkeyInput{ .bindable = false, .notBindable = {}, .presses = std::move(presses), .openKey = 0x79, .openKeyName = "F10" };
+        return ui::HotkeyInput{ .bindable = false, .notBindable = {}, .presses = std::move(presses), .openKeys = { F10 } };
     };
     const auto pressKeys = [&](std::vector<model::HotkeyKey> presses) {
         panel.setHotkeyInput(input(std::move(presses)));
@@ -3854,7 +3857,7 @@ TEST_CASE("FullPanel: a key binding of a text keeps the Shift, Ctrl and Alt held
     CHECK(pressActs(panel, pageRow(0)));
     pressKeys({ { .keyCode = 276, .modifiers = 0 } });
     CHECK(panel.isWaitingForHotkey());
-    panel.setHotkeyInput({ .bindable = false, .notBindable = {}, .presses = {}, .openKey = 0x79, .openKeyName = "F10", .releases = { 276 } });
+    panel.setHotkeyInput({ .bindable = false, .notBindable = {}, .presses = {}, .openKeys = { F10 }, .releases = { 276 } });
     drawFrames(panel, 1);
     panel.setHotkeyInput(input());
     drawFrames(panel, 2);
@@ -3867,6 +3870,57 @@ TEST_CASE("FullPanel: a key binding of a text keeps the Shift, Ctrl and Alt held
     point(panel, pageRow(0));
     panel.setHotkeyInput(input());
     CHECK(store.value(combo).value == model::Value(std::string()));
+}
+
+TEST_CASE("FullPanel: a key binding refuses the menu's open keys by the whole key, with what is held with it")
+{
+    const test_panel::PanelContext context;
+    const test_keybinds::TestKeybinds mcmKeys;
+    const test_files::TempFolder myGames;
+    spec::ConfigSpecStore store({}, myGames.path);
+    auto mod = spec::loadConfigSpec(R"({
+        "minSchemaVersion": 1, "modName": "MyMod", "displayName": "My Mod", "applies": "live",
+        "files": { "main": { "format": "toml", "root": "myGames", "path": "Mods_Config/MyMod/MyMod.toml" } },
+        "defaultFile": "main",
+        "content": [
+            { "type": "keyBinding", "text": "Combo", "valueType": "string", "default": "45", "storage": { "path": ["Main", "sCombo"] } }
+        ]
+    })");
+    REQUIRE(mod);
+    FullPanel panel;
+    panel.setStore(model::Source::ConfigSpec, &store);
+    panel.setMods({ std::move(*mod) });
+    panel.select(selectionOf(0));
+    const auto& combo = std::get<model::Setting>(panel.mods()[0].frontPage.items[0]);
+    // the open keys: Ctrl-F10, and A while LB is held
+    const std::vector<model::KeyCombo> openKeys{ { .modifiers = model::MODIFIER_CONTROL, .held = {}, .key = 0x79 }, { .modifiers = 0, .held = { 274 }, .key = 276 } };
+    const auto frame = [&](std::vector<model::HotkeyKey> presses, std::vector<std::uint32_t> releases = {}) {
+        panel.setHotkeyInput({ .bindable = false, .notBindable = {}, .presses = std::move(presses), .openKeys = openKeys, .releases = std::move(releases) });
+        drawFrames(panel, 1);
+        panel.setHotkeyInput({ .bindable = false, .notBindable = {}, .presses = {}, .openKeys = openKeys });
+        drawFrames(panel, 1);
+    };
+    frame({});
+
+    // Ctrl-F10 is refused, and the wait goes on
+    CHECK(pressActs(panel, pageRow(0)));
+    frame({ { .keyCode = 0x79, .modifiers = model::MODIFIER_CONTROL } });
+    CHECK(panel.isWaitingForHotkey());
+    point(panel, pageRow(0));
+    CHECK(panel.helpLine().text() == "Combo: Ctrl-F10 opens this menu, so it can't be this key. Press another.");
+
+    // LB-A, the gamepad's open key, is refused too
+    frame({ { .keyCode = 274, .modifiers = 0 } });
+    frame({ { .keyCode = 276, .modifiers = 0 } }, { 276 });
+    CHECK(panel.isWaitingForHotkey());
+    point(panel, pageRow(0));
+    CHECK(panel.helpLine().text() == "Combo: Pad LB-A opens this menu, so it can't be this key. Press another.");
+    CHECK(store.value(combo).value == model::Value(std::string("45")));
+
+    // F10 alone does not open the menu, so it is this key
+    frame({ { .keyCode = 0x79, .modifiers = 0 } });
+    CHECK_FALSE(panel.isWaitingForHotkey());
+    CHECK(store.value(combo).value == model::Value(std::string("121")));
 }
 
 TEST_CASE("FullPanel: a key binding of a text takes a gamepad's chord as its first button is let go, and one of a code the first button")
@@ -3897,9 +3951,9 @@ TEST_CASE("FullPanel: a key binding of a text takes a gamepad's chord as its fir
         for (const auto press : presses) {
             keys.push_back({ .keyCode = press, .modifiers = 0 });
         }
-        panel.setHotkeyInput({ .bindable = false, .notBindable = {}, .presses = std::move(keys), .openKey = 0x79, .openKeyName = "F10", .releases = std::move(releases) });
+        panel.setHotkeyInput({ .bindable = false, .notBindable = {}, .presses = std::move(keys), .openKeys = { F10 }, .releases = std::move(releases) });
         drawFrames(panel, 1);
-        panel.setHotkeyInput({ .bindable = false, .notBindable = {}, .presses = {}, .openKey = 0x79, .openKeyName = "F10" });
+        panel.setHotkeyInput({ .bindable = false, .notBindable = {}, .presses = {}, .openKeys = { F10 } });
         drawFrames(panel, 1);
     };
     frame({});
@@ -3969,15 +4023,10 @@ TEST_CASE("FullPanel: a key binding's gamepad box is shown while a gamepad is co
         for (const auto press : presses) {
             keys.push_back({ .keyCode = press, .modifiers = 0 });
         }
-        panel.setHotkeyInput({ .bindable = false,
-            .notBindable = {},
-            .presses = std::move(keys),
-            .openKey = 0x79,
-            .openKeyName = "F10",
-            .releases = std::move(releases),
-            .gamepadConnected = connected });
+        panel.setHotkeyInput(
+            { .bindable = false, .notBindable = {}, .presses = std::move(keys), .openKeys = { F10 }, .releases = std::move(releases), .gamepadConnected = connected });
         drawFrames(panel, 1);
-        panel.setHotkeyInput({ .bindable = false, .notBindable = {}, .presses = {}, .openKey = 0x79, .openKeyName = "F10", .releases = {}, .gamepadConnected = connected });
+        panel.setHotkeyInput({ .bindable = false, .notBindable = {}, .presses = {}, .openKeys = { F10 }, .releases = {}, .gamepadConnected = connected });
         drawFrames(panel, 1);
     };
     // the gamepad box at the right of the control, and the key binding's own before it, each at its least width
@@ -4056,7 +4105,7 @@ TEST_CASE("FullPanel: a key binding takes a left or right click, which the game'
     const auto& shoot = std::get<model::Setting>(panel.mods()[0].frontPage.items[0]);
     const auto& other = std::get<model::Setting>(panel.mods()[0].frontPage.items[1]);
     const auto input = [](std::vector<model::HotkeyKey> presses = {}) {
-        return ui::HotkeyInput{ .bindable = true, .notBindable = {}, .presses = std::move(presses), .openKey = 0x79, .openKeyName = "F10" };
+        return ui::HotkeyInput{ .bindable = true, .notBindable = {}, .presses = std::move(presses), .openKeys = { F10 } };
     };
     // a left click on a row, its press in the frame the mouse goes down
     const auto clickOn = [&](const int row) {

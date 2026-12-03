@@ -13,6 +13,30 @@ namespace
     const char* DEVELOPER_SECTION = "Developer";
     const char* GAMEPAD_SECTION = "Gamepad";
 
+    // the open keys the config ships: Home, as F10 is often a shader injector's, and A while the left stick is pressed in,
+    // which no control of the game is
+    constexpr std::uint32_t OPEN_MENU_KEY = 0x24;
+    constexpr std::uint32_t PAD_LS = 272;
+    constexpr std::uint32_t PAD_A = 276;
+
+    /**
+     * A key binding's text in the config, as a key binding of the menu writes it (`Ctrl+121`, `274+275+271`): the
+     * fallback for a text that is no key binding, with a warning.
+     */
+    mods_config::model::KeyCombo keyComboValue(const toml::node_view<const toml::node> section, const std::string_view key, const mods_config::model::KeyCombo& fallback)
+    {
+        const auto text = section[key].value<std::string>();
+        if (!text) {
+            return fallback;
+        }
+        auto combo = mods_config::model::keyComboOf(mods_config::model::KeyCodes::VirtualKey, *text);
+        if (!combo) {
+            logger::warn("{} = \"{}\" {}; using {}", key, *text, combo.error(), mods_config::model::keyComboName(fallback));
+            return fallback;
+        }
+        return *combo;
+    }
+
     // the shipped Back and move, as the TOML has them: a tap is shorter than 0.3 s, and the move takes hold after it
     constexpr input::InputBinding BACK_BINDING{ .hand = input::Hand::Any, .type = input::ActivationType::Tap, .button = vr::k_EButton_Grip };
     constexpr input::InputBinding MOVE_BINDING{ .hand = input::Hand::Any, .type = input::ActivationType::HoldDown, .button = vr::k_EButton_Grip, .duration = 0.3f };
@@ -46,8 +70,8 @@ namespace mods_config
 
         highlightHelp = config[DEFAULT_SECTION]["bHighlightHelp"].value_or(true);
 
-        // F10
-        openMenuKey = config[DEFAULT_SECTION]["iOpenMenuKey"].value_or(0x79);
+        openMenuKey = keyComboValue(config[DEFAULT_SECTION], "sOpenMenuKey", { .modifiers = 0, .held = {}, .key = OPEN_MENU_KEY });
+        openMenuPad = keyComboValue(config[DEFAULT_SECTION], "sOpenMenuPad", { .modifiers = 0, .held = { PAD_LS }, .key = PAD_A });
 
         // a panel has a size and stands in front of the player, whatever the file says
         const auto panel = config[PANEL_SECTION];

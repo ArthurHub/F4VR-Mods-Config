@@ -7,8 +7,8 @@
 namespace mods_config::ui
 {
     /**
-     * What the badge of the minimized menu tells on flat: the key that restores it, and the shown mod's editing session
-     * as the footer has it.
+     * What the badge of the minimized menu tells on flat: the keys that restore it, none where the pause menu's entry
+     * alone does, and the shown mod's editing session as the footer has it.
      */
     struct MinimizedBadge
     {

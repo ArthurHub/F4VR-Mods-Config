@@ -46,6 +46,16 @@ namespace
         };
         return isKey(store.value(setting).value) || isKey(store.savedValue(setting));
     }
+
+    /**
+     * The menu's open key that a key is, with the same keys held: the keyboard's or the gamepad's. None for another key,
+     * also the same key with other modifiers, which does not open the menu.
+     */
+    const model::KeyCombo* openKey(const mods_config::ui::HotkeyInput& input, const model::KeyCombo& combo)
+    {
+        const auto found = std::ranges::find(input.openKeys, combo);
+        return found != input.openKeys.end() && combo.key != 0 ? &*found : nullptr;
+    }
 }
 
 namespace mods_config::ui
@@ -219,11 +229,11 @@ namespace mods_config::ui
             if (!model::isBindableKey(press.keyCode)) {
                 continue;
             }
-            if (press.keyCode == _input.openKey) {
-                _refused = std::format("{} opens this menu, so it can't be a hotkey's key. Press another.", _input.openKeyName);
+            const model::HotkeyKey key{ .keyCode = press.keyCode, .modifiers = hotkey.allowModifierKeys ? press.modifiers : 0 };
+            if (const auto* open = openKey(_input, { .modifiers = key.modifiers, .held = {}, .key = key.keyCode })) {
+                _refused = std::format("{} opens this menu, so it can't be a hotkey's key. Press another.", model::keyComboName(*open));
                 continue;
             }
-            const model::HotkeyKey key{ .keyCode = press.keyCode, .modifiers = hotkey.allowModifierKeys ? press.modifiers : 0 };
             _waiting = nullptr;
             _refused.clear();
             if (auto holder = store.hotkeyHolder(hotkey, key)) {
@@ -357,8 +367,8 @@ namespace mods_config::ui
     bool HotkeyRows::bindKey(const model::Setting& setting, model::Store& store, const model::KeyCombo& combo)
     {
         const bool own = isOwnKey(setting, store, combo);
-        if (combo.key == _input.openKey && !own) {
-            _refused = std::format("{} opens this menu, so it can't be this key. Press another.", _input.openKeyName);
+        if (const auto* open = own ? nullptr : openKey(_input, combo)) {
+            _refused = std::format("{} opens this menu, so it can't be this key. Press another.", model::keyComboName(*open));
             return false;
         }
         stopWaiting();

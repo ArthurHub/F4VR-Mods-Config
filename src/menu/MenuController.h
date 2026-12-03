@@ -36,6 +36,12 @@ namespace mods_config::menu
             return _fullPanel.isWaitingForHotkey();
         }
 
+        // a text field of the shown panel takes the typing, so a key typed is not the open key
+        bool isTyping() const
+        {
+            return isOpen() && !isMinimized() && _typing;
+        }
+
         bool isAdjusting() const;
 
         void open();
@@ -100,6 +106,9 @@ namespace mods_config::menu
 
         bool _open = false;
         bool _minimized = false;
+
+        // a text field took the typing in the panel's last frame
+        bool _typing = false;
 
         bool _minimizeRequested = false;
         bool _closeRequested = false;

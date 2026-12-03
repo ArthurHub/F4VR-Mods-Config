@@ -20,7 +20,7 @@ Press in **both** thumbsticks and hold them for a second. If nothing happens, ch
 
 The gesture is `kOpenMenuBinding` in the menu's config file, in case it was changed there.
 
-In flat Fallout 4, press **F10**, or open it from the pause menu: **Settings**, then **MODS CONFIG FO4**. Its log is `%USERPROFILE%\Documents\My Games\Fallout4\F4SE\ModsConfigFO4.log`. No log means F4SE didn't load the plugin: check that F4SE and [Address Library for F4SE Plugins](https://www.nexusmods.com/fallout4/mods/47327) are the versions for your game's version. The key is on the **Panel** page of the menu's own settings.
+In flat Fallout 4, press **Home**, or **A** with the left stick pressed in on a gamepad, or open it from the pause menu: **Settings**, then **MODS CONFIG FO4**. Its log is `%USERPROFILE%\Documents\My Games\Fallout4\F4SE\ModsConfigFO4.log`. No log means F4SE didn't load the plugin: check that F4SE and [Address Library for F4SE Plugins](https://www.nexusmods.com/fallout4/mods/47327) are the versions for your game's version. The key, and a gamepad's button or chord that opens it, are on the **Panel** page of the menu's own settings.
 
 </details>
 

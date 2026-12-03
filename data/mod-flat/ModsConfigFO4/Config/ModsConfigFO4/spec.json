@@ -84,34 +84,23 @@
           "storage": { "path": ["Panel", "iBackgroundOpacity"] }
         },
         {
-          "type": "dropdown",
-          "valueType": "int",
+          "type": "keyBinding",
+          "id": "openKey",
+          "valueType": "string",
           "text": "Open key",
-          "help": "The key that opens and closes the menu, and shows it again when it is minimized.",
-          "default": 121,
-          "valueOptions": {
-            "options": [
-              { "value": 112, "text": "F1" },
-              { "value": 113, "text": "F2" },
-              { "value": 114, "text": "F3" },
-              { "value": 115, "text": "F4" },
-              { "value": 116, "text": "F5" },
-              { "value": 117, "text": "F6" },
-              { "value": 118, "text": "F7" },
-              { "value": 119, "text": "F8" },
-              { "value": 120, "text": "F9" },
-              { "value": 121, "text": "F10" },
-              { "value": 122, "text": "F11" },
-              { "value": 123, "text": "F12" },
-              { "value": 45, "text": "Insert" },
-              { "value": 36, "text": "Home" },
-              { "value": 35, "text": "End" },
-              { "value": 33, "text": "Page Up" },
-              { "value": 34, "text": "Page Down" },
-              { "value": 19, "text": "Pause" }
-            ]
-          },
-          "storage": { "path": ["ModsConfigFO4", "iOpenMenuKey"] }
+          "help": "The key that opens and closes the menu, and shows it again when it is minimized, with the Ctrl, Alt and Shift held. While a gamepad is connected, the second box is its button.",
+          "default": "36",
+          "storage": { "path": ["ModsConfigFO4", "sOpenMenuKey"] },
+          "gamepad": "openPad"
+        },
+        {
+          "type": "keyBinding",
+          "id": "openPad",
+          "valueType": "string",
+          "text": "Open key (gamepad)",
+          "help": "The gamepad's button that opens and closes the menu, or a chord: hold buttons, press the last, and let go. Its buttons still reach the game too.",
+          "default": "272+276",
+          "storage": { "path": ["ModsConfigFO4", "sOpenMenuPad"] }
         },
         { "type": "spacer" },
         {

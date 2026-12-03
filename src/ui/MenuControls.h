@@ -6,6 +6,7 @@
 #include <vector>
 
 #include "core/input/InputBinding.h"
+#include "model/Keys.h"
 
 namespace mods_config::ui
 {
@@ -35,7 +36,7 @@ namespace mods_config::ui
 
     std::vector<ControlHelp> menuControls(const MenuButtons& buttons);
     std::vector<ControlHelp> flatMenuControls(std::string_view openKey);
-    std::string keyName(int keyCode);
+    std::string openKeysName(const std::vector<model::KeyCombo>& keys);
     std::string bindingSentence(const input::InputBinding& binding, bool leftHanded);
     std::string shortBindingSentence(const input::InputBinding& binding, bool leftHanded);
     std::string eitherHandButtonName(vr::EVRButtonId button);

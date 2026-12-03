@@ -5,6 +5,8 @@
 #include <filesystem>
 #include <format>
 
+#include <imgui.h>
+
 #include "Config.h"
 #include "core/imgui/ImGuiCanvas.h"
 #include "core/perf/Perf.h"
@@ -168,6 +170,7 @@ namespace mods_config::menu
         logger::info("Open config menu");
         // a menu that was closed does not keep its place
         _fullPanel.reset();
+        _typing = false;
         _port.openPanel({ .draw =
                               [this] {
                                   drawPanel();
@@ -182,8 +185,13 @@ namespace mods_config::menu
                 },
             .drawMinimized =
                 [this] {
+                    // the gamepad's open key while one is connected
                     const auto status = _fullPanel.sessionStatus();
-                    ui::drawMinimizedBadge({ .restoreKey = ui::keyName(g_config.openMenuKey), .status = status.text, .look = status.look });
+                    auto keys = std::vector{ g_config.openMenuKey };
+                    if (_port.isGamepadConnected()) {
+                        keys.push_back(g_config.openMenuPad);
+                    }
+                    ui::drawMinimizedBadge({ .restoreKey = ui::openKeysName(keys), .status = status.text, .look = status.look });
                 },
             .waitingForKey =
                 [this] {
@@ -637,12 +645,13 @@ namespace mods_config::menu
 
     /**
      * One frame of the panel's content, which the game draws: a press that did something gets its feedback on the
-     * pointing hand, the pattern a haptic's press played or else the pulse.
+     * pointing hand, the pattern a haptic's press played or else the pulse. Notes whether a text field takes the typing.
      */
     void MenuController::drawPanel()
     {
         _fullPanel.setHotkeyInput(hotkeyInput());
         _fullPanel.draw();
+        _typing = ImGui::GetIO().WantTextInput;
         if (const auto played = _fullPanel.hapticPlayed()) {
             _port.playHaptic(*played);
         } else if (_fullPanel.pressActed()) {
@@ -661,13 +670,11 @@ namespace mods_config::menu
         ui::HotkeyInput input{ .bindable = binding.bindable,
             .notBindable = std::move(binding.why),
             .presses = _port.keyPresses(),
-            .openKey = 0,
-            .openKeyName = {},
+            .openKeys = {},
             .releases = _port.keyReleases(),
             .gamepadConnected = _port.isGamepadConnected() };
 #ifndef ENABLE_FALLOUT_VR
-        input.openKey = static_cast<std::uint32_t>(g_config.openMenuKey);
-        input.openKeyName = ui::keyName(g_config.openMenuKey);
+        input.openKeys = { g_config.openMenuKey, g_config.openMenuPad };
 #endif
         return input;
     }
@@ -692,7 +699,7 @@ namespace mods_config::menu
         _fullPanel.setControls(ui::menuControls(
             { .openMenu = g_config.openMenuBinding, .back = g_config.backBinding, .move = g_config.moveBinding, .recenter = g_config.recenterBinding, .leftHanded = leftHanded }));
 #else
-        _fullPanel.setControls(ui::flatMenuControls(ui::keyName(g_config.openMenuKey)));
+        _fullPanel.setControls(ui::flatMenuControls(ui::openKeysName({ g_config.openMenuKey, g_config.openMenuPad })));
         // on flat the mouse drags the gap beside the tree, and the width it leaves is kept
         _fullPanel.setTreeResized([this](const float width) {
             _treeWidthToSave = width;
