@@ -15,6 +15,7 @@ endif()
 # F4CF::test_no_game sets REL::NO_GAME, so CommonLibF4 resolves every game address into a range that cannot be
 # used, and a test that calls the game fails with an access violation.
 add_executable(${PROJECT_NAME}_linked_tests
+  linked/ConfigTests.cpp
   linked/api/ApiLayoutTests.cpp
   linked/api/NativeClientsTests.cpp
   linked/mcm/FallUITranslationsTests.cpp
@@ -193,12 +194,10 @@ target_compile_definitions(${PROJECT_NAME}_linked_tests PRIVATE _UNICODE
   MODS_CONFIG_TEST_OUTPUT_DIR="${CMAKE_CURRENT_BINARY_DIR}/render"
   # the MCM showcase, which is an optional file of the mod
   MODS_CONFIG_MCM_SHOWCASE_DIR="${ROOT_DIR}/data/showcase/MCM/Config"
-  # the VR build's own config spec, and the config file it edits as the mod ships it
+  # the VR build's own config spec, the flat build's, and the config file both edit as the mod ships it
   MODS_CONFIG_SPECS_DIR="${ROOT_DIR}/data/mod-vr/ModsConfigFO4/Config"
-  MODS_CONFIG_SHIPPED_CONFIG="${ROOT_DIR}/data/config/ModsConfigFO4VR.toml"
-  # the flat build's
   MODS_CONFIG_FLAT_SPECS_DIR="${ROOT_DIR}/data/mod-flat/ModsConfigFO4/Config"
-  MODS_CONFIG_FLAT_SHIPPED_CONFIG="${ROOT_DIR}/data/config/ModsConfigFO4.toml"
+  MODS_CONFIG_SHIPPED_CONFIG="${ROOT_DIR}/data/config/ModsConfigFO4.toml"
   # the table of the categories of known mods, as the mod ships it
   MODS_CONFIG_CATEGORY_TABLE="${ROOT_DIR}/data/mod/ModsConfigFO4/Categories.json"
   # the config spec showcase, which is an optional file of the mod

@@ -109,6 +109,7 @@ namespace mods_config
 
     protected:
         virtual void loadConfigInternal(const toml::table& config) override;
+        virtual void updateConfigToLatestVersionCustom(int currentVersion, int latestVersion, const toml::table& old, common::TomlEditor& latest) const override;
     };
 
     // the tree's width in the panel's units as the config ships it

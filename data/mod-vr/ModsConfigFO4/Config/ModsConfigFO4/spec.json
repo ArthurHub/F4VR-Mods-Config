@@ -237,7 +237,7 @@
                 "duration": 1.0,
                 "modifier": { "hand": "offhand", "button": "thumbstick" }
               },
-              "storage": { "path": ["ModsConfigFO4VR", "kOpenMenuBinding"] }
+              "storage": { "path": ["Main", "kOpenMenuBinding"] }
             },
             {
               "type": "cf.inputBinding",
@@ -248,7 +248,7 @@
                 "types": ["tap", "press", "release", "longpress", "double"],
                 "buttons": ["grip", "a", "b", "thumbstick"]
               },
-              "storage": { "path": ["ModsConfigFO4VR", "kBackBinding"] }
+              "storage": { "path": ["Main", "kBackBinding"] }
             },
             {
               "type": "cf.inputBinding",

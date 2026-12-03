@@ -285,7 +285,7 @@ In flat Fallout 4 a `cf.inputBinding`, a `cf.haptic` and every row of a `cf.acti
   "text": "Back",
   "default": { "hand": "any", "type": "tap", "button": "grip" },
   "valueOptions": { "types": ["tap", "press", "release", "longpress", "double"], "buttons": ["grip", "a", "b", "thumbstick"] },
-  "storage": { "path": ["ModsConfigFO4VR", "kBackBinding"] }
+  "storage": { "path": ["Main", "kBackBinding"] }
 }
 ```
 

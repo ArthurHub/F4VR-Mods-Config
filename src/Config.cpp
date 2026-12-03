@@ -7,7 +7,8 @@ using namespace common;
 
 namespace
 {
-    const char* DEFAULT_SECTION = Version::PROJECT.data();
+    // the main section, which both games' builds read, as they ship one config
+    const char* DEFAULT_SECTION = "Main";
     const char* PANEL_SECTION = "Panel";
     const char* POINTER_SECTION = "Pointer";
     const char* DEVELOPER_SECTION = "Developer";
@@ -144,6 +145,27 @@ namespace mods_config
 
         // last, so the menu gives its panel the values when all of them are read
         panelChanged = true;
+    }
+
+    /**
+     * Moves the keys of VR's main section, `[ModsConfigFO4VR]` up to version 1, to `[Main]`, which both games read from
+     * version 2. Flat Fallout 4 had no release before version 2, so a flat file has nothing to move.
+     */
+    void Config::updateConfigToLatestVersionCustom(const int currentVersion, const int /*latestVersion*/, const toml::table& old, common::TomlEditor& latest) const
+    {
+        if (currentVersion >= 2) {
+            return;
+        }
+        const auto* oldMain = old["ModsConfigFO4VR"].as_table();
+        if (!oldMain) {
+            return;
+        }
+        for (const auto key : { "kOpenMenuBinding", "kBackBinding", "bHighlightHelp" }) {
+            if (const auto* value = oldMain->get(key)) {
+                logger::info("Migrating ModsConfigFO4VR.{} to {}.{}", key, DEFAULT_SECTION, key);
+                latest.set({ DEFAULT_SECTION, key }, *value);
+            }
+        }
     }
 
     /**

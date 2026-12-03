@@ -591,18 +591,17 @@ TEST_CASE("ConfigSpecLoader: with no config specs' folder there are no mods")
 
 TEST_CASE("ConfigSpecLoader: the mod's own config spec edits keys of its shipped TOML, with the defaults it ships")
 {
-    // each build's own: VR's, and flat's, which has the settings both games have
+    // each build's own: VR's, and flat's, which has the settings both games have, of the one TOML both ship
     struct Shipped
     {
         const char* specs;
-        const char* config;
         std::string name;
         std::size_t minSettings;
     };
 
-    const std::array shippedFiles{ Shipped{ MODS_CONFIG_SPECS_DIR, MODS_CONFIG_SHIPPED_CONFIG, "ModsConfigFO4VR", 10 },
-        Shipped{ MODS_CONFIG_FLAT_SPECS_DIR, MODS_CONFIG_FLAT_SHIPPED_CONFIG, "ModsConfigFO4", 4 } };
-    for (const auto& [specs, config, name, minSettings] : shippedFiles) {
+    const std::array shippedFiles{ Shipped{ MODS_CONFIG_SPECS_DIR, "ModsConfigFO4VR", 10 }, Shipped{ MODS_CONFIG_FLAT_SPECS_DIR, "ModsConfigFO4", 4 } };
+    const auto shipped = toml::parse(readFile(MODS_CONFIG_SHIPPED_CONFIG));
+    for (const auto& [specs, name, minSettings] : shippedFiles) {
         INFO(name);
         const auto mods = spec::loadConfigSpecs(specs);
         REQUIRE(mods.size() == 1);
@@ -616,7 +615,6 @@ TEST_CASE("ConfigSpecLoader: the mod's own config spec edits keys of its shipped
                                             .path = std::format("Mods_Config/{0}/{0}.toml", name),
                                             .pathFromClientState = "configFile" });
 
-        const auto shipped = toml::parse(readFile(config));
         std::unordered_set<std::string> ids;
         for (const auto& setting : settingsOf(mod)) {
             INFO(setting.id);

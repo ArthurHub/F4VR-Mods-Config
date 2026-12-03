@@ -104,8 +104,9 @@ endforeach()
 source_group(TREE ${ROOT_DIR} FILES ${headers} ${sources} ${inls})
 
 # >>> Resource files
+# both games' builds embed the one config, whose keys of the other game they ignore
 list(APPEND resource_files
-  "${ROOT_DIR}/data/config/${NAME}.toml"
+  "${ROOT_DIR}/data/config/ModsConfigFO4.toml"
 )
 # NOTE: Additional resources added here
 

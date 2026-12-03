@@ -2,26 +2,27 @@
 
 ## The config file
 
-[data/config/ModsConfigFO4VR.toml](../../data/config/ModsConfigFO4VR.toml) is embedded in the DLL (`IDR_CONFIG`) and written on first run to `Documents\My Games\Fallout4VR\Mods_Config\ModsConfigFO4VR\ModsConfigFO4VR.toml`. The framework migrates an older `ModsConfigFO4VR.ini` into it. The flat build embeds [data/config/ModsConfigFO4.toml](../../data/config/ModsConfigFO4.toml), with only the settings flat has: its main section `[ModsConfigFO4]` (`sOpenMenuKey` and `sOpenMenuPad`, the open keys as a key binding's text, `Ctrl+121`, `274+275+271`, read into `model::KeyCombo`), `[Panel]` (`fScreenWidth`, `fScreenHeight`, `fScreenX` and `fScreenY`, the panel's window as shares of the screen, which a drag of it writes through `Config::saveFlatPanel`, `fTextSize`, `fTreeWidth`, which a drag of the gap beside the tree writes through `Config::saveTreeWidth`, and `iBackgroundOpacity`), `[Gamepad]` (`fCursorSpeed` and `fScrollSpeed`, the sticks' speeds, given to the framework's `imgui::setGamepadCursor`), `[Developer]` and `[Debug]`.
+[data/config/ModsConfigFO4.toml](../../data/config/ModsConfigFO4.toml) is the one config both builds embed (`IDR_CONFIG`). Each game writes it on first run to its own folder: `Documents\My Games\Fallout4VR\Mods_Config\ModsConfigFO4VR\ModsConfigFO4VR.toml` in VR, `Documents\My Games\Fallout4\Mods_Config\ModsConfigFO4\ModsConfigFO4.toml` on flat. It has the keys of both games: a key or a section only one game reads says "VR only" or "Flat only" in its comment, and the other game keeps it in its file unread. The framework migrates an older `ModsConfigFO4VR.ini` into VR's.
 
 To add a key:
 
 1. A member in `Config.h` and a read in `Config::loadConfigInternal()` (`config[SECTION]["key"].value_or(default)`).
-2. The key in the shipped TOML: floats with a decimal point (`1.0`), strings quoted.
-3. The setting in the mod's own config spec, `data/mod-vr/ModsConfigFO4/Config/ModsConfigFO4/spec.json`, and for a setting flat has too, in flat's `data/mod-flat/ModsConfigFO4/Config/ModsConfigFO4/spec.json`. A unit test checks, for each build's pair, that every spec setting is a shipped key with the shipped value as its default.
-4. Bump `iVersion` in `[Debug]` so users' files migrate; move a renamed or retyped key in `updateConfigToLatestVersionCustom`.
+2. The key in the shipped TOML: floats with a decimal point (`1.0`), strings quoted. A key one game alone reads says so first in its comment, "VR only." or "Flat only.".
+3. The setting in the mod's own config spec, `data/mod-vr/ModsConfigFO4/Config/ModsConfigFO4/spec.json`, and for a setting flat has too, in flat's `data/mod-flat/ModsConfigFO4/Config/ModsConfigFO4/spec.json`. A unit test checks, for each build's spec, that every spec setting is a shipped key with the shipped value as its default.
+4. Bump `iVersion` in `[Debug]` so users' files migrate; move a renamed or retyped key in `updateConfigToLatestVersionCustom`. Version 2 moved VR's main section `[ModsConfigFO4VR]` to `[Main]`; flat had no release before it.
 
 The file hot-reloads at the start of the next frame, on the game thread; an override loads on its setter's thread. `loadConfigInternal()` only reads values: apply anything that calls the engine from `onFrameUpdate()` or a config subscriber.
 
 ## Sections
 
-- `[ModsConfigFO4VR]`: must match `NAME` in `CMakeLists.txt`. The open binding, Back (`kBackBinding`, an `any`-hand binding that fires only on the pointing hand: `input::controllers().check(binding, hand)`), `bHighlightHelp` (cleared by `Config::saveHelpOpened` on the first Help).
-- `[Panel]`: the panel's scale, placement, opacity, move binding (`kMoveBinding`, a long grip press; Back is a tap), follow smoothing and recenter, and `iCategoriesMinMods`, from how many mods the tree is grouped.
+- `[Main]`: VR's open binding and Back (`kBackBinding`, an `any`-hand binding that fires only on the pointing hand: `input::controllers().check(binding, hand)`); flat's open keys, `sOpenMenuKey` and `sOpenMenuPad`, as a key binding's text, `Ctrl+121`, `274+275+271`, read into `model::KeyCombo`; and `bHighlightHelp` (cleared by `Config::saveHelpOpened` on the first Help).
+- `[Panel]`: both games' `fTreeWidth`, which a drag of the gap beside the tree writes on flat through `Config::saveTreeWidth`, `iCategoriesMinMods`, from how many mods the tree is grouped, and `iBackgroundOpacity`. VR's scale, placement, move binding (`kMoveBinding`, a long grip press; Back is a tap), follow smoothing and recenter. Flat's window as shares of the screen (`fScreenWidth`, `fScreenHeight`, `fScreenX`, `fScreenY`), which a drag of it writes through `Config::saveFlatPanel`, and `fTextSize`.
+- `[Pointer]`: VR's ray, its mark, scroll speed, press pulse; read into an `imgui::PointerStyle` each frame.
+- `[Gamepad]`: flat's `fCursorSpeed` and `fScrollSpeed`, the sticks' speeds, given to the framework's `imgui::setGamepadCursor`.
+- `[Developer]`: Developer tools on/off, the front page filter (`attention` / `all` / `one`) and its fold, written by `Config::saveDeveloper`.
+- `[Debug]`: the framework's keys, some of them VR only.
 
 The player's categories are in `Categories.toml` beside the config, which only the mod's own config spec writes (its file `categories`): one key per mod by `modName`.
-- `[Developer]`: Developer tools on/off, the front page filter (`attention` / `all` / `one`) and its fold, written by `Config::saveDeveloper`.
-- `[Pointer]`: the ray, its mark, scroll speed, press pulse; read into an `imgui::PointerStyle` each frame.
-- `[Debug]`: the framework's keys.
 
 ## The mod's Data tree
 
