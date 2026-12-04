@@ -10,7 +10,6 @@
 
 using namespace mods_config;
 using model::SearchQuery;
-using model::TextRange;
 
 namespace
 {
@@ -57,46 +56,6 @@ namespace
         }
         return places;
     }
-}
-
-TEST_CASE("Search: a query is its words, in lower case without accents, split at spaces and punctuation")
-{
-    const SearchQuery query("  Hol, SIZ-Écran ");
-    CHECK(query.words() == std::vector<std::u32string>{ U"hol", U"siz", U"ecran" });
-    CHECK(SearchQuery(" ,. ").empty());
-    CHECK(SearchQuery().empty());
-}
-
-TEST_CASE("Search: each word of the query starts a word of the name, in any order, and its letters are underlined")
-{
-    CHECK(model::matchRanges(SearchQuery("hol siz"), "Holster size") == std::vector<TextRange>{ { 0, 3 }, { 8, 11 } });
-    CHECK(model::matchRanges(SearchQuery("siz hol"), "Holster size") == std::vector<TextRange>{ { 0, 3 }, { 8, 11 } });
-    CHECK(model::matchRanges(SearchQuery("ster"), "Holster size").empty());
-
-    // a word starts after punctuation
-    CHECK(model::matchRanges(SearchQuery("hand"), "Two-handed hold") == std::vector<TextRange>{ { 4, 8 } });
-    CHECK(model::matchRanges(SearchQuery("s"), "FRIK's") == std::vector<TextRange>{ { 5, 6 } });
-}
-
-TEST_CASE("Search: case and accents are ignored in Latin, Greek and Cyrillic, and the range is the name's own bytes")
-{
-    CHECK(model::matchRanges(SearchQuery("ecran"), "Écran") == std::vector<TextRange>{ { 0, 6 } });
-    CHECK(model::matchRanges(SearchQuery("LUMIERE"), "Réglage de la lumière") == std::vector<TextRange>{ { 15, 23 } });
-    CHECK(model::matchRanges(SearchQuery("zolc"), "Żółć") == std::vector<TextRange>{ { 0, 8 } });
-    CHECK(model::matchRanges(SearchQuery("φως"), "ΦΩΣ") == std::vector<TextRange>{ { 0, 6 } });
-    CHECK(model::matchRanges(SearchQuery("мир прив"), "ПРИВЕТ мир") == std::vector<TextRange>{ { 0, 8 }, { 13, 19 } });
-    CHECK(model::matchRanges(SearchQuery("елк"), "Ёлка") == std::vector<TextRange>{ { 0, 6 } });
-
-    // an accent that is a character of its own belongs to the letter before it
-    CHECK(model::matchRanges(SearchQuery("ecran"),
-              "e\xCC\x81"
-              "cran") == std::vector<TextRange>{ { 0, 7 } });
-}
-
-TEST_CASE("Search: a word of Chinese, Japanese or Korean matches anywhere in the name")
-{
-    CHECK(model::matchRanges(SearchQuery("設定"), "画面設定") == std::vector<TextRange>{ { 6, 12 } });
-    CHECK(model::matchRanges(SearchQuery("音量"), "画面設定").empty());
 }
 
 TEST_CASE("Search: a row matches by its own name, and by the names above it with a word of its own")

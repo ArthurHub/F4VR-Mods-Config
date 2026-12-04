@@ -10,35 +10,16 @@
 
 #include "ConfigDefinition.h"
 #include "Store.h"
+#include "core/imgui/controls/TextSearch.h"
 
 namespace mods_config::model
 {
     // a range of the bytes of a name: where a word of a query matched it, which the tree underlines
     using TextRange = f4cf::imgui::controls::TextRange;
 
-    /**
-     * What the player typed in the search field, as the words it is matched by: folded to lower case without
-     * accents, and split at spaces and punctuation. A query with no word finds nothing.
-     */
-    class SearchQuery
-    {
-    public:
-        SearchQuery() = default;
-        explicit SearchQuery(std::string_view text);
-
-        bool empty() const
-        {
-            return _words.empty();
-        }
-
-        const std::vector<std::u32string>& words() const
-        {
-            return _words;
-        }
-
-    private:
-        std::vector<std::u32string> _words;
-    };
+    // what the player typed in the search field, and where its words match a name, as the framework's controls match it
+    using f4cf::imgui::controls::matchRanges;
+    using SearchQuery = f4cf::imgui::controls::SearchQuery;
 
     /**
      * A page the search shows in the tree, by its place among the pages it is under, with the pages under it that
@@ -98,6 +79,5 @@ namespace mods_config::model
         std::unordered_map<const Item*, HiddenRow> hidden;
     };
 
-    std::vector<TextRange> matchRanges(const SearchQuery& query, std::string_view name);
     std::optional<ModFound> searchMod(const Mod& mod, const SearchQuery& query, StoreReader* store);
 }
