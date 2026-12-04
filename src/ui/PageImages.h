@@ -3,6 +3,7 @@
 #include <functional>
 #include <optional>
 #include <string>
+#include <string_view>
 
 #include <imgui.h>
 
@@ -29,4 +30,5 @@ namespace mods_config::ui
 
     void drawImage(const model::Image& image, const ImageDrawer& drawer, float width);
     bool drawTexture(const model::Image& image, const ImageDrawer& drawer, float width, std::string& reason);
+    bool drawFlashControls(std::string_view text, float width);
 }

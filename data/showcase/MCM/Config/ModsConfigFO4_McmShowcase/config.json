@@ -1243,6 +1243,26 @@
           "className": "NoSuchImage",
           "width": 256,
           "height": 64
+        },
+        {
+          "type": "text",
+          "text": "An M8r intro that takes the mouse, as MCM Categorizer's: the mod's own controls, in Flash. In MCM's menu nothing shows here, since the showcase has no such file."
+        },
+        {
+          "type": "image",
+          "libName": "ModsConfigFO4_McmShowcase",
+          "className": "M8r.View.McmIntros.M8rIntroLight",
+          "m8rIntro": {
+            "file": "controls.swf",
+            "mouseEnabled": true
+          }
+        },
+        { "type": "text", "text": "A customClipLoader: a clip of the mod's own Flash, with its text and its help, as Modern Weapon Behavior's." },
+        {
+          "type": "customClipLoader",
+          "text": "-> Manage exclusions",
+          "help": "Opens the exclusion panel for the weapon in your hands.",
+          "valueOptions": { "clipSource": "Exclusions.swf" }
         }
       ]
     },

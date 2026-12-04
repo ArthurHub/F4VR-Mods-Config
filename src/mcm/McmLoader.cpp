@@ -822,15 +822,37 @@ namespace
     }
 
     /**
+     * Whether a row is a mod's own controls in Flash: a `customClipLoader`, an image whose `m8rIntro` has
+     * `mouseEnabled` on, as MCM Settings Manager's in VR, whose file is the mod's controls and no picture, and an
+     * image whose class is its `lib.swf`'s own and only code, as MCM Categorizer's and FallUI HUD's.
+     */
+    bool isFlashControls(const std::string& type, const Json& row, mcm::McmConfigImages& images)
+    {
+        if (type == "customClipLoader") {
+            return true;
+        }
+        if (type != "image") {
+            return false;
+        }
+        const auto intro = row.find("m8rIntro");
+        if (intro != row.end() && intro->is_object() && getFlag(*intro, "mouseEnabled")) {
+            return true;
+        }
+        return images.isFlashControls(getText(row, "libName"), getText(row, "className"));
+    }
+
+    /**
      * A row of a config, by its type. A type the menu does not support is a placeholder, and so is a row
-     * with no type. A setting has the given id. A `dropdownFiles` lists its files from the game's folder.
+     * with no type and a mod's own controls in Flash. A setting has the given id. A `dropdownFiles` lists
+     * its files from the game's folder.
      */
     model::Item loadRow(const std::string& type, const Json& row, std::string id, const ConfigTexts& texts, mcm::McmConfigImages& images, const std::filesystem::path& gameFolder)
     {
+        const bool flash = isFlashControls(type, row, images);
         if (type == "text") {
             return model::Text{ .lines = getTextLines(row, texts), .visibleWhen = {} };
         }
-        if (type == "image") {
+        if (type == "image" && !flash) {
             return loadImage(row, images);
         }
         if (type == "spacer") {
@@ -880,7 +902,7 @@ namespace
                 .allowModifierKeys = allowsModifierKeys(row),
                 .visibleWhen = {} };
         }
-        return model::Placeholder{ .text = std::move(text), .textRuns = std::move(textRuns), .help = getHelp(row, texts), .type = type, .visibleWhen = {} };
+        return model::Placeholder{ .text = std::move(text), .textRuns = std::move(textRuns), .help = getHelp(row, texts), .type = type, .visibleWhen = {}, .flash = flash };
     }
 
     /**

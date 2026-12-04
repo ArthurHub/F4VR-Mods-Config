@@ -60,6 +60,16 @@ namespace mods_config::mcm
     }
 
     /**
+     * Whether the class a row names of the mod's `lib.swf` is the mod's own controls: the class of the file
+     * itself, as code alone, which MCM's menu runs as the mod's Flash and which shows no picture.
+     */
+    bool McmConfigImages::isFlashControls(const std::string& libName, const std::string& className)
+    {
+        const auto& library = fileOf(libName, IMAGE_LIBRARY_FILE);
+        return library && library->isCodeOnly(className);
+    }
+
+    /**
      * An image as large as it is, and smaller where that is more than MCM's menu has room for. One that is not
      * read has no pixels, and the log has why, with the name of what it is.
      */

@@ -1451,7 +1451,6 @@ uc_body = f"""<div class="mc-world mc-stack" style="gap:16px">
 {h_sheet([
     ('positioner', row('Holster position', ctl_type('positioner'))),
     ('keyinput', row('Melee key', ctl_type('keyinput'))),
-    ('customClipLoader', row('Hand animations', ctl_type('customClipLoader'))),
     ('No type', row('Advanced options', ctl_type('unknown'))),
     ('Under the ray', row('Holster position', ctl_type('positioner'), 'is-hover', mark=(560, 22))),
 ])}

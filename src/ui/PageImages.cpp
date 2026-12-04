@@ -89,4 +89,29 @@ namespace mods_config::ui
         return pointed;
     }
 
+    /**
+     * The place of an MCM mod's own controls, which are Flash, at the cursor: a box of the row's width with a dashed
+     * outline, as a texture that is not loaded has, with the row's text, where it has one, over the text that says
+     * why they are not here, each centered and wrapped. The texts are drawn first, since the box is as high as they
+     * are. Returns whether the ray is on the box.
+     */
+    bool drawFlashControls(const std::string_view text, const float width)
+    {
+        constexpr std::string_view EXPLANATION = "The mod's own controls go here. They are made in Flash, which this menu does not run: use them in MCM's menu.";
+        const auto pos = ImGui::GetCursorScreenPos();
+        const ImVec2 topLeft(pos.x, pos.y + look().space1);
+        const float padding = look().space3;
+        const float textWidth = width - padding * 2.0f;
+        float y = topLeft.y + padding;
+        if (!text.empty()) {
+            const controls::TextPiece label{ .text = text, .color = ImGui::GetColorU32(ImGuiCol_Text) };
+            y += controls::drawWrappedText({ &label, 1 }, controls::TextAlign::Center, ImVec2(topLeft.x + padding, y), textWidth) + look().space1;
+        }
+        const controls::TextPiece explanation{ .text = EXPLANATION, .color = colors().muted };
+        y += controls::drawWrappedText({ &explanation, 1 }, controls::TextAlign::Center, ImVec2(topLeft.x + padding, y), textWidth);
+        const ImVec2 bottomRight(topLeft.x + width, y + padding);
+        controls::drawDashedOutline(topLeft, bottomRight, colors().frameBorder);
+        ImGui::Dummy(ImVec2(width, bottomRight.y - pos.y + look().space1));
+        return ImGui::IsItemHovered();
+    }
 }

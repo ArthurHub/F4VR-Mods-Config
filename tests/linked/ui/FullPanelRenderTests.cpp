@@ -724,6 +724,21 @@ TEST_CASE("FullPanel render: the pages of the MCM showcase", "[.render]")
         test_panel::drawFrame(panel, pageRow(3));
     };
     WARN("Saved " << renderToFile(panel, "mcm-showcase-slider-colors", POINTER_AWAY, false, scrollToEnd));
+
+    // the frame of a mod's own controls in Flash, at the end of the page of images
+    const auto images = std::ranges::find(mods[0].pages, "Images", &model::Page::name);
+    REQUIRE(images != mods[0].pages.end());
+    FullPanel imagesPanel;
+    imagesPanel.setStore(model::Source::Mcm, &store);
+    imagesPanel.setMods(mods);
+    imagesPanel.select({ .mod = 0, .page = { static_cast<std::size_t>(images - mods[0].pages.begin()) } });
+    const auto scrollImagesToEnd = [&imagesPanel] {
+        test_panel::drawFrame(imagesPanel, pageRow(3));
+        test_panel::drawFrame(imagesPanel, pageRow(3));
+        ImGui::GetIO().AddMouseWheelEvent(0.0f, -100.0f);
+        test_panel::drawFrame(imagesPanel, pageRow(3));
+    };
+    WARN("Saved " << renderToFile(imagesPanel, "mcm-showcase-flash-controls", POINTER_AWAY, false, scrollImagesToEnd));
 }
 
 TEST_CASE("FullPanel render: the pages of the mod's own config spec, with the ray on the row of a page with a help", "[.render]")

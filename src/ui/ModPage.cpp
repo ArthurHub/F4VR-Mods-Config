@@ -254,7 +254,8 @@ namespace
      * Draws an item as its row. A section is its heading, with the rows of its items under it while it is
      * not folded, and a spacer
      * is empty space as high as its lines of text. An image that could not be read is a row that says an
-     * image is there.
+     * image is there. An MCM mod's own controls in Flash are a frame with the row's text that says the menu does
+     * not run them, whose help is the row's.
      * A row with a text that the ray is on is told as the pointed one. A setting whose value is not
      * available has the reason as its help, where the store gives one, and so has a button whose action the
      * menu does not run. A hotkey's row tells its own help. A control the menu does not have says so as its help. A setting and a button that
@@ -366,6 +367,13 @@ namespace
 
         void operator()(const model::Placeholder& placeholder) const
         {
+            if (placeholder.flash) {
+                if (ui::drawFlashControls(placeholder.text, controls::rowWidth()) && !placeholder.help.empty()) {
+                    page.drawn.pointed = ui::PointedRow{ .text = placeholder.text, .help = placeholder.help };
+                    page.drawn.pointedItem = &item;
+                }
+                return;
+            }
             const bool typed = !placeholder.type.empty();
             if (drawRow(placeholder.text, placeholder.textRuns, typed ? std::string_view(placeholder.type) : "unknown", true, underlinedBy(item, page))) {
                 auto help = typed ? std::format("Not available: the menu has no {} control.", placeholder.type) : std::string("Not available: the row has no type of control.");

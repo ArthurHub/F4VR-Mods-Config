@@ -35,6 +35,7 @@ namespace mods_config::mcm
 
         std::expected<model::Image, std::string> image(std::string_view className) const;
         std::string mainClass() const;
+        bool isCodeOnly(std::string_view className) const;
 
     private:
         /**

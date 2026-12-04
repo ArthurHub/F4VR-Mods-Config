@@ -29,6 +29,7 @@ namespace mods_config::mcm
 
         model::Image load(const std::string& libName, const std::string& className);
         model::Image loadMain(const std::string& libName, const std::string& fileName);
+        bool isFlashControls(const std::string& libName, const std::string& className);
 
     private:
         model::Image fitted(const std::expected<model::Image, std::string>& image, const std::string& name, const std::string& libName) const;

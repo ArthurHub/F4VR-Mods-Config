@@ -156,6 +156,27 @@ TEST_CASE("SwfImages: the class of the file itself is its main class")
     CHECK(readFile(swf.build()).mainClass() == "Intro");
 }
 
+TEST_CASE("SwfImages: the class of the file itself with no member class beside it is code alone")
+{
+    SwfBuilder swf;
+    swf.bitmap(1, 1, 1, { RED });
+    swf.symbol(1, "Logo");
+    swf.symbol(0, "M8r.MyMod.Controller.McmPlugin");
+    const auto controls = readFile(swf.build());
+    CHECK(controls.isCodeOnly("M8r.MyMod.Controller.McmPlugin"));
+    // a class that is not the file's own, and one that is not in the file
+    CHECK_FALSE(controls.isCodeOnly("Logo"));
+    CHECK_FALSE(controls.isCodeOnly("M8r.Other"));
+    CHECK_FALSE(controls.isCodeOnly(""));
+
+    // an intro whose bitmap is its member
+    SwfBuilder intro;
+    intro.bitmap(1, 1, 1, { RED });
+    intro.symbol(1, "M8r.View.Intro_bitmap");
+    intro.symbol(0, "M8r.View.Intro");
+    CHECK_FALSE(readFile(intro.build()).isCodeOnly("M8r.View.Intro"));
+}
+
 TEST_CASE("SwfImages: an image that is not a stored bitmap says what it is")
 {
     SwfBuilder swf;

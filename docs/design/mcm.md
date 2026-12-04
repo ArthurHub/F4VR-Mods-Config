@@ -41,7 +41,8 @@ MCM mods show while `mcm_vr.dll` is loaded (found by name). The menu calls only 
 | `button` | As in MCM: runs its action |
 | `hotkey` | Its key, as MCM's files have it. On flat, in a loaded game, a press on it takes the next key pressed, which waits for a Save as a change does, and the Save binds it with MCM's own calls. Read-only in VR, and on flat elsewhere |
 | `textinput`, `textinputInt`, `textinputFloat` | As in MCM, typed on the framework's keyboard or with the keys of the game's window. A text that is no number is not written for a `textinputInt` and a `textinputFloat` |
-| `positioner`, `keyinput`, `customClipLoader` | Not run: the help line says the menu has no such control |
+| `positioner`, `keyinput` | Not run: the help line says the menu has no such control |
+| `customClipLoader` | Not run: a clip of the mod's own Flash. The row is a frame with a dashed outline, with its text, that says the menu does not run it and sends the player to MCM's menu, as an M8r intro that takes the mouse. Its help is in the help line |
 | A type MCM's menu does not have, or no type | Not run, as a `positioner` is. MCM's menu shows an empty line. DearModdingUI's inventory has names that are no type of MCM's: `switch`, `hidden`, `menu`, `enum`, `color`, `input`, `header`, `empty` and `keymap`. They are such a type |
 
 What a row has beside its type:
@@ -88,6 +89,7 @@ What a row has beside its type:
 | `$` tokens | As in MCM: the game's translations, which F4SE loads for each enabled game plugin |
 | FallUI's language files | As FallUI's own code does in MCM's menu |
 | An M8r intro image | The logo its code loads |
+| An M8r intro whose `m8rIntro` has `mouseEnabled` on, as MCM Settings Manager's in VR, and an image whose class is its `lib.swf`'s own with no `<class>_<member>` beside it, code alone, as MCM Categorizer's, FallUI HUD's, FallUI Icon Library's and MCM Settings Manager's on flat | Not run: it is the mod's own controls, in Flash. The row is a frame with a dashed outline that says so, and sends the player to MCM's menu |
 | `Data\MCM\Config\<mod>\settings.ini` | Read as the defaults of the ModSettings. Never written |
 | `Data\MCM\Settings\<mod>.ini` | Read over the defaults. MCM writes it |
 | `keybinds.json`, `Data\MCM\Settings\Keybinds.json` | Read for the keys of the hotkeys. MCM writes the second, also at a Save that binds a key on flat, which reads it again |

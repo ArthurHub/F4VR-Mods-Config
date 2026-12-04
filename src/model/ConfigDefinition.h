@@ -988,6 +988,10 @@ namespace mods_config::model
         // the control's type, as its config names it
         std::string type;
         std::optional<Condition> visibleWhen;
+
+        // an MCM mod's own controls in Flash, a `customClipLoader` or an M8r intro that takes the mouse: the menu runs
+        // no Flash, so the row is a frame with its text that says so
+        bool flash = false;
     };
 
     struct Group;

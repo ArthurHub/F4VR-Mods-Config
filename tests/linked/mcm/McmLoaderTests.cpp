@@ -92,7 +92,7 @@ namespace
 
             void operator()(const model::Placeholder& placeholder) const
             {
-                lines.push_back(indent + "placeholder " + placeholder.type + ": " + placeholder.text);
+                lines.push_back(indent + (placeholder.flash ? "flash " : "placeholder ") + placeholder.type + ": " + placeholder.text);
             }
 
             void operator()(const model::Group& group) const
@@ -1146,7 +1146,7 @@ TEST_CASE("McmLoader: an M8r intro is the image of the class of the file its cod
         { "type": "image", "libName": "MyMod", "className": "M8r.View.McmIntros.M8rIntro" },
         { "type": "image", "libName": "MyMod", "className": "M8r.View.McmIntros.M8rIntroLight" },
         { "type": "image", "libName": "MyMod", "className": "M8r.View.McmIntros.M8rIntroLight", "m8rIntro": { "file": "other.swf" } },
-        { "type": "image", "libName": "MyMod", "className": "M8r.View.McmIntros.M8rIntroLight", "m8rIntro": { "mouseEnabled": true } },
+        { "type": "image", "libName": "MyMod", "className": "M8r.View.McmIntros.M8rIntroLight", "m8rIntro": { "mouseEnabled": false } },
         { "type": "image", "libName": "NoSuchMod", "className": "M8r.View.McmIntros.M8rIntro" }
     ] })");
 
@@ -1155,6 +1155,34 @@ TEST_CASE("McmLoader: an M8r intro is the image of the class of the file its cod
     REQUIRE(mods.size() == 1);
     // at 2/3 of the bitmap's size, as EmbeddedImage shows it. An intro whose row names no file shows none
     CHECK(describe(mods[0].frontPage) == Lines{ "image of 4 by 2", "image of 4 by 2", "image of 6 by 2", "image", "image" });
+}
+
+TEST_CASE("McmLoader: an M8r intro that takes the mouse and a customClipLoader are the mod's own controls in Flash")
+{
+    test_swf::SwfBuilder swf;
+    swf.symbol(0, "M8r.MyMod.Controller.Settings");
+    const auto bytes = swf.build();
+
+    const test_files::TempFolder folder;
+    folder.write("Code/lib.swf", std::string(bytes.begin(), bytes.end()));
+    folder.write("Code/config.json", R"({ "modName": "Code", "content": [
+        { "type": "image", "libName": "Code", "className": "M8r.MyMod.Controller.Settings" }
+    ] })");
+    folder.write("MyMod/config.json", R"({ "modName": "MyMod", "content": [
+        { "type": "image", "libName": "MyMod", "className": "M8r.MyMod.Controller.McmPlugin", "m8rIntro": { "file": "mymod.swf", "mouseEnabled": true } },
+        { "type": "image", "libName": "MyMod", "className": "M8r.View.McmIntros.M8rIntroLight", "m8rIntro": { "file": "mymod.swf", "mouseEnabled": "true" } },
+        { "type": "image", "libName": "MyMod", "className": "M8r.View.McmIntros.M8rIntroLight", "m8rIntro": { "file": "mymod.swf", "mouseEnabled": 0 } },
+        { "type": "customClipLoader", "text": "Manage exclusions", "help": "Opens the exclusion panel.", "valueOptions": { "clipSource": "Exclusions.swf" } }
+    ] })");
+
+    const auto mods = mcm::loadConfigs(folder.path);
+
+    REQUIRE(mods.size() == 2);
+    // the class of a lib.swf itself, as code alone, as MCM Settings Manager's on flat
+    CHECK(describe(mods[0].frontPage) == Lines{ "flash image: " });
+    // the flag read as MCM's menu reads one; with it off the row is an image, here one that is not read
+    CHECK(describe(mods[1].frontPage) == Lines{ "flash image: ", "flash image: ", "image", "flash customClipLoader: Manage exclusions" });
+    CHECK(std::get<model::Placeholder>(mods[1].frontPage.items[3]).help == "Opens the exclusion panel.");
 }
 
 TEST_CASE("McmLoader: a row with sharedOptions has the options of that list of the config")

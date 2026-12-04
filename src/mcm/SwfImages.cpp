@@ -369,6 +369,22 @@ namespace mods_config::mcm
     }
 
     /**
+     * Whether a class is the class of the file itself with no `<class>_<member>` class beside it: code alone,
+     * which draws what it shows as it runs, as the controls of MCM Settings Manager and FallUI HUD. An intro
+     * that is the class of its file has its bitmap in such a member.
+     */
+    bool SwfFile::isCodeOnly(const std::string_view className) const
+    {
+        if (className.empty() || mainClass() != className) {
+            return false;
+        }
+        const auto prefix = std::string(className) + "_";
+        return std::ranges::none_of(_symbols, [&prefix](const auto& symbol) {
+            return symbol.first.starts_with(prefix);
+        });
+    }
+
+    /**
      * Finds what the file defines, each by its number, and its classes. The tags start after the size of the
      * stage, the frame rate and the number of frames.
      */
