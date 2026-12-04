@@ -24,6 +24,7 @@
 #include "TestFiles.h"
 #include "TestGlobals.h"
 #include "TestIniSettings.h"
+#include "TestOwnConfigSpec.h"
 #include "TestPanel.h"
 #include "TestProperties.h"
 #include "TestRender.h"
@@ -61,7 +62,8 @@ namespace
         auto& kept = textures[texture];
         auto file = std::filesystem::path(MODS_CONFIG_SPEC_SHOWCASE_DIR).parent_path().parent_path() / "Textures" / texture;
         if (!std::filesystem::exists(file)) {
-            file = std::filesystem::path(MODS_CONFIG_SPECS_DIR).parent_path().parent_path() / "Textures" / texture;
+            // the mod's own banner, which is VR's in the render of its own config spec
+            file = std::filesystem::path(MODS_CONFIG_SPECS_DIR).parent_path().parent_path().parent_path() / "mod-vr" / "Textures" / texture;
         }
         std::ifstream stream(file, std::ios::binary);
         const std::vector<std::uint8_t> bytes{ std::istreambuf_iterator(stream), std::istreambuf_iterator<char>() };
@@ -726,7 +728,7 @@ TEST_CASE("FullPanel render: the pages of the MCM showcase", "[.render]")
 
 TEST_CASE("FullPanel render: the pages of the mod's own config spec, with the ray on the row of a page with a help", "[.render]")
 {
-    const auto mods = spec::loadConfigSpecs(MODS_CONFIG_SPECS_DIR);
+    const auto mods = test_own_config_spec::ownConfigSpecs();
     REQUIRE(mods.size() == 1);
     // its values are the shipped config's, in a My Games folder of its own
     const test_files::TempFolder myGames;
@@ -2530,7 +2532,7 @@ TEST_CASE("FullPanel render: a tree grouped by category, closed, with one open a
 
 TEST_CASE("FullPanel render: the Categories page of the mod's own config spec, with a mod given another category", "[.render]")
 {
-    auto own = spec::loadConfigSpecs(MODS_CONFIG_SPECS_DIR);
+    auto own = test_own_config_spec::ownConfigSpecs();
     REQUIRE(own.size() == 1);
     const auto table = model::loadCategoryTable(MODS_CONFIG_CATEGORY_TABLE);
     const auto in = [](const std::string& modName, const std::string& name, const std::string& category = {}) {
@@ -2580,7 +2582,7 @@ TEST_CASE("FullPanel render: the Categories page of the mod's own config spec, w
 
 TEST_CASE("FullPanel render: Type your own in the list of a row of the Categories page, the name typed, and offered in another row", "[.render]")
 {
-    auto own = spec::loadConfigSpecs(MODS_CONFIG_SPECS_DIR);
+    auto own = test_own_config_spec::ownConfigSpecs();
     REQUIRE(own.size() == 1);
     const auto table = model::readCategoryTable(R"({ "categories": ["Gameplay"] })");
     REQUIRE(table);

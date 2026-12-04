@@ -18,6 +18,7 @@
 #include "TestFiles.h"
 #include "TestGlobals.h"
 #include "TestKeybinds.h"
+#include "TestOwnConfigSpec.h"
 #include "TestProperties.h"
 #include "core/common/CommonUtils.h"
 #include "model/Categories.h"
@@ -2047,7 +2048,7 @@ TEST_CASE("ConfigSpecStore: a key binding's key held by another key binding, of 
 
 TEST_CASE("ConfigSpecStore: every setting of the mod's own config spec is available, valid and clean with the shipped config")
 {
-    const auto mods = spec::loadConfigSpecs(MODS_CONFIG_SPECS_DIR);
+    const auto mods = test_own_config_spec::ownConfigSpecs();
     REQUIRE(mods.size() == 1);
     const test_files::TempFolder myGames;
     const auto folder = myGames.path / "Mods_Config" / "ModsConfigFO4VR";
@@ -2557,7 +2558,7 @@ TEST_CASE("ConfigSpecStore: a setting that keeps its default has it written, as 
 
 TEST_CASE("ConfigSpecStore: a row of the Categories page of the mod's own config spec keeps a mod's category in Categories.toml, and none that is the mod's own")
 {
-    auto mods = spec::loadConfigSpecs(MODS_CONFIG_SPECS_DIR);
+    auto mods = test_own_config_spec::ownConfigSpecs();
     REQUIRE(mods.size() == 1);
     auto& own = mods[0];
     const auto table = model::readCategoryTable(R"({ "categories": ["Gameplay", "Settlements"], "mods": { "SS2": "Settlements" } })");
@@ -2706,7 +2707,7 @@ TEST_CASE("ConfigSpecStore: a choice with allowTyped takes a value that is none 
 
 TEST_CASE("ConfigSpecStore: a name typed in a row of the Categories page is offered by the others at once, as the menu's own client gives them")
 {
-    auto mods = spec::loadConfigSpecs(MODS_CONFIG_SPECS_DIR);
+    auto mods = test_own_config_spec::ownConfigSpecs();
     REQUIRE(mods.size() == 1);
     auto& own = mods[0];
     const auto table = model::readCategoryTable(R"({ "categories": ["Gameplay", "Settlements"], "mods": { "SS2": "Settlements" } })");

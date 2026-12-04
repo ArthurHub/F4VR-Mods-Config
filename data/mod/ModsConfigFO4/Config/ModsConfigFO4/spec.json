@@ -1,21 +1,24 @@
 {
   "minSchemaVersion": 1,
-  "modName": "ModsConfigFO4VR",
-  "displayName": "Mods Config FO4 VR",
-  "help": "This menu: the panel it stands on, the buttons that work it, and the pointer you use it with.",
+  "modName": { "vr": "ModsConfigFO4VR", "flat": "ModsConfigFO4" },
+  "displayName": { "vr": "Mods Config FO4 VR", "flat": "Mods Config FO4" },
+  "help": {
+    "vr": "This menu: the panel it stands on, the buttons that work it, and the pointer you use it with.",
+    "flat": "This menu: the categories of its mod list, and the tools for a config spec's author."
+  },
   "category": "Interface",
   "specVersion": 1,
   "files": {
     "config": {
       "format": "toml",
       "root": "myGames",
-      "path": "Mods_Config/ModsConfigFO4VR/ModsConfigFO4VR.toml",
+      "path": { "vr": "Mods_Config/ModsConfigFO4VR/ModsConfigFO4VR.toml", "flat": "Mods_Config/ModsConfigFO4/ModsConfigFO4.toml" },
       "pathFromClientState": "configFile"
     },
     "categories": {
       "format": "toml",
       "root": "myGames",
-      "path": "Mods_Config/ModsConfigFO4VR/Categories.toml"
+      "path": { "vr": "Mods_Config/ModsConfigFO4VR/Categories.toml", "flat": "Mods_Config/ModsConfigFO4/Categories.toml" }
     }
   },
   "defaultFile": "config",
@@ -31,7 +34,7 @@
     ]
   },
   "content": [
-    { "type": "image", "texture": "ModsConfigFO4VR/banner.dds", "width": 720 },
+    { "type": "image", "texture": { "vr": "ModsConfigFO4VR/banner.dds", "flat": "ModsConfigFO4/banner.dds" }, "width": 720 },
     {
       "type": "text",
       "text": "<font color='#AAAAAA' size=13>Version: {clientState:modVersion}</font>",
@@ -43,7 +46,10 @@
       "content": [
         {
           "type": "text",
-          "text": "A modern, VR-first configuration menu for Fallout 4 VR mods: every mod's settings in one place, changed in the headset with your hands. The menu stands in the world beside you and never pauses the game, so you see and feel your changes while it is open, without closing and opening it between tries. A mod that supports it shows each change live, as you make it. It reads a mod's config spec, or the MCM menu it already has."
+          "text": {
+            "vr": "A modern, VR-first configuration menu for Fallout 4 VR mods: every mod's settings in one place, changed in the headset with your hands. The menu stands in the world beside you and never pauses the game, so you see and feel your changes while it is open, without closing and opening it between tries. A mod that supports it shows each change live, as you make it. It reads a mod's config spec, or the MCM menu it already has.",
+            "flat": "A modern configuration menu for Fallout 4 mods: every mod's settings in one place. A mod that supports it shows each change live, as you make it. It reads a mod's config spec, or the MCM menu it already has."
+          }
         }
       ]
     },
@@ -54,8 +60,11 @@
       "content": [
         {
           "type": "button",
-          "text": "Mods Config FO4 VR wiki",
-          "help": "Opens the Mods Config FO4 VR wiki in your browser. Take off the headset to read it on your monitor.",
+          "text": { "vr": "Mods Config FO4 VR wiki", "flat": "Mods Config FO4 wiki" },
+          "help": {
+            "vr": "Opens the Mods Config FO4 VR wiki in your browser. Take off the headset to read it on your monitor.",
+            "flat": "Opens the Mods Config FO4 wiki in your browser."
+          },
           "buttonText": "Open",
           "action": {
             "type": "OpenURL",
@@ -74,6 +83,7 @@
     {
       "pageDisplayName": "Panel",
       "help": "How big the menu is, and where it stands.",
+      "visibleWhen": { "game": "vr" },
       "content": [
         {
           "type": "section",
@@ -219,8 +229,151 @@
       ]
     },
     {
+      "pageDisplayName": "Panel",
+      "help": "The menu's text, its window, the key that opens it, and the gamepad's speeds.",
+      "visibleWhen": { "game": "flat" },
+      "content": [
+        {
+          "type": "slider",
+          "valueType": "float",
+          "text": "Text size",
+          "help": "How big the menu's text is. Larger text leaves fewer rows in the window.",
+          "default": 1.0,
+          "valueOptions": { "min": 0.6, "max": 1.6, "step": 0.05 },
+          "storage": { "path": ["Panel", "fTextSize"] }
+        },
+        {
+          "type": "slider",
+          "valueType": "int",
+          "id": "flatBackgroundOpacity",
+          "text": "Background opacity",
+          "help": "How much the background hides the game behind the menu: 0 is clear, 255 is solid.",
+          "default": 217,
+          "valueOptions": { "min": 0, "max": 255, "step": 1 },
+          "storage": { "path": ["Panel", "iBackgroundOpacity"] }
+        },
+        {
+          "type": "keyBinding",
+          "id": "openKey",
+          "valueType": "string",
+          "text": "Open key",
+          "help": "The key that opens and closes the menu, and shows it again when it is minimized, with the Ctrl, Alt and Shift held. While a gamepad is connected, the second box is its button.",
+          "default": "36",
+          "storage": { "path": ["Main", "sOpenMenuKey"] },
+          "gamepad": "openPad"
+        },
+        {
+          "type": "keyBinding",
+          "id": "openPad",
+          "valueType": "string",
+          "text": "Open key (gamepad)",
+          "help": "The gamepad's button that opens and closes the menu, or a chord: hold buttons, press the last, and let go. Its buttons still reach the game too.",
+          "default": "272+276",
+          "storage": { "path": ["Main", "sOpenMenuPad"] }
+        },
+        { "type": "spacer" },
+        {
+          "type": "section",
+          "text": "Size and place",
+          "help": "The menu's window, which moving and resizing it with the mouse sets too, and the list of mods in it.",
+          "content": [
+            {
+              "type": "slider",
+              "valueType": "float",
+              "text": "Width",
+              "help": "How much of the screen's width the window takes. A wider window has more room for its rows.",
+              "default": 0.7,
+              "valueOptions": { "min": 0.2, "max": 1.0, "step": 0.01 },
+              "storage": { "path": ["Panel", "fScreenWidth"] }
+            },
+            {
+              "type": "slider",
+              "valueType": "float",
+              "text": "Height",
+              "help": "How much of the screen's height the window takes. A taller window has more room for its rows.",
+              "default": 0.667,
+              "valueOptions": { "min": 0.2, "max": 1.0, "step": 0.01 },
+              "storage": { "path": ["Panel", "fScreenHeight"] }
+            },
+            {
+              "type": "slider",
+              "valueType": "float",
+              "text": "Horizontal place",
+              "help": "Where the window's middle is, from the screen's left edge (0) to its right edge (1). The window stays on the screen.",
+              "default": 0.5,
+              "valueOptions": { "min": 0.0, "max": 1.0, "step": 0.01 },
+              "storage": { "path": ["Panel", "fScreenX"] }
+            },
+            {
+              "type": "slider",
+              "valueType": "float",
+              "text": "Vertical place",
+              "help": "Where the window's middle is, from the screen's top edge (0) to its bottom edge (1). The window stays on the screen.",
+              "default": 0.5,
+              "valueOptions": { "min": 0.0, "max": 1.0, "step": 0.01 },
+              "storage": { "path": ["Panel", "fScreenY"] }
+            },
+            {
+              "type": "slider",
+              "valueType": "float",
+              "id": "flatTreeWidth",
+              "text": "Tree width",
+              "help": "How wide the list of mods on the left is. Widen it if your mods' names are cut short. Dragging the gap beside it with the mouse sets it too.",
+              "default": 8.0,
+              "valueOptions": { "min": 4.0, "max": 20.0, "step": 0.5 },
+              "storage": { "path": ["Panel", "fTreeWidth"] }
+            },
+            {
+              "type": "slider",
+              "valueType": "int",
+              "id": "flatCategoriesMinMods",
+              "text": "Min mods to group by category",
+              "help": "The mod list is grouped by category when it has at least this many mods. A shorter list is one list by name. 0 always groups it.",
+              "default": 20,
+              "valueOptions": { "min": 0, "max": 100, "step": 1 },
+              "storage": { "path": ["Panel", "iCategoriesMinMods"] }
+            },
+            {
+              "type": "button",
+              "text": "Reset size and place",
+              "help": "Puts the window back in the middle of the screen at its first size, and the list of mods at its first width. Save keeps it.",
+              "buttonText": "Reset",
+              "action": { "type": "CallNativeFunction", "function": "resetWindow" }
+            }
+          ]
+        },
+        { "type": "spacer" },
+        {
+          "type": "section",
+          "text": "Gamepad",
+          "help": "With a gamepad, the right stick moves the cursor, A or RT presses, B goes back, and the left stick scrolls, and steps a slider pushed to a side.",
+          "content": [
+            {
+              "type": "slider",
+              "valueType": "float",
+              "text": "Cursor speed",
+              "help": "How fast the right stick moves the cursor pushed all the way, in the screen's heights a second. A smaller push moves it slower.",
+              "default": 0.8,
+              "valueOptions": { "min": 0.0, "max": 3.0, "step": 0.05 },
+              "storage": { "path": ["Gamepad", "fCursorSpeed"] }
+            },
+            {
+              "type": "slider",
+              "valueType": "float",
+              "text": "Scroll speed",
+              "help": "How fast the left stick scrolls pushed all the way, in lines of text a second.",
+              "default": 50.0,
+              "valueOptions": { "min": 0.0, "max": 100.0, "step": 1.0 },
+              "storage": { "path": ["Gamepad", "fScrollSpeed"] }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "pageDisplayName": "Controls",
       "help": "The buttons that open, move and work the menu.",
+      "visibleWhen": { "game": "vr" },
       "content": [
         {
           "type": "section",
@@ -298,6 +451,7 @@
     {
       "pageDisplayName": "Pointer",
       "help": "The ray from your hand, and the mark where it meets the menu.",
+      "visibleWhen": { "game": "vr" },
       "content": [
         {
           "type": "section",
@@ -410,7 +564,10 @@
     },
     {
       "pageDisplayName": "Developer",
-      "help": "For a config spec's author: each config spec's problems on the menu's front page, the log, and the VR UI dev layout.",
+      "help": {
+        "vr": "For a config spec's author: each config spec's problems on the menu's front page, the log, and the VR UI dev layout.",
+        "flat": "For a config spec's author: each config spec's problems on the menu's front page, and the log."
+      },
       "content": [
         {
           "type": "switcher",
@@ -472,6 +629,7 @@
         {
           "type": "section",
           "text": "VR UI",
+          "visibleWhen": { "game": "vr" },
           "content": [
             {
               "type": "switcher",

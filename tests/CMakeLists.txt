@@ -194,9 +194,8 @@ target_compile_definitions(${PROJECT_NAME}_linked_tests PRIVATE _UNICODE
   MODS_CONFIG_TEST_OUTPUT_DIR="${CMAKE_CURRENT_BINARY_DIR}/render"
   # the MCM showcase, which is an optional file of the mod
   MODS_CONFIG_MCM_SHOWCASE_DIR="${ROOT_DIR}/data/showcase/MCM/Config"
-  # the VR build's own config spec, the flat build's, and the config file both edit as the mod ships it
-  MODS_CONFIG_SPECS_DIR="${ROOT_DIR}/data/mod-vr/ModsConfigFO4/Config"
-  MODS_CONFIG_FLAT_SPECS_DIR="${ROOT_DIR}/data/mod-flat/ModsConfigFO4/Config"
+  # the mod's own config spec, one for both games, and the config file it edits as the mod ships it
+  MODS_CONFIG_SPECS_DIR="${ROOT_DIR}/data/mod/ModsConfigFO4/Config"
   MODS_CONFIG_SHIPPED_CONFIG="${ROOT_DIR}/data/config/ModsConfigFO4.toml"
   # the table of the categories of known mods, as the mod ships it
   MODS_CONFIG_CATEGORY_TABLE="${ROOT_DIR}/data/mod/ModsConfigFO4/Categories.json"

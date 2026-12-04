@@ -13,6 +13,7 @@
 
 #include "TestConfigSpecs.h"
 #include "TestFiles.h"
+#include "TestOwnConfigSpec.h"
 #include "core/common/CommonUtils.h"
 #include "core/common/TomlEditor.h"
 #include "model/Categories.h"
@@ -591,19 +592,19 @@ TEST_CASE("ConfigSpecLoader: with no config specs' folder there are no mods")
 
 TEST_CASE("ConfigSpecLoader: the mod's own config spec edits keys of its shipped TOML, with the defaults it ships")
 {
-    // each build's own: VR's, and flat's, which has the settings both games have, of the one TOML both ship
+    // the one config spec as each game reads it: VR's, and flat's, which has fewer settings, of the one TOML both ship
     struct Shipped
     {
-        const char* specs;
+        bool isVR;
         std::string name;
         std::size_t minSettings;
     };
 
-    const std::array shippedFiles{ Shipped{ MODS_CONFIG_SPECS_DIR, "ModsConfigFO4VR", 10 }, Shipped{ MODS_CONFIG_FLAT_SPECS_DIR, "ModsConfigFO4", 4 } };
+    const std::array shippedFiles{ Shipped{ true, "ModsConfigFO4VR", 10 }, Shipped{ false, "ModsConfigFO4", 4 } };
     const auto shipped = toml::parse(readFile(MODS_CONFIG_SHIPPED_CONFIG));
-    for (const auto& [specs, name, minSettings] : shippedFiles) {
+    for (const auto& [isVR, name, minSettings] : shippedFiles) {
         INFO(name);
-        const auto mods = spec::loadConfigSpecs(specs);
+        const auto mods = test_own_config_spec::ownConfigSpecs(isVR);
         REQUIRE(mods.size() == 1);
         const auto& mod = mods[0];
         CHECK(mod.notAvailable.empty());
@@ -817,9 +818,12 @@ TEST_CASE("ConfigSpecLoader: a config spec that cannot be read, and two with one
 
 TEST_CASE("ConfigSpecLoader: the mod's own config spec has no problems, and the config spec showcase's are on its Mistakes page")
 {
-    const auto own = spec::loadConfigSpecs(MODS_CONFIG_SPECS_DIR);
-    REQUIRE(own.size() == 1);
-    CHECK(problemLines(own[0]).empty());
+    // as each game reads it, and with no game, as the config spec checker reads it, where every row is read
+    for (const auto& own : { test_own_config_spec::ownConfigSpecs(true), test_own_config_spec::ownConfigSpecs(false), spec::loadConfigSpecs(MODS_CONFIG_SPECS_DIR) }) {
+        REQUIRE(own.size() == 1);
+        INFO(own[0].name);
+        CHECK(problemLines(own[0]).empty());
+    }
 
     const auto showcase = spec::loadConfigSpecs(MODS_CONFIG_SPEC_SHOWCASE_DIR);
     REQUIRE(showcase.size() == 1);
@@ -932,7 +936,7 @@ TEST_CASE("ConfigSpecLoader: a config spec's category is read as it is written, 
 
 TEST_CASE("ConfigSpecLoader: the mod's own config spec has the Categories page its client gives the rows of, and the file of the player's categories")
 {
-    auto mods = spec::loadConfigSpecs(MODS_CONFIG_SPECS_DIR);
+    auto mods = test_own_config_spec::ownConfigSpecs();
     REQUIRE(mods.size() == 1);
     auto& mod = mods[0];
     CHECK(mod.problems.empty());
@@ -950,7 +954,7 @@ TEST_CASE("ConfigSpecLoader: the mod's own config spec has the Categories page i
 
 TEST_CASE("ConfigSpecLoader: the content of the Categories page is read against the mod's own config spec with no problem")
 {
-    auto mods = spec::loadConfigSpecs(MODS_CONFIG_SPECS_DIR);
+    auto mods = test_own_config_spec::ownConfigSpecs();
     REQUIRE(mods.size() == 1);
     auto& own = mods[0];
     REQUIRE(own.pageContent);
