@@ -206,7 +206,7 @@ target_precompile_headers(${PROJECT_NAME}_linked_tests PRIVATE ${SOURCE_DIR}/PCH
 # the API header's layout test includes the header itself, under a packing of its own, which the PCH would include first
 set_source_files_properties(linked/api/ApiLayoutTests.cpp PROPERTIES SKIP_PRECOMPILE_HEADERS ON)
 target_compile_options(${PROJECT_NAME}_linked_tests PRIVATE /utf-8 /permissive- /W4 /external:anglebrackets /external:W0)
-target_link_libraries(${PROJECT_NAME}_linked_tests PRIVATE F4CF::framework F4CF::test_main F4CF::test_no_game ZLIB::ZLIB delayimp)
+target_link_libraries(${PROJECT_NAME}_linked_tests PRIVATE F4CF::framework F4CF::test_main F4CF::test_no_game F4CF::test_imgui ZLIB::ZLIB delayimp)
 
 # openvr_api.dll is in the game's folder and not here, and the executable would not start without it. So it is
 # loaded on its first call, which no test makes. Release drops the unused import whole, hence the ignored warning.
