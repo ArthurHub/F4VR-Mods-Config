@@ -824,7 +824,8 @@ namespace
     /**
      * Whether a row is a mod's own controls in Flash: a `customClipLoader`, an image whose `m8rIntro` has
      * `mouseEnabled` on, as MCM Settings Manager's in VR, whose file is the mod's controls and no picture, and an
-     * image whose class is its `lib.swf`'s own and only code, as MCM Categorizer's and FallUI HUD's.
+     * image whose class is its `lib.swf`'s own and only code, as MCM Categorizer's and FallUI HUD's. An M8r intro's
+     * class is such code too, as JOURNEY's `lib.swf` has it, but it loads a logo from another file.
      */
     bool isFlashControls(const std::string& type, const Json& row, mcm::McmConfigImages& images)
     {
@@ -838,7 +839,8 @@ namespace
         if (intro != row.end() && intro->is_object() && getFlag(*intro, "mouseEnabled")) {
             return true;
         }
-        return images.isFlashControls(getText(row, "libName"), getText(row, "className"));
+        const auto className = getText(row, "className");
+        return className != M8R_INTRO && className != M8R_INTRO_LIGHT && images.isFlashControls(getText(row, "libName"), className);
     }
 
     /**

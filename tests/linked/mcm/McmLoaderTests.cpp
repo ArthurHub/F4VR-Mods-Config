@@ -1139,7 +1139,13 @@ TEST_CASE("McmLoader: an M8r intro is the image of the class of the file its cod
         return std::string(bytes.begin(), bytes.end());
     };
 
+    // the intro's class is the code of the mod's lib.swf, as JOURNEY's is, and is no controls of the mod's
+    test_swf::SwfBuilder library;
+    library.symbol(0, "M8r.View.McmIntros.M8rIntroLight");
+    const auto libraryBytes = library.build();
+
     const test_files::TempFolder folder;
+    folder.write("MyMod/lib.swf", std::string(libraryBytes.begin(), libraryBytes.end()));
     folder.write("MyMod/logo.swf", logoOf(6));
     folder.write("MyMod/other.swf", logoOf(9));
     folder.write("MyMod/config.json", R"({ "modName": "MyMod", "content": [
