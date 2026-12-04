@@ -1,3 +1,4 @@
+#include <catch2/catch_approx.hpp>
 #include <catch2/catch_test_macros.hpp>
 
 #include <string>
@@ -37,6 +38,24 @@ TEST_CASE("Numbers: a number has its display's decimals, or else as many as its 
     // a negative number has a minus, and one that is rounded to zero has none
     CHECK(ui::numberText(sliderOf(-1.0f, 1.0f, 0.05f), -0.5f) == "-0.50");
     CHECK(ui::numberText(sliderOf(-1.0f, 1.0f, 0.01f), -0.001f) == "0.00");
+}
+
+TEST_CASE("Numbers: a typed number is read as the box shows it, to its decimals, a percentage back to its value")
+{
+    const auto tenths = sliderOf(0.0f, 2.0f, 0.1f, { .unit = "m" });
+    CHECK(ui::typedText(tenths, 1.2f) == "1.2");
+    CHECK(ui::typedValue(tenths, "1.26").value_or(-1.0f) == Catch::Approx(1.3f));
+    CHECK_FALSE(ui::typedValue(tenths, "").has_value());
+    CHECK_FALSE(ui::typedValue(tenths, "1.2.3").has_value());
+
+    auto opacity = sliderOf(0.0f, 255.0f, 1.0f, { .percent = true });
+    CHECK(ui::typedText(opacity, 217.0f) == "85");
+    CHECK(ui::typedValue(opacity, "85").value_or(-1.0f) == Catch::Approx(216.75f));
+    // a whole number's value is whole
+    opacity.valueType = model::StoredType::Int;
+    CHECK(ui::typedValue(opacity, "85").value_or(-1.0f) == Catch::Approx(217.0f));
+    CHECK(ui::shownDecimals(opacity) == 0);
+    CHECK(ui::shownDecimals(sliderOf(0.0f, 1.0f, 0.05f)) == 2);
 }
 
 TEST_CASE("Numbers: a unit follows its number, with a space but for a degree, a percent and a prime")

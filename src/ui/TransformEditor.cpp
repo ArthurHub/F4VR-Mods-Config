@@ -271,15 +271,15 @@ namespace mods_config::ui
 
         ImGui::PushID(static_cast<int>(axis));
         ImGui::SetCursorScreenPos(line.Min);
-        ImGui::InvisibleButton("line", line.GetSize());
+        const bool pressed = ImGui::InvisibleButton("line", line.GetSize());
         // of the item, as a row's is: the window is not hovered while the line is held, and another line is not
         const bool pointed = ImGui::IsItemHovered();
-        const controls::SliderRow sliderRow{ .pointed = pointed, .started = ImGui::IsItemActivated(), .held = ImGui::IsItemActive() };
+        const controls::SliderRow sliderRow{ .pointed = pointed, .started = ImGui::IsItemActivated(), .held = ImGui::IsItemActive(), .pressed = pressed };
         ImGui::PopID();
 
         const float value = model::axisValue(_table, axis);
         const float right = frame.contentRight - look().space2;
-        const auto slid = controls::sliderEdit(sliderId(_axes[axis]), right, lineTop, sliderRow, value, sliderRange(_axes[axis]));
+        const auto slid = controls::sliderEdit(sliderId(_axes[axis]), right, lineTop, sliderRow, value, sliderRange(_axes[axis]), {}, sliderTyping(_axes[axis], value));
         frame.edited.pulse = frame.edited.pulse || slid.pulse;
         if (slid.write || !common::fEqual(slid.value, value)) {
             model::setAxis(_table, axis, slid.value);
@@ -289,7 +289,8 @@ namespace mods_config::ui
         if (pointed) {
             ImGui::GetWindowDrawList()->AddRectFilled(line.Min, line.Max, ImGui::GetColorU32(colors().hover), look().frameRounding);
             controls::drawOutline(line.Min, line.Max, colors().frameBorder);
-            frame.point(AXES[axis].name, axisHelp(frame.setting, axis, frame.store));
+            const auto help = axisHelp(frame.setting, axis, frame.store);
+            frame.point(AXES[axis].name, slid.valuePointed ? std::format("{} {}", help, TYPE_VALUE_HELP) : help);
         }
         const float shownValue = model::axisValue(_table, axis);
         const bool differs = frame.store.isDirty(frame.setting) && (!saved || common::fNotEqual(model::axisValue(*saved, axis), shownValue));

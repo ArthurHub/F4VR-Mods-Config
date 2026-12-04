@@ -33,4 +33,18 @@ namespace mods_config::ui
     {
         return controls::fitValueText(numberText(setting, value), numberText(setting, value, false));
     }
+
+    /**
+     * How a setting's slider takes a typed value: the number as its box shows it, a percentage as a percentage, read
+     * back to the value with the decimals it shows, and off its steps where typed so. Its conversion refers to the
+     * setting, so it is used in the frame it is made in.
+     */
+    controls::SliderTyping sliderTyping(const model::Setting& setting, const float value)
+    {
+        return { .chars = shownDecimals(setting) > 0 ? controls::TextChars::Decimal : controls::TextChars::Integer,
+            .text = typedText(setting, value),
+            .value = [&setting](const std::string_view text) {
+                return typedValue(setting, std::string(text));
+            } };
+    }
 }

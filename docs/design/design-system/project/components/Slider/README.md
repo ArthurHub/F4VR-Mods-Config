@@ -10,7 +10,10 @@ A bounded int or float: a step arrow on each side of a track to drag, a value bo
   - At the minimum, the left arrow is disabled, and at the maximum the right one, at `opacity-disabled`.
   - The hit box is the arrow's full 48 px height, and ImGui's `TouchExtraPadding` adds `space-1` around it, so it is about 32 x 56 to the ray.
 - Track 224 x 48 in `track` with a `frame-border` outline: the 280 px it had, less the arrows and their gaps, so the control column keeps its width. An 8 px fill from the minimum to the grab in `green`; a `grab-width` x 40 grab in `green`. ImGui's `SliderFloat` draws the frame and grab; the fill is an extra `AddRectFilled`.
-- Value box `value-width` x 48, right-aligned tabular digits with units (`40°`). It only shows the value, which is not typed.
+- Value box `value-width` x 48, right-aligned tabular digits with units (`40°`).
+  - A press on it types a value: the box becomes a text input with an `accent` outline, holding the number as shown without its unit, all selected, on the keyboard. Done, Enter or a press beside it writes the value; Back writes nothing.
+  - The typed number is in the units the box shows (a percentage as a percentage), rounded to the decimals it shows, a whole-number setting's to a whole number, and kept in the range. It is not put on a step: it may fall between two, and the arrows and the thumbstick then step to the next step on their side.
+  - Under the ray: `hover` fill and a `green` outline, as the arrows, and the help line adds "Press the value to type one."
 - Dragging: grab and track outline in `glow`. Back during a drag restores the value from its start.
 - Pending: fill, grab and value in `amber`. Invalid: in `red`, with a `red` value outline.
 - The thumbstick steps by the declared step while the ray is on the row, after a short time there, and repeats faster when held, as the arrows do. A slider has no focused state.

@@ -30,6 +30,7 @@
 #include "spec/ConfigSpecStore.h"
 #include "ui/FullPanel.h"
 #include "ui/RowView.h"
+#include "ui/Sliders.h"
 
 using namespace mods_config;
 using test_panel::CONTENT_START;
@@ -2513,6 +2514,40 @@ TEST_CASE("FullPanel: a press on the track of a slider puts its grab there, on a
     CHECK(pressActs(panel, sliderTrack(1, 0.26f)));
     CHECK(numberOf(store, panel, 0x811) == Catch::Approx(0.5f));
     CHECK(numberOf(store, panel, 0x810) == 85.0f);
+}
+
+TEST_CASE("FullPanel: a press on the box of a slider's value types one, which stays between its steps, and the arrows step on from it")
+{
+    const test_panel::PanelContext context;
+    auto globals = sliderGlobals();
+    mcm::McmStore store;
+    auto panel = modWithSliders(store);
+    drawFrames(panel, 2);
+    const ImVec2 valueBox(sliderTrackRight() + theme::SPACE_1 + 24.0f + theme::SPACE_2 + theme::VALUE_WIDTH * 0.5f, pageRow(0).y);
+
+    test_panel::drawFrame(panel, valueBox);
+    CHECK(panel.helpLine().text().find(ui::TYPE_VALUE_HELP) != std::string::npos);
+    test_panel::drawFrame(panel, sliderTrack(0, 0.5f));
+    CHECK(panel.helpLine().text().find(ui::TYPE_VALUE_HELP) == std::string::npos);
+
+    CHECK(pressActs(panel, valueBox));
+    drawFrames(panel, 1);
+    CHECK(ImGui::GetActiveID() != 0);
+    // the number is selected, so what is typed replaces it
+    typeText(panel, "42");
+    pressKey(panel, ImGuiKey_Enter);
+    CHECK(ImGui::GetActiveID() == 0);
+    CHECK(numberOf(store, panel, 0x810) == 42.0f);
+
+    CHECK(pressActs(panel, sliderArrow(0, true)));
+    CHECK(numberOf(store, panel, 0x810) == 45.0f);
+
+    // a value past the most is put at it
+    pressActs(panel, valueBox);
+    drawFrames(panel, 1);
+    typeText(panel, "250");
+    pressKey(panel, ImGuiKey_Enter);
+    CHECK(numberOf(store, panel, 0x810) == 100.0f);
 }
 
 TEST_CASE("FullPanel: a slider that is dragged is written as the trigger is let go, also beside its track")

@@ -87,6 +87,53 @@ namespace mods_config::ui
     }
 
     /**
+     * The decimals a slider's number is shown with: its display's, or else its step's; a percentage's own, or none.
+     */
+    int shownDecimals(const model::Setting& setting)
+    {
+        if (isPercent(setting)) {
+            return setting.display.decimals.value_or(0);
+        }
+        return setting.display.decimals.value_or(stepDecimals(setting.valueOptions.step));
+    }
+
+    /**
+     * The number of a slider as its box shows it, with no unit and no percent sign: the text typing a value starts
+     * with.
+     */
+    std::string typedText(const model::Setting& setting, const float value)
+    {
+        if (isPercent(setting)) {
+            const auto& options = setting.valueOptions;
+            return withDecimals((value - options.min) / (options.max - options.min) * 100.0f, shownDecimals(setting));
+        }
+        return numberText(setting, value, false);
+    }
+
+    /**
+     * The value of a slider a typed number is, in the units its box shows: rounded to the decimals it shows, a
+     * percentage turned back into its place in the range, and a whole number's rounded to one. None for a text that
+     * is no number. It is not put in the range.
+     */
+    std::optional<float> typedValue(const model::Setting& setting, const std::string& text)
+    {
+        const auto number = fieldNumber(text);
+        if (!number) {
+            return std::nullopt;
+        }
+        const double scale = std::pow(10.0, shownDecimals(setting));
+        double value = std::round(*number * scale) / scale;
+        if (isPercent(setting)) {
+            const auto& options = setting.valueOptions;
+            value = options.min + value / 100.0 * (static_cast<double>(options.max) - options.min);
+        }
+        if (setting.valueType == model::StoredType::Int) {
+            value = std::round(value);
+        }
+        return static_cast<float>(value);
+    }
+
+    /**
      * A percentage with the number it is of, for the help line: `85% (217 of 255)`. The number and the most
      * are written as they are kept.
      */

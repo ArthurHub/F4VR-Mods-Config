@@ -296,9 +296,10 @@ namespace
         // the control is a key that can be edited, whose press waits for a key
         bool key = false;
 
-        // the value of a slider, as a drag has it
+        // the value of a slider, as a drag has it, and the ray is on the box of its value, which a press types in
         float sliderValue = 0.0f;
         controls::SliderRow sliderRow;
+        bool valuePointed = false;
         std::optional<std::size_t> chosen;
         controls::ChoiceRow choiceRow;
         ui::BindingEdited bindingEdited;
@@ -374,12 +375,20 @@ namespace
             .chosen = ui::chosenOption(state.choiceOptions, state.view.stored),
             .choiceRow = { .pointed = isChoice && state.row.pointed, .held = isChoice && state.row.held, .pressed = isChoice && rowPressed } };
         if (isSlider) {
-            edited.sliderRow = { .pointed = state.row.pointed, .started = state.row.started, .held = state.row.held };
-            const auto slid = controls::sliderEdit(ui::sliderId(setting), state.right, state.pos.y, edited.sliderRow, edited.sliderValue, ui::sliderRange(setting));
+            edited.sliderRow = { .pointed = state.row.pointed, .started = state.row.started, .held = state.row.held, .pressed = rowPressed };
+            const auto slid = controls::sliderEdit(ui::sliderId(setting),
+                state.right,
+                state.pos.y,
+                edited.sliderRow,
+                edited.sliderValue,
+                ui::sliderRange(setting),
+                {},
+                ui::sliderTyping(setting, edited.sliderValue));
             if (!slid.write || context.store->set(setting, slid.value)) {
                 edited.sliderValue = slid.value;
             }
             edited.pulse = edited.pulse || slid.pulse;
+            edited.valuePointed = slid.valuePointed;
         }
         if (isSwitcher && rowPressed && context.store->set(setting, !*on)) {
             edited.pulse = true;
@@ -554,7 +563,8 @@ namespace
                                                                                 : settingHelp;
             // a binding is said in full first, as its row has no room for it
             const auto sentence = edited.binding ? nameOf(stored.value) + "." : std::string();
-            help = joinHelp({ sentence, ownHelp, numberDetail(setting, stored, edited.sliderValue), clearText, defaultText });
+            const auto typeText = edited.valuePointed ? std::string(ui::TYPE_VALUE_HELP) : std::string();
+            help = joinHelp({ sentence, ownHelp, numberDetail(setting, stored, edited.sliderValue), typeText, clearText, defaultText });
         }
         // the tag of when it takes effect is told as it is changed
         return ui::PointedRow{ .text = model::resolveClientText(setting.text, context.store),
