@@ -18,6 +18,7 @@
 #include <vector>
 
 #include <imgui.h>
+#include <imgui_internal.h>
 
 #include "TestActions.h"
 #include "TestClients.h"
@@ -29,6 +30,7 @@
 #include "TestProperties.h"
 #include "TestRender.h"
 #include "Theme.h"
+#include "core/common/CommonUtils.h"
 #include "mcm/McmLoader.h"
 #include "mcm/McmStore.h"
 #include "model/TextMarkup.h"
@@ -95,9 +97,11 @@ namespace
      * Draws the panel with the pointer at a place and saves it as an image, at the size the framework
      * rasterizes the panel. A few frames are drawn first: ImGui needs them to find what the pointer is on, and
      * to scroll to a row. What is given to run before them draws the frames that bring the panel to the
-     * state it is drawn in, as a press that opens a list.
+     * state it is drawn in, as a press that opens a list. The place of the pointer is asked after it, so it can
+     * be on a popup it opened.
      */
-    std::string renderToFile(FullPanel& panel, const std::string& name, const ImVec2 pointer, const bool pressed = false, const std::function<void()>& before = {})
+    std::string renderToFile(FullPanel& panel, const std::string& name, const std::function<ImVec2()>& pointerAfter, const bool pressed = false,
+        const std::function<void()>& before = {})
     {
         const test_panel::PanelContext context;
         // an image is drawn with its pixels as its texture, which the rasterizer reads. A config spec's texture is
@@ -121,10 +125,26 @@ namespace
             before();
         }
         // the ray comes there, and then the trigger is pulled and held
+        const auto pointer = pointerAfter();
         for (int i = 0; i < 5; ++i) {
             test_panel::drawFrame(panel, pointer, pressed && i >= 3);
         }
         return test_render::saveRender(name);
+    }
+
+    /**
+     * Renders the panel as `renderToFile` does, with the ray at a place known before `before` runs.
+     */
+    std::string renderToFile(FullPanel& panel, const std::string& name, const ImVec2 pointer, const bool pressed = false, const std::function<void()>& before = {})
+    {
+        return renderToFile(
+            panel,
+            name,
+            [pointer] {
+                return pointer;
+            },
+            pressed,
+            before);
     }
 
     model::Item setting(const model::SettingType type, std::string text, model::ValueOptions valueOptions = {})
@@ -1007,19 +1027,39 @@ TEST_CASE("FullPanel render: the colors of the config spec showcase, one pending
     CHECK(store.set(std::get<model::Setting>(colors.items[0]), "{ rgb = [255, 190, 120], alpha = 200 }"s));
     WARN("Saved " << renderToFile(panel, "config-spec-colors", ImVec2(700.0f, row(1))));
 
-    // the editor of the first, with the ray on its green, and of the light's, which is RGB only
-    for (const auto& [name, place] : { std::pair{ "config-spec-color-editor", 0 }, std::pair{ "config-spec-color-editor-rgb", 2 } }) {
+    // the editor of the first, with the ray on its green, and on its red's value, and of the light's, which is RGB only
+    // and has the ray on its green
+    // the editor of a color, as ColorEditor.cpp has it
+    constexpr float COLOR_EDITOR_WIDTH = 717.0f;
+
+    struct Shown
+    {
+        const char* name;
+        int place;
+        bool onValue;
+    };
+
+    for (const auto& shown :
+        { Shown{ "config-spec-color-editor", 0, false }, Shown{ "config-spec-color-editor-value", 0, true }, Shown{ "config-spec-color-editor-rgb", 2, false } }) {
         auto opened = panelOf();
-        const auto open = [&opened, &row, place] {
+        const auto open = [&opened, &row, &shown] {
             for (const bool held : { false, false, true, false, false }) {
-                test_panel::drawFrame(opened, ImVec2(700.0f, row(place)), held);
+                test_panel::drawFrame(opened, ImVec2(700.0f, row(shown.place)), held);
             }
         };
-        WARN("Saved " << renderToFile(opened,
-                 name,
-                 ImVec2(900.0f, row(place) + theme::CONTROL_HEIGHT * 0.5f + theme::SPACE_4 + theme::CONTROL_HEIGHT + theme::SPACE_3 + theme::ROW_PITCH + 24.0f),
-                 false,
-                 open));
+        // the line of a channel in the editor that is open, as ColorEditor.cpp has it: the green's track, or the red's value
+        const auto onChannel = [&shown] {
+            for (const auto* window : ImGui::GetCurrentContext()->Windows) {
+                if (window->Active && (window->Flags & ImGuiWindowFlags_Popup) && common::fEqual(window->Size.x, COLOR_EDITOR_WIDTH)) {
+                    const float contentRight = window->Pos.x + COLOR_EDITOR_WIDTH - theme::SPACE_4;
+                    const float channel = shown.onValue ? 0.0f : 1.0f;
+                    const float middle = window->Pos.y + theme::SPACE_4 + theme::CONTROL_HEIGHT + theme::SPACE_3 + channel * theme::ROW_PITCH + theme::CONTROL_HEIGHT * 0.5f;
+                    return ImVec2(shown.onValue ? contentRight - theme::VALUE_WIDTH * 0.5f : contentRight - theme::VALUE_WIDTH - 100.0f, middle);
+                }
+            }
+            return POINTER_AWAY;
+        };
+        WARN("Saved " << renderToFile(opened, shown.name, onChannel, false, open));
     }
 }
 

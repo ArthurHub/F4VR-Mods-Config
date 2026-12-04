@@ -7,6 +7,7 @@
 
 #include "Colors.h"
 #include "Drawing.h"
+#include "Sliders.h"
 #include "Targets.h"
 #include "Theme.h"
 #include "model/TextStates.h"
@@ -378,7 +379,8 @@ namespace mods_config::ui
     {
         const float channelsLeft = frame.contentRight - CHANNELS_WIDTH;
         const float lineTop = frame.bodyTop + static_cast<float>(channel) * (look().controlHeight + look().space2);
-        const ImRect line(channelsLeft, lineTop, frame.contentRight, lineTop + look().controlHeight);
+        // the line's look under the ray starts before its name, so the name is not on its edge
+        const ImRect line(channelsLeft - look().space3, lineTop, frame.contentRight, lineTop + look().controlHeight);
         const auto valueBox = controls::controlBox(frame.contentRight - theme::VALUE_WIDTH, lineTop, theme::VALUE_WIDTH);
         const float trackLeft = channelsLeft + CHANNEL_LABEL_WIDTH + look().space2;
         const ImRect track(trackLeft, lineTop, valueBox.Min.x - look().space2, lineTop + look().controlHeight);
@@ -402,11 +404,12 @@ namespace mods_config::ui
         } else if (_dragged == channel) {
             _dragged.reset();
         }
-        // the thumbstick steps the channel the ray is on, as it steps a setting's slider
+        // the thumbstick steps the channel the ray is on, as it steps a setting's slider, and not while its value is typed
+        const bool typing = controls::get().isTextEdited(ImGui::GetID("typed"));
         const auto stepped = controls::sliderEdit(sliderId(_stepped[channel]),
             track.Max.x,
             lineTop,
-            controls::SliderRow{ .pointed = pointed && !_dragged },
+            controls::SliderRow{ .pointed = pointed && !_dragged && !typing },
             static_cast<float>(current),
             sliderRange(_stepped[channel]));
         if (stepped.write) {
@@ -414,19 +417,28 @@ namespace mods_config::ui
             apply(frame.setting, frame.store, channel < 3, channel == 3);
             frame.edited.pulse = true;
         }
-        ImGui::PopID();
 
         if (pointed) {
             ImGui::GetWindowDrawList()->AddRectFilled(line.Min, line.Max, ImGui::GetColorU32(colors().hover), look().frameRounding);
             controls::drawOutline(line.Min, line.Max, colors().frameBorder);
-            frame.point(CHANNELS[channel].name, std::string(CHANNELS[channel].help));
+        }
+        // after the line's look, which would lie over the field of a value that is typed
+        const auto typed = editValueBox(valueBox, std::format("{}", _color.bytes()[channel]), 0, 0.0f, 255.0f, true);
+        ImGui::PopID();
+        if (typed.value && static_cast<int>(*typed.value) != current) {
+            _color = withChannel(_color, channel, static_cast<int>(*typed.value));
+            apply(frame.setting, frame.store, channel < 3, channel == 3);
+        }
+        frame.edited.pulse = frame.edited.pulse || typed.pulse;
+        if (pointed) {
+            const auto help = std::string(CHANNELS[channel].help);
+            frame.point(CHANNELS[channel].name, typed.pointed ? std::format("{} {}", help, TYPE_VALUE_HELP) : help);
         }
         drawDetail(CHANNELS[channel].name, channelsLeft, trackLeft, lineTop, look().controlHeight, colors().accent);
         const int byte = _color.bytes()[channel];
         drawTrack(track, _color, channel, _dragged == channel);
         drawGrab(track, byte, _dragged == channel);
-        controls::drawFrame(valueBox);
-        controls::drawTextIn(valueBox, std::format("{}", byte), colors().accent, 1.0f, look().space3);
+        drawValueBox(valueBox, std::format("{}", byte), typed);
     }
 
     /**

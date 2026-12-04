@@ -6033,6 +6033,16 @@ TEST_CASE("FullPanel: a press on a color opens its editor, whose channels set it
     drawFrames(panel, 1);
     CHECK(value(ray) == "{ rgb = [0, 255, 191], alpha = 200 }");
 
+    // a press on a channel's value types it, put in 0 to 255
+    const ImVec2 redValue(colorTrack(0).Max.x + theme::SPACE_2 + theme::VALUE_WIDTH * 0.5f, colorTrack(0).GetCenter().y);
+    point(panel, redValue);
+    CHECK(panel.helpLine().text().ends_with(ui::TYPE_VALUE_HELP));
+    CHECK(pressActs(panel, redValue));
+    drawFrames(panel, 1);
+    typeText(panel, "300");
+    pressKey(panel, ImGuiKey_Enter);
+    CHECK(value(ray) == "{ rgb = [255, 255, 191], alpha = 200 }");
+
     // Back gives back the color it had as the editor opened, and closes it
     CHECK(panel.back());
     drawFrames(panel, 2);

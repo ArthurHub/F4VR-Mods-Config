@@ -12,6 +12,7 @@
 #include "Choices.h"
 #include "Drawing.h"
 #include "MenuControls.h"
+#include "Sliders.h"
 #include "Theme.h"
 #include "core/common/CommonUtils.h"
 #include "model/InputBindings.h"
@@ -948,21 +949,30 @@ namespace mods_config::ui
             setValue(*_dragged);
             _dragged.reset();
         }
-        const auto stepped = stepTime(least, most, current, ImVec2(track.Max.x, at.y), enabled && !_dragged && frame.pointedAt(at));
+        // the thumbstick steps it, and not while its value is typed
+        const bool typing = controls::get().isTextEdited(ImGui::GetID("typed"));
+        const auto stepped = stepTime(least, most, current, ImVec2(track.Max.x, at.y), enabled && !_dragged && !typing && frame.pointedAt(at));
         if (stepped) {
             setValue(*stepped);
         }
-        const float shownValue = _dragged.value_or(stepped.value_or(current));
+        const auto typed = editValueBox(valueBox, std::format("{:.2f}", current), 2, least, most, enabled);
+        if (typed.value && common::fNotEqual(*typed.value, current)) {
+            setValue(*typed.value);
+        }
+        frame.edited.pulse = frame.edited.pulse || typed.pulse;
+        const float shownValue = _dragged.value_or(typed.value.value_or(stepped.value_or(current)));
         controls::drawFrame(track);
-        controls::drawFrame(valueBox);
         if (enabled) {
             drawTimeGrab(track, grabLeast, grabMost, std::clamp((shownValue - least) / (most - least), 0.0f, 1.0f), _dragged.has_value());
-            controls::drawTextIn(valueBox, timeText(_binding.type, push, shownValue), colors().accent, 1.0f, look().space3);
+            drawValueBox(valueBox, timeText(_binding.type, push, shownValue), typed);
+        } else {
+            controls::drawFrame(valueBox);
         }
         ImGui::EndDisabled();
         ImGui::PopID();
         if (frame.pointedAt(at)) {
-            frame.point(name, timeHelp(_binding.type, frame.off, push, enabled && common::fEqual(shownValue, typeValue)));
+            const auto help = timeHelp(_binding.type, frame.off, push, enabled && common::fEqual(shownValue, typeValue));
+            frame.point(name, typed.pointed ? std::format("{} {}", help, TYPE_VALUE_HELP) : help);
         }
     }
 
