@@ -5,7 +5,7 @@ What is left to build, in order, and the design questions still open. The design
 ## How the work is done
 
 - One commit at a time, reviewed and tried in the game before it is committed. A milestone ends with its "done when", tried in the headset.
-- Numbering: mod commits `M`, framework `F`, devbench (its own repository) `D`. A new commit takes the next free number: M180, F98, D2.
+- Numbering: mod commits `M`, framework `F`, devbench (its own repository) `D`. A new commit takes the next free number: M184, F101, D2.
 - Game-free code is unit tested ([testing](../agents/testing.md)); the commit that draws a control adds its parsing and tests.
 - A commit that settles an open question updates the design docs.
 
@@ -13,18 +13,40 @@ What is left to build, in order, and the design questions still open. The design
 
 | #   | Milestone         | Done when                                                                                              |
 | --- | ----------------- | ------------------------------------------------------------------------------------------------------ |
-| 14  | Localization      | A mod with no game plugin is shown in another language                                                 |
+| 14  | Localization      | The menu and a mod with no game plugin are shown in another language from translation files on disk    |
 | 15  | Advanced features | A list and a hand pose of Immersive Flashlight VR are edited, and a transform is grabbed with the hand |
 | 16  | Papyrus API       | A script-only mod reads its saved settings and is told of a Save                                       |
 
 ### 14. Localization
 
-| #   | Repo      | Commit                                                                       |
-| --- | --------- | ---------------------------------------------------------------------------- |
-| M90 | mod       | A translation file is read for a config spec whose mod has no game plugin    |
-| F98 | framework | imgui: glyphs beyond Western European languages, if a translation needs them |
+| #    | Repo      | Commit                                                                         |
+| ---- | --------- | ------------------------------------------------------------------------------ |
+| F99  | framework | `common::Strings`: a mod's texts by key, from its translation files            |
+| M180 | mod       | The panel's texts are keys of the embedded `ModsConfigFO4_en.txt`              |
+| M181 | mod       | The language: the game's or the config's, its file on disk, changed on Save    |
+| M182 | mod       | The menu's own config spec's texts are tokens of the mod's translation file    |
+| M90  | mod       | A translation file is read for a config spec whose mod has no game plugin      |
+| F100 | framework | The framework's own texts are `f4cf.` keys                                     |
+| M183 | mod       | docs: installing and writing a translation                                     |
+| F98  | framework | imgui: glyphs beyond Western European languages, if a translation needs them   |
 
+How a mod's own texts are translated, the same in every mod on the framework (Cheat Tools moves to it in its own series):
+
+- The code shows a text by its key (`get("footer.save")`, `format("changes.count", n)` with `{}` or `{0}` placeholders). A plural is two keys, `.one` and `.other`, picked by `n == 1`.
+- The English is `data/strings/<Mod>_en.txt` in the game's translation file format (`$key`, a tab, the text), kept UTF-8 and embedded in the DLL. A unit test checks that every key the code uses is in it.
+- The framework's own texts are `f4cf.` keys in its `f4cf_en.txt`, which the build merges into each mod's English, so a translator has one file. A mod rewords a framework text by giving its key.
+- A text whose wording differs on flat is a second key, `<key>.flat`, in the same file.
+- A text is looked up file by file: `Data\Interface\Translations\<Mod>_<language>.txt` on disk, then `<Mod>_en.txt` on disk, then the embedded English, else the key shows. On flat each file is asked for `<key>.flat` before `<key>`, so a translation without flat wording still shows its language. A file is UTF-16 LE with its BOM or UTF-8; the keys a disk file misses are logged.
+- The language is the game's `sLanguage`, or the mod config's when it sets one, as a language the game has no translation of (`uk`). It covers the mod's own texts and the files M90 reads; MCM mods and config specs with a game plugin stay in the game's language, as F4SE loads theirs.
+- Stay English: the Developer tools pages, the log, the spec checker. Key names are translated.
+- A text too long for its place ends in an ellipsis and shows in full on hover or the help line.
+- Contributed translations ship in the release.
+
+- **F99** moves Cheat Tools' string table and file reader into the framework, with the lookup above and the build step that merges `f4cf_en.txt`. FallUI's file reader uses its decoding.
+- **M181** changes the language on Save: the panel's texts at once, the other mods' texts at the next start, as they are translated when the mods are read.
+- **M182**: the menu's own `spec.json` gives tokens without a fallback, translated by the mod's own texts; the spec checker reads the embedded English.
 - **M90** reads `Interface\Translations\<modName>_<language>.txt` itself: F4SE loads translations only for an enabled game plugin, so a DLL-only mod has none.
+- **F100**: the VR keyboard, the controls' own texts and the flat pause menu's entry.
 - **F98**: the canvas font is the embedded Roboto (Latin, Greek, Cyrillic, Vietnamese). Chinese, Japanese, Korean or Arabic text needs a fallback font merged into it.
 
 ### 15. Advanced features
