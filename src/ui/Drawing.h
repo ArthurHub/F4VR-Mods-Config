@@ -32,7 +32,7 @@ namespace mods_config
 namespace mods_config::ui
 {
     /**
-     * The theme that is set, which the panel is drawn in: the design system's (`theme::designTheme()`), with what
+     * The theme that is set, which the panel is drawn in: the framework's default, the design system's, with what
      * devbench's theme action sets over it. Its sizes are read as the panel draws, not `Theme.h`'s constants.
      */
     inline const f4cf::imgui::Theme& look()

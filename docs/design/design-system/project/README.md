@@ -64,7 +64,7 @@ ImGui draws a label in `ImGuiCol_Text` whatever the item's state, so a solid fil
 
 ## ImGui style
 
-The framework sets these from the mod's theme (`imgui::Theme::applyTo`), before the first frame and after each new theme. In the mod, `src/Theme.h` is generated from `tokens.json` by `tools/gen_theme.py`, with every token as a constant (`theme::color::GREEN`, `theme::CONTROL_HEIGHT`) and `theme::designTheme()`, the framework's theme with every field from its token. The panel draws in the theme that is set, reading a field as `look().controlHeight` or `colors().accent`, and keeps as constants only its own layout, which no theme sets. These two tables say which token each field and color gets through the theme: keep them in this form, because the generator reads them, and a value in the first table that differs from its token stops it.
+The framework sets these from the mod's theme (`imgui::Theme::applyTo`), before the first frame and after each new theme. In the mod, `src/Theme.h` is generated from `tokens.json` by `tools/gen_theme.py`, with every token as a constant (`theme::color::GREEN`, `theme::CONTROL_HEIGHT`). The framework's default `imgui::Theme` is these tokens, which the generator checks field by field, so the mod sets the default theme, with only the config's see-through over it. The panel draws in the theme that is set, reading a field as `look().controlHeight` or `colors().accent`, and keeps as constants only its own layout, which no theme sets. These two tables say which token each field and color gets through the theme: keep them in this form, because the generator reads them, and a value in the first table that differs from its token stops it.
 
 | `ImGuiStyle` | Value | Token |
 | --- | --- | --- |

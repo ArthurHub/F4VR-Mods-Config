@@ -1,7 +1,6 @@
 #include "GameMenu.h"
 
 #include "Config.h"
-#include "Theme.h"
 #include "api/FRIKApi.h"
 #include "core/common/MatrixUtils.h"
 #include "core/game/GameUtils.h"
@@ -85,15 +84,15 @@ namespace mods_config
     }
 
     /**
-     * Gives the ray the config's look, the framework the design system's theme with the config's see-through, and the
-     * panel its look, its size and scale, its place from where it was put in front of the player, and how it is moved:
-     * after a short press, where that is Back. The place is from where the panel is now, also after a hand moved it.
-     * The theme gives the framework's keyboard the panel's see-through; Back closes it.
+     * Gives the ray the config's look, the framework its default theme, the design system's, with the config's
+     * see-through, and the panel its look, its size and scale, its place from where it was put in front of the player,
+     * and how it is moved: after a short press, where that is Back. The place is from where the panel is now, also after
+     * a hand moved it. The theme gives the framework's keyboard the panel's see-through; Back closes it.
      */
     void GameMenu::applyPanelLook()
     {
         imgui::pointer().setStyle(g_config.pointerStyle);
-        auto look = theme::designTheme();
+        imgui::Theme look;
         look.glass.a = static_cast<float>(g_config.panelBackgroundOpacity) / 255.0f;
         controls::get().setTheme(look);
         _panel->setStyle(imgui::panelStyle(look));

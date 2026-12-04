@@ -31,13 +31,13 @@ namespace test_panel
     constexpr ImVec2 POINTER_AWAY(-1000.0f, -1000.0f);
 
     /**
-     * The framework's test context for the menu's panel: its size, the design system's theme, which GameMenu.cpp gives
-     * the framework, and the supersample.
+     * The framework's test context for the menu's panel: its size, the framework's default theme, the design system's,
+     * which GameMenu.cpp gives the framework, and the supersample.
      */
     struct PanelContext : f4cf::test::ImGuiTestContext
     {
         PanelContext()
-            : ImGuiTestContext(ImVec2(PANEL_WIDTH, PANEL_HEIGHT), theme::designTheme(), SUPERSAMPLE)
+            : ImGuiTestContext(ImVec2(PANEL_WIDTH, PANEL_HEIGHT), f4cf::imgui::Theme{}, SUPERSAMPLE)
         {}
     };
 

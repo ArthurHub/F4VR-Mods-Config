@@ -1,7 +1,6 @@
 #include "FlatGameMenu.h"
 
 #include "Config.h"
-#include "Theme.h"
 #include "core/game/GameUtils.h"
 #include "core/imgui/ImGuiSettings.h"
 #include "core/imgui/ImGuiTheme.h"
@@ -86,12 +85,12 @@ namespace mods_config
     }
 
     /**
-     * Gives the framework the design system's theme with the config's see-through, and the panel and the badge its look.
-     * The panel's size on the screen follows the config each frame, in its placement.
+     * Gives the framework its default theme, the design system's, with the config's see-through, and the panel and the
+     * badge its look. The panel's size on the screen follows the config each frame, in its placement.
      */
     void FlatGameMenu::applyPanelLook()
     {
-        auto look = theme::designTheme();
+        imgui::Theme look;
         look.glass.a = static_cast<float>(g_config.panelBackgroundOpacity) / 255.0f;
         controls::get().setTheme(look);
         imgui::dressCanvas(*_panel, look);

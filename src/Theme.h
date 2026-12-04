@@ -82,66 +82,8 @@ namespace mods_config::theme
     constexpr float FONT_SIZE_BODY    = 21.0f;      // 21 px
     constexpr float FONT_SIZE_DETAIL  = 18.0f;      // 18 px
 
-    /**
-     * A color token as the framework's color.
-     */
-    constexpr f4cf::render::Color toColor(const ImU32 color)
-    {
-        return f4cf::render::Color::rgba(static_cast<int>((color >> IM_COL32_R_SHIFT) & 0xFF), static_cast<int>((color >> IM_COL32_G_SHIFT) & 0xFF),
-            static_cast<int>((color >> IM_COL32_B_SHIFT) & 0xFF), static_cast<int>((color >> IM_COL32_A_SHIFT) & 0xFF));
-    }
-
-    /**
-     * The design system as the framework's theme, every field from its token: the controls, ImGui's style, the
-     * keyboard and the panel's edge are drawn in it. A panel's sizes in vrui units are their px over the 48 of a unit.
-     */
-    inline f4cf::imgui::Theme designTheme()
-    {
-        return {
-            .accent            = toColor(color::GREEN),
-            .muted             = toColor(color::GREEN_MUTED),
-            .track             = toColor(color::TRACK),
-            .hover             = toColor(color::HOVER),
-            .pressed           = toColor(color::PRESSED),
-            .glow              = toColor(color::GLOW),
-            .rule              = toColor(color::RULE),
-            .frameBorder       = toColor(color::FRAME_BORDER),
-            .onAccent          = toColor(color::ON_GREEN),
-            .warning           = toColor(color::AMBER),
-            .onWarning         = toColor(color::ON_AMBER),
-            .error             = toColor(color::RED),
-            .onError           = toColor(color::ON_RED),
-            .popup             = toColor(color::POPUP),
-            .scrim             = toColor(color::SCRIM),
-            .glass             = toColor(color::GLASS),
-            .plate             = toColor(color::PLATE),
-            .important         = toColor(color::ACCENT),
-            .controlHeight     = CONTROL_HEIGHT,
-            .frameRounding     = RADIUS_FRAME,
-            .frameBorderSize   = BORDER_FRAME,
-            .popupRounding     = RADIUS_POPUP,
-            .titleFontSize     = FONT_SIZE_TITLE,
-            .bodyFontSize      = FONT_SIZE_BODY,
-            .detailFontSize    = FONT_SIZE_DETAIL,
-            .scrollbarSize     = SCROLLBAR_SIZE,
-            .grabWidth         = GRAB_WIDTH,
-            .grabRounding      = RADIUS_GRAB,
-            .disabledOpacity   = OPACITY_DISABLED,
-            .space1            = SPACE_1,
-            .space2            = SPACE_2,
-            .space3            = SPACE_3,
-            .space4            = SPACE_4,
-            .space6            = SPACE_6,
-            .space8            = SPACE_8,
-            .space12           = SPACE_12,
-            .panelBorderUnits  = BORDER_PANEL / 48.0f,
-            .panelCornerUnits  = RADIUS_PANEL / 48.0f,
-            .panelPaddingUnits = PANEL_PADDING / 48.0f,
-        };
-    }
-
-    // A framework whose Theme has another field than the generator read stops the build here, so the mod never takes
-    // a default for it: run the generator.
+    // The framework's default imgui::Theme is these tokens, which the generator checks. A framework whose Theme has
+    // another field than the generator read stops the build here, so its default is checked too: run the generator.
     static_assert(sizeof(f4cf::imgui::Theme) == 372, "imgui::Theme has changed: run docs/design/design-system/tools/gen_theme.py");
 }
 

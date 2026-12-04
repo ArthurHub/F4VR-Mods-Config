@@ -1,9 +1,10 @@
-"""Writes src/Theme.h: the menu's colors, sizes and font sizes, and the framework's theme they make, from the design
-system.
+"""Writes src/Theme.h: the menu's colors, sizes and font sizes, from the design system, and checks that the framework's
+default theme is the design system's.
 
-The values come from project/tokens.json. designTheme() sets every field of the framework's imgui::Theme from a
-token, by THEME_FIELDS below; the fields are read from the framework's ImGuiTheme.h, so a field the table lacks, or
-one it names that the framework has not, stops the generator. The framework sets ImGui's style from the theme; the
+The values come from project/tokens.json. The framework's imgui::Theme has the design system's values as its defaults,
+which the menu draws in: each field's default, read from the framework's ImGuiTheme.h, is checked against its token by
+THEME_FIELDS below, so a default that differs from its token, a field the table lacks, or one it names that the
+framework has not, stops the generator. The framework sets ImGui's style from the theme; the
 tables of the "ImGui style" section of project/README.md say which token each ImGuiStyle field and ImGuiCol_ gets,
 and a value written in the first table that differs from its token stops the generator, as does an unknown token.
 
@@ -25,7 +26,7 @@ ROOT = HERE.parents[3]  # tools, design-system, design, docs
 OUT = ROOT / 'src' / 'Theme.h'
 FRAMEWORK_THEME = ROOT / 'external' / 'F4VR-CommonFramework' / 'src' / 'core' / 'imgui' / 'ImGuiTheme.h'
 
-# Each field of imgui::Theme and the token it is set from: a color token for a color, a size or a type style for a
+# Each field of imgui::Theme and the token its default is: a color token for a color, a size or a type style for a
 # float, and ('units', token) for a size in vrui units, the token's px over the 48 px of a vrui unit.
 THEME_FIELDS = {
     'accent': 'green',
@@ -202,23 +203,39 @@ unknown = sorted(set(THEME_FIELDS) - {name for _, name in theme_fields})
 if unknown:
     fail(f'THEME_FIELDS names fields imgui::Theme does not have: {", ".join(unknown)}')
 font_tokens = {s['name']: 'FONT_SIZE_' + s['name'].removeprefix('t-').upper().replace('-', '_') for s in styles}
-theme_assignments = []  # (field, C++ expression)
+font_sizes = {s['name']: float(s['lineHeight'].removesuffix('px')) for s in styles}
+defaults = dict(re.findall(r'^\s*(?:render::Color|float)\s+(\w+)\s*=\s*([^;]+);', body.group(1), re.M))
+differ = []
 for kind, name in theme_fields:
     source = THEME_FIELDS[name]
+    default = defaults[name].strip()
     if kind == 'render::Color':
         if not isinstance(source, str) or source not in colors:
             fail(f'{name} is a color, but `{source}` is no color token')
-        theme_assignments.append((name, f'toColor(color::{const_name(source)})'))
-    elif isinstance(source, tuple):
+        found = re.fullmatch(r'render::Color::rgba\(([^)]*)\)', default)
+        if not found:
+            fail(f'the default of {name} is not render::Color::rgba(...): {default}')
+        rgba = [int(n) for n in found.group(1).split(',')]
+        rgba += [255] * (4 - len(rgba))
+        if rgba != colors[source][0]:
+            differ.append(f'{name} = {default}, but `{source}` is rgba{tuple(colors[source][0])}')
+        continue
+    value = float(default.removesuffix('f'))
+    if isinstance(source, tuple):
         if source[0] != 'units' or source[1] not in sizes:
             fail(f'{name}: `{source}` is not (\'units\', a size token)')
-        theme_assignments.append((name, f'{const_name(source[1])} / 48.0f'))
+        token, wanted = source[1], sizes[source[1]][0] / 48.0
     elif source in sizes:
-        theme_assignments.append((name, const_name(source)))
-    elif source in font_tokens:
-        theme_assignments.append((name, font_tokens[source]))
+        token, wanted = source, sizes[source][0]
+    elif source in font_sizes:
+        token, wanted = source, font_sizes[source]
     else:
         fail(f'{name} is a float, but `{source}` is no size token or type style')
+    if abs(value - wanted) > 1e-4:
+        differ.append(f'{name} = {default}, but `{token}` gives {wanted:g}')
+if differ:
+    fail('the framework\'s default theme is the design system\'s: these defaults of imgui::Theme differ from their '
+         'tokens\n  ' + '\n  '.join(differ))
 theme_size = sum(FIELD_SIZES[kind] for kind, _ in theme_fields)
 
 # ---- the header
@@ -260,30 +277,8 @@ for s in styles:
     px = float(s['lineHeight'].removesuffix('px'))
     w(f'    constexpr float {n:<17} = {flt(px) + ";":<11} // {px:g} px')
 w('')
-w('    /**')
-w('     * A color token as the framework\'s color.')
-w('     */')
-w('    constexpr f4cf::render::Color toColor(const ImU32 color)')
-w('    {')
-w('        return f4cf::render::Color::rgba(static_cast<int>((color >> IM_COL32_R_SHIFT) & 0xFF), static_cast<int>((color >> IM_COL32_G_SHIFT) & 0xFF),')
-w('            static_cast<int>((color >> IM_COL32_B_SHIFT) & 0xFF), static_cast<int>((color >> IM_COL32_A_SHIFT) & 0xFF));')
-w('    }')
-w('')
-w('    /**')
-w('     * The design system as the framework\'s theme, every field from its token: the controls, ImGui\'s style, the')
-w('     * keyboard and the panel\'s edge are drawn in it. A panel\'s sizes in vrui units are their px over the 48 of a unit.')
-w('     */')
-w('    inline f4cf::imgui::Theme designTheme()')
-w('    {')
-w('        return {')
-width = max(len(f) for f, _ in theme_assignments)
-for f, expr in theme_assignments:
-    w(f'            .{f:<{width}} = {expr},')
-w('        };')
-w('    }')
-w('')
-w('    // A framework whose Theme has another field than the generator read stops the build here, so the mod never takes')
-w('    // a default for it: run the generator.')
+w('    // The framework\'s default imgui::Theme is these tokens, which the generator checks. A framework whose Theme has')
+w('    // another field than the generator read stops the build here, so its default is checked too: run the generator.')
 w(f'    static_assert(sizeof(f4cf::imgui::Theme) == {theme_size}, "imgui::Theme has changed: run docs/design/design-system/tools/gen_theme.py");')
 w('}')
 w('')  # clang-format puts a blank line here
