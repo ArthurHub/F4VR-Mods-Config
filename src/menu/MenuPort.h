@@ -6,8 +6,8 @@
 #include <string>
 #include <vector>
 
+#include "core/imgui/FlatPlacement.h"
 #include "core/input/HapticPatterns.h"
-#include "menu/FlatPlacement.h"
 #include "model/ConfigDefinition.h"
 #include "model/Store.h"
 #include "spec/ConfigSpecLoader.h"
@@ -16,6 +16,9 @@
 
 namespace mods_config::menu
 {
+    // the panel's window on flat as shares of the screen, as the framework's panel keeps it
+    using f4cf::imgui::FlatPanelShares;
+
     /**
      * Where the menu controller reads and writes, and the checks of the plugins a config spec asks about: the game's
      * folders in the mod, and a test's own folders in a test.

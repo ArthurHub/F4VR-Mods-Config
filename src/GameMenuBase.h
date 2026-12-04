@@ -4,18 +4,27 @@
 #include <string>
 #include <unordered_map>
 
+#include "core/imgui/PanelSurface.h"
 #include "core/render/Texture.h"
 #include "menu/MenuPort.h"
 
 namespace mods_config
 {
     /**
-     * The game side of the config menu that doesn't depend on where its panel is: the textures of images, the desktop's
-     * shell, the writes of the mod's config and the clock. GameMenu (VR) and FlatGameMenu add the panel and its input.
+     * The game side of the config menu that both games share: the panel, on the framework's PanelSurface, in VR in the
+     * world with the wrist buttons and on flat a window with the badge, the textures of images, the desktop's shell, the
+     * writes of the mod's config and the clock. GameMenu (VR) and FlatGameMenu add their input.
      */
     class GameMenuBase : public menu::MenuPort
     {
     public:
+        void openPanel(menu::PanelHandlers handlers) override;
+        void closePanel() override;
+        void setPanelShown(bool shown) override;
+        void setMinimizedShown(bool shown) override;
+        void recenterPanel() override;
+        void applyPanelLook() override;
+        bool backPressed() override;
         ui::ImageDrawer imageDrawer() override;
         void dropImageTextures() override;
         void openFile(const std::filesystem::path& file) override;
@@ -29,7 +38,12 @@ namespace mods_config
     protected:
         void dropAllTextures();
 
+        // the input's look of each game, as the panel is opened and the config changes: VR's pointer, flat's gamepad
+        // cursor
+        virtual void applyInputLook() = 0;
+
     private:
+        static void setPanelTheme();
         void drawImage(const model::Image& image, const ImVec2& min, const ImVec2& max);
         std::optional<ImVec2> textureSize(const std::string& texture);
         render::Texture& textureOf(const std::string& texture);
@@ -41,5 +55,7 @@ namespace mods_config
         // the textures of config specs that were drawn, by their paths under `Data/Textures`, which the game loads
         // as they are first drawn. They are given back to the game as the menu closes
         std::unordered_map<std::string, std::shared_ptr<render::Texture>> _configSpecTextures;
+
+        imgui::PanelSurface _surface;
     };
 }

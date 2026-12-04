@@ -4,26 +4,16 @@
 
 #include "AdjustInWorld.h"
 #include "GameMenuBase.h"
-#include "vr/imgui/UIImGuiPanel.h"
-#include "vr/vrui/UIContainer.h"
 
 namespace mods_config
 {
     /**
-     * The game side of the config menu in VR, which its controller asks through its port: one ImGui panel that is put in
-     * front of the player and stays in the world, where the player can move it, a row of buttons on the offhand that
-     * shows while the panel is minimized, Adjust in world, the controllers and FRIK.
+     * The game side of the config menu in VR, which its controller asks through its port, beside the panel in the world
+     * and its wrist buttons of GameMenuBase: the pointer, Adjust in world, the controllers and FRIK.
      */
     class GameMenu final : public GameMenuBase
     {
     public:
-        void openPanel(menu::PanelHandlers handlers) override;
-        void closePanel() override;
-        void setPanelShown(bool shown) override;
-        void setMinimizedShown(bool shown) override;
-        void recenterPanel() override;
-        void applyPanelLook() override;
-        bool backPressed() override;
         bool isLeftHanded() override;
         bool isGameMenuTakingInput() override;
 
@@ -58,12 +48,11 @@ namespace mods_config
         bool isFrikConfigOpen() override;
         void openFrikConfig() override;
 
-    private:
-        void createWristButtons(std::function<void()> restorePressed, std::function<void()> exitPressed);
-        static input::Hand pointingHand();
+    protected:
+        void applyInputLook() override;
 
-        std::shared_ptr<imgui::UIImGuiPanel> _panel;
-        std::shared_ptr<vrui::UIContainer> _wristButtons;
+    private:
+        static input::Hand pointingHand();
 
         // the tuning of a transform in the world, with the panel minimized
         AdjustInWorld _adjust;

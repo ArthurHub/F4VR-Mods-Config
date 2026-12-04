@@ -4,6 +4,7 @@
 
 #include "Config.h"
 #include "core/imgui/ImGuiImage.h"
+#include "core/imgui/controls/Controls.h"
 
 namespace mods_config
 {
@@ -79,6 +80,72 @@ namespace mods_config
     {
         _imageTextures.clear();
         _configSpecTextures.clear();
+    }
+
+    /**
+     * Opens the panel, in the theme first, as the panel takes its look from it: in VR in front of the player, where it
+     * stays, with the wrist buttons hidden; on flat a window on the screen, with the badge hidden.
+     */
+    void GameMenuBase::openPanel(menu::PanelHandlers handlers)
+    {
+        setPanelTheme();
+        _surface.open({ .draw = std::move(handlers.draw),
+                          .wristTitle = "MODS CONFIG",
+                          .restorePressed = std::move(handlers.restorePressed),
+                          .exitPressed = std::move(handlers.exitPressed),
+                          .drawBadge = std::move(handlers.drawMinimized),
+                          .windowChanged = std::move(handlers.windowChanged),
+                          .keyAwaited = std::move(handlers.waitingForKey) },
+            g_config.panel);
+        applyInputLook();
+    }
+
+    void GameMenuBase::closePanel()
+    {
+        _surface.close();
+        dropAllTextures();
+    }
+
+    void GameMenuBase::setPanelShown(const bool shown)
+    {
+        _surface.setPanelShown(shown);
+    }
+
+    void GameMenuBase::setMinimizedShown(const bool shown)
+    {
+        _surface.setMinimizedShown(shown);
+    }
+
+    void GameMenuBase::recenterPanel()
+    {
+        _surface.recenter();
+    }
+
+    /**
+     * Gives the framework the theme and the panel what the config has for its look, its size, its place and its move,
+     * and the input its look.
+     */
+    void GameMenuBase::applyPanelLook()
+    {
+        setPanelTheme();
+        _surface.applyLook(g_config.panel);
+        applyInputLook();
+    }
+
+    bool GameMenuBase::backPressed()
+    {
+        return _surface.backPressed();
+    }
+
+    /**
+     * Gives the framework its default theme, the design system's, with the config's see-through, which the controls,
+     * ImGui's style, the keyboard and the panel's edge are drawn in.
+     */
+    void GameMenuBase::setPanelTheme()
+    {
+        imgui::Theme look;
+        look.glass.a = static_cast<float>(g_config.panelBackgroundOpacity) / 255.0f;
+        imgui::controls::get().setTheme(look);
     }
 
     /**

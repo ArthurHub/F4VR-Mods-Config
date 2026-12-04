@@ -23,7 +23,6 @@ add_executable(${PROJECT_NAME}_linked_tests
   linked/mcm/McmLoaderTests.cpp
   linked/mcm/McmStoreTests.cpp
   linked/mcm/SwfImagesTests.cpp
-  linked/menu/FlatPlacementTests.cpp
   linked/menu/MenuControllerTests.cpp
   linked/model/CategoriesTests.cpp
   linked/model/ColorsTests.cpp
@@ -103,7 +102,6 @@ add_executable(${PROJECT_NAME}_linked_tests
   ${SOURCE_DIR}/mcm/McmModSettings.cpp
   ${SOURCE_DIR}/mcm/McmStore.cpp
   ${SOURCE_DIR}/mcm/SwfImages.cpp
-  ${SOURCE_DIR}/menu/FlatPlacement.cpp
   ${SOURCE_DIR}/menu/MenuController.cpp
   ${SOURCE_DIR}/model/Categories.cpp
   ${SOURCE_DIR}/model/ChoiceOptions.cpp

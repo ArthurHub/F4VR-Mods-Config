@@ -126,10 +126,10 @@ namespace mods_config::menu
         // keeps. Each is applied before it is handed over, as the preview of a value handed over loads nothing.
         api::ModsConfigFO4Client::get().addFunction(RESET_WINDOW_FUNCTION, [](const api::Params&) {
             const FlatPanelShares defaults;
-            g_config.flatPanel.width = defaults.width;
-            g_config.flatPanel.height = defaults.height;
-            g_config.flatPanel.centerX = defaults.centerX;
-            g_config.flatPanel.centerY = defaults.centerY;
+            g_config.panel.window.width = defaults.width;
+            g_config.panel.window.height = defaults.height;
+            g_config.panel.window.centerX = defaults.centerX;
+            g_config.panel.window.centerY = defaults.centerY;
             g_config.treeWidth = TREE_WIDTH_DEFAULT;
             g_config.panelChanged = true;
             auto& client = api::ModsConfigFO4Client::get();
@@ -696,8 +696,11 @@ namespace mods_config::menu
         });
         const bool leftHanded = _port.isLeftHanded();
 #ifdef ENABLE_FALLOUT_VR
-        _fullPanel.setControls(ui::menuControls(
-            { .openMenu = g_config.openMenuBinding, .back = g_config.backBinding, .move = g_config.moveBinding, .recenter = g_config.recenterBinding, .leftHanded = leftHanded }));
+        _fullPanel.setControls(ui::menuControls({ .openMenu = g_config.openMenuBinding,
+            .back = g_config.backBinding,
+            .move = g_config.panel.moveBinding,
+            .recenter = g_config.panel.recenterBinding,
+            .leftHanded = leftHanded }));
 #else
         _fullPanel.setControls(ui::flatMenuControls(ui::openKeysName({ g_config.openMenuKey, g_config.openMenuPad })));
         // on flat the mouse drags the gap beside the tree, and the width it leaves is kept

@@ -187,7 +187,7 @@ namespace mods_config
         // Not while the button of the open gesture is held as well. With the defaults that is both thumbsticks,
         // the gesture that closes the menu: without this the panel jumps before it closes.
         const auto& openBinding = g_config.openMenuBinding;
-        if (!input::controllers().isPressHeldDown(openBinding.hand, openBinding.button) && input::controllers().check(g_config.recenterBinding)) {
+        if (!input::controllers().isPressHeldDown(openBinding.hand, openBinding.button) && input::controllers().check(g_config.panel.recenterBinding)) {
             _menu.recenter();
         }
 #else

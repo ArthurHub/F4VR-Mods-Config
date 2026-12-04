@@ -1,7 +1,6 @@
 #include "Config.h"
 
 #include "core/input/InputBindingParser.h"
-#include "vr/vrui/UIManager.h"
 
 using namespace common;
 
@@ -38,9 +37,22 @@ namespace
         return *combo;
     }
 
-    // the shipped Back and move, as the TOML has them: a tap is shorter than 0.3 s, and the move takes hold after it
+    // the shipped Back, as the TOML has it: a tap is shorter than 0.3 s, and the framework's move takes hold after it
     constexpr input::InputBinding BACK_BINDING{ .hand = input::Hand::Any, .type = input::ActivationType::Tap, .button = vr::k_EButton_Grip };
-    constexpr input::InputBinding MOVE_BINDING{ .hand = input::Hand::Any, .type = input::ActivationType::HoldDown, .button = vr::k_EButton_Grip, .duration = 0.3f };
+
+    /**
+     * The menu's panel where the config has no key: the framework's, in a larger layout, 30 by 16 units. A panel smaller
+     * than 16 by 10 has no room for the tree of the mods beside a page, and for the title bar and the footer.
+     */
+    f4cf::imgui::PanelSettings panelDefaults()
+    {
+        f4cf::imgui::PanelSettings defaults;
+        defaults.width = 30.0f;
+        defaults.height = 16.0f;
+        defaults.minWidth = 16.0f;
+        defaults.minHeight = 10.0f;
+        return defaults;
+    }
 
     // which config specs the Developer section lists, by the text the config has for each
     constexpr std::array<std::pair<std::string_view, mods_config::ui::ShowConfigSpecs>, 3> SHOW_CONFIG_SPECS{ {
@@ -74,44 +86,15 @@ namespace mods_config
         openMenuKey = keyComboValue(config[DEFAULT_SECTION], "sOpenMenuKey", { .modifiers = 0, .held = {}, .key = OPEN_MENU_KEY });
         openMenuPad = keyComboValue(config[DEFAULT_SECTION], "sOpenMenuPad", { .modifiers = 0, .held = { PAD_LS }, .key = PAD_A });
 
-        // a panel has a size and stands in front of the player, whatever the file says
-        const auto panel = config[PANEL_SECTION];
-        panelScale = (std::max)(panel["fScale"].value_or(6.0f), 1.0f);
-        panelDistance = (std::max)(panel["fDistance"].value_or(160.0f), 20.0f);
-        panelElevation = panel["fHeight"].value_or(-40.0f);
-        panelTilt = panel["fTilt"].value_or(6.0f);
-        panelCurve = (std::max)(panel["fCurve"].value_or(1.0f), 0.0f);
-        // a panel smaller than this has no room for the tree of the mods beside a page, and for the title bar and the footer
-        panelWidth = (std::max)(panel["fPanelWidth"].value_or(30.0f), 16.0f);
-        panelHeight = (std::max)(panel["fPanelHeight"].value_or(16.0f), 10.0f);
+        // a panel has a size and stands in front of the player, and its window is on the screen, whatever the file says
+        panel = imgui::readPanelSettings(config, panelDefaults());
+        panel.backBinding = backBinding;
+        const auto panelSection = config[PANEL_SECTION];
         // a tree narrower than this cuts most names short; the panel shows a wider one narrower where the page beside it
         // would have less room than its controls take
-        treeWidth = (std::max)(panel["fTreeWidth"].value_or(TREE_WIDTH_DEFAULT), 4.0f);
-        categoriesMinMods = (std::max)(panel["iCategoriesMinMods"].value_or(20), 0);
-        // a window off the screen or larger than it is drawn on it, at its least size and the screen's at most
-        const menu::FlatPanelShares flatDefaults;
-        flatPanel.width = std::clamp(panel["fScreenWidth"].value_or(flatDefaults.width), 0.2f, 1.0f);
-        flatPanel.height = std::clamp(panel["fScreenHeight"].value_or(flatDefaults.height), 0.2f, 1.0f);
-        flatPanel.centerX = std::clamp(panel["fScreenX"].value_or(flatDefaults.centerX), 0.0f, 1.0f);
-        flatPanel.centerY = std::clamp(panel["fScreenY"].value_or(flatDefaults.centerY), 0.0f, 1.0f);
-        flatPanel.textSize = std::clamp(panel["fTextSize"].value_or(flatDefaults.textSize), 0.6f, 1.6f);
-        panelBackgroundOpacity = static_cast<std::uint8_t>(std::clamp(panel["iBackgroundOpacity"].value_or(217), 0, 255));
-
-        // the grip of the hand that points, held longer than a tap, which is Back
-        moveBinding = getInputBindingValue(config, PANEL_SECTION, "kMoveBinding", MOVE_BINDING);
-        moveSmoothing = panel["fMoveSmoothing"].value_or(vrui::WORLD_MOVE_SMOOTH_SECONDS);
-
-        // the offhand thumbstick pressed in and held
-        recenterBinding = getInputBindingValue(config,
-            PANEL_SECTION,
-            "kRecenterBinding",
-            input::InputBinding{
-                .hand = input::Hand::Offhand,
-                .type = input::ActivationType::LongPress,
-                .button = vr::k_EButton_SteamVR_Touchpad,
-            });
-
-        recenterDistance = panel["fRecenterDistance"].value_or(350.0f);
+        treeWidth = (std::max)(panelSection["fTreeWidth"].value_or(TREE_WIDTH_DEFAULT), 4.0f);
+        categoriesMinMods = (std::max)(panelSection["iCategoriesMinMods"].value_or(20), 0);
+        panelBackgroundOpacity = static_cast<std::uint8_t>(std::clamp(panelSection["iBackgroundOpacity"].value_or(217), 0, 255));
 
         // a key that is missing keeps the framework's default look
         const imgui::PointerStyle defaults;
@@ -183,13 +166,13 @@ namespace mods_config
      * Keeps the flat panel's window as a drag of it left it, its size and its center, and writes them to the file at
      * once: a drag has no Save. The text size stays.
      */
-    void Config::saveFlatPanel(const menu::FlatPanelShares& shares)
+    void Config::saveFlatPanel(const imgui::FlatPanelShares& shares)
     {
-        flatPanel.width = shares.width;
-        flatPanel.height = shares.height;
-        flatPanel.centerX = shares.centerX;
-        flatPanel.centerY = shares.centerY;
-        saveConfigValues(PANEL_SECTION, { { "fScreenWidth", shares.width }, { "fScreenHeight", shares.height }, { "fScreenX", shares.centerX }, { "fScreenY", shares.centerY } });
+        panel.window.width = shares.width;
+        panel.window.height = shares.height;
+        panel.window.centerX = shares.centerX;
+        panel.window.centerY = shares.centerY;
+        imgui::savePanelWindow(*this, shares);
     }
 
     /**
