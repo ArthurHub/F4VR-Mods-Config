@@ -39,7 +39,6 @@ add_executable(${PROJECT_NAME}_linked_tests
   linked/model/TextStatesTests.cpp
   linked/model/TransformTuningTests.cpp
   linked/model/TransformsTests.cpp
-  linked/model/TranslationsTests.cpp
   linked/model/UnsavedPagesTests.cpp
   linked/spec/ConfigSpecLoaderTests.cpp
   linked/spec/ContentSpecTests.cpp
@@ -140,7 +139,6 @@ add_executable(${PROJECT_NAME}_linked_tests
   ${SOURCE_DIR}/spec/SettingSpec.cpp
   ${SOURCE_DIR}/spec/StorageSpec.cpp
   ${SOURCE_DIR}/spec/TomlFile.cpp
-  ${SOURCE_DIR}/model/Translations.cpp
   ${SOURCE_DIR}/model/UnsavedPages.cpp
   ${SOURCE_DIR}/ui/BindingEditor.cpp
   ${SOURCE_DIR}/ui/Bindings.cpp

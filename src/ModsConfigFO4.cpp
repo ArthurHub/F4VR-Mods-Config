@@ -1,6 +1,6 @@
 #include "ModsConfigFO4.h"
 
-#include "GameTranslations.h"
+#include "core/game/GameTranslations.h"
 #include "core/game/GameUtils.h"
 #include "core/game/PlayerNodes.h"
 #include "core/perf/Perf.h"
@@ -142,7 +142,7 @@ namespace mods_config
 #endif
 
         // once: what a mod's menu holds does not change while the game runs
-        const auto translations = loadGameTranslations();
+        const auto translations = game::loadGameTranslations();
         auto mods = spec::withConfigSpecs(mcm::loadInstalledMods(translations), spec::loadInstalledConfigSpecs(translations));
         _menu.setMods(std::move(mods), translations, model::loadCategoryTable(model::CATEGORY_TABLE_FILE));
     }

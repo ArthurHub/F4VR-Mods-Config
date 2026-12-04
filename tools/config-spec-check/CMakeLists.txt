@@ -23,7 +23,6 @@ add_executable(ModsConfigSpecCheck
   ${SOURCE_DIR}/model/TextMarkup.cpp
   ${SOURCE_DIR}/model/TextStates.cpp
   ${SOURCE_DIR}/model/Transforms.cpp
-  ${SOURCE_DIR}/model/Translations.cpp
   ${SOURCE_DIR}/spec/ActionSpec.cpp
   ${SOURCE_DIR}/spec/ActivationSphereSpec.cpp
   ${SOURCE_DIR}/spec/ChoiceOptionsSpec.cpp
