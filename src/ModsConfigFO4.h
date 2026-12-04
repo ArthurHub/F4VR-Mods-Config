@@ -41,6 +41,8 @@ namespace mods_config
         virtual void onFrameUpdate() override;
 
     private:
+        void loadMods();
+
 #ifdef ENABLE_FALLOUT_VR
         void takeOpenGestureFromFRIK();
         void closeFavoritesOfOpenGesture(bool gestureFired);
@@ -61,6 +63,9 @@ namespace mods_config
 
         // FRIK's own open-config binding is turned off for the session
         bool _frikGestureTaken = false;
+
+        // the mods are loaded in the first frame after the game loaded
+        bool _modsLoaded = false;
     };
 
     // The ONE global to rule them ALL

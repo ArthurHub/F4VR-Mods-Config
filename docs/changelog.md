@@ -8,6 +8,8 @@
 - For mod authors: a condition on the game, `{ "game": "vr" }` or `{ "game": "flat" }`, shows a row of one config spec in one game only, and at some of its versions with `versions` and `excludeVersions`, each matched by its start, so `"1.10"` is every 1.10 version.
 - For mod authors: any text of a config spec can be a text per game, `{ "vr": "My Mod VR", "flat": "My Mod" }`, its `modName` and its files' paths too, so one config spec serves a VR and a flat build that differ in them. `ModsConfigSpecCheck.exe --game vr` or `--game flat` checks it as that game reads it.
 - For mod authors: `ModsConfigSpecCheck.exe` checks a config spec with no game, as the menu reads it, against the files your mod ships, for a pre-commit hook or CI ([Checking It Before a Commit](for-mod-authors/README.md#checking-it-before-a-commit)).
+- An MCM mod whose DLL adds its own translations to the game, as Uneducated Shooter does, is shown in the game's language. Its texts were left as their `$` tokens before.
+- An MCM text row with its `$` token inside its tags, as Simple FOV Slider's title, is translated. It showed the token before.
 
 ## v1.1.1
 

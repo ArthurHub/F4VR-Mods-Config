@@ -498,6 +498,25 @@ TEST_CASE("McmLoader: a text row with html has its tags read, and one without sh
     CHECK(title.runs[0].size == 24);
 }
 
+TEST_CASE("McmLoader: a token of the game's inside the tags of a text row is translated")
+{
+    model::Translations translations;
+    translations.add("$MyMod_Title", "My Mod");
+    translations.add("$MyMod_Subline", "By Someone");
+    const auto mod = mcm::loadConfig(R"({ "modName": "MyMod", "content": [
+        { "type": "text", "text": "<font size='30'><p align='center'>$MyMod_Title</p></font>", "html": true },
+        { "type": "text", "text": "<p align='center'>$MyMod_Subline</p>", "html": true },
+        { "type": "text", "text": "$MyMod_Title", "html": true }
+    ] })",
+        translations);
+    REQUIRE(mod);
+
+    CHECK(describe(mod->frontPage) == Lines{ "text: My Mod", "text: By Someone", "text: My Mod" });
+    const auto& title = std::get<model::Text>(mod->frontPage.items[0]).lines[0];
+    CHECK(title.align == model::TextAlign::Center);
+    CHECK(title.runs == std::vector<model::TextRun>{ { .text = "My Mod", .size = 30, .color = {} } });
+}
+
 TEST_CASE("McmLoader: a slider has its least, its most and its step")
 {
     const auto page = frontPageOf(R"(

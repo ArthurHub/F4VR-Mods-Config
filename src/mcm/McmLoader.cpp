@@ -165,6 +165,26 @@ namespace
     }
 
     /**
+     * The lines of a text row, in the game's language, with its tags read where its `html` is true. The tags are
+     * read after the translation, as a FallUI mod has its tokens inside them, and a token of the game's that is a
+     * piece by itself is translated after, as MCM's menu shows `<p>$Title</p>`.
+     */
+    std::vector<model::TextLine> getTextLines(const Json& row, const ConfigTexts& texts)
+    {
+        const auto text = getShownText(row, "text", texts);
+        if (!getFlag(row, "html")) {
+            return model::plainLines(text);
+        }
+        auto lines = model::parseMarkup(text);
+        for (auto& line : lines) {
+            for (auto& run : line.runs) {
+                run.text = texts.game.translate(std::move(run.text));
+            }
+        }
+        return lines;
+    }
+
+    /**
      * The help of a row, as the help line shows it, on one line.
      */
     std::string getHelp(const Json& row, const ConfigTexts& texts)
@@ -808,9 +828,7 @@ namespace
     model::Item loadRow(const std::string& type, const Json& row, std::string id, const ConfigTexts& texts, mcm::McmConfigImages& images, const std::filesystem::path& gameFolder)
     {
         if (type == "text") {
-            // the tags are read after the translation: a FallUI mod has its tokens inside them
-            const auto text = getShownText(row, "text", texts);
-            return model::Text{ .lines = getFlag(row, "html") ? model::parseMarkup(text) : model::plainLines(text), .visibleWhen = {} };
+            return model::Text{ .lines = getTextLines(row, texts), .visibleWhen = {} };
         }
         if (type == "image") {
             return loadImage(row, images);
