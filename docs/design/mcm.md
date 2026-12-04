@@ -16,7 +16,7 @@ MCM mods show while `mcm_vr.dll` is loaded (found by name). The menu calls only 
 | Feature | How the menu handles it |
 | --- | --- |
 | `modName`, `displayName` | As in MCM. A mod is listed by its display name, in the order of the names and not of MCM's `sOrder` |
-| `content`, `pages`, `pageDisplayName` | As in MCM: the mod's front page and its pages |
+| `content`, `pages`, `pageDisplayName` | As in MCM: the mod's front page and its pages. With no `content`, or an empty one, the mod opens on its first page |
 | `pluginRequirements` | As in MCM: a mod whose plugin is not loaded is a disabled row, with the reason in the help line and the notices |
 | `minMcmVersion` | Not checked: MCM VR's version is 8, and no config of the author's lists asks more than 6 |
 | A config that cannot be read | A disabled row named by its folder, with the reason |

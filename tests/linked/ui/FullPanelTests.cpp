@@ -71,12 +71,22 @@ namespace
     }
 
     /**
+     * A mod with pages, and a spacer on its front page, which a front page with no rows would leave for the first page.
+     */
+    model::Mod modWithFront(const std::string& name, const Names& pages)
+    {
+        auto mod = modOf(name, pages);
+        mod.frontPage.items.push_back(model::Spacer{ .lines = 1 });
+        return mod;
+    }
+
+    /**
      * A panel with three mods. In its order they are Alpha with two pages, Beta with none and Gamma with one.
      */
     FullPanel threeMods()
     {
         FullPanel panel;
-        panel.setMods({ modOf("Gamma", { "Only" }), modOf("Alpha", { "First", "Second" }), modOf("Beta") });
+        panel.setMods({ modWithFront("Gamma", { "Only" }), modWithFront("Alpha", { "First", "Second" }), modOf("Beta") });
         return panel;
     }
 
@@ -580,7 +590,7 @@ namespace
      */
     FullPanel nestedPages(const std::string& body = "Body", const std::string& hands = "Hands", const std::string& fingers = "Fingers")
     {
-        auto mod = modOf("Alpha", { body, "Advanced" });
+        auto mod = modWithFront("Alpha", { body, "Advanced" });
         mod.pages[0].pages.push_back({ .name = hands, .help = "Where the hands are.", .items = {} });
         mod.pages[0].pages[0].pages.push_back({ .name = fingers, .items = {} });
         mod.pages[0].pages.push_back({ .name = "Feet", .items = {} });
@@ -769,7 +779,7 @@ TEST_CASE("FullPanel: a mod that is not available is a row of the tree, which a 
 TEST_CASE("FullPanel: a page that is not available is a disabled row of the tree, which says why with its help, and is not selected")
 {
     const test_panel::PanelContext context;
-    auto mod = modOf("Alpha", { "Settlements", "General" });
+    auto mod = modWithFront("Alpha", { "Settlements", "General" });
     mod.pages[0].notAvailable = "its plugin SS2.esm is not loaded";
     mod.pages[0].help = "Install Sim Settlements 2 for these settings.";
     FullPanel panel;
@@ -884,6 +894,27 @@ TEST_CASE("FullPanel: Back goes from a page to its mod's front page, and from th
     // the menu's front page has nothing before it: the menu is closed there
     CHECK_FALSE(panel.back());
     CHECK(panel.selection() == Selection{});
+}
+
+TEST_CASE("FullPanel: a mod whose front page has no rows shows its first available page, and Back goes on to the menu's front page")
+{
+    auto mod = modOf("Alpha", { "Settlements", "General" });
+    mod.pages[0].notAvailable = "its plugin SS2.esm is not loaded";
+    FullPanel panel;
+    panel.setMods({ std::move(mod), modOf("Beta") });
+
+    CHECK(panel.select(selectionOf(0)));
+    CHECK(panel.selection() == selectionOf(0, 1));
+    // the mod's front page again, as a press on its row, stays on the page
+    CHECK_FALSE(panel.select(selectionOf(0)));
+    CHECK(panel.selection() == selectionOf(0, 1));
+
+    CHECK(panel.back());
+    CHECK(panel.selection() == Selection{});
+
+    // a mod with no pages shows its empty front page
+    panel.select(selectionOf(1));
+    CHECK(panel.selection() == selectionOf(1));
 }
 
 TEST_CASE("FullPanel: a page's pages are rows under it while it or one of them is selected")
@@ -6669,7 +6700,7 @@ namespace
 {
     model::Mod modIn(const std::string& name, const std::string& category, const Names& pages = {})
     {
-        auto mod = modOf(name, pages);
+        auto mod = pages.empty() ? modOf(name) : modWithFront(name, pages);
         mod.category = category;
         return mod;
     }

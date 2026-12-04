@@ -10,6 +10,7 @@
 - For mod authors: `ModsConfigSpecCheck.exe` checks a config spec with no game, as the menu reads it, against the files your mod ships, for a pre-commit hook or CI ([Checking It Before a Commit](for-mod-authors/README.md#checking-it-before-a-commit)).
 - An MCM mod whose DLL adds its own translations to the game, as Uneducated Shooter does, is shown in the game's language. Its texts were left as their `$` tokens before.
 - An MCM text row with its `$` token inside its tags, as Simple FOV Slider's title, is translated. It showed the token before.
+- An MCM mod with nothing on its front page, as Adaptive NPC Aim, Commonwealth Ballistics and Modern Weapon Behavior, opens on its first page. It showed an empty page before.
 - An MCM mod whose own controls are made in Flash, as MCM Categorizer's category editor, MCM Settings Manager and FallUI HUD's layout, or a `customClipLoader` row, shows a frame in their place that says the menu doesn't run them and to use MCM's menu. It showed a row that said only "image", or "customClipLoader", before.
 
 ## v1.1.1

@@ -115,7 +115,7 @@ Back is a tap of the grip of the hand pointing at the panel, either hand; a long
 2. Close a popup, dropdown or dialog.
 3. From the Help page, return to the page under it.
 4. While searching, show a filtered page whole, with the focus ring on the last row the ray was on.
-5. From a mod's page, go to its parent page or the mod's front page.
+5. From a mod's page, go to its parent page or the mod's front page, or past an empty front page to the menu's.
 6. From a mod's front page, go to the menu's front page, asking Save / Discard / Cancel first with unsaved changes.
 7. From the menu's front page, close the menu.
 
@@ -137,7 +137,7 @@ The left of the footer, with Discard and Save fixed to its right; only its text 
 
 ### Navigation
 
-- Mods are alphabetical by display name, in one list whatever their source; pages and settings follow their JSON order. Only the selected mod is expanded, its pages under it; a mod's front page is its root `content`, the mod's own row. A config spec page with subpages is expanded while it or a subpage is selected ([ModTree](design-system/project/components/ModTree/README.md)).
+- Mods are alphabetical by display name, in one list whatever their source; pages and settings follow their JSON order. Only the selected mod is expanded, its pages under it; a mod's front page is its root `content`, the mod's own row. A front page with no rows, as many MCM configs have, shows the mod's first page that can open. A config spec page with subpages is expanded while it or a subpage is selected ([ModTree](design-system/project/components/ModTree/README.md)).
 - Breadcrumbs name every level, `MODS CONFIG FO4 » <mod> » <page>`, and each but the last goes there when pressed ([Breadcrumbs](design-system/project/components/Breadcrumbs/README.md)).
 - A list longer than its area scrolls with the thumbstick while the ray is on it. A row selected from outside the tree (crumb, Back, panel shown again) is scrolled into view.
 - The Help page explains the menu's own ways with the buttons the player's config has; it shows in place of the page, which stays selected with its session ([FullPanelHelp](design-system/project/components/FullPanelHelp/README.md)).

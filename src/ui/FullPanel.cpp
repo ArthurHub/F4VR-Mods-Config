@@ -368,7 +368,8 @@ namespace mods_config::ui
 
     /**
      * The nearest visible, enabled and available page of a selection whose mod's store is open. A blocked page also blocks
-     * its descendants; its nearest available parent, or the mod's front page, is shown instead.
+     * its descendants; its nearest available parent, or the mod's front page, is shown instead. A front page with no
+     * rows, as an MCM config with no `content`, has nothing to show: the mod's first available page is shown instead.
      */
     Selection FullPanel::available(const Selection& selection) const
     {
@@ -376,18 +377,23 @@ namespace mods_config::ui
         if (!selection.mod) {
             return shown;
         }
-        auto* store = storeOf(mods()[*selection.mod]);
-        const auto* pages = &mods()[*selection.mod].pages;
+        const auto& mod = mods()[*selection.mod];
+        auto* store = storeOf(mod);
+        const auto opens = [store](const model::Page& page) {
+            return (!page.visibleWhen || model::holds(*page.visibleWhen, store)) && (!page.enabledWhen || model::holds(*page.enabledWhen, store)) && page.notAvailable.empty();
+        };
+        const auto* pages = &mod.pages;
         for (const auto place : selection.page) {
-            if (place >= pages->size()) {
-                break;
-            }
-            const auto& page = (*pages)[place];
-            if ((page.visibleWhen && !model::holds(*page.visibleWhen, store)) || (page.enabledWhen && !model::holds(*page.enabledWhen, store)) || !page.notAvailable.empty()) {
+            if (place >= pages->size() || !opens((*pages)[place])) {
                 break;
             }
             shown.page.push_back(place);
-            pages = &page.pages;
+            pages = &(*pages)[place].pages;
+        }
+        if (shown.page.empty() && mod.frontPage.items.empty() && !mod.frontPage.contentFromClient) {
+            if (const auto first = std::ranges::find_if(mod.pages, opens); first != mod.pages.end()) {
+                shown.page.push_back(static_cast<std::size_t>(first - mod.pages.begin()));
+            }
         }
         return shown;
     }
@@ -750,13 +756,12 @@ namespace mods_config::ui
         if (!_selection.mod) {
             return false;
         }
-        if (_selection.page.empty()) {
-            select({});
-        } else {
-            auto above = _selection;
+        auto above = _selection;
+        if (!above.page.empty()) {
             above.page.pop_back();
-            select(above);
         }
+        // a mod's front page with no rows shows the page Back left, so Back goes on to the menu's front page
+        select(above.page.empty() && available(above) == _selection ? Selection{} : above);
         return true;
     }
 
