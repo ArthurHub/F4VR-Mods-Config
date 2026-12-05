@@ -870,3 +870,5 @@ $f4cf.switcher.on	Oui
 $f4cf.keyboard.space	Espace
 $f4cf.keyboard.clear	Effacer
 $f4cf.keyboard.done	Terminé
+$f4cf.wrist.restore	RESTAURER
+$f4cf.wrist.exit	QUITTER

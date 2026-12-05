@@ -177,7 +177,7 @@ $helpControls.recenter.text	{}, um das Menü vor dich zu holen. Es kehrt auch vo
 $helpControls.navigate	Seiten wechseln
 $helpControls.navigate.text	Der Pfad in der Titelleiste zeigt, wo du bist. Wähle eine frühere Seite, um zu ihr zurückzuspringen, oder MODS CONFIG FO4, um zur Startseite zurückzukehren.
 $helpControls.minimize	Minimieren
-$helpControls.minimize.text	Wähle – in der Titelleiste, um das Menü auszublenden, während du Änderungen im Spiel ansiehst. Deine aktuelle Seite und ungespeicherte Änderungen bleiben erhalten. Mit Wiederherstellen am Handgelenk deiner Nebenhand holst du es zurück und aktualisierst seine Werte, mit Beenden schließt du das Menü (mit einer Warnung, wenn du ungespeicherte Änderungen hast).
+$helpControls.minimize.text	Wähle – in der Titelleiste, um das Menü auszublenden, während du Änderungen im Spiel ansiehst. Deine aktuelle Seite und ungespeicherte Änderungen bleiben erhalten. Mit Anzeigen am Handgelenk deiner Nebenhand holst du es zurück und aktualisierst seine Werte, mit Beenden schließt du das Menü (mit einer Warnung, wenn du ungespeicherte Änderungen hast).
 $helpControls.keyOrKey	{} oder {}
 $flatHelpControls.pauseMenu	Wähle MODS CONFIG FO4 in den Einstellungen des Pausenmenüs
 $flatHelpControls.pressKey	Drücke {}
@@ -400,7 +400,7 @@ $titleBar.help	Hilfe
 $titleBar.help.help	Wie das Menü funktioniert, mit den Tasten deiner Konfiguration.
 $titleBar.filtered	 (gefiltert)
 $titleBar.minimize	Minimieren
-$titleBar.minimize.help	Blendet das Menü aus, so wie du es verlassen hast. Wiederherstellen am Handgelenk deiner Nebenhand zeigt es wieder.
+$titleBar.minimize.help	Blendet das Menü aus, so wie du es verlassen hast. Anzeigen am Handgelenk deiner Nebenhand zeigt es wieder.
 $titleBar.minimize.help.flat	Blendet das Menü aus, so wie du es verlassen hast. Seine Öffnen-Taste zeigt es wieder.
 $titleBar.close	Schließen
 $titleBar.close.help	Schließt das Menü.
@@ -870,3 +870,5 @@ $f4cf.switcher.on	An
 $f4cf.keyboard.space	Leertaste
 $f4cf.keyboard.clear	Leeren
 $f4cf.keyboard.done	Fertig
+$f4cf.wrist.restore	ANZEIGEN
+$f4cf.wrist.exit	BEENDEN
