@@ -57,7 +57,7 @@ namespace
                                                    }
                                                },
                                                state.value)
-                                         : std::format("Unknown ({})", name);
+                                         : common::formatText("textStates.unknown", name);
             }
             from = end + 1;
         }

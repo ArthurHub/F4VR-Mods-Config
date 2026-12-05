@@ -8,8 +8,8 @@
 #include <string>
 
 // The keys of the panel's English (data/strings/ModsConfigFO4_en.txt) against the keys the code shows. A key is written
-// whole in the code, as a string literal: `common::text("footer.save")`, or a table's field. `pluralText("<key>"` uses
-// `<key>.one` and `<key>.other`, and a `<key>.flat` is used where its key is.
+// whole in the code, as a string literal: `common::text("footer.save")`, a table's field, or a `$` token in a made row's
+// JSON. `pluralText("<key>"` uses `<key>.one` and `<key>.other`, and a `<key>.flat` is used where its key is.
 
 namespace
 {
@@ -56,7 +56,8 @@ namespace
      */
     CodeKeys codeKeys(const std::set<std::string>& areas)
     {
-        static const std::regex literal(R"re("([a-z][A-Za-z0-9]*(\.[A-Za-z][A-Za-z0-9]*)+)")re");
+        // a key, or a `$` token of one, as a made row of a config spec writes its texts
+        static const std::regex literal(R"re("\$?([a-z][A-Za-z0-9]*(\.[A-Za-z][A-Za-z0-9]*)+)")re");
         static const std::regex plural(R"re(pluralText\(\s*"([A-Za-z0-9.]+)")re");
         CodeKeys found;
         for (const auto& entry : std::filesystem::recursive_directory_iterator(MODS_CONFIG_SOURCE_DIR)) {

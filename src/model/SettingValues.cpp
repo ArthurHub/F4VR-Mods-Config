@@ -1,4 +1,5 @@
 #include "SettingValues.h"
+#include "Plural.h"
 
 #include <algorithm>
 #include <charconv>
@@ -62,7 +63,7 @@ namespace
             return binding ? model::untakenPart(*binding, valueOptions) : binding.error();
         }
         case model::SettingType::Haptic:
-            return model::findHaptic(value) ? std::string() : std::format("{} is not a haptic pattern, so none plays", *text);
+            return model::findHaptic(value) ? std::string() : common::formatText("settingValues.notHaptic", *text);
         case model::SettingType::Color: {
             const auto color = model::parseColorTable(*text, form);
             return color ? std::string() : color.error();
@@ -263,26 +264,26 @@ namespace mods_config::model
         if (type == SettingType::Slider || numberField) {
             const auto number = numberOf(valueType, value);
             if (!number && numberField && std::holds_alternative<std::string>(value)) {
-                return valueType == StoredType::Int ? "is not a whole number" : "is not a number";
+                return common::text(valueType == StoredType::Int ? "settingValues.notWhole" : "settingValues.notNumber");
             }
             const auto& limits = valueOptions;
             const bool hasLimits = limits.max > limits.min;
             if (number && hasLimits && !((*number > limits.min || common::fEqual(*number, limits.min)) && (*number < limits.max || common::fEqual(*number, limits.max)))) {
-                return std::format("is not from {} to {}", valueOptions.min, valueOptions.max);
+                return common::formatText("settingValues.notInRange", valueOptions.min, valueOptions.max);
             }
         }
         const bool typed = isChoice(type) && !isOption(options, value);
         if (typed && !valueOptions.typedOption) {
-            return valueOptions.folderOptions ? std::format("is not in {}", folderText(*valueOptions.folderOptions)) : "is none of its options";
+            return valueOptions.folderOptions ? common::formatText("settingValues.notInFolder", folderText(*valueOptions.folderOptions)) : common::text("settingValues.notOption");
         }
         const auto* text = std::get_if<std::string>(&value);
         if (((type == SettingType::TextInput && !numberField) || typed) && text) {
             const int length = textLength(*text);
             if (length < valueOptions.minLength) {
-                return std::format("has {} character{}, and needs at least {}", length, length == 1 ? "" : "s", valueOptions.minLength);
+                return pluralText("settingValues.tooShort", static_cast<std::size_t>(length), length, valueOptions.minLength);
             }
             if (valueOptions.maxLength > 0 && length > valueOptions.maxLength) {
-                return std::format("has {} characters, and can have at most {}", length, valueOptions.maxLength);
+                return common::formatText("settingValues.tooLong", length, valueOptions.maxLength);
             }
         }
         return {};

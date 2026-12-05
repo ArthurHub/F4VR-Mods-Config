@@ -262,7 +262,7 @@ namespace mods_config::model
         for (auto& name : categoryNames(mods, table, choices)) {
             options.push_back({ .value = name, .text = name, .help = {} });
         }
-        options.push_back({ .value = std::string(), .text = NO_CATEGORY, .help = "The mod is under no category, last in the list." });
+        options.push_back({ .value = std::string(), .text = common::text(NO_CATEGORY), .help = common::text("categories.none.help") });
         return options;
     }
 
@@ -285,9 +285,9 @@ namespace mods_config::model
         auto rows = Json::array();
         for (const auto* mod : listed) {
             const auto [name, source] = ownCategory(*mod, table);
-            const auto help = source == CategorySource::Mod     ? std::format("Reset gives {}, the mod's own category.", name)
-                              : source == CategorySource::Table ? std::format("Reset gives {}, from the table of known mods.", name)
-                                                                : std::format("Reset gives {}: the mod has no category of its own.", NO_CATEGORY);
+            const auto help = source == CategorySource::Mod     ? common::formatText("categories.reset.mod", name)
+                              : source == CategorySource::Table ? common::formatText("categories.reset.table", name)
+                                                                : common::formatText("categories.reset.none", common::text(NO_CATEGORY));
             rows.push_back({ { "type", "dropdown" },
                 { "valueType", "string" },
                 { "id", CATEGORY_SETTING_ID + mod->name },
@@ -300,9 +300,8 @@ namespace mods_config::model
                 { "searchable", false } });
         }
         const auto content = Json::array({
-            { { "type", "text" },
-                { "text", "Give a mod another category. The mod list is grouped by category when it is long: see Min mods to group by category on the Panel page." } },
-            { { "type", "section" }, { "id", CATEGORY_ROWS_ID }, { "text", "Mods" }, { "content", std::move(rows) } },
+            { { "type", "text" }, { "text", common::text("categories.page.text") } },
+            { { "type", "section" }, { "id", CATEGORY_ROWS_ID }, { "text", common::text("categories.page.mods") }, { "content", std::move(rows) } },
         });
         return content.dump();
     }

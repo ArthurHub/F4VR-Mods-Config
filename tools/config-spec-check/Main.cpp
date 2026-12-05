@@ -12,6 +12,8 @@
 #include <Windows.h>
 
 #include "ConfigSpecCheck.h"
+#include "Resources.h"
+#include "core/common/CommonUtils.h"
 
 namespace
 {
@@ -50,6 +52,8 @@ int wmain(const int argc, wchar_t* argv[])
     // the menu's own log lines are for the game's log, not for this output
     f4cf::logger::internal::_logger->set_level(spdlog::level::off);
     f4cf::logger::internal::_rawLogger->set_level(spdlog::level::off);
+    // the menu's texts in English, which it embeds as the mod does, and no translation file
+    f4cf::common::Texts::get().load("ModsConfigFO4", f4cf::common::getEmbeddedResourceAsStringIfExists(IDR_STRINGS).value_or(std::string()), "en", "<none>");
 
     mods_config::spec_check::Request request;
     for (int i = 1; i < argc; ++i) {

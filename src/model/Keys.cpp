@@ -493,12 +493,12 @@ namespace mods_config::model
 
     /**
      * A key as its row shows it, as MCM's menu names a hotkey's: the keys held with it, then its name, as `Ctrl-Shift-F10`,
-     * and `None` for no key.
+     * and `None` for no key, the one word of it in the language loaded. Key names stay as MCM prints them.
      */
     std::string keyComboName(const KeyCombo& combo)
     {
         if (combo.key == 0) {
-            return "None";
+            return common::text("keys.none");
         }
         std::vector<std::uint32_t> codes = combo.held;
         codes.push_back(combo.key);
@@ -527,7 +527,7 @@ namespace mods_config::model
             return keyComboName(*combo);
         }
         if (const auto* code = std::get_if<int>(&value)) {
-            return std::format("Key {}", *code);
+            return common::formatText("keys.code", *code);
         }
         const auto* text = std::get_if<std::string>(&value);
         return text ? *text : std::string();

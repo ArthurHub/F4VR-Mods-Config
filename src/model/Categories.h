@@ -17,7 +17,7 @@ namespace mods_config::model
     class StoreReader;
 
     // what the mods with no category are under, last
-    constexpr auto NO_CATEGORY = "No category";
+    constexpr auto NO_CATEGORY = "categories.none";
 
     // the dynamic page of the mod's own config spec whose client gives a row for each mod (`categoryPageContent`), the
     // file of the config spec the page keeps the player's choices in, and what the id of a mod's row starts with,

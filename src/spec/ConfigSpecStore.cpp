@@ -284,12 +284,12 @@ namespace
             return {};
         }
         if (model::isFrameworkType(setting.type)) {
-            return std::format("Invalid: {}.", problem);
+            return common::formatText("storeReason.invalid", problem);
         }
         const auto* text = std::get_if<std::string>(&value);
         const bool isText = setting.type == model::SettingType::TextInput && !model::isNumberField(setting);
-        const auto shown = isText ? std::string("the text") : model::isNumberField(setting) && model::fieldNumber(setting.valueType, *text) ? *text : valueText(value);
-        return std::format("Invalid: {} {}.", shown, problem);
+        const auto shown = isText ? common::text("storeReason.theText") : model::isNumberField(setting) && model::fieldNumber(setting.valueType, *text) ? *text : valueText(value);
+        return common::formatText("storeReason.invalidValue", shown, problem);
     }
 
     /**
@@ -328,9 +328,9 @@ namespace
             return {};
         }
         if (model::isFrameworkType(setting.type)) {
-            return std::format("Invalid: {}.", problem);
+            return common::formatText("storeReason.invalid", problem);
         }
-        return std::format("Invalid: {} is {} in {}, which {}.", path, valueText(value), file, problem);
+        return common::formatText("storeReason.invalidInFile", path, valueText(value), file, problem);
     }
 
     /**

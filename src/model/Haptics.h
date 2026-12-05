@@ -24,6 +24,7 @@ namespace mods_config::model
     struct HapticOption
     {
         std::string_view value;
+        // the keys of its text and its help in the panel's texts
         std::string_view text;
         std::string_view help;
         std::optional<input::HapticPattern> pattern;

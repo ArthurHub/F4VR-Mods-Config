@@ -39,7 +39,7 @@ namespace mods_config::spec
 
         // the sections that fold of a sphere, by their parts after Main: the zone's heading names its size, which its scale
         // sets and a player looks for
-        constexpr std::array<const char*, 3> SPHERE_SECTIONS{ "Position and size", "Activation", "Visuals" };
+        constexpr std::array<const char*, 3> SPHERE_SECTIONS{ "sphere.section.zone", "sphere.section.activation", "sphere.section.visuals" };
 
         /**
          * A key of an activation sphere's section, as the framework reads it (`loadWandActivationConfig`).
@@ -77,161 +77,160 @@ namespace mods_config::spec
                 SpherePart::Main,
                 "",
                 false,
-                R"({ "type": "cf.inputBinding", "text": "Activate", "help": "What fires it with a hand in the zone.",
+                R"({ "type": "cf.inputBinding", "text": "$sphere.kPrimaryBinding", "help": "$sphere.kPrimaryBinding.help",
                 "default": { "hand": "primary", "type": "press", "button": "trigger" }, "valueOptions": { "suppress": true } })" },
             SphereKey{ "sEntryHaptic",
                 SpherePart::Main,
                 "",
                 false,
-                R"({ "type": "cf.haptic", "text": "Entry haptic", "help": "Played once as a hand enters the zone.", "default": "Tick" })" },
+                R"({ "type": "cf.haptic", "text": "$sphere.sEntryHaptic", "help": "$sphere.sEntryHaptic.help", "default": "Tick" })" },
             SphereKey{ "sShowIcon",
                 SpherePart::Main,
                 "",
                 false,
-                R"({ "type": "dropdown", "valueType": "string", "madeWords": "visibility", "text": "Show icon", "help": "When the icon at the middle of the zone is drawn.", "default": "wheninside",
-                "valueOptions": { "options": [ { "value": "never", "text": "Never", "help": "Not drawn." },
-                    { "value": "always", "text": "Always", "help": "Drawn all the time, which shows where the zone is." },
-                    { "value": "wheninside", "text": "When inside", "help": "Drawn while a hand that works the gesture is in the zone." },
-                    { "value": "whenavailable", "text": "When available", "help": "Drawn while the gesture can be used, as one that needs a drawn weapon while one is drawn." } ] } })" },
+                R"({ "type": "dropdown", "valueType": "string", "madeWords": "visibility", "text": "$sphere.sShowIcon", "help": "$sphere.sShowIcon.help", "default": "wheninside",
+                "valueOptions": { "options": [ { "value": "never", "text": "$sphere.visibility.never", "help": "$sphere.visibility.never.help" },
+                    { "value": "always", "text": "$sphere.visibility.always", "help": "$sphere.visibility.always.help" },
+                    { "value": "wheninside", "text": "$sphere.visibility.wheninside", "help": "$sphere.visibility.wheninside.help" },
+                    { "value": "whenavailable", "text": "$sphere.visibility.whenavailable", "help": "$sphere.visibility.whenavailable.help" } ] } })" },
             SphereKey{ "tZone",
                 SpherePart::Zone,
                 "",
                 false,
-                R"({ "type": "cf.transform", "text": "Zone", "help": "Where the zone is on its node and how big it is: its scale is the zone's diameter. Rotation does nothing to a sphere.",
+                R"({ "type": "cf.transform", "text": "$sphere.tZone", "help": "$sphere.tZone.help",
                 "default": { "pos": [0.0, 0.0, 0.0], "scale": 1.0 } })" },
-            SphereKey{ SPHERE_ZONE_PA,
-                SpherePart::Zone,
-                "",
-                false,
-                R"({ "type": "cf.transform", "text": "Zone in power armor", "help": "Where the zone is in power armor and how big it is: its scale is the zone's diameter." })" },
+            SphereKey{ SPHERE_ZONE_PA, SpherePart::Zone, "", false, R"({ "type": "cf.transform", "text": "$sphere.tZonePA", "help": "$sphere.tZonePA.help" })" },
             SphereKey{ "sPrimaryHaptic",
                 SpherePart::Activation,
                 SPHERE_PRIMARY_BINDING,
                 false,
-                R"({ "type": "cf.haptic", "text": "Primary haptic", "help": "Played as its binding fires.", "default": "DoubleClick" })" },
+                R"({ "type": "cf.haptic", "text": "$sphere.sPrimaryHaptic", "help": "$sphere.sPrimaryHaptic.help", "default": "DoubleClick" })" },
             SphereKey{ "kSecondaryBinding",
                 SpherePart::Activation,
                 "",
                 false,
-                R"({ "type": "cf.inputBinding", "text": "Secondary activate", "help": "A second way to fire it, and None for no second way.",
+                R"({ "type": "cf.inputBinding", "text": "$sphere.kSecondaryBinding", "help": "$sphere.kSecondaryBinding.help",
                 "default": { "type": "none" }, "valueOptions": { "suppress": true } })" },
             SphereKey{ "sSecondaryHaptic",
                 SpherePart::Activation,
                 "kSecondaryBinding",
                 false,
-                R"({ "type": "cf.haptic", "text": "Secondary haptic", "help": "Played as the second binding fires.", "default": "DoubleClick" })" },
+                R"({ "type": "cf.haptic", "text": "$sphere.sSecondaryHaptic", "help": "$sphere.sSecondaryHaptic.help", "default": "DoubleClick" })" },
             SphereKey{ "sIcon",
                 SpherePart::Visuals,
                 "sShowIcon",
                 false,
-                R"({ "type": "dropdown", "valueType": "string", "text": "Icon", "help": "The image drawn at the middle of the zone.",
+                R"({ "type": "dropdown", "valueType": "string", "text": "$sphere.sIcon", "help": "$sphere.sIcon.help",
                 "default": "Textures\\<modName>\\f4cf\\activation-icon-hand.dds",
                 "valueOptions": { "listFromFolder": { "path": "Textures\\<modName>\\f4cf", "mask": "activation-icon-*.dds" } } })" },
             SphereKey{ "cIconColor",
                 SpherePart::Visuals,
                 "sShowIcon",
                 false,
-                R"({ "type": "cf.color", "text": "Icon color", "help": "The tint of the icon, and its opacity.", "default": { "rgb": [255, 255, 255], "alpha": 230 } })" },
+                R"({ "type": "cf.color", "text": "$sphere.cIconColor", "help": "$sphere.cIconColor.help", "default": { "rgb": [255, 255, 255], "alpha": 230 } })" },
             SphereKey{ "fIconSize",
                 SpherePart::Visuals,
                 "sShowIcon",
                 false,
-                R"({ "type": "slider", "valueType": "float", "text": "Icon size", "help": "The icon's longer side, in game units.", "default": 1.0,
+                R"({ "type": "slider", "valueType": "float", "text": "$sphere.fIconSize", "help": "$sphere.fIconSize.help", "default": 1.0,
                 "valueOptions": { "min": 0.1, "max": 10, "step": 0.1 } })" },
             SphereKey{ "sShowBindingIcon",
                 SpherePart::Visuals,
                 "",
                 false,
-                R"({ "type": "dropdown", "valueType": "string", "madeWords": "visibility", "text": "Show binding icon", "help": "When the icons of the buttons that fire it are drawn, in a row that faces you.", "default": "never",
-                "valueOptions": { "options": [ { "value": "never", "text": "Never", "help": "Not drawn." },
-                    { "value": "always", "text": "Always", "help": "Drawn all the time, which shows where the zone is." },
-                    { "value": "wheninside", "text": "When inside", "help": "Drawn while a hand that works the gesture is in the zone." },
-                    { "value": "whenavailable", "text": "When available", "help": "Drawn while the gesture can be used, as one that needs a drawn weapon while one is drawn." } ] } })" },
+                R"({ "type": "dropdown", "valueType": "string", "madeWords": "visibility", "text": "$sphere.sShowBindingIcon", "help": "$sphere.sShowBindingIcon.help", "default": "never",
+                "valueOptions": { "options": [ { "value": "never", "text": "$sphere.visibility.never", "help": "$sphere.visibility.never.help" },
+                    { "value": "always", "text": "$sphere.visibility.always", "help": "$sphere.visibility.always.help" },
+                    { "value": "wheninside", "text": "$sphere.visibility.wheninside", "help": "$sphere.visibility.wheninside.help" },
+                    { "value": "whenavailable", "text": "$sphere.visibility.whenavailable", "help": "$sphere.visibility.whenavailable.help" } ] } })" },
             SphereKey{ "sBindingIcons",
                 SpherePart::Visuals,
                 "sShowBindingIcon",
                 false,
-                R"({ "type": "dropdown", "valueType": "string", "madeWords": "bindingIcons", "text": "Binding icons", "help": "Which bindings have an icon. One the gesture can't use right now has none.", "default": "inside",
-                "valueOptions": { "options": [ { "value": "inside", "text": "Of the hand inside", "help": "The bindings of a hand that is in the zone." },
-                    { "value": "all", "text": "All", "help": "Both bindings." },
-                    { "value": "primary", "text": "Primary", "help": "The primary binding only." },
-                    { "value": "secondary", "text": "Secondary", "help": "The secondary binding only." } ] } })" },
+                R"({ "type": "dropdown", "valueType": "string", "madeWords": "bindingIcons", "text": "$sphere.sBindingIcons", "help": "$sphere.sBindingIcons.help", "default": "inside",
+                "valueOptions": { "options": [ { "value": "inside", "text": "$sphere.sBindingIcons.inside", "help": "$sphere.sBindingIcons.inside.help" },
+                    { "value": "all", "text": "$sphere.sBindingIcons.all", "help": "$sphere.sBindingIcons.all.help" },
+                    { "value": "primary", "text": "$sphere.sBindingIcons.primary", "help": "$sphere.sBindingIcons.primary.help" },
+                    { "value": "secondary", "text": "$sphere.sBindingIcons.secondary", "help": "$sphere.sBindingIcons.secondary.help" } ] } })" },
             SphereKey{ "tBindingIcon",
                 SpherePart::Visuals,
                 "sShowBindingIcon",
                 false,
-                R"({ "type": "cf.transform", "text": "Binding icon position and size", "help": "Where the row of icons is from the zone's center: x right, y up, z toward your eyes. A positive x starts the row there, a negative x ends it there. Its scale is each icon's longer side, in game units.",
+                R"({ "type": "cf.transform", "text": "$sphere.tBindingIcon", "help": "$sphere.tBindingIcon.help",
                 "default": { "pos": [0.0, 0.0, 0.0], "scale": 1.0 },
                 "valueOptions": { "position": { "min": -10, "max": 10, "step": 0.1 }, "rotation": false, "scale": { "min": 0.1, "max": 10, "step": 0.1 } } })" },
             SphereKey{ "cBindingIconColor",
                 SpherePart::Visuals,
                 "sShowBindingIcon",
                 false,
-                R"({ "type": "cf.color", "text": "Binding icon color", "help": "The tint of the binding icons, and their opacity.", "default": { "rgb": [255, 255, 255], "alpha": 230 } })" },
+                R"({ "type": "cf.color", "text": "$sphere.cBindingIconColor", "help": "$sphere.cBindingIconColor.help", "default": { "rgb": [255, 255, 255], "alpha": 230 } })" },
             SphereKey{ "sShowSphere",
                 SpherePart::Visuals,
                 "",
                 false,
-                R"({ "type": "dropdown", "valueType": "string", "madeWords": "visibility", "text": "Show sphere", "help": "When the sphere that marks the zone is drawn.", "default": "never",
-                "valueOptions": { "options": [ { "value": "never", "text": "Never", "help": "Not drawn." },
-                    { "value": "always", "text": "Always", "help": "Drawn all the time, which shows where the zone is." },
-                    { "value": "wheninside", "text": "When inside", "help": "Drawn while a hand that works the gesture is in the zone." },
-                    { "value": "whenavailable", "text": "When available", "help": "Drawn while the gesture can be used, as one that needs a drawn weapon while one is drawn." } ] } })" },
+                R"({ "type": "dropdown", "valueType": "string", "madeWords": "visibility", "text": "$sphere.sShowSphere", "help": "$sphere.sShowSphere.help", "default": "never",
+                "valueOptions": { "options": [ { "value": "never", "text": "$sphere.visibility.never", "help": "$sphere.visibility.never.help" },
+                    { "value": "always", "text": "$sphere.visibility.always", "help": "$sphere.visibility.always.help" },
+                    { "value": "wheninside", "text": "$sphere.visibility.wheninside", "help": "$sphere.visibility.wheninside.help" },
+                    { "value": "whenavailable", "text": "$sphere.visibility.whenavailable", "help": "$sphere.visibility.whenavailable.help" } ] } })" },
             SphereKey{ SPHERE_STYLE,
                 SpherePart::Visuals,
                 "sShowSphere",
                 false,
-                R"({ "type": "dropdown", "valueType": "string", "madeWords": "style", "text": "Sphere style", "help": "How the sphere looks.", "default": "white-subtle" })" },
+                R"({ "type": "dropdown", "valueType": "string", "madeWords": "style", "text": "$sphere.sSphereStyle", "help": "$sphere.sSphereStyle.help", "default": "white-subtle" })" },
             SphereKey{ "fSphereScale",
                 SpherePart::Visuals,
                 "sShowSphere",
                 true,
-                R"({ "type": "slider", "valueType": "float", "text": "Sphere size", "help": "The drawn size against the zone. The zone itself stays as it is.", "default": 1.0,
+                R"({ "type": "slider", "valueType": "float", "text": "$sphere.fSphereScale", "help": "$sphere.fSphereScale.help", "default": 1.0,
                 "valueOptions": { "min": 0.05, "max": 3, "step": 0.05 } })" },
             SphereKey{ "sSphereOrientation",
                 SpherePart::Visuals,
                 "sShowSphere",
                 true,
-                R"({ "type": "dropdown", "valueType": "string", "madeWords": "orientation", "text": "Sphere orientation", "help": "Which way the sphere faces, which only a patterned look shows.", "default": "body",
-                "valueOptions": { "options": [ { "value": "body", "text": "Body" }, { "value": "hmd", "text": "Head" }, { "value": "world", "text": "World" } ] } })" },
+                R"({ "type": "dropdown", "valueType": "string", "madeWords": "orientation", "text": "$sphere.sSphereOrientation", "help": "$sphere.sSphereOrientation.help", "default": "body",
+                "valueOptions": { "options": [ { "value": "body", "text": "$sphere.sSphereOrientation.body" }, { "value": "hmd", "text": "$sphere.sSphereOrientation.hmd" }, { "value": "world", "text": "$sphere.sSphereOrientation.world" } ] } })" },
             SphereKey{ "cSphereColor",
                 SpherePart::Visuals,
                 "sShowSphere",
                 true,
-                R"({ "type": "cf.color", "text": "Sphere color", "help": "The color of the sphere over its style's, and its opacity.", "default": { "rgb": [255, 255, 255], "alpha": 27 } })" },
+                R"({ "type": "cf.color", "text": "$sphere.cSphereColor", "help": "$sphere.cSphereColor.help", "default": { "rgb": [255, 255, 255], "alpha": 27 } })" },
             SphereKey{ "fSphereGlow",
                 SpherePart::Visuals,
                 "sShowSphere",
                 true,
-                R"({ "type": "slider", "valueType": "float", "text": "Sphere glow", "help": "How bright the sphere is.", "default": 0.4, "valueOptions": { "min": 0, "max": 1, "step": 0.05 } })" },
+                R"({ "type": "slider", "valueType": "float", "text": "$sphere.fSphereGlow", "help": "$sphere.fSphereGlow.help", "default": 0.4, "valueOptions": { "min": 0, "max": 1, "step": 0.05 } })" },
             SphereKey{ "sSphereNif",
                 SpherePart::Visuals,
                 "sShowSphere",
                 true,
-                R"({ "type": "dropdown", "valueType": "string", "text": "Sphere mesh", "help": "The mesh the sphere is drawn with.", "default": "",
-                "valueOptions": { "listFromFolder": { "path": "Meshes\\<modName>\\f4cf", "mask": "*.nif", "noneText": "Style's mesh" } } })" },
+                R"({ "type": "dropdown", "valueType": "string", "text": "$sphere.sSphereNif", "help": "$sphere.sSphereNif.help", "default": "",
+                "valueOptions": { "listFromFolder": { "path": "Meshes\\<modName>\\f4cf", "mask": "*.nif", "noneText": "$sphere.sSphereNif.none" } } })" },
             SphereKey{ "sSphereTexture",
                 SpherePart::Visuals,
                 "sShowSphere",
                 true,
-                R"({ "type": "dropdown", "valueType": "string", "text": "Sphere texture", "help": "The texture on the sphere's mesh.", "default": "",
-                "valueOptions": { "listFromFolder": { "path": "Textures\\<modName>\\f4cf", "mask": "*-sphere.dds", "noneText": "Style's texture" } } })" },
-            SphereKey{ "aSphereFalloff", SpherePart::Visuals, "sShowSphere", true, R"({ "type": "cf.falloff", "text": "Sphere falloff" })" },
+                R"({ "type": "dropdown", "valueType": "string", "text": "$sphere.sSphereTexture", "help": "$sphere.sSphereTexture.help", "default": "",
+                "valueOptions": { "listFromFolder": { "path": "Textures\\<modName>\\f4cf", "mask": "*-sphere.dds", "noneText": "$sphere.sSphereTexture.none" } } })" },
+            SphereKey{ "aSphereFalloff", SpherePart::Visuals, "sShowSphere", true, R"({ "type": "cf.falloff", "text": "$sphere.aSphereFalloff" })" },
         };
 
         using SphereWord = std::pair<std::string_view, std::string_view>;
 
         // the framework's presets of a sphere's look, a color and a strength each (`findSphereStylePreset`), as their names
         // are written and as the list says them
-        constexpr std::array SPHERE_COLORS{ SphereWord{ "white", "White" },
-            SphereWord{ "gray", "Gray" },
-            SphereWord{ "cyan", "Cyan" },
-            SphereWord{ "green", "Green" },
-            SphereWord{ "purple", "Purple" },
-            SphereWord{ "red", "Red" },
-            SphereWord{ "amber", "Amber" },
-            SphereWord{ "gold", "Gold" } };
+        constexpr std::array SPHERE_COLORS{ SphereWord{ "white", "sphere.color.white" },
+            SphereWord{ "gray", "sphere.color.gray" },
+            SphereWord{ "cyan", "sphere.color.cyan" },
+            SphereWord{ "green", "sphere.color.green" },
+            SphereWord{ "purple", "sphere.color.purple" },
+            SphereWord{ "red", "sphere.color.red" },
+            SphereWord{ "amber", "sphere.color.amber" },
+            SphereWord{ "gold", "sphere.color.gold" } };
         constexpr std::array<std::string_view, 4> SPHERE_STRENGTHS{ "full", "medium", "subtle", "low" };
+
+        // the keys of the strengths as the list says them, in the order of SPHERE_STRENGTHS
+        constexpr std::array<std::string_view, 4> SPHERE_STRENGTH_TEXTS{ "sphere.strength.full", "sphere.strength.medium", "sphere.strength.subtle", "sphere.strength.low" };
 
         /**
          * The options of a sphere's look: each color with each strength, and `debug`.
@@ -240,11 +239,12 @@ namespace mods_config::spec
         {
             auto options = Json::array();
             for (const auto& [color, colorText] : SPHERE_COLORS) {
-                for (const auto strength : SPHERE_STRENGTHS) {
-                    options.push_back(Json{ { "value", std::format("{}-{}", color, strength) }, { "text", std::format("{}, {}", colorText, strength) } });
+                for (std::size_t strength = 0; strength < SPHERE_STRENGTHS.size(); ++strength) {
+                    options.push_back(Json{ { "value", std::format("{}-{}", color, SPHERE_STRENGTHS[strength]) },
+                        { "text", common::formatText("sphere.style", common::text(colorText), common::text(SPHERE_STRENGTH_TEXTS[strength])) } });
                 }
             }
-            options.push_back(Json{ { "value", "debug" }, { "text", "Debug" } });
+            options.push_back(Json{ { "value", "debug" }, { "text", common::text("sphere.style.debug") } });
             return options;
         }
 
@@ -273,6 +273,31 @@ namespace mods_config::spec
         {
             const auto found = keys.find(std::string(key));
             return found != keys.end() && found->is_boolean() && !found->get<bool>();
+        }
+
+        /**
+         * The texts of a made row in the panel's language: each `text`, `help` and `noneText` written as a `$` token of
+         * the panel's texts, in the row and in its options, becomes the token's text, before the row is read as an
+         * author's row is, which would look the token up in the game's translations.
+         */
+        void translateMadeTexts(Json& value)
+        {
+            if (value.is_array()) {
+                for (auto& item : value) {
+                    translateMadeTexts(item);
+                }
+                return;
+            }
+            if (!value.is_object()) {
+                return;
+            }
+            for (auto& [field, item] : value.items()) {
+                if ((field == "text" || field == "help" || field == "noneText") && item.is_string() && item.get_ref<const std::string&>().starts_with('$')) {
+                    item = common::text(item.get_ref<const std::string&>().substr(1));
+                } else {
+                    translateMadeTexts(item);
+                }
+            }
         }
 
         /**
@@ -319,6 +344,7 @@ namespace mods_config::spec
         {
             const std::string name(key.name);
             auto row = Json::parse(key.row);
+            translateMadeTexts(row);
             if (row.contains("valueOptions") && row["valueOptions"].contains("listFromFolder")) {
                 nameModFolder(row["default"], reading.modName);
                 nameModFolder(row["valueOptions"]["listFromFolder"]["path"], reading.modName);
@@ -358,12 +384,12 @@ namespace mods_config::spec
         /**
          * When a sphere's Show word draws its icon, as the help of an Icons option says it.
          */
-        std::string_view sphereShownWhen(const std::string_view word)
+        std::string sphereShownWhen(const std::string_view word)
         {
             if (word == "always") {
-                return "all the time";
+                return common::text("sphere.icons.always");
             }
-            return word == "whenavailable" ? "while it can be used" : "while a hand is in the zone";
+            return common::text(word == "whenavailable" ? "sphere.icons.whenAvailable" : "sphere.icons.whenInside");
         }
 
         /**
@@ -423,17 +449,17 @@ namespace mods_config::spec
             Json row{ { "type", "stepper" },
                 { "valueType", "string" },
                 { "id", sphereKeyId(section, SPHERE_ICONS) },
-                { "text", "Icons" },
-                { "help", "Which icons show at the zone: its icon, the icons of its bindings, or both. Visuals sets when each shows and how it looks." },
+                { "text", common::text("sphere.icons") },
+                { "help", common::text("sphere.icons.help") },
                 { MADE_ROW_PATH, std::format("keys.{}", SPHERE_ICONS) } };
             const auto iconWhen = sphereShownWhen(iconOn);
             const auto bindingWhen = sphereShownWhen(bindingOn);
-            const auto bothHelp = iconOn == bindingOn ? std::format("Its icon shows {}, and the icons of its bindings beside it.", iconWhen)
-                                                      : std::format("Its icon shows {}, and the icons of its bindings beside it {}.", iconWhen, bindingWhen);
-            row["valueOptions"]["options"] = Json::array({ option("none", "None", "No icon shows.", "never", "never"),
-                option("icon", "Icon", std::format("Its icon shows {}.", iconWhen), iconOn, "never"),
-                option("binding", "Binding", std::format("The icons of its bindings show {}, in the icon's place.", bindingWhen), "never", bindingOn, 0.0, 1.25),
-                option("both", "Icon and binding", bothHelp, iconOn, bindingOn, 0.65, 1.0) });
+            const auto bothHelp =
+                iconOn == bindingOn ? common::formatText("sphere.icons.both.help", iconWhen) : common::formatText("sphere.icons.both.helpApart", iconWhen, bindingWhen);
+            row["valueOptions"]["options"] = Json::array({ option("none", common::text("sphere.icons.none"), common::text("sphere.icons.none.help"), "never", "never"),
+                option("icon", common::text("sphere.icons.icon"), common::formatText("sphere.icons.icon.help", iconWhen), iconOn, "never"),
+                option("binding", common::text("sphere.icons.binding"), common::formatText("sphere.icons.binding.help", bindingWhen), "never", bindingOn, 0.0, 1.25),
+                option("both", common::text("sphere.icons.both"), bothHelp, iconOn, bindingOn, 0.65, 1.0) });
 
             applyOwnFields(row, keys, SPHERE_ICONS, SPHERE_ICONS_FIELDS, reading);
             return row;
@@ -577,7 +603,7 @@ namespace mods_config::spec
         for (std::size_t part = 0; part < SPHERE_SECTIONS.size(); ++part) {
             if (!rows[part + 1].empty()) {
                 section["content"].push_back(Json{ { "type", "section" },
-                    { "text", SPHERE_SECTIONS[part] },
+                    { "text", common::text(SPHERE_SECTIONS[part]) },
                     { "isCollapsible", true },
                     { "collapsed", true },
                     { "content", std::move(rows[part + 1]) },

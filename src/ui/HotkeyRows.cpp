@@ -151,7 +151,8 @@ namespace mods_config::ui
         const bool waiting = _waiting == &hotkey;
         const bool pending = stored.available && store->isHotkeyDirty(hotkey);
         key = std::get_if<std::string>(&stored.value);
-        const std::string name = waiting ? waitingName(hotkey.allowModifierKeys, {}) : key ? *key : std::string("None");
+        // an MCM hotkey's value is its key's name, as MCM's menu prints it, and None for no key: only None is shown in the language
+        const std::string name = waiting ? waitingName(hotkey.allowModifierKeys, {}) : hasKey ? *key : common::text("keys.none");
         // a picked key that something else holds, or a bound one a config spec's key binding has too
         const bool held = stored.available && !stored.reason.empty();
 
@@ -190,7 +191,8 @@ namespace mods_config::ui
             pointed.help = !_refused.empty() ? _refused : hotkey.allowModifierKeys ? common::text("hotkey.press.modifiers.help") : common::text("hotkey.press.help");
         } else if (onSlot) {
             const auto saved = store->savedHotkey(hotkey);
-            pointed.help = pending ? common::formatText("hotkey.slot.undo.help", saved.value_or("None")) : common::text("hotkey.slot.clear.help");
+            const auto savedName = saved && *saved != "None" ? *saved : common::text("keys.none");
+            pointed.help = pending ? common::formatText("hotkey.slot.undo.help", savedName) : common::text("hotkey.slot.clear.help");
         } else if (held) {
             // in the warning's color, as the row has the warning mark
             pointed.warning = std::move(stored.reason);

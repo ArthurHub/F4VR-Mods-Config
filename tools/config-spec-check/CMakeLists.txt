@@ -8,6 +8,8 @@ add_executable(ModsConfigSpecCheck
   ConfigSpecCheck.cpp
   ConfigSpecCheck.h
   NoGame.cpp
+  # the panel's English, as the mod embeds it, which the menu's reasons are written in
+  ${BUILD_DIR}/resources.rc
   ${SOURCE_DIR}/model/ActivationSpheres.cpp
   ${SOURCE_DIR}/model/Categories.cpp
   ${SOURCE_DIR}/model/ChoiceOptions.cpp
