@@ -30,12 +30,15 @@ def same(a, b):
 
 
 def page_paths(pages, above=()):
-    """The path of names of each page of a mod, as the mods action lists its pages, the pages under a page after it."""
+    """The path of names of each page of a mod the tree lists, as the mods action lists its pages, the pages under a
+    page after it. One the tree does not list, as the other game's, is left out with its pages."""
     for page in pages:
+        if isinstance(page, dict) and page.get("shown") is False:
+            continue
         name = page if isinstance(page, str) else page["name"]
         yield [*above, name]
         if isinstance(page, dict):
-            yield from page_paths(page["pages"], [*above, name])
+            yield from page_paths(page.get("pages", []), [*above, name])
 
 
 class Menu:

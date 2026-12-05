@@ -14,6 +14,7 @@
 #include "core/devbench/DevBench.h"
 #include "core/game/PlayerNodes.h"
 #include "model/ChoiceOptions.h"
+#include "model/Conditions.h"
 #include "model/TextStates.h"
 #include "ui/ButtonView.h"
 #include "ui/PageRows.h"
@@ -1106,13 +1107,35 @@ namespace mods_config::devbench
         }
 
         /**
-         * Pages by their names, in order: a page with pages under it is its name and its pages.
+         * Whether the tree lists a page: its `visibleWhen` holds on the values of its mod's session, which only the
+         * selected mod has. Another mod's is decided by what needs no value, as the game, and is listed otherwise.
          */
-        json pagesToJson(const std::vector<model::Page>& pages)
+        bool pageListed(const model::Page& page, model::StoreReader* store)
+        {
+            return !page.visibleWhen || model::holds(*page.visibleWhen, store);
+        }
+
+        /**
+         * Pages by their names, in order: a page with pages under it is its name and its pages, and one the tree does
+         * not list is its name with `shown` false. Each keeps its place, which the state's selection counts.
+         */
+        json pagesToJson(const std::vector<model::Page>& pages, model::StoreReader* store)
         {
             auto names = json::array();
             for (const auto& page : pages) {
-                names.push_back(page.pages.empty() ? json(page.name) : json{ { "name", page.name }, { "pages", pagesToJson(page.pages) } });
+                const bool shown = pageListed(page, store);
+                if (shown && page.pages.empty()) {
+                    names.push_back(page.name);
+                    continue;
+                }
+                json entry{ { "name", page.name } };
+                if (!shown) {
+                    entry["shown"] = false;
+                }
+                if (!page.pages.empty()) {
+                    entry["pages"] = pagesToJson(page.pages, store);
+                }
+                names.push_back(std::move(entry));
             }
             return names;
         }
@@ -1127,13 +1150,14 @@ namespace mods_config::devbench
             const auto& panel = g_modsConfig.menu().fullPanel();
             const auto& listed = panel.mods();
             const auto noticed = panel.frontPageMods();
+            const auto selected = panel.selection().mod;
             auto mods = json::array();
             for (std::size_t i = 0; i < listed.size(); ++i) {
                 const auto& mod = listed[i];
                 const auto* found = panel.search().foundIn(i);
                 mods.push_back({ { "name", mod.name },
                     { "displayName", mod.displayName },
-                    { "pages", pagesToJson(mod.pages) },
+                    { "pages", pagesToJson(mod.pages, selected == i ? panel.selectedStore() : nullptr) },
                     { "notAvailable", mod.notAvailable.empty() ? json(nullptr) : json(mod.notAvailable) },
                     { "restarts", noticed[i].savedRestartCount },
                     { "found", found ? json(found->total) : json(nullptr) } });
@@ -1219,7 +1243,8 @@ namespace mods_config::devbench
 
         /**
          * Shows a mod's front page or one of its pages, as a press on its row does: the mod by its name, and
-         * the page by its name, or a page under a page by the names of the pages on the way to it. With no mod
+         * the page by its name, or a page under a page by the names of the pages on the way to it, the one the tree
+         * lists of pages of one name, as the Panel page of each game. With no mod
          * it is the menu's front page. A mod that is not available is not shown, as its row is not pressed.
          * The answer has what the panel shows then, and whether the dialog asks about unsaved changes first.
          */
@@ -1241,6 +1266,7 @@ namespace mods_config::devbench
                     throw std::runtime_error("the mod is not available: " + mod->notAvailable);
                 }
                 selection.mod = static_cast<std::size_t>(mod - mods.begin());
+                auto* const store = menu.selection().mod == selection.mod ? menu.fullPanel().selectedStore() : nullptr;
 
                 auto pageNames = args.value("page", json());
                 if (pageNames.is_string()) {
@@ -1249,7 +1275,13 @@ namespace mods_config::devbench
                 const auto* pages = &mod->pages;
                 for (const auto& pageName : pageNames.is_array() ? pageNames : json::array()) {
                     const auto name = pageName.is_string() ? pageName.get<std::string>() : std::string();
-                    const auto page = std::ranges::find(*pages, name, &model::Page::name);
+                    // of pages of one name, as one per game, the one the tree lists
+                    auto page = std::ranges::find_if(*pages, [&](const model::Page& it) {
+                        return it.name == name && pageListed(it, store);
+                    });
+                    if (page == pages->end()) {
+                        page = std::ranges::find(*pages, name, &model::Page::name);
+                    }
                     if (page == pages->end()) {
                         throw std::runtime_error("no page named '" + name + "' is there");
                     }
@@ -1330,7 +1362,8 @@ namespace mods_config::devbench
         f4cf::devbench::addAction({
             .name = "mods",
             .description = "the mods the menu lists, in its order: each with its name, its display name, its pages (a page with pages under it is an object "
-                           "with its name and its pages), why it is not available (null for one that is), and restarts (its saved changes that take effect "
+                           "with its name and its pages, and one the tree does not list, as a page of the other game, has shown false; each keeps its place, "
+                           "which the state's selection counts), why it is not available (null for one that is), and restarts (its saved changes that take effect "
                            "after a restart, which the menu's front page tells while there is one), and found (how many of its rows the search shows, "
                            "null while it found none of them or there is no query)",
             .handler = &runMods,
@@ -1353,7 +1386,7 @@ namespace mods_config::devbench
                         { "items", { { "type", "string" } } },
                         { "description",
                             "select: the name of a page of the mod, as the mods action has it, or the names of the pages on the way to a page under a page; "
-                            "none for the mod's front page" } } } },
+                            "of pages of one name, as one per game, the one the tree lists; none for the mod's front page" } } } },
             .handler = &runSelect,
         });
         f4cf::devbench::addAction({
