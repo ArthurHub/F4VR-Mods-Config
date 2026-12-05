@@ -1,0 +1,873 @@
+; Mods Config FO4's Russian texts (Русский), translated by machine from its English: a better wording is welcome, on
+; GitHub (https://github.com/ArthurHub/F4VR-Mods-Config/issues) or Nexus.
+; Each line is a $ token, a tab and the text. Keep each {} and tag; {1} {0} puts the values in another order.
+; A counted text's .one is for 1, and its .other for every other number: "Несохраненные изменения: {}" reads right with any.
+
+; The binding editor
+$bindingEditor.hand.primary	Основная рука
+$bindingEditor.hand.primary.help	Рука, в которой вы держите оружие: правая или левая, если вы играете левшой.
+$bindingEditor.hand.offhand	Вторая рука
+$bindingEditor.hand.offhand.help	Другая рука: левая или правая, если вы играете левшой.
+$bindingEditor.hand.right	Правая рука
+$bindingEditor.hand.right.help	Правый контроллер, даже если вы играете левшой.
+$bindingEditor.hand.left	Левая рука
+$bindingEditor.hand.left.help	Левый контроллер, даже если вы играете левшой.
+$bindingEditor.hand.any	Любая рука
+$bindingEditor.hand.any.help	Любой из двух контроллеров: привязка срабатывает на той руке, которая ее задействует.
+$bindingEditor.how.tap	Касание-нажатие
+$bindingEditor.how.tap.help	Нажмите кнопку и быстро отпустите ее, в пределах 0,3 с.
+$bindingEditor.how.press	Нажатие
+$bindingEditor.how.press.help	Момент, когда кнопка нажимается.
+$bindingEditor.how.release	Отпускание
+$bindingEditor.how.release.help	Момент, когда кнопку отпускают после удержания не дольше, чем Длительность, а без нее — любого.
+$bindingEditor.how.longPress	Долгое нажатие
+$bindingEditor.how.longPress.help	Удерживайте кнопку дольше заданного времени: 0,6 с, если Длительность не задает другое.
+$bindingEditor.how.doublePress	Двойное нажатие
+$bindingEditor.how.doublePress.help	Два нажатия за заданное время: 0,4 с, если Длительность не задает другое.
+$bindingEditor.how.hold	Удержание
+$bindingEditor.how.hold.help	Каждый момент, пока кнопка удерживается, начиная со времени из Длительности или сразу.
+$bindingEditor.how.touch	Касание
+$bindingEditor.how.touch.help	Касание кнопки, нажимать ее не нужно.
+$bindingEditor.how.push	Отклонение
+$bindingEditor.how.push.help	Отклоните стик в сторону или потяните триггер или кнопку захвата дальше Порога.
+$bindingEditor.button.trigger	Триггер
+$bindingEditor.button.trigger.words	триггер
+$bindingEditor.button.trigger.help	Триггер под указательным пальцем.
+$bindingEditor.button.grip	Захват
+$bindingEditor.button.grip.words	кнопка захвата
+$bindingEditor.button.grip.help	Кнопка захвата под средним пальцем.
+$bindingEditor.button.a	A
+$bindingEditor.button.a.words	кнопка A
+$bindingEditor.button.a.help	Нижняя лицевая кнопка: A на правом контроллере и X на левом.
+$bindingEditor.button.x	X
+$bindingEditor.button.x.words	кнопка X
+$bindingEditor.button.b	B
+$bindingEditor.button.b.words	кнопка B
+$bindingEditor.button.b.help	Верхняя лицевая кнопка: B на правом контроллере и Y на левом.
+$bindingEditor.button.y	Y
+$bindingEditor.button.y.words	кнопка Y
+$bindingEditor.button.thumbstick	Стик
+$bindingEditor.button.thumbstick.words	стик
+$bindingEditor.button.thumbstick.help	Стик, нажатый вниз.
+$bindingEditor.button.system	Системная
+$bindingEditor.button.system.words	системная кнопка
+$bindingEditor.button.system.help	Системная кнопка, которую использует и SteamVR.
+$bindingEditor.direction.up	Вверх
+$bindingEditor.direction.down	Вниз
+$bindingEditor.direction.left	Влево
+$bindingEditor.direction.right	Вправо
+$bindingEditor.direction.any	Любое
+$bindingEditor.direction.upDown	Вверх/вниз
+$bindingEditor.direction.leftRight	Влево/вправо
+$bindingEditor.duration	Длительность
+$bindingEditor.duration.longPress.help	Сколько кнопка удерживается, прежде чем привязка сработает.
+$bindingEditor.duration.doublePress.help	Наибольшее время между двумя нажатиями.
+$bindingEditor.duration.hold.help	Сколько кнопка удерживается, прежде чем привязка сработает, а затем в каждый момент, пока она удерживается.
+$bindingEditor.duration.release.help	Наибольшее время удержания кнопки, при котором ее отпускание засчитывается.
+$bindingEditor.duration.none.help	У касания-нажатия, нажатия и касания нет времени.
+$bindingEditor.duration.any	Любая
+$bindingEditor.duration.seconds	{:.2f} с
+$bindingEditor.duration.off.help	У отключенной привязки нет времени.
+$bindingEditor.duration.default	{} По умолчанию.
+$bindingEditor.threshold	Порог
+$bindingEditor.threshold.help	Насколько сильно нужно отклонить или потянуть, прежде чем привязка сработает, до 1,00 до упора.
+$bindingEditor.handWords.primary	основная рука
+$bindingEditor.handWords.offhand	вторая рука
+$bindingEditor.handWords.right	правая рука
+$bindingEditor.handWords.left	левая рука
+$bindingEditor.handWords.any	любая рука
+$bindingEditor.handWords.same	та же рука
+$bindingEditor.button	Кнопка
+$bindingEditor.button.words	кнопка
+$bindingEditor.button.help	Нажимаемая кнопка, как она подписана на контроллере ее руки.
+$bindingEditor.button.off.help	У отключенной привязки нет кнопки.
+$bindingEditor.holding	Удерживая
+$bindingEditor.holding.nothing	Ничего
+$bindingEditor.holding.nothing.help	Удерживать кнопку не нужно.
+$bindingEditor.holding.choice	{}, {}
+$bindingEditor.holding.choice.help	Пока нажимается привязка, удерживается: {} — {}.
+$bindingEditor.holding.off.help	У отключенной привязки нет кнопки для удержания.
+$bindingEditor.holding.button.help	Кнопка, удерживаемая, пока нажимается привязка, на той же руке или на другой. Сейчас: {} — {}.
+$bindingEditor.holding.none.help	Кнопка, удерживаемая, пока нажимается привязка, на той же руке или на другой. Сейчас: ничего.
+$bindingEditor.hand	Рука
+$bindingEditor.hand.help	Рука, на которой нажимается привязка, или Нет для отключенной привязки.
+$bindingEditor.hand.none	Нет
+$bindingEditor.hand.none.help	Привязка отключена.
+$bindingEditor.how	Как
+$bindingEditor.how.help	Как задействуется кнопка: способы, которые у нее есть.
+$bindingEditor.how.off.help	Отключенная привязка не задействуется.
+$bindingEditor.how.pull	Нажим
+$bindingEditor.how.pull.help	Потяните дальше Порога, как ось, а не как нажатие кнопки.
+$bindingEditor.direction	Направление
+$bindingEditor.direction.help	Сторона, в которую отклоняется стик.
+$bindingEditor.direction.moved.help	Стик двигают, а не отклоняют в сторону: мод сам считывает, насколько.
+$bindingEditor.suppress	Скрыть от игры
+$bindingEditor.suppress.help	Скрывает кнопку от игры, пока привязка используется, как в зоне ее сферы активации.
+$bindingEditor.suppress.off.help	Отключенной привязке нечего скрывать.
+$bindingEditor.cancel.help	Вернуть привязку, которая была при открытии редактора.
+$bindingEditor.done.help	Оставить привязку.
+
+; An editor's footer
+$editor.cancel	Отмена
+$editor.done	Готово
+
+; A binding in a sentence
+$bindingSentence.none	Нет
+$bindingSentence.button	{} {} {}
+$bindingSentence.bothHands	{} {}
+$bindingSentence.thumbstick	{} {}
+$bindingSentence.pull	Потяните {} {}
+$bindingSentence.threshold	{}, дальше {:.2f}
+$bindingSentence.holding	{}, удерживая {}
+$bindingSentence.holdingOnHand	{}, удерживая {} {}
+$bindingSentence.duration.longPress	{} в течение {:g} с
+$bindingSentence.duration.hold	{}, от {:g} с
+$bindingSentence.duration.doublePress	{}, нажатия в пределах {:g} с
+$bindingSentence.duration.release	{}, удерживая не дольше {:g} с
+$bindingSentence.verb.press	Нажмите
+$bindingSentence.verb.touch	Положите палец на
+$bindingSentence.verb.hold	Удерживайте
+$bindingSentence.verb.release	Отпустите
+$bindingSentence.verb.tap	Коротко нажмите
+$bindingSentence.verb.longPress	Долго нажмите
+$bindingSentence.verb.doublePress	Дважды нажмите
+$bindingSentence.hand.primary	основной рукой
+$bindingSentence.hand.offhand	второй рукой
+$bindingSentence.hand.right	правой рукой
+$bindingSentence.hand.left	левой рукой
+$bindingSentence.hand.any	любой рукой
+$bindingSentence.button.a	кнопку A
+$bindingSentence.button.x	кнопку X
+$bindingSentence.button.b	кнопку B
+$bindingSentence.button.y	кнопку Y
+$bindingSentence.button.system	системную кнопку
+$bindingSentence.button.trigger	триггер
+$bindingSentence.button.grip	кнопку захвата
+$bindingSentence.button.thumbstick	стик
+$bindingSentence.button.other	кнопку {}
+$bindingSentence.either.a	кнопку A или X
+$bindingSentence.either.b	кнопку B или Y
+$bindingSentence.both.a	кнопки A и X
+$bindingSentence.both.b	кнопки B и Y
+$bindingSentence.both.system	обе системные кнопки
+$bindingSentence.both.trigger	оба триггера
+$bindingSentence.both.grip	обе кнопки захвата
+$bindingSentence.both.thumbstick	оба стика
+$bindingSentence.both.other	обе кнопки {}
+$bindingSentence.axis.trigger	триггер
+$bindingSentence.axis.grip	кнопку захвата
+$bindingSentence.thumbstick.move	Двигайте стик
+$bindingSentence.thumbstick.moveUpDown	Двигайте стик вверх или вниз
+$bindingSentence.thumbstick.moveLeftRight	Двигайте стик влево или вправо
+$bindingSentence.thumbstick.pushUp	Отклоните стик вверх
+$bindingSentence.thumbstick.pushDown	Отклоните стик вниз
+$bindingSentence.thumbstick.pushLeft	Отклоните стик влево
+$bindingSentence.thumbstick.pushRight	Отклоните стик вправо
+
+; The Help page's controls
+$helpControls.openClose	Открыть / закрыть
+$helpControls.openClose.text	{}, чтобы открыть или закрыть меню. Так же восстанавливается свернутое меню.
+$helpControls.point	Наведение и выбор
+$helpControls.point.text	Меню управляет только одна рука за раз, отмеченная меткой на конце ее луча. Триггер этой руки выбирает, а стик прокручивает. Пока вы наводитесь на меню, эти кнопки не доходят до игры. Отведите руку, чтобы пользоваться триггером в игре, ничего случайно не выбрав.
+$helpControls.back	Назад
+$helpControls.back.text	{}, наведясь на меню, чтобы закрыть окно, отменить правку или вернуться на страницу назад. Из Справки возвращает на предыдущую страницу. С главной страницы закрывает меню.
+$helpControls.move	Перемещение меню
+$helpControls.move.text	{}, наведясь на меню, чтобы схватить его. Двигайте руку, чтобы переставить его, затем отпустите.
+$helpControls.recenter	Центрирование
+$helpControls.recenter.text	{}, чтобы вернуть меню перед собой. Оно также возвращается само, если вы отойдете слишком далеко.
+$helpControls.navigate	Переход по страницам
+$helpControls.navigate.text	Путь в строке заголовка показывает, где вы находитесь. Выберите любую предыдущую страницу, чтобы вернуться к ней, или MODS CONFIG FO4, чтобы вернуться на главную страницу.
+$helpControls.minimize	Свернуть
+$helpControls.minimize.text	Выберите – в строке заголовка, чтобы скрыть меню и посмотреть изменения в игре. Текущая страница и несохраненные правки сохраняются. Восстановить на запястье второй руки возвращает его и обновляет значения, а Выйти закрывает меню (с предупреждением, если есть несохраненные изменения).
+$helpControls.keyOrKey	{} или {}
+$flatHelpControls.pauseMenu	Выберите MODS CONFIG FO4 в Настройках меню паузы
+$flatHelpControls.pressKey	Нажмите {}
+$flatHelpControls.open.text	{}, чтобы открыть меню. Так же восстанавливается свернутое меню. Клавишу для открытия и закрытия можно задать на странице Панель.
+$flatHelpControls.openClose.text	{}, чтобы открыть или закрыть меню. Так же восстанавливается свернутое меню.
+$flatHelpControls.point.text	Мышь выбирает, а колесико прокручивает. Пока меню открыто, игра не получает кнопки мыши и клавиши и продолжает идти.
+$flatHelpControls.back.text	Нажмите Esc, чтобы закрыть окно, отменить правку или вернуться на страницу назад. Из Справки возвращает на предыдущую страницу. С главной страницы закрывает меню.
+$flatHelpControls.type	Ввод
+$flatHelpControls.type.text	Выберите текстовое поле и печатайте на клавиатуре.
+$flatHelpControls.minimize.text	Выберите – в строке заголовка, чтобы скрыть меню и посмотреть изменения в игре. Текущая страница и несохраненные правки сохраняются. {}, чтобы вернуть его и обновить значения.
+
+; The Help page
+$helpPage.intro	Меню не ставит игру на паузу, поэтому вы видите изменения в мире по мере их внесения. Управление ниже соответствует вашей текущей раскладке кнопок.
+$helpPage.navigation	Навигация
+$helpPage.search	Поиск
+$helpPage.changes	Изменения
+$helpPage.marks	Отметки
+$helpPage.mcm	MCM
+$helpPage.changes.save	Сохранить
+$helpPage.changes.save.text	Изменения ждут, пока вы не выберете Сохранить, что записывает их, или Отменить, что их сбрасывает. Мод MCM, напротив, применяет изменение сразу: см. MCM ниже. Изменения каждого мода отдельны, и при уходе из мода или закрытии меню с несохраненными изменениями вас сначала спросят.
+$helpPage.changes.undo	Отмена одного изменения
+$helpPage.changes.undo.text	Измененное значение становится янтарным. Выберите стрелку отмены после него, чтобы отменить только это изменение. Отменить в нижней панели отменяет их все.
+$helpPage.changes.reset	Сброс
+$helpPage.changes.reset.text	Ставит значение мода по умолчанию, как любое другое изменение. Строка справки показывает значение по умолчанию.
+$helpPage.changes.buttons	Кнопки
+$helpPage.changes.buttons.text	Кнопка, запускающая скрипт мода, сначала просит сохранить, так как скрипт читает сохраненные значения. Кнопки мода MCM не спрашивают.
+$helpPage.changes.applies	Когда изменение вступает в силу
+$helpPage.changes.applies.text	Мод может показать это отметкой после названия настройки:
+$helpPage.changes.live	Сразу
+$helpPage.changes.live.text	Мод применяет изменение по мере его внесения, так что вы видите его в игре до сохранения. Оно все еще не сохранено: Сохранить оставляет его, а Отменить или уход без сохранения возвращает и старое значение в игре.
+$helpPage.changes.onSave	При сохранении
+$helpPage.changes.onSave.text	Мод применяет изменение, когда вы сохраняете.
+$helpPage.changes.restart	Перезапуск
+$helpPage.changes.restart.text	Изменение применяется после перезапуска игры. Главная страница напоминает об этом до тех пор.
+$helpPage.changes.noMark	Без отметки
+$helpPage.changes.noMark.text	Мод об этом не сообщает. Моды MCM не сообщают никогда.
+$helpPage.search.search	Поиск
+$helpPage.search.search.text	Печатайте в поле над списком модов, чтобы найти настройку по названию во всех модах: начало каждого слова, в любом порядке. Список показывает подходящие моды и страницы с числом совпадений.
+$helpPage.search.filtered	Отфильтрованная страница
+$helpPage.search.filtered.text	Страница, открытая во время поиска, показывает только подходящие настройки с подчеркнутым совпадением и (отфильтровано) после названия в строке заголовка. Назад показывает всю страницу.
+$helpPage.search.clear	Очистка
+$helpPage.search.clear.text	Выберите крестик в поле или Назад, наведясь на поле, чтобы очистить поиск и снова показать все моды.
+$helpPage.marks.amber	Янтарное значение
+$helpPage.marks.amber.text	Изменено, но еще не сохранено и не оставлено.
+$helpPage.marks.red	Красное значение
+$helpPage.marks.red.text	Недопустимо. Строка справки объясняет почему.
+$helpPage.marks.warning	Предупреждение
+$helpPage.marks.warning.text	Что-то, что стоит знать о текущем значении. Строка справки это объясняет.
+$helpPage.marks.result	Результат
+$helpPage.marks.result.text	Кнопка вернула результат. Наведитесь на ее строку, чтобы прочитать его.
+$helpPage.marks.greyed	Серая строка
+$helpPage.marks.greyed.text	Изменить нельзя. Наведитесь на нее, и строка справки объяснит почему.
+$helpPage.mcm.tag	Метка MCM
+$helpPage.mcm.tag.text	Показывается после названия мода в списке, когда его меню взято из MCM. Его изменения работают, как описано ниже.
+$helpPage.mcm.keepRevert	Оставить и Вернуть
+$helpPage.mcm.keepRevert.text	Изменения применяются по мере внесения, как в собственном меню MCM, так что вы видите их в игре, а скрипт кнопки их читает. Оставить принимает изменение, и некоторые моды применяют его только тогда. Вернуть отменяет его и снова запускает для него скрипт мода.
+
+; Hotkeys and key bindings
+$hotkey.waiting	Нажмите клавишу...
+$hotkey.clearKey.help	Правый щелчок или Del очищает клавишу.
+$hotkey.pick.help	Нажмите, чтобы выбрать клавишу.
+$hotkey.press.help	Нажмите клавишу для привязки. Esc отменяет.
+$hotkey.press.modifiers.help	Нажмите клавишу для привязки, удерживая Shift, Ctrl или Alt по желанию. Esc отменяет.
+$hotkey.slot.undo.help	Отменить изменение, вернуть {}.
+$hotkey.slot.clear.help	Очистить клавишу: у горячей клавиши ее не будет.
+$hotkey.refused.mouse	{} не может быть горячей клавишей: MCM не запускает на ней горячие клавиши. Нажмите другую.
+$hotkey.refused.openKey	{} открывает это меню, поэтому не может быть горячей клавишей. Нажмите другую.
+$keyBinding.press.gamepad.help	Нажмите кнопку геймпада для привязки. Esc отменяет.
+$keyBinding.press.gamepadChord.help	Нажмите кнопку геймпада для привязки или несколько его кнопок вместе, они привяжутся, когда вы отпустите. Esc отменяет.
+$keyBinding.press.noModifiers.help	Нажмите клавишу для привязки. Shift, Ctrl и Alt не сохраняются. Esc отменяет.
+$keyBinding.press.any.help	Нажмите клавишу для привязки, удерживая Shift, Ctrl или Alt по желанию, или несколько кнопок геймпада вместе, они привяжутся, когда вы отпустите. Esc отменяет.
+$keyBinding.refused.gamepad	{} — кнопка геймпада: нажмите ее в поле геймпада.
+$keyBinding.refused.notGamepad	{} — не кнопка геймпада: нажмите кнопку геймпада.
+$keyBinding.refused.noScanCode	У {} нет скан-кода, поэтому это не может быть эта клавиша. Нажмите другую.
+$keyBinding.refused.openKey	{} открывает это меню, поэтому не может быть этой клавишей. Нажмите другую.
+$keyConflict.game	Клавиша занята игрой
+$keyConflict.game.text	{} — клавиша игры для:
+$keyConflict.shared	Клавиша используется в другом месте
+$keyConflict.hotkey	Клавиша занята другой горячей клавишей
+$keyConflict.mod.text	{} используется модом:
+$keyConflict.for	для:
+$keyConflict.both	При привязке будут выполняться оба действия.
+$keyConflict.replace.text	Замена снимет клавишу с другой горячей клавиши.
+$keyConflict.bindAnyway	Все равно привязать
+$keyConflict.replace	Заменить
+
+; A dialog
+$dialogButton.cancel	Отмена
+
+; The color editor
+$colorEditor.basic.white	Белый
+$colorEditor.basic.black	Черный
+$colorEditor.basic.red	Красный
+$colorEditor.basic.green	Зеленый
+$colorEditor.basic.blue	Синий
+$colorEditor.channel.red	Красный
+$colorEditor.channel.red.help	Красная составляющая цвета, от 0 до 255. Стик меняет ее на 1.
+$colorEditor.channel.green	Зеленый
+$colorEditor.channel.green.help	Зеленая составляющая цвета, от 0 до 255. Стик меняет ее на 1.
+$colorEditor.channel.blue	Синий
+$colorEditor.channel.blue.help	Синяя составляющая цвета, от 0 до 255. Стик меняет ее на 1.
+$colorEditor.channel.alpha	Альфа
+$colorEditor.channel.alpha.help	Непрозрачность цвета, от прозрачного при 0 до сплошного при 255. Стик меняет ее на 1.
+$colorEditor.now	Сейчас
+$colorEditor.before	До
+$colorEditor.before.help	Цвет при открытии редактора. Нажмите, чтобы вернуться к нему.
+$colorEditor.picker	Цвет
+$colorEditor.picker.help	Ведите по квадрату, чтобы задать насыщенность и яркость цвета, и по полосе — его оттенок.
+$colorEditor.preset	Готовый цвет
+$colorEditor.swatch.help	{}. Нажмите, чтобы выбрать этот цвет.
+$colorEditor.cancel.help	Вернуть цвет, который был при открытии редактора.
+$colorEditor.done.help	Оставить цвет.
+
+; A slider
+$sliders.typeValue.help	Нажмите на значение, чтобы ввести его.
+
+; The transform editor
+$transformEditor.adjust	Настроить в мире
+$transformEditor.adjust.help	Настройте контроллерами, глядя на объект, с запястья.
+$transformEditor.axis.x	X
+$transformEditor.axis.x.help	Двигает: {} по X, от {} до {}, с шагом {}.
+$transformEditor.axis.y	Y
+$transformEditor.axis.y.help	Двигает: {} по Y, от {} до {}, с шагом {}.
+$transformEditor.axis.z	Z
+$transformEditor.axis.z.help	Двигает: {} по Z, от {} до {}, с шагом {}.
+$transformEditor.axis.heading	Курс
+$transformEditor.axis.heading.help	Поворачивает: {} по курсу, от {} до {}, с шагом {}.
+$transformEditor.axis.roll	Крен
+$transformEditor.axis.roll.help	Поворачивает: {} по крену, от {} до {}, с шагом {}.
+$transformEditor.axis.attitude	Тангаж
+$transformEditor.axis.attitude.help	Поворачивает: {} по тангажу, от {} до {}, с шагом {}.
+$transformEditor.axis.scale	Масштаб
+$transformEditor.axis.scale.help	Масштабирует: {}, от {} до {}, с шагом {}.
+$transformEditor.axis.default	{} По умолчанию {}.
+$transformEditor.cancel.help	Вернуть значение, которое было при открытии редактора.
+$transformEditor.done.help	Оставить значение.
+
+; The panel
+$fullPanel.status.noUnsaved	Нет несохраненных изменений
+$fullPanel.status.filtered	Показаны только подходящие настройки. Назад показывает всю страницу.
+$fullPanel.status.saved	Сохранено
+$fullPanel.status.noneMade	Изменений не внесено
+$fullPanel.status.kept	Оставлено
+$fullPanel.status.invalid.one	{} недопустимое значение
+$fullPanel.status.invalid.other	Недопустимые значения: {}
+$fullPanel.status.notSaved	Не сохранено: {}.
+$fullPanel.status.made.one	{} внесенное изменение
+$fullPanel.status.made.other	Внесенные изменения: {}
+$fullPanel.status.unsaved.one	{} несохраненное изменение
+$fullPanel.status.unsaved.other	Несохраненные изменения: {}
+$fullPanel.status.restarts.one	{}, {} вступит в силу после перезапуска
+$fullPanel.status.restarts.other	{0}, после перезапуска вступят в силу: {1}
+$fullPanel.status.savedRestart.one	Сохранено. {} изменение вступит в силу после перезапуска игры.
+$fullPanel.status.savedRestart.other	Сохранено. Изменения, которые вступят в силу после перезапуска игры: {}.
+$fullPanel.search.hidden	То, что подходит под «{}» на этой странице, скрыто значениями других настроек. Назад показывает всю страницу.
+$fullPanel.search.none	Ничего не подходит под «{}». Поиск находит названия модов, страниц, разделов и настроек.
+$fullPanel.search.matches.one	{} настройка подходит под «{}». Выберите страницу в дереве, чтобы изменить ее.
+$fullPanel.search.matches.other	Настройки, подходящие под «{1}»: {0}. Выберите страницу в дереве, чтобы изменить их.
+$footer.discard	Отменить
+$footer.save	Сохранить
+$footer.revert	Вернуть
+$footer.keep	Оставить
+$unsavedDialog.next.closeMenu	закрыть меню
+$unsavedDialog.next.report	открыть отчет {}
+$unsavedDialog.next.mod	открыть {}
+$unsavedDialog.next.frontPage	перейти на главную страницу меню
+
+; The unsaved changes dialog
+$unsavedDialog.title	Несохраненные изменения
+$unsavedDialog.madeTitle	Оставить изменения?
+$unsavedDialog.made.one	В {0} {1} внесенное изменение. Оставить его, прежде чем {2}?
+$unsavedDialog.made.other	В {0} внесенные изменения ({1}). Оставить их, прежде чем {2}?
+$unsavedDialog.unsaved.one	В {0} {1} несохраненное изменение. Сохранить его, прежде чем {2}?
+$unsavedDialog.unsaved.other	В {0} несохраненные изменения ({1}). Сохранить их, прежде чем {2}?
+$unsavedDialog.oneInvalid	В {0} {1} несохраненное изменение, и оно недопустимо. Отменить его, прежде чем {2}?
+$unsavedDialog.someInvalid.one	В {0} несохраненные изменения ({1}), и {3} из них недопустимо. Отменить их, прежде чем {2}?
+$unsavedDialog.someInvalid.other	В {0} несохраненные изменения ({1}), из них недопустимы: {3}. Отменить их, прежде чем {2}?
+
+; A button's confirmation
+$confirmDialog.unsavedTitle	Несохраненные изменения
+$confirmDialog.saveFirst.one	У вас {} несохраненное изменение, а скрипт кнопки читает сохраненные значения. Сохранить его перед запуском?
+$confirmDialog.saveFirst.other	У вас несохраненные изменения ({}), а скрипт кнопки читает сохраненные значения. Сохранить их перед запуском?
+$confirmDialog.oneInvalid	У вас {} несохраненное изменение, и оно недопустимо. Скрипт кнопки читает сохраненные значения: исправьте или отмените его, чтобы сохранить перед запуском.
+$confirmDialog.someInvalid.one	У вас несохраненные изменения ({0}), и {1} из них недопустимо. Скрипт кнопки читает сохраненные значения: исправьте или отмените их, чтобы сохранить перед запуском.
+$confirmDialog.someInvalid.other	У вас несохраненные изменения ({0}), из них недопустимы: {1}. Скрипт кнопки читает сохраненные значения: исправьте или отмените их, чтобы сохранить перед запуском.
+$confirmDialog.saveAndRun	Сохранить и запустить
+$confirmDialog.run	Запустить
+$confirmDialog.runWithoutSaving	Запустить без сохранения
+
+; A setting's row
+$settingRow.overridden	Переопределено: {}.
+$settingRow.overridden.inEffect	Переопределено: {}, действует: {}.
+$settingRow.overridden.one	{} Изменение сохраняется и применится, когда {} перестанет задавать эту настройку.
+$settingRow.overridden.many	{} Также задают: {}. Изменение сохраняется и применится, когда ни один из них не будет ее задавать.
+$settingRow.overridden.owners	{}, {}
+$settingRow.value.on	вкл.
+$settingRow.value.off	выкл.
+$settingRow.keyAndPad	{} и {}
+$settingRow.file.help	В {}.
+$settingRow.slot.discard	Отменить изменение.
+$settingRow.slot.discardTo	Отменить изменение, вернуть {}.
+$settingRow.slot.revert	Вернуть изменение.
+$settingRow.slot.revertTo	Вернуть изменение, вернуть {}.
+$settingRow.slot.reset	Сбросить на {}
+$settingRow.haptic.playing	Воспроизводит {} на руке, которая наводится.
+$settingRow.invalid.binding	{} Измените привязку.
+$settingRow.invalid.binding.reset	{} Измените привязку или сбросьте ее на {}.
+$settingRow.invalid.haptic	{} Выберите вариант.
+$settingRow.invalid.haptic.reset	{} Выберите вариант или сбросьте на {}.
+$settingRow.invalid.color	{} Выберите цвет.
+$settingRow.invalid.color.reset	{} Выберите цвет или сбросьте его на {}.
+$settingRow.invalid.transform	{} Измените трансформацию.
+$settingRow.invalid.transform.reset	{} Измените трансформацию или сбросьте ее на {}.
+$settingRow.gamepad	Геймпад: {}
+$settingRow.default	(По умолчанию: {})
+$settingRow.noFiles	Нет файлов
+
+; The title bar
+$titleBar.help	Справка
+$titleBar.help.help	Как работает меню, с кнопками вашей конфигурации.
+$titleBar.filtered	 (отфильтровано)
+$titleBar.minimize	Свернуть
+$titleBar.minimize.help	Скрывает меню таким, каким вы его оставили. Восстановить на запястье второй руки снова показывает его.
+$titleBar.minimize.help.flat	Скрывает меню таким, каким вы его оставили. Его клавиша открытия снова показывает его.
+$titleBar.close	Закрыть
+$titleBar.close.help	Закрывает меню.
+
+; The tree of mods and pages
+$modTree.mcm.help	Меню MCM: изменение вносится в игру сразу, как вы его делаете. Оставить принимает его, а Вернуть отменяет.
+$modTree.unsaved.one	{} несохраненное изменение.
+$modTree.unsaved.other	Несохраненные изменения: {}.
+$modTree.page.disabled	Эта страница отключена.
+$modTree.noMatch	Нет подходящих модов
+$modTree.notAvailable	Недоступно: {}.
+
+; The front page
+$frontPage.intro	Настройки установленных модов. Выберите мод слева, чтобы увидеть его настройки.
+$frontPage.version	Версия {}
+$frontPage.quickLaunch	Быстрый запуск
+$frontPage.quickLaunch.help	Моды с собственной настройкой, которая открывается отсюда.
+$frontPage.notices	Уведомления
+$frontPage.notices.help	То, что требует внимания: перезапуск игры или недоступный мод.
+$frontPage.open	Открыть
+$frontPage.restart.one	Перезапустите игру: у {} {} сохраненное изменение, которое тогда вступит в силу.
+$frontPage.restart.other	Перезапустите игру: у {} есть сохраненные изменения ({}), которые тогда вступят в силу.
+$frontPage.notAvailable	{} недоступен: {}.
+
+; A mod's page
+$modPage.hidden.name	«{}»
+$modPage.hidden.onPage	{} ({})
+$modPage.hidden.frontPage	главная страница мода
+$modPage.hidden.nextName	{}, {}
+$modPage.hidden.lastName	{} и {}
+$modPage.hidden.whileOff	Скрыто, пока {} выключено.
+$modPage.hidden.byValues.one	Скрыто значением: {}.
+$modPage.hidden.byValues.other	Скрыто значениями: {}.
+$modPage.placeholder.typed	Недоступно: в меню нет элемента {}.
+$modPage.placeholder.untyped	Недоступно: у строки нет типа элемента.
+$sections.folded	Свернуто: {}.
+$sections.folded.both	{}, {}
+$sections.count.invalid	недопустимых: {}
+$sections.count.unsaved	несохраненных: {}
+$choices.typed	Ввести свое
+$choices.typed.help	Открывает клавиатуру, чтобы ввести значение, которого нет в списке.
+
+; The search field
+$searchField.placeholder.one	Поиск в {} моде
+$searchField.placeholder.other	Поиск по модам ({})
+$searchField.search	Поиск
+$searchField.help	Находит настройку по названию во всех модах: начало каждого слова, в любом порядке.
+$searchField.clear	Очистить
+$searchField.clear.help	Очищает поиск и снова показывает все моды.
+
+; When a change takes effect
+$appliesTag.live	Сразу
+$appliesTag.save	При сохранении
+$appliesTag.restart	Перезапуск
+
+; Rows, buttons and images
+$badge.restore.pauseMenu	Восстановить из меню паузы
+$badge.restore.key	{} — восстановить
+$pageRows.readOnly	(Только чтение)
+$pageRows.vrOnly	(только VR)
+$pageRows.flatOnly	(только на экране)
+$buttons.failed	Не удалось.
+$buttons.saveFirst.help	При нажатии сначала предлагает сохранить несохраненные изменения.
+$buttons.notSaved	Не запущено, так как изменения не сохранены: {}.
+$pageImages.notLoaded	Не загружено: {}
+$pageImages.notLoaded.help	Не загружено: игра его не загрузила.
+$pageImages.notLoaded.error	Не загружено: {}.
+$pageImages.flashControls	Здесь собственные элементы управления мода. Они сделаны на Flash, который это меню не запускает: пользуйтесь ими в меню MCM.
+$choices.files.one	{} файл
+$choices.files.other	Файлы: {}
+$quickLaunch.frik	Настройка FRIK
+$quickLaunch.frik.help	Открывает собственную настройку FRIK в мире: рост тела, длину рук и положение оружия и Pip-Boy.
+
+; Adjust in world, on the wrist
+$adjustInWorld.title	Mods Config: {}
+$adjustInWorld.cancel	ОТМЕНА
+$adjustInWorld.done	ГОТОВО
+$adjustInWorld.adjust	НАСТРОЙКА:
+$adjustInWorld.rotation	ПОВОРОТ:
+$adjustInWorld.scale	МАСШТАБ:
+
+; Keys
+$keys.none	Нет
+$keys.code	Клавиша {}
+
+; Haptics
+$haptic.none	Нет
+$haptic.none.help	Без импульса.
+$haptic.tick	Тик
+$haptic.tick.help	Самый легкий одиночный толчок. Для смены выбора.
+$haptic.click	Щелчок
+$haptic.click.help	Четкий одиночный толчок. Для нажатия.
+$haptic.doubleClick	Двойной щелчок
+$haptic.doubleClick.help	Два быстрых толчка. Для включения чего-то или смены режима.
+$haptic.tripleClick	Тройной щелчок
+$haptic.tripleClick.help	Три быстрых толчка. Для редкого действия.
+$haptic.success	Успех
+$haptic.success.help	Легкий толчок, затем сильный. Для того, что сработало.
+$haptic.warning	Предупреждение
+$haptic.warning.help	Сильный толчок, затем слабый. Для того, что требует внимания.
+$haptic.error	Ошибка
+$haptic.error.help	Два коротких жужжания, затем долгое сильное. Для того, что не удалось.
+$haptic.notification	Уведомление
+$haptic.notification.help	Долгое жужжание, затем два легких толчка. Для того, что произошло в другом месте.
+$haptic.start	Начало
+$haptic.start.help	Нарастание до ровной вибрации. Для того, что началось.
+$haptic.stop	Конец
+$haptic.stop.help	Ровная вибрация, затем спад. Для того, что закончилось.
+$haptic.rampUp	Нарастание
+$haptic.rampUp.help	Плавный подъем от нуля до максимума. Для зарядки или наполнения.
+$haptic.rampDown	Спад
+$haptic.rampDown.help	Плавный спад от максимума до нуля. Для разрядки или выключения.
+$haptic.heartbeat1	Сердцебиение 1
+$haptic.heartbeat1.help	Один удар сердца.
+$haptic.heartbeat2	Сердцебиение 2
+$haptic.heartbeat2.help	Два удара сердца.
+$haptic.heartbeat3	Сердцебиение 3
+$haptic.heartbeat3.help	Три удара сердца.
+$haptic.buzz	Жужжание
+$haptic.buzz.help	Короткая ровная вибрация.
+$haptic.midBuzz	Среднее жужжание
+$haptic.midBuzz.help	Ровная вибрация.
+$haptic.longBuzz	Долгое жужжание
+$haptic.longBuzz.help	Долгая, более сильная вибрация.
+$haptic.length	{} {:.2f} с.
+
+; A value that is not one of its setting's
+$settingValues.notHaptic	{} — не тактильный шаблон, поэтому ничего не воспроизводится
+$settingValues.notWhole	не целое число
+$settingValues.notNumber	не число
+$settingValues.notInRange	не в диапазоне от {} до {}
+$settingValues.notInFolder	не в {}
+$settingValues.notOption	не один из вариантов
+$settingValues.tooShort.one	содержит {} символ, а нужно не меньше {}
+$settingValues.tooShort.other	слишком короткое (символов: {}), нужно не меньше {}
+$settingValues.tooLong	слишком длинное (символов: {}), допустимо не больше {}
+$storeReason.invalid	Недопустимо: {}.
+$storeReason.invalidValue	Недопустимо: {} {}.
+$storeReason.invalidInFile	Недопустимо: {} равно {} в {}, а это значение {}.
+$storeReason.theText	текст
+
+; An activation sphere's rows
+$sphere.kPrimaryBinding	Активация
+$sphere.kPrimaryBinding.help	То, что ее активирует, когда рука в зоне.
+$sphere.sEntryHaptic	Отклик при входе
+$sphere.sEntryHaptic.help	Воспроизводится один раз, когда рука входит в зону.
+$sphere.visibility.never	Никогда
+$sphere.visibility.never.help	Не отображается.
+$sphere.visibility.always	Всегда
+$sphere.visibility.always.help	Отображается всегда, показывая, где зона.
+$sphere.visibility.wheninside	Когда внутри
+$sphere.visibility.wheninside.help	Отображается, пока рука, выполняющая жест, находится в зоне.
+$sphere.visibility.whenavailable	Когда доступна
+$sphere.visibility.whenavailable.help	Отображается, пока жестом можно воспользоваться, например жест, требующий оружия в руках, пока оружие в руках.
+$sphere.sShowIcon	Показывать значок
+$sphere.sShowIcon.help	Когда отображается значок в центре зоны.
+$sphere.tZone	Зона
+$sphere.tZone.help	Где зона находится на своем узле и какого она размера: ее масштаб — диаметр зоны. Поворот на сферу не влияет.
+$sphere.tZonePA	Зона в силовой броне
+$sphere.tZonePA.help	Где зона находится в силовой броне и какого она размера: ее масштаб — диаметр зоны.
+$sphere.sPrimaryHaptic	Основной отклик
+$sphere.sPrimaryHaptic.help	Воспроизводится, когда срабатывает ее привязка.
+$sphere.kSecondaryBinding	Дополнительная активация
+$sphere.kSecondaryBinding.help	Второй способ ее активировать, а Нет — без второго способа.
+$sphere.sSecondaryHaptic	Дополнительный отклик
+$sphere.sSecondaryHaptic.help	Воспроизводится, когда срабатывает вторая привязка.
+$sphere.sIcon	Значок
+$sphere.sIcon.help	Изображение в центре зоны.
+$sphere.cIconColor	Цвет значка
+$sphere.cIconColor.help	Оттенок значка и его непрозрачность.
+$sphere.fIconSize	Размер значка
+$sphere.fIconSize.help	Длинная сторона значка, в игровых единицах.
+$sphere.sShowBindingIcon	Показывать значок привязки
+$sphere.sShowBindingIcon.help	Когда отображаются значки кнопок, которые ее активируют, в ряд, обращенный к вам.
+$sphere.sBindingIcons.inside	Руки внутри
+$sphere.sBindingIcons.inside.help	Привязки руки, находящейся в зоне.
+$sphere.sBindingIcons.all	Все
+$sphere.sBindingIcons.all.help	Обе привязки.
+$sphere.sBindingIcons.primary	Основная
+$sphere.sBindingIcons.primary.help	Только основная привязка.
+$sphere.sBindingIcons.secondary	Дополнительная
+$sphere.sBindingIcons.secondary.help	Только дополнительная привязка.
+$sphere.sBindingIcons	Значки привязок
+$sphere.sBindingIcons.help	У каких привязок есть значок. У той, которой жест сейчас не может воспользоваться, его нет.
+$sphere.tBindingIcon	Положение и размер значка привязки
+$sphere.tBindingIcon.help	Где ряд значков относительно центра зоны: x вправо, y вверх, z к глазам. Положительный x начинает ряд там, отрицательный x там его заканчивает. Его масштаб — длинная сторона каждого значка, в игровых единицах.
+$sphere.cBindingIconColor	Цвет значка привязки
+$sphere.cBindingIconColor.help	Оттенок значков привязок и их непрозрачность.
+$sphere.sShowSphere	Показывать сферу
+$sphere.sShowSphere.help	Когда отображается сфера, отмечающая зону.
+$sphere.sSphereStyle	Стиль сферы
+$sphere.sSphereStyle.help	Как выглядит сфера.
+$sphere.fSphereScale	Размер сферы
+$sphere.fSphereScale.help	Отображаемый размер относительно зоны. Сама зона не меняется.
+$sphere.sSphereOrientation.body	Тело
+$sphere.sSphereOrientation.hmd	Голова
+$sphere.sSphereOrientation.world	Мир
+$sphere.sSphereOrientation	Ориентация сферы
+$sphere.sSphereOrientation.help	Куда обращена сфера, что видно только при узорчатом виде.
+$sphere.cSphereColor	Цвет сферы
+$sphere.cSphereColor.help	Цвет сферы поверх цвета ее стиля и его непрозрачность.
+$sphere.fSphereGlow	Свечение сферы
+$sphere.fSphereGlow.help	Насколько ярка сфера.
+$sphere.sSphereNif	Модель сферы
+$sphere.sSphereNif.help	Модель, которой рисуется сфера.
+$sphere.sSphereNif.none	Модель стиля
+$sphere.sSphereTexture	Текстура сферы
+$sphere.sSphereTexture.help	Текстура на модели сферы.
+$sphere.sSphereTexture.none	Текстура стиля
+$sphere.aSphereFalloff	Затухание сферы
+$sphere.section.zone	Положение и размер
+$sphere.section.activation	Активация
+$sphere.section.visuals	Вид
+$sphere.color.white	Белый
+$sphere.color.gray	Серый
+$sphere.color.cyan	Голубой
+$sphere.color.green	Зеленый
+$sphere.color.purple	Фиолетовый
+$sphere.color.red	Красный
+$sphere.color.amber	Янтарный
+$sphere.color.gold	Золотой
+$sphere.strength.full	полный
+$sphere.strength.medium	средний
+$sphere.strength.subtle	мягкий
+$sphere.strength.low	слабый
+$sphere.style	{}, {}
+$sphere.style.debug	Отладка
+$sphere.icons	Значки
+$sphere.icons.help	Какие значки видны у зоны: ее значок, значки ее привязок или оба. Вид задает, когда каждый появляется и как выглядит.
+$sphere.icons.always	всегда
+$sphere.icons.whenAvailable	пока ею можно воспользоваться
+$sphere.icons.whenInside	пока рука в зоне
+$sphere.icons.none	Нет
+$sphere.icons.none.help	Значки не появляются.
+$sphere.icons.icon	Значок
+$sphere.icons.icon.help	Ее значок появляется {}.
+$sphere.icons.binding	Привязка
+$sphere.icons.binding.help	Значки ее привязок появляются {}, на месте значка.
+$sphere.icons.both	Значок и привязка
+$sphere.icons.both.help	Ее значок появляется {}, а значки ее привязок — рядом.
+$sphere.icons.both.helpApart	Ее значок появляется {}, а значки ее привязок рядом — {}.
+
+; The Categories page
+$categories.none	Без категории
+$categories.none.help	Мод не входит ни в одну категорию и стоит последним в списке.
+$categories.reset.mod	Сброс дает {}, собственную категорию мода.
+$categories.reset.table	Сброс дает {}, из таблицы известных модов.
+$categories.reset.none	Сброс дает {}: у мода нет собственной категории.
+$categories.page.text	Дайте моду другую категорию. Длинный список модов группируется по категориям: см. Мин. модов для групп на странице Панель.
+$categories.page.mods	Моды
+
+; A value a text shows
+$textStates.unknown	Неизвестно ({})
+
+; The Developer section of the front page, a config spec's report, and its live copy
+$developer.heading	Разработчик
+$developer.heading.help	Проблемы каждого config spec для его автора: что меню из него пропустило и что прочитало, хотя это, скорее всего, не задумано.
+$developer.heading.folded	Свернуто: {}.
+$developer.heading.foldedBoth	Свернуто: {} и {}.
+$developer.filter	Показывать
+$developer.filter.help	Какие config spec показывает этот раздел: требующие внимания, с ошибкой, предупреждением или незагруженные, все или только Config spec из настроек Mods Config FO4 VR.
+$developer.filter.help.flat	Какие config spec показывает этот раздел: требующие внимания, с ошибкой, предупреждением или незагруженные, все или только Config spec из настроек Mods Config FO4.
+$developer.filter.count	{} из {}
+$developer.liveCopy	Рабочая копия
+$developer.notLoaded	Не загружен
+$developer.notAvailable	Недоступен
+$developer.noProblems	Без проблем
+$developer.errors.one	{} ошибка
+$developer.errors.other	Ошибки: {}
+$developer.warnings.one	{} предупреждение
+$developer.warnings.other	Предупреждения: {}
+$developer.row.live	Прочитан из рабочей копии.
+$developer.row.notAvailable	Недоступен: {}.
+$developer.row.errors	{}: части пропущены.
+$developer.row.warnings	{}: прочитан, но, скорее всего, не так, как задумано.
+$developer.row.noProblems	Без проблем.
+$developer.row.opens	Открывает его отчет.
+$report.goesToRow	Переходит к строке.
+$report.liveCopy	Рабочая копия
+$report.readLiveCopy	Читать рабочую копию
+$report.readLiveCopy.help	Читает этот config spec из копии его spec.json в My Games, создавая ее, если ее нет, и заново при каждом сохранении копии. Выключено снова читает установленный spec.json и сохраняет копию. Чтение сбрасывает несохраненные изменения мода.
+$report.liveSpec	Рабочий spec.json
+$report.liveSpec.help	Перезагрузить, перезаписать, редактировать и показать рабочую копию.
+$report.reload	Перезагрузить
+$report.reload.help	Сейчас заново читает рабочую копию.
+$report.overwrite	Скопировать установленный spec.json заново
+$report.overwrite.button	Перезаписать
+$report.overwrite.help	Копирует установленный spec.json поверх рабочей копии, теряя ее правки, и читает его.
+$report.stale	Установленный spec.json новее рабочей копии.
+$report.stale.folded	Установленный новее
+$report.open	Открыть
+$report.edit	Редактировать на рабочем столе
+$report.edit.help	Открывает рабочую копию в редакторе рабочего стола для .json.
+$report.folder	Показать в проводнике
+$report.folder.help	Открывает папку рабочей копии на рабочем столе с выделенным файлом.
+$report.needsLiveCopy	Сначала прочитайте рабочую копию.
+$report.noProblems	Без проблем.
+$report.readFrom	Прочитан из: {}.
+$report.readFrom.liveCopy	Прочитан из рабочей копии, {}. Читается заново при каждом сохранении.
+$report.readFrom.itsSpec	его spec.json
+$report.errors	Ошибки
+$report.errors.help	Что меню пропустило из config spec: целиком или частично.
+$report.warnings	Предупреждения
+$report.warnings.help	Что меню прочитало, хотя это, скорее всего, не задумано.
+$liveCopy.notRead	Чтение в {}: рабочую копию невозможно прочитать. Меню показывает последнюю прочитанную копию.
+$liveCopy.reloaded	Перезагружено в {}.
+$liveCopy.reloadedDropped.one	Перезагружено в {}: сброшено {} несохраненное изменение.
+$liveCopy.reloadedDropped.other	Перезагружено в {}: сброшены несохраненные изменения ({}).
+
+; The panel's language: language.name is the file's language in itself, as the menu's Language list names it
+$language.name	Русский
+$language.game	Язык игры
+
+; The menu's own config spec
+$ownSpec.help	Это меню: панель, на которой оно стоит, кнопки управления им и указатель, которым вы им пользуетесь.
+$ownSpec.help.flat	Это меню: категории списка модов и инструменты для автора config spec.
+$ownSpec.preset.softGreen	Мягкий зеленый
+$ownSpec.preset.pipBoyGreen	Зеленый Pip-Boy
+$ownSpec.preset.white	Белый
+$ownSpec.preset.amber	Янтарный
+$ownSpec.preset.blue	Синий
+$ownSpec.preset.cyan	Голубой
+$ownSpec.front.version	<font color='#AAAAAA' size=13>Версия: {clientState:modVersion}</font>
+$ownSpec.section.about	О меню
+$ownSpec.front.about	Современное меню настройки модов для Fallout 4 VR, созданное в первую очередь для VR: настройки всех модов в одном месте, меняются в шлеме вашими руками. Меню стоит в мире рядом с вами и никогда не ставит игру на паузу, поэтому вы видите и чувствуете изменения, пока оно открыто, не закрывая и не открывая его между попытками. Мод, который это поддерживает, показывает каждое изменение сразу, по мере внесения. Меню читает config spec мода или меню MCM, которое у мода уже есть.
+$ownSpec.front.about.flat	Современное меню настройки модов для Fallout 4: настройки всех модов в одном месте. Мод, который это поддерживает, показывает каждое изменение сразу, по мере внесения. Меню читает config spec мода или меню MCM, которое у мода уже есть.
+$ownSpec.section.language	Язык
+$ownSpec.main.language	Язык
+$ownSpec.main.language.help	Язык текстов меню: язык игры или тот, чей файл перевода установлен. Собственные файлы перевода config spec и моды на CommonFramework следуют ему; меню MCM остаются на языке игры.
+$ownSpec.section.help	Справка
+$ownSpec.button.wiki	Вики Mods Config FO4 VR
+$ownSpec.button.wiki.flat	Вики Mods Config FO4
+$ownSpec.button.wiki.help	Открывает вики Mods Config FO4 VR в браузере. Снимите шлем, чтобы читать ее на мониторе.
+$ownSpec.button.wiki.help.flat	Открывает вики Mods Config FO4 в браузере.
+$ownSpec.button.open	Открыть
+$ownSpec.front.helpText	Как работает меню, см. ? / Справка в строке заголовка.
+$ownSpec.page.panel	Панель
+$ownSpec.page.panel.help	Насколько велико меню и где оно стоит.
+$ownSpec.section.sizeAndPlace	Размер и место
+$ownSpec.panel.scale	Масштаб
+$ownSpec.panel.scale.help	Насколько велико меню, с его текстом и строками. Чтобы читать лучше, увеличьте его или приблизьте.
+$ownSpec.panel.distance	Расстояние
+$ownSpec.panel.distance.help	Как далеко от глаз стоит меню, в игровых единицах примерно по 1,4 см.
+$ownSpec.panel.height	Подъем
+$ownSpec.panel.height.help	Насколько выше глаз стоит меню, в игровых единицах. Ниже нуля — ниже глаз.
+$ownSpec.panel.backgroundOpacity	Непрозрачность фона
+$ownSpec.panel.backgroundOpacity.help	Насколько фон скрывает мир за меню: 0 — прозрачный, 255 — сплошной. Увеличьте, если текст трудно читать на фоне яркого неба.
+$ownSpec.section.layoutAndScrolling	Компоновка и прокрутка
+$ownSpec.section.layoutAndScrolling.help	Сколько показывает меню при том же размере текста и как быстро оно прокручивается.
+$ownSpec.pointer.scrollSpeed	Скорость прокрутки
+$ownSpec.pointer.scrollSpeed.help	Как быстро стик наводящейся руки прокручивает меню, в строках в секунду при отклонении до упора. 0 — без прокрутки.
+$ownSpec.panel.panelWidth	Ширина
+$ownSpec.panel.panelWidth.help	Место для строк меню по ширине. Более широкое меню показывает больше строки.
+$ownSpec.panel.panelHeight	Высота
+$ownSpec.panel.panelHeight.help	Место для строк меню по высоте. Более высокое меню показывает больше страницы.
+$ownSpec.panel.treeWidth	Ширина списка модов
+$ownSpec.panel.treeWidth.help	Насколько широк список модов слева. Расширьте его, если названия модов обрезаются.
+$ownSpec.panel.categoriesMinMods	Мин. модов для групп
+$ownSpec.panel.categoriesMinMods.help	Список модов группируется по категориям, когда в нем не меньше этого числа модов. Более короткий список — один список по названиям. 0 — группировать всегда.
+$ownSpec.section.placement	Расположение
+$ownSpec.section.placement.help	Форма меню и то, как оно следует за вами и вашей рукой.
+$ownSpec.panel.tilt	Наклон
+$ownSpec.panel.tilt.help	Насколько верх меню отклоняется назад, в градусах.
+$ownSpec.panel.curve	Изгиб
+$ownSpec.panel.curve.help	Насколько меню изгибается вокруг вас: при 1 его края так же далеко от глаз, как середина, больше — площе, а 0 — плоское.
+$ownSpec.panel.recenterDistance	Расстояние центрирования
+$ownSpec.panel.recenterDistance.help	Меню возвращается перед вами, когда вы отходите от него дальше этого, в игровых единицах. 0 оставляет его на месте. Действует при следующем открытии меню.
+$ownSpec.panel.moveSmoothing	Сглаживание движения
+$ownSpec.panel.moveSmoothing.help	Сколько времени меню догоняет руку, которая его двигает, в секундах. Больше — устойчивее. 0 — без сглаживания.
+$ownSpec.page.panel.help.flat	Текст меню, его окно, клавиша, которая его открывает, и скорости геймпада.
+$ownSpec.panel.textSize	Размер текста
+$ownSpec.panel.textSize.help	Насколько крупный текст меню. Более крупный текст оставляет меньше строк в окне.
+$ownSpec.panel.backgroundOpacity.help.flat	Насколько фон скрывает игру за меню: 0 — прозрачный, 255 — сплошной.
+$ownSpec.main.openMenuKey	Клавиша открытия
+$ownSpec.main.openMenuKey.help	Клавиша, которая открывает и закрывает меню и снова показывает его, когда оно свернуто, с удерживаемыми Ctrl, Alt и Shift. Пока подключен геймпад, второе поле — его кнопка.
+$ownSpec.main.openMenuPad	Клавиша открытия (геймпад)
+$ownSpec.main.openMenuPad.help	Кнопка геймпада, которая открывает и закрывает меню, или аккорд: удерживайте кнопки, нажмите последнюю и отпустите. Его кнопки по-прежнему доходят и до игры.
+$ownSpec.section.sizeAndPlace.help	Окно меню, которое задается и перемещением и изменением размера мышью, и список модов в нем.
+$ownSpec.panel.screenWidth	Ширина
+$ownSpec.panel.screenWidth.help	Какую часть ширины экрана занимает окно. В более широком окне больше места для строк.
+$ownSpec.panel.screenHeight	Высота
+$ownSpec.panel.screenHeight.help	Какую часть высоты экрана занимает окно. В более высоком окне больше места для строк.
+$ownSpec.panel.screenX	Положение по горизонтали
+$ownSpec.panel.screenX.help	Где середина окна, от левого края экрана (0) до правого (1). Окно остается на экране.
+$ownSpec.panel.screenY	Положение по вертикали
+$ownSpec.panel.screenY.help	Где середина окна, от верхнего края экрана (0) до нижнего (1). Окно остается на экране.
+$ownSpec.panel.treeWidth.flat	Ширина дерева
+$ownSpec.panel.treeWidth.help.flat	Насколько широк список модов слева. Расширьте его, если названия модов обрезаются. Перетаскивание промежутка рядом с ним мышью тоже его задает.
+$ownSpec.button.resetWindow	Сбросить размер и место
+$ownSpec.button.resetWindow.help	Возвращает окно в середину экрана с начальным размером, а список модов — к начальной ширине. Сохранить оставляет это.
+$ownSpec.button.reset	Сбросить
+$ownSpec.section.gamepad	Геймпад
+$ownSpec.section.gamepad.help	С геймпадом правый стик двигает курсор, A или RT нажимает, B возвращает назад, а левый стик прокручивает и меняет ползунок при отклонении в сторону.
+$ownSpec.gamepad.cursorSpeed	Скорость курсора
+$ownSpec.gamepad.cursorSpeed.help	Как быстро правый стик двигает курсор при отклонении до упора, в высотах экрана в секунду. Меньшее отклонение двигает его медленнее.
+$ownSpec.gamepad.scrollSpeed	Скорость прокрутки
+$ownSpec.gamepad.scrollSpeed.help	Как быстро прокручивает левый стик при отклонении до упора, в строках текста в секунду.
+$ownSpec.page.controls	Управление
+$ownSpec.page.controls.help	Кнопки, которые открывают, перемещают меню и управляют им.
+$ownSpec.section.bindings	Привязки
+$ownSpec.main.openMenuBinding	Открыть меню
+$ownSpec.main.openMenuBinding.help	Открывает и закрывает это меню. Если установлен FRIK, его собственная настройка этим больше не открывается.
+$ownSpec.main.backBinding	Назад
+$ownSpec.main.backBinding.help	Шаг назад, на руке, которая наводится на меню. На главной странице меню закрывает меню.
+$ownSpec.panel.moveBinding	Переместить меню
+$ownSpec.panel.moveBinding.help	Наведитесь на меню и удерживайте это на той же руке: меню следует за рукой, пока вы не отпустите. Сделайте это дольше, чем касание-нажатие Назад на той же кнопке.
+$ownSpec.panel.recenterBinding	Центрировать меню
+$ownSpec.panel.recenterBinding.help	Возвращает меню перед вами, туда, куда вы сейчас смотрите, даже после того, как вы его переместили.
+$ownSpec.section.feedback	Отклик
+$ownSpec.pointer.pressHaptic	Отклик нажатия
+$ownSpec.pointer.pressHaptic.help	Импульс, который получает наводящаяся рука, когда ее нажатие что-то делает, например показывает страницу мода.
+$ownSpec.page.pointer	Указатель
+$ownSpec.page.pointer.help	Луч из вашей руки и метка там, где он встречает меню.
+$ownSpec.section.ray	Луч
+$ownSpec.pointer.rayColor	Цвет
+$ownSpec.pointer.rayColor.help	Цвет луча и его непрозрачность.
+$ownSpec.pointer.rayWidth	Ширина
+$ownSpec.pointer.rayWidth.help	Насколько широк луч, в игровых единицах.
+$ownSpec.pointer.rayMaxLength	Длина
+$ownSpec.pointer.rayMaxLength.help	Наибольшая длина луча, в игровых единицах. Он заканчивается на метке, когда меню ближе.
+$ownSpec.pointer.rayFade	Затухание
+$ownSpec.pointer.rayFade.help	На каком отрезке луч проявляется и затухает на обоих концах, в игровых единицах.
+$ownSpec.section.mark	Метка
+$ownSpec.pointer.markColor	Цвет
+$ownSpec.pointer.markColor.help	Цвет метки и ее непрозрачность.
+$ownSpec.pointer.markSize	Размер
+$ownSpec.pointer.markSize.help	Радиус метки. На меню она сохраняет размер на любом расстоянии.
+$ownSpec.pointer.markBorderColor	Цвет обводки
+$ownSpec.pointer.markBorderColor.help	Цвет обводки метки и ее непрозрачность.
+$ownSpec.pointer.markBorderWidth	Ширина обводки
+$ownSpec.pointer.markBorderWidth.help	Насколько широка обводка снаружи метки. 0 — без обводки.
+$ownSpec.section.position	Положение
+$ownSpec.pointer.rayOffset	Луч на руке
+$ownSpec.pointer.rayOffset.help	Где луч начинается на руке и куда указывает. Задается для правой руки и отражается на левой.
+$ownSpec.page.categories	Категории
+$ownSpec.page.categories.help	Категория каждого мода, пока список модов сгруппирован.
+$ownSpec.page.developer	Разработчик
+$ownSpec.page.developer.help	Для автора config spec: проблемы каждого config spec на главной странице меню, журнал и dev-раскладка VR UI.
+$ownSpec.page.developer.help.flat	Для автора config spec: проблемы каждого config spec на главной странице меню и журнал.
+$ownSpec.developer.developerTools	Инструменты разработчика
+$ownSpec.developer.developerTools.help	Показывает раздел Разработчик на главной странице меню с ошибками и предупреждениями каждого config spec. В журнале они есть в любом случае.
+$ownSpec.developer.showConfigSpecs	Показывать config spec
+$ownSpec.developer.showConfigSpecs.help	Какие config spec показывает главная страница: требующие внимания (ошибки, предупреждения или незагруженные), все или только config spec ниже.
+$ownSpec.developer.showConfigSpecs.needingAttention	Требующие внимания
+$ownSpec.developer.showConfigSpecs.all	Все
+$ownSpec.developer.showConfigSpecs.onlyOne	Только один
+$ownSpec.developer.configSpec	Config spec
+$ownSpec.developer.configSpec.help	Config spec, который главная страница показывает один, пока Показывать config spec стоит на Только один: тот, над которым вы работаете, с проблемами или без.
+$ownSpec.section.log	Журнал
+$ownSpec.debug.logLevel	Уровень журнала
+$ownSpec.debug.logLevel.help	Сколько мод пишет в свой журнал.
+$ownSpec.debug.logLevel.info	Info
+$ownSpec.debug.logLevel.info.help	Основной журнал.
+$ownSpec.debug.logLevel.debug	Debug
+$ownSpec.debug.logLevel.debug.help	Больше записей, чтобы найти проблему.
+$ownSpec.debug.logLevel.trace	Trace
+$ownSpec.debug.logLevel.trace.help	Очень много записей, каждый кадр. Замедляет игру.
+$ownSpec.section.vrUI	VR UI
+$ownSpec.debug.vruiDevLayout	Dev-раскладка VR UI
+$ownSpec.debug.vruiDevLayout.help	Настраивает расположение панели и ее кнопок на запястье через файл dev-раскладки, пока игра запущена.
+$ownSpec.button.openDevLayoutFile	Файл dev-раскладки
+$ownSpec.button.openDevLayoutFile.help	Открывает файл dev-раскладки на рабочем столе. Снимите шлем, чтобы его редактировать; сохраненная правка сразу видна в игре.
+
+; The framework's own texts
+$f4cf.switcher.off	Выкл.
+$f4cf.switcher.on	Вкл.
+$f4cf.keyboard.space	Пробел
+$f4cf.keyboard.clear	Очистить
+$f4cf.keyboard.done	Готово

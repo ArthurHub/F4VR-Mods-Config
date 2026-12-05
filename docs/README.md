@@ -82,7 +82,7 @@ They are kept in a file the running game reloads as you save it, so you can edit
 
 ## Language
 
-The menu comes in English and German. It follows your game's language where it has a translation, and is English otherwise. **Language**, on the front page of **Mods Config FO4 VR**, picks another, applied on Save. MCM menus stay in the game's language. Chinese, Japanese, Korean and Arabic letters don't show yet. To make a translation: [Translating the Menu](translating.md).
+The menu comes in English, German, French, Spanish, Italian, Polish, Brazilian Portuguese and Russian. It follows your game's language where it has a translation, and is English otherwise. **Language**, on the front page of **Mods Config FO4 VR**, picks another, applied on Save. MCM menus stay in the game's language. Chinese, Japanese, Korean and Arabic letters don't show yet. To make a translation: [Translating the Menu](translating.md).
 
 ## Flat Fallout 4
 

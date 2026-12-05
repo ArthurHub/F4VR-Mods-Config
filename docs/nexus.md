@@ -75,7 +75,7 @@ Mods Config also displays your existing MCM menus in the same interface, without
 [*][size=3][size=3][b]Categories:[/b] Large mod lists are grouped into categories such as Gameplay, Interface, and Settlements. Reassign mods or create your own categories.[/size][/size][/*]
 [*][size=3][size=3][b]Quick launch:[/b] Open a mod's original configuration interface, such as FRIK's, directly from Mods Config. The menu returns when that interface closes.[/size][/size][/*]
 [*][size=3][size=3][b]Helpful notices:[/b] See why a mod cannot be configured, such as a missing dependency, or which saved settings require a game restart.[/size][/size][/*]
-[*][size=3][size=3][b]Your language:[/b] The menu comes in English and German, and follows your game's language, or the one you pick.[/size][/size][/*]
+[*][size=3][size=3][b]Your language:[/b] The menu comes in English, German, French, Spanish, Italian, Polish, Brazilian Portuguese and Russian, and follows your game's language, or the one you pick.[/size][/size][/*]
 [/list]
 
 [center][url=https://raw.githubusercontent.com/ArthurHub/F4VR-Mods-Config/main/docs/assets/search.jpg][img width=355]https://raw.githubusercontent.com/ArthurHub/F4VR-Mods-Config/main/docs/assets/search.jpg[/img][/url] [url=https://raw.githubusercontent.com/ArthurHub/F4VR-Mods-Config/main/docs/assets/categories-page.jpg][img width=355]https://raw.githubusercontent.com/ArthurHub/F4VR-Mods-Config/main/docs/assets/categories-page.jpg[/img][/url][/center]

@@ -1,0 +1,872 @@
+; Mods Config FO4's Brazilian Portuguese texts (Português do Brasil), translated by machine from its English: a better
+; wording is welcome, on GitHub (https://github.com/ArthurHub/F4VR-Mods-Config/issues) or Nexus.
+; Each line is a $ token, a tab and the text. Keep each {} and tag; {1} {0} puts the values in another order.
+
+; The binding editor
+$bindingEditor.hand.primary	Mão principal
+$bindingEditor.hand.primary.help	A mão em que você segura a arma: a direita, ou a esquerda quando você joga como canhoto.
+$bindingEditor.hand.offhand	Mão secundária
+$bindingEditor.hand.offhand.help	A outra mão: a esquerda, ou a direita quando você joga como canhoto.
+$bindingEditor.hand.right	Mão direita
+$bindingEditor.hand.right.help	O controle direito, também quando você joga como canhoto.
+$bindingEditor.hand.left	Mão esquerda
+$bindingEditor.hand.left.help	O controle esquerdo, também quando você joga como canhoto.
+$bindingEditor.hand.any	Qualquer mão
+$bindingEditor.hand.any.help	Qualquer um dos controles: o atalho dispara na mão que o aciona.
+$bindingEditor.how.tap	Toque
+$bindingEditor.how.tap.help	Pressione o botão e solte rápido, em até 0,3 s.
+$bindingEditor.how.press	Pressionar
+$bindingEditor.how.press.help	O momento em que o botão desce.
+$bindingEditor.how.release	Soltar
+$bindingEditor.how.release.help	O momento em que o botão é solto, depois de segurar não mais que Duração, ou por qualquer tempo se não indicar.
+$bindingEditor.how.longPress	Pressionar longo
+$bindingEditor.how.longPress.help	Segure o botão além de um tempo, 0,6 s a menos que Duração diga outro.
+$bindingEditor.how.doublePress	Pressionar duas vezes
+$bindingEditor.how.doublePress.help	Duas pressões dentro de um tempo, 0,4 s a menos que Duração diga outro.
+$bindingEditor.how.hold	Segurar
+$bindingEditor.how.hold.help	Cada momento em que o botão é segurado, a partir do tempo que Duração diz, ou de imediato.
+$bindingEditor.how.touch	Tocar
+$bindingEditor.how.touch.help	Um toque no botão, que não precisa ser pressionado.
+$bindingEditor.how.push	Empurrar
+$bindingEditor.how.push.help	Empurre o analógico para um lado, ou puxe o gatilho ou o grip, além de Limite.
+$bindingEditor.button.trigger	Gatilho
+$bindingEditor.button.trigger.words	o gatilho
+$bindingEditor.button.trigger.help	O gatilho, sob o dedo indicador.
+$bindingEditor.button.grip	Grip
+$bindingEditor.button.grip.words	o grip
+$bindingEditor.button.grip.help	O grip, sob o dedo médio.
+$bindingEditor.button.a	A
+$bindingEditor.button.a.words	o botão A
+$bindingEditor.button.a.help	O botão frontal de baixo: A no controle direito, e X no esquerdo.
+$bindingEditor.button.x	X
+$bindingEditor.button.x.words	o botão X
+$bindingEditor.button.b	B
+$bindingEditor.button.b.words	o botão B
+$bindingEditor.button.b.help	O botão frontal de cima: B no controle direito, e Y no esquerdo.
+$bindingEditor.button.y	Y
+$bindingEditor.button.y.words	o botão Y
+$bindingEditor.button.thumbstick	Analógico
+$bindingEditor.button.thumbstick.words	o analógico
+$bindingEditor.button.thumbstick.help	O analógico, pressionado.
+$bindingEditor.button.system	Sistema
+$bindingEditor.button.system.words	o botão de sistema
+$bindingEditor.button.system.help	O botão de sistema, que o SteamVR também usa.
+$bindingEditor.direction.up	Cima
+$bindingEditor.direction.down	Baixo
+$bindingEditor.direction.left	Esquerda
+$bindingEditor.direction.right	Direita
+$bindingEditor.direction.any	Qualquer
+$bindingEditor.direction.upDown	Cima/Baixo
+$bindingEditor.direction.leftRight	Esquerda/Direita
+$bindingEditor.duration	Duração
+$bindingEditor.duration.longPress.help	Por quanto tempo o botão é segurado antes de o atalho disparar.
+$bindingEditor.duration.doublePress.help	O tempo máximo entre as duas pressões.
+$bindingEditor.duration.hold.help	Por quanto tempo o botão é segurado antes de o atalho disparar, e depois a cada momento enquanto é segurado.
+$bindingEditor.duration.release.help	O máximo que o botão pode ser segurado para que soltá-lo conte.
+$bindingEditor.duration.none.help	Um toque, uma pressão e um contato não têm tempo.
+$bindingEditor.duration.any	Qualquer
+$bindingEditor.duration.seconds	{:.2f} s
+$bindingEditor.duration.off.help	Um atalho desligado não tem tempo.
+$bindingEditor.duration.default	{} Padrão.
+$bindingEditor.threshold	Limite
+$bindingEditor.threshold.help	O quanto é empurrado ou puxado antes de o atalho disparar, até 1,00 no máximo.
+$bindingEditor.handWords.primary	mão principal
+$bindingEditor.handWords.offhand	mão secundária
+$bindingEditor.handWords.right	mão direita
+$bindingEditor.handWords.left	mão esquerda
+$bindingEditor.handWords.any	qualquer mão
+$bindingEditor.handWords.same	mesma mão
+$bindingEditor.button	Botão
+$bindingEditor.button.words	o botão
+$bindingEditor.button.help	O botão que é pressionado, como o controle da sua mão o mostra.
+$bindingEditor.button.off.help	Um atalho desligado não tem botão.
+$bindingEditor.holding	Segurando
+$bindingEditor.holding.nothing	Nada
+$bindingEditor.holding.nothing.help	Nenhum botão precisa ser segurado.
+$bindingEditor.holding.choice	{}, {}
+$bindingEditor.holding.choice.help	Enquanto o atalho é pressionado, segura-se {} – {}.
+$bindingEditor.holding.off.help	Um atalho desligado não tem botão para segurar.
+$bindingEditor.holding.button.help	Um botão segurado enquanto o atalho é pressionado, na mesma mão ou na outra. Agora: {} – {}.
+$bindingEditor.holding.none.help	Um botão segurado enquanto o atalho é pressionado, na mesma mão ou na outra. Agora: nada.
+$bindingEditor.hand	Mão
+$bindingEditor.hand.help	A mão em que o atalho é pressionado, ou Nenhuma para um atalho desligado.
+$bindingEditor.hand.none	Nenhuma
+$bindingEditor.hand.none.help	O atalho está desligado.
+$bindingEditor.how	Como
+$bindingEditor.how.help	Como o botão é acionado: as formas que ele tem.
+$bindingEditor.how.off.help	Um atalho desligado não é acionado.
+$bindingEditor.how.pull	Puxar
+$bindingEditor.how.pull.help	Puxe além de Limite, como um eixo, e não como uma pressão do botão.
+$bindingEditor.direction	Direção
+$bindingEditor.direction.help	O lado para o qual o analógico é empurrado.
+$bindingEditor.direction.moved.help	O analógico é movido, não empurrado para um lado: o mod lê sozinho o quanto.
+$bindingEditor.suppress	Ocultar do jogo
+$bindingEditor.suppress.help	Oculta o botão do jogo enquanto o atalho está em uso, como na zona da sua esfera de ativação.
+$bindingEditor.suppress.off.help	Um atalho desligado não tem nada a ocultar.
+$bindingEditor.cancel.help	Devolver o atalho que ele tinha quando o editor abriu.
+$bindingEditor.done.help	Manter o atalho.
+
+; An editor's footer
+$editor.cancel	Cancelar
+$editor.done	Concluído
+
+; A binding in a sentence
+$bindingSentence.none	Nenhum
+$bindingSentence.button	{} {} com {}
+$bindingSentence.bothHands	{} {}
+$bindingSentence.thumbstick	{} com {}
+$bindingSentence.pull	Puxe {} com {}
+$bindingSentence.threshold	{}, além de {:.2f}
+$bindingSentence.holding	{}, segurando {}
+$bindingSentence.holdingOnHand	{}, segurando {} com {}
+$bindingSentence.duration.longPress	{} por {:g} s
+$bindingSentence.duration.hold	{}, a partir de {:g} s
+$bindingSentence.duration.doublePress	{}, pressões em até {:g} s
+$bindingSentence.duration.release	{}, segurado não mais que {:g} s
+$bindingSentence.verb.press	Pressione
+$bindingSentence.verb.touch	Toque
+$bindingSentence.verb.hold	Segure
+$bindingSentence.verb.release	Solte
+$bindingSentence.verb.tap	Toque rapidamente
+$bindingSentence.verb.longPress	Pressione longamente
+$bindingSentence.verb.doublePress	Pressione duas vezes
+$bindingSentence.hand.primary	a mão principal
+$bindingSentence.hand.offhand	a mão secundária
+$bindingSentence.hand.right	a mão direita
+$bindingSentence.hand.left	a mão esquerda
+$bindingSentence.hand.any	qualquer mão
+$bindingSentence.button.a	o botão A
+$bindingSentence.button.x	o botão X
+$bindingSentence.button.b	o botão B
+$bindingSentence.button.y	o botão Y
+$bindingSentence.button.system	o botão de sistema
+$bindingSentence.button.trigger	o gatilho
+$bindingSentence.button.grip	o grip
+$bindingSentence.button.thumbstick	o analógico
+$bindingSentence.button.other	o botão {}
+$bindingSentence.either.a	o botão A ou X
+$bindingSentence.either.b	o botão B ou Y
+$bindingSentence.both.a	os botões A e X
+$bindingSentence.both.b	os botões B e Y
+$bindingSentence.both.system	os dois botões de sistema
+$bindingSentence.both.trigger	os dois gatilhos
+$bindingSentence.both.grip	os dois grips
+$bindingSentence.both.thumbstick	os dois analógicos
+$bindingSentence.both.other	os dois botões {}
+$bindingSentence.axis.trigger	o gatilho
+$bindingSentence.axis.grip	o grip
+$bindingSentence.thumbstick.move	Mova o analógico
+$bindingSentence.thumbstick.moveUpDown	Mova o analógico para cima ou para baixo
+$bindingSentence.thumbstick.moveLeftRight	Mova o analógico para a esquerda ou para a direita
+$bindingSentence.thumbstick.pushUp	Empurre o analógico para cima
+$bindingSentence.thumbstick.pushDown	Empurre o analógico para baixo
+$bindingSentence.thumbstick.pushLeft	Empurre o analógico para a esquerda
+$bindingSentence.thumbstick.pushRight	Empurre o analógico para a direita
+
+; The Help page's controls
+$helpControls.openClose	Abrir / Fechar
+$helpControls.openClose.text	{} para abrir ou fechar o menu. Isso também restaura um menu minimizado.
+$helpControls.point	Apontar e selecionar
+$helpControls.point.text	Só uma mão controla o menu por vez, indicada pela marca no fim do seu raio. Use o gatilho dessa mão para selecionar e o analógico para rolar. Esses comandos ficam bloqueados para o jogo enquanto você aponta para o menu. Aponte para outro lugar para usar o gatilho no jogo sem selecionar nada sem querer.
+$helpControls.back	Voltar
+$helpControls.back.text	{} enquanto aponta para o menu para fechar uma janela, cancelar uma edição ou voltar uma página. Na Ajuda, volta à sua página anterior. Na página inicial, fecha o menu.
+$helpControls.move	Mover o menu
+$helpControls.move.text	{} enquanto aponta para o menu para pegá-lo. Mova a mão para reposicioná-lo e solte.
+$helpControls.recenter	Recentralizar
+$helpControls.recenter.text	{} para trazer o menu para a sua frente. Ele também volta sozinho se você se afastar demais.
+$helpControls.navigate	Navegar entre páginas
+$helpControls.navigate.text	O caminho na barra de título mostra onde você está. Selecione qualquer página anterior para voltar a ela, ou MODS CONFIG FO4 para voltar à página inicial.
+$helpControls.minimize	Minimizar
+$helpControls.minimize.text	Selecione – na barra de título para esconder o menu enquanto confere as mudanças no jogo. Sua página atual e as alterações não salvas são preservadas. Use Restaurar no pulso da mão secundária para trazê-lo de volta e atualizar seus valores, ou Sair para fechar o menu (com um aviso se houver alterações não salvas).
+$helpControls.keyOrKey	{} ou {}
+$flatHelpControls.pauseMenu	Selecione MODS CONFIG FO4 nas Configurações do menu de pausa
+$flatHelpControls.pressKey	Pressione {}
+$flatHelpControls.open.text	{} para abrir o menu. Isso também restaura um menu minimizado. Defina uma tecla para abri-lo ou fechá-lo na página Painel.
+$flatHelpControls.openClose.text	{} para abrir ou fechar o menu. Isso também restaura um menu minimizado.
+$flatHelpControls.point.text	Use o mouse para selecionar e a roda para rolar. Enquanto o menu está aberto, o jogo não recebe os botões do mouse nem as teclas, e continua rodando.
+$flatHelpControls.back.text	Pressione Esc para fechar uma janela, cancelar uma edição ou voltar uma página. Na Ajuda, volta à sua página anterior. Na página inicial, fecha o menu.
+$flatHelpControls.type	Digitar
+$flatHelpControls.type.text	Selecione um campo de texto e digite com o teclado.
+$flatHelpControls.minimize.text	Selecione – na barra de título para esconder o menu enquanto confere as mudanças no jogo. Sua página atual e as alterações não salvas são preservadas. {} para trazê-lo de volta e atualizar seus valores.
+
+; The Help page
+$helpPage.intro	O menu não pausa o jogo, então você vê as mudanças no mundo enquanto as faz. Os controles abaixo refletem sua configuração atual de botões.
+$helpPage.navigation	Navegação
+$helpPage.search	Busca
+$helpPage.changes	Alterações
+$helpPage.marks	Marcas
+$helpPage.mcm	MCM
+$helpPage.changes.save	Salvar
+$helpPage.changes.save.text	As alterações esperam até você escolher Salvar, que as grava, ou Descartar, que as joga fora. Um mod MCM aplica uma alteração na hora: veja MCM abaixo. As alterações de cada mod são separadas, e você é perguntado antes ao sair de um mod ou fechar o menu com alterações não salvas.
+$helpPage.changes.undo	Desfazer uma alteração
+$helpPage.changes.undo.text	Um valor alterado fica âmbar. Selecione a seta de desfazer depois dele para desfazer só essa alteração. Descartar, no rodapé, desfaz todas.
+$helpPage.changes.reset	Redefinir
+$helpPage.changes.reset.text	Define o valor padrão do mod, como qualquer outra alteração. A linha de ajuda mostra o padrão.
+$helpPage.changes.buttons	Botões
+$helpPage.changes.buttons.text	Um botão que executa um script de um mod pede que você salve antes, já que o script lê os valores salvos. Os botões de um mod MCM não perguntam.
+$helpPage.changes.applies	Quando uma alteração entra em vigor
+$helpPage.changes.applies.text	Um mod pode mostrar isso com uma marca depois do nome da configuração:
+$helpPage.changes.live	Ao vivo
+$helpPage.changes.live.text	O mod aplica a alteração enquanto você a faz, então você a vê no jogo antes de salvar. Ela ainda não está salva: Salvar a mantém, e Descartar, ou sair sem salvar, restaura também o valor antigo no jogo.
+$helpPage.changes.onSave	Salvar
+$helpPage.changes.onSave.text	O mod aplica a alteração quando você salva.
+$helpPage.changes.restart	Reinício
+$helpPage.changes.restart.text	A alteração se aplica depois de reiniciar o jogo. A página inicial lembra você até lá.
+$helpPage.changes.noMark	Sem marca
+$helpPage.changes.noMark.text	O mod não diz. Mods MCM nunca dizem.
+$helpPage.search.search	Busca
+$helpPage.search.search.text	Digite no campo acima da lista de mods para encontrar uma configuração pelo nome em todos os mods: o início de cada palavra, em qualquer ordem. A lista mostra os mods e páginas que correspondem, com quantos.
+$helpPage.search.filtered	Página filtrada
+$helpPage.search.filtered.text	Uma página aberta durante a busca mostra só as configurações que correspondem, com a correspondência sublinhada, e (filtrada) depois do nome na barra de título. Voltar mostra a página inteira.
+$helpPage.search.clear	Limpar
+$helpPage.search.clear.text	Selecione o X no campo, ou Voltar enquanto aponta para o campo, para esvaziar a busca e mostrar todos os mods de novo.
+$helpPage.marks.amber	Valor âmbar
+$helpPage.marks.amber.text	Alterado, mas ainda não salvo nem mantido.
+$helpPage.marks.red	Valor vermelho
+$helpPage.marks.red.text	Inválido. A linha de ajuda explica por quê.
+$helpPage.marks.warning	Aviso
+$helpPage.marks.warning.text	Algo a saber sobre o valor atual. A linha de ajuda explica.
+$helpPage.marks.result	Resultado
+$helpPage.marks.result.text	Um botão retornou um resultado. Aponte para a linha dele para lê-lo.
+$helpPage.marks.greyed	Linha acinzentada
+$helpPage.marks.greyed.text	Não pode ser alterada. Aponte para ela e a linha de ajuda explica por quê.
+$helpPage.mcm.tag	Etiqueta MCM
+$helpPage.mcm.tag.text	Mostrada depois do nome de um mod na lista quando o menu dele vem do MCM. As alterações dele funcionam como descrito abaixo.
+$helpPage.mcm.keepRevert	Manter e Reverter
+$helpPage.mcm.keepRevert.text	As alterações se aplicam enquanto você as faz, como no próprio menu do MCM, então você as vê no jogo e o script de um botão as lê. Manter aceita uma alteração, e alguns mods só a aplicam nesse momento. Reverter a desfaz e executa de novo o script do mod para ela.
+
+; Hotkeys and key bindings
+$hotkey.waiting	Pressione uma tecla...
+$hotkey.clearKey.help	Clique direito ou Del limpa a tecla.
+$hotkey.pick.help	Pressione para escolher a tecla.
+$hotkey.press.help	Pressione a tecla a atribuir. Esc cancela.
+$hotkey.press.modifiers.help	Pressione a tecla a atribuir, com Shift, Ctrl ou Alt segurados se quiser. Esc cancela.
+$hotkey.slot.undo.help	Descartar a alteração, de volta a {}.
+$hotkey.slot.clear.help	Limpar a tecla: a tecla de atalho fica sem nenhuma.
+$hotkey.refused.mouse	{} não pode ser a tecla de uma tecla de atalho: o MCM não executa atalhos nela. Pressione outra.
+$hotkey.refused.openKey	{} abre este menu, então não pode ser a tecla de uma tecla de atalho. Pressione outra.
+$keyBinding.press.gamepad.help	Pressione o botão do controle a atribuir. Esc cancela.
+$keyBinding.press.gamepadChord.help	Pressione o botão do controle a atribuir, ou vários botões juntos, atribuídos ao soltar. Esc cancela.
+$keyBinding.press.noModifiers.help	Pressione a tecla a atribuir. Shift, Ctrl e Alt não são mantidos. Esc cancela.
+$keyBinding.press.any.help	Pressione a tecla a atribuir, com Shift, Ctrl ou Alt segurados se quiser, ou vários botões de um controle juntos, atribuídos ao soltar. Esc cancela.
+$keyBinding.refused.gamepad	{} é um botão do controle: pressione-o na caixa do controle.
+$keyBinding.refused.notGamepad	{} não é um botão do controle: pressione um do controle.
+$keyBinding.refused.noScanCode	{} não tem scan code, então não pode ser esta tecla. Pressione outra.
+$keyBinding.refused.openKey	{} abre este menu, então não pode ser esta tecla. Pressione outra.
+$keyConflict.game	Tecla usada pelo jogo
+$keyConflict.game.text	{} é a tecla do jogo para:
+$keyConflict.shared	Tecla usada em outro lugar
+$keyConflict.hotkey	Tecla ocupada por outra tecla de atalho
+$keyConflict.mod.text	{} é usada pelo mod:
+$keyConflict.for	para:
+$keyConflict.both	A atribuição fará as duas ações serem executadas.
+$keyConflict.replace.text	Substituir vai remover a tecla da outra tecla de atalho.
+$keyConflict.bindAnyway	Atribuir mesmo assim
+$keyConflict.replace	Substituir
+
+; A dialog
+$dialogButton.cancel	Cancelar
+
+; The color editor
+$colorEditor.basic.white	Branco
+$colorEditor.basic.black	Preto
+$colorEditor.basic.red	Vermelho
+$colorEditor.basic.green	Verde
+$colorEditor.basic.blue	Azul
+$colorEditor.channel.red	Vermelho
+$colorEditor.channel.red.help	O vermelho da cor, de 0 a 255. O analógico o muda de 1 em 1.
+$colorEditor.channel.green	Verde
+$colorEditor.channel.green.help	O verde da cor, de 0 a 255. O analógico o muda de 1 em 1.
+$colorEditor.channel.blue	Azul
+$colorEditor.channel.blue.help	O azul da cor, de 0 a 255. O analógico o muda de 1 em 1.
+$colorEditor.channel.alpha	Alfa
+$colorEditor.channel.alpha.help	A opacidade da cor, de transparente em 0 a sólida em 255. O analógico a muda de 1 em 1.
+$colorEditor.now	Agora
+$colorEditor.before	Antes
+$colorEditor.before.help	A cor de quando o editor abriu. Pressione para voltar a ela.
+$colorEditor.picker	Cor
+$colorEditor.picker.help	Arraste no quadrado para a intensidade e o brilho da cor, e na barra para o matiz.
+$colorEditor.preset	Predefinição
+$colorEditor.swatch.help	{}. Pressione para definir a cor.
+$colorEditor.cancel.help	Devolver a cor que ele tinha quando o editor abriu.
+$colorEditor.done.help	Manter a cor.
+
+; A slider
+$sliders.typeValue.help	Pressione o valor para digitar um.
+
+; The transform editor
+$transformEditor.adjust	Ajustar no mundo
+$transformEditor.adjust.help	Ajuste com os controles enquanto olha para ele, a partir do pulso.
+$transformEditor.axis.x	X
+$transformEditor.axis.x.help	Move {} ao longo de X, de {} a {}, em passos de {}.
+$transformEditor.axis.y	Y
+$transformEditor.axis.y.help	Move {} ao longo de Y, de {} a {}, em passos de {}.
+$transformEditor.axis.z	Z
+$transformEditor.axis.z.help	Move {} ao longo de Z, de {} a {}, em passos de {}.
+$transformEditor.axis.heading	Direção
+$transformEditor.axis.heading.help	Gira {} pela sua direção, de {} a {}, em passos de {}.
+$transformEditor.axis.roll	Rolagem
+$transformEditor.axis.roll.help	Gira {} pela sua rolagem, de {} a {}, em passos de {}.
+$transformEditor.axis.attitude	Inclinação
+$transformEditor.axis.attitude.help	Gira {} pela sua inclinação, de {} a {}, em passos de {}.
+$transformEditor.axis.scale	Escala
+$transformEditor.axis.scale.help	Escala {}, de {} a {}, em passos de {}.
+$transformEditor.axis.default	{} Padrão {}.
+$transformEditor.cancel.help	Devolver o valor que ele tinha quando o editor abriu.
+$transformEditor.done.help	Manter o valor.
+
+; The panel
+$fullPanel.status.noUnsaved	Nenhuma alteração não salva
+$fullPanel.status.filtered	Só as configurações que correspondem são mostradas. Voltar mostra a página inteira.
+$fullPanel.status.saved	Salvo
+$fullPanel.status.noneMade	Nenhuma alteração feita
+$fullPanel.status.kept	Mantido
+$fullPanel.status.invalid.one	{} valor inválido
+$fullPanel.status.invalid.other	{} valores inválidos
+$fullPanel.status.notSaved	Não salvo: {}.
+$fullPanel.status.made.one	{} alteração feita
+$fullPanel.status.made.other	{} alterações feitas
+$fullPanel.status.unsaved.one	{} alteração não salva
+$fullPanel.status.unsaved.other	{} alterações não salvas
+$fullPanel.status.restarts.one	{}, {} entra em vigor após reiniciar
+$fullPanel.status.restarts.other	{}, {} entram em vigor após reiniciar
+$fullPanel.status.savedRestart.one	Salvo. {} alteração entra em vigor depois que o jogo for reiniciado.
+$fullPanel.status.savedRestart.other	Salvo. {} alterações entram em vigor depois que o jogo for reiniciado.
+$fullPanel.search.hidden	O que corresponde a “{}” nesta página está oculto pelos valores de outras configurações. Voltar mostra a página inteira.
+$fullPanel.search.none	Nada corresponde a “{}”. A busca encontra os nomes de mods, páginas, seções e configurações.
+$fullPanel.search.matches.one	{} configuração corresponde a “{}”. Escolha uma página na árvore para alterá-la.
+$fullPanel.search.matches.other	{} configurações correspondem a “{}”. Escolha uma página na árvore para alterá-las.
+$footer.discard	Descartar
+$footer.save	Salvar
+$footer.revert	Reverter
+$footer.keep	Manter
+$unsavedDialog.next.closeMenu	fechar o menu
+$unsavedDialog.next.report	abrir o relatório de {}
+$unsavedDialog.next.mod	abrir {}
+$unsavedDialog.next.frontPage	ir para a página inicial do menu
+
+; The unsaved changes dialog
+$unsavedDialog.title	Alterações não salvas
+$unsavedDialog.madeTitle	Manter as alterações?
+$unsavedDialog.made.one	{0} tem {1} alteração feita. Mantê-la antes de {2}?
+$unsavedDialog.made.other	{0} tem {1} alterações feitas. Mantê-las antes de {2}?
+$unsavedDialog.unsaved.one	{0} tem {1} alteração não salva. Salvá-la antes de {2}?
+$unsavedDialog.unsaved.other	{0} tem {1} alterações não salvas. Salvá-las antes de {2}?
+$unsavedDialog.oneInvalid	{0} tem {1} alteração não salva, que é inválida. Descartá-la antes de {2}?
+$unsavedDialog.someInvalid.one	{0} tem {1} alterações não salvas, e {3} delas é inválida. Descartá-las antes de {2}?
+$unsavedDialog.someInvalid.other	{0} tem {1} alterações não salvas, e {3} delas são inválidas. Descartá-las antes de {2}?
+
+; A button's confirmation
+$confirmDialog.unsavedTitle	Alterações não salvas
+$confirmDialog.saveFirst.one	Você tem {} alteração não salva, e o script do botão lê os valores salvos. Salvá-la antes de ele rodar?
+$confirmDialog.saveFirst.other	Você tem {} alterações não salvas, e o script do botão lê os valores salvos. Salvá-las antes de ele rodar?
+$confirmDialog.oneInvalid	Você tem {} alteração não salva, que é inválida. O script do botão lê os valores salvos: corrija-a ou descarte-a para salvá-la antes de ele rodar.
+$confirmDialog.someInvalid.one	Você tem {0} alterações não salvas, e {1} delas é inválida. O script do botão lê os valores salvos: corrija-as ou descarte-as para salvá-las antes de ele rodar.
+$confirmDialog.someInvalid.other	Você tem {0} alterações não salvas, e {1} delas são inválidas. O script do botão lê os valores salvos: corrija-as ou descarte-as para salvá-las antes de ele rodar.
+$confirmDialog.saveAndRun	Salvar e executar
+$confirmDialog.run	Executar
+$confirmDialog.runWithoutSaving	Executar sem salvar
+
+; A setting's row
+$settingRow.overridden	Sobrescrito por {}.
+$settingRow.overridden.inEffect	Sobrescrito por {}, em vigor: {}.
+$settingRow.overridden.one	{} Uma alteração é salva, e se aplica quando {} parar de defini-la.
+$settingRow.overridden.many	{} Também definido por {}. Uma alteração é salva, e se aplica quando nenhum deles a definir mais.
+$settingRow.overridden.owners	{}, {}
+$settingRow.value.on	ligado
+$settingRow.value.off	desligado
+$settingRow.keyAndPad	{} e {}
+$settingRow.file.help	Em {}.
+$settingRow.slot.discard	Descartar a alteração.
+$settingRow.slot.discardTo	Descartar a alteração, de volta a {}.
+$settingRow.slot.revert	Reverter a alteração.
+$settingRow.slot.revertTo	Reverter a alteração, de volta a {}.
+$settingRow.slot.reset	Redefinir para {}
+$settingRow.haptic.playing	Toca {} na mão que aponta.
+$settingRow.invalid.binding	{} Altere o atalho.
+$settingRow.invalid.binding.reset	{} Altere o atalho, ou redefina-o para {}.
+$settingRow.invalid.haptic	{} Escolha um.
+$settingRow.invalid.haptic.reset	{} Escolha um, ou redefina-o para {}.
+$settingRow.invalid.color	{} Escolha uma cor.
+$settingRow.invalid.color.reset	{} Escolha uma cor, ou redefina-a para {}.
+$settingRow.invalid.transform	{} Altere a transformação.
+$settingRow.invalid.transform.reset	{} Altere a transformação, ou redefina-a para {}.
+$settingRow.gamepad	Controle: {}
+$settingRow.default	(Padrão: {})
+$settingRow.noFiles	Nenhum arquivo
+
+; The title bar
+$titleBar.help	Ajuda
+$titleBar.help.help	Como o menu funciona, com os botões da sua configuração.
+$titleBar.filtered	 (filtrada)
+$titleBar.minimize	Minimizar
+$titleBar.minimize.help	Esconde o menu, do jeito que você o deixou. Restaurar no pulso da mão secundária o mostra de novo.
+$titleBar.minimize.help.flat	Esconde o menu, do jeito que você o deixou. A tecla de abrir o mostra de novo.
+$titleBar.close	Fechar
+$titleBar.close.help	Fecha o menu.
+
+; The tree of mods and pages
+$modTree.mcm.help	Um menu MCM: uma alteração é feita no jogo enquanto você a faz. Manter a aceita, e Reverter a desfaz.
+$modTree.unsaved.one	{} alteração não salva.
+$modTree.unsaved.other	{} alterações não salvas.
+$modTree.page.disabled	Esta página está desativada.
+$modTree.noMatch	Nenhum mod corresponde
+$modTree.notAvailable	Indisponível: {}.
+
+; The front page
+$frontPage.intro	Configurações dos mods que você instalou. Escolha um mod à esquerda para ver as configurações dele.
+$frontPage.version	Versão {}
+$frontPage.quickLaunch	Acesso rápido
+$frontPage.quickLaunch.help	Mods com uma configuração própria, que abre daqui.
+$frontPage.notices	Avisos
+$frontPage.notices.help	O que precisa da sua atenção: um reinício do jogo, ou um mod indisponível.
+$frontPage.open	Abrir
+$frontPage.restart.one	Reinicie o jogo: {} tem {} alteração salva que entra em vigor então.
+$frontPage.restart.other	Reinicie o jogo: {} tem {} alterações salvas que entram em vigor então.
+$frontPage.notAvailable	{} está indisponível: {}.
+
+; A mod's page
+$modPage.hidden.name	“{}”
+$modPage.hidden.onPage	{} ({})
+$modPage.hidden.frontPage	a página inicial do mod
+$modPage.hidden.nextName	{}, {}
+$modPage.hidden.lastName	{} e {}
+$modPage.hidden.whileOff	Oculto enquanto {} estiver desligado.
+$modPage.hidden.byValues.one	Oculto pelo valor de {}.
+$modPage.hidden.byValues.other	Oculto pelos valores de {}.
+$modPage.placeholder.typed	Indisponível: o menu não tem controle {}.
+$modPage.placeholder.untyped	Indisponível: a linha não tem tipo de controle.
+$sections.folded	Recolhido: {}.
+$sections.folded.both	{}, {}
+$sections.count.invalid	{} inválidos
+$sections.count.unsaved	{} não salvos
+$choices.typed	Digite o seu
+$choices.typed.help	Abre o teclado para digitar um valor que não está na lista.
+
+; The search field
+$searchField.placeholder.one	Buscar em {} mod
+$searchField.placeholder.other	Buscar em {} mods
+$searchField.search	Buscar
+$searchField.help	Encontra uma configuração pelo nome em todos os mods: o início de cada palavra, em qualquer ordem.
+$searchField.clear	Limpar
+$searchField.clear.help	Esvazia a busca, e mostra todos os mods de novo.
+
+; When a change takes effect
+$appliesTag.live	Ao vivo
+$appliesTag.save	Salvar
+$appliesTag.restart	Reinício
+
+; Rows, buttons and images
+$badge.restore.pauseMenu	Restaure pelo menu de pausa
+$badge.restore.key	{} para restaurar
+$pageRows.readOnly	(Somente leitura)
+$pageRows.vrOnly	(só VR)
+$pageRows.flatOnly	(só tela)
+$buttons.failed	Falhou.
+$buttons.saveFirst.help	Ao pressionar, pede para salvar antes as alterações não salvas.
+$buttons.notSaved	Não executado, pois as alterações não estão salvas: {}.
+$pageImages.notLoaded	Não carregada: {}
+$pageImages.notLoaded.help	Não carregada: o jogo não a carregou.
+$pageImages.notLoaded.error	Não carregada: {}.
+$pageImages.flashControls	Os controles próprios do mod ficam aqui. Eles são feitos em Flash, que este menu não executa: use-os no menu do MCM.
+$choices.files.one	{} arquivo
+$choices.files.other	{} arquivos
+$quickLaunch.frik	Configuração do FRIK
+$quickLaunch.frik.help	Abre a configuração própria do FRIK no mundo: altura do corpo, comprimento dos braços e as posições da arma e do Pip-Boy.
+
+; Adjust in world, on the wrist
+$adjustInWorld.title	Mods Config: {}
+$adjustInWorld.cancel	CANCELAR
+$adjustInWorld.done	CONCLUÍDO
+$adjustInWorld.adjust	AJUSTAR:
+$adjustInWorld.rotation	ROTAÇÃO:
+$adjustInWorld.scale	ESCALA:
+
+; Keys
+$keys.none	Nenhuma
+$keys.code	Tecla {}
+
+; Haptics
+$haptic.none	Nenhum
+$haptic.none.help	Sem pulso.
+$haptic.tick	Tique
+$haptic.tick.help	O toque simples mais leve. Para uma mudança de seleção.
+$haptic.click	Clique
+$haptic.click.help	Um toque simples e nítido. Para uma pressão.
+$haptic.doubleClick	Clique duplo
+$haptic.doubleClick.help	Dois toques rápidos. Para ligar algo, ou uma mudança de modo.
+$haptic.tripleClick	Clique triplo
+$haptic.tripleClick.help	Três toques rápidos. Para uma ação rara.
+$haptic.success	Sucesso
+$haptic.success.help	Um toque leve, depois um forte. Para algo que funcionou.
+$haptic.warning	Aviso
+$haptic.warning.help	Um toque forte, depois um fraco. Para algo que precisa de atenção.
+$haptic.error	Erro
+$haptic.error.help	Duas vibrações curtas, depois uma longa e forte. Para algo que falhou.
+$haptic.notification	Notificação
+$haptic.notification.help	Uma vibração longa, depois dois toques leves. Para algo que aconteceu em outro lugar.
+$haptic.start	Início
+$haptic.start.help	Uma subida até se manter. Para algo que começou.
+$haptic.stop	Fim
+$haptic.stop.help	Uma vibração mantida, depois uma descida. Para algo que terminou.
+$haptic.rampUp	Rampa de subida
+$haptic.rampUp.help	Uma subida suave do nada ao máximo. Para carregar ou encher.
+$haptic.rampDown	Rampa de descida
+$haptic.rampDown.help	Uma descida suave do máximo ao nada. Para esvaziar ou desligar.
+$haptic.heartbeat1	Batimento 1
+$haptic.heartbeat1.help	Um batimento cardíaco.
+$haptic.heartbeat2	Batimento 2
+$haptic.heartbeat2.help	Dois batimentos cardíacos.
+$haptic.heartbeat3	Batimento 3
+$haptic.heartbeat3.help	Três batimentos cardíacos.
+$haptic.buzz	Zumbido
+$haptic.buzz.help	Uma vibração curta e uniforme.
+$haptic.midBuzz	Zumbido médio
+$haptic.midBuzz.help	Uma vibração uniforme.
+$haptic.longBuzz	Zumbido longo
+$haptic.longBuzz.help	Uma vibração longa e mais forte.
+$haptic.length	{} {:.2f} s.
+
+; A value that is not one of its setting's
+$settingValues.notHaptic	{} não é um padrão háptico, então nenhum toca
+$settingValues.notWhole	não é um número inteiro
+$settingValues.notNumber	não é um número
+$settingValues.notInRange	não está entre {} e {}
+$settingValues.notInFolder	não está em {}
+$settingValues.notOption	não é nenhuma das suas opções
+$settingValues.tooShort.one	tem {} caractere, e precisa de pelo menos {}
+$settingValues.tooShort.other	tem {} caracteres, e precisa de pelo menos {}
+$settingValues.tooLong	tem {} caracteres, e pode ter no máximo {}
+$storeReason.invalid	Inválido: {}.
+$storeReason.invalidValue	Inválido: {} {}.
+$storeReason.invalidInFile	Inválido: {} é {} em {}, valor que {}.
+$storeReason.theText	o texto
+
+; An activation sphere's rows
+$sphere.kPrimaryBinding	Ativar
+$sphere.kPrimaryBinding.help	O que a dispara com uma mão na zona.
+$sphere.sEntryHaptic	Háptico de entrada
+$sphere.sEntryHaptic.help	Tocado uma vez quando uma mão entra na zona.
+$sphere.visibility.never	Nunca
+$sphere.visibility.never.help	Não desenhada.
+$sphere.visibility.always	Sempre
+$sphere.visibility.always.help	Desenhada o tempo todo, o que mostra onde a zona está.
+$sphere.visibility.wheninside	Quando dentro
+$sphere.visibility.wheninside.help	Desenhada enquanto uma mão que faz o gesto está na zona.
+$sphere.visibility.whenavailable	Quando disponível
+$sphere.visibility.whenavailable.help	Desenhada enquanto o gesto pode ser usado, como um que precisa de uma arma sacada enquanto uma está sacada.
+$sphere.sShowIcon	Mostrar ícone
+$sphere.sShowIcon.help	Quando o ícone no meio da zona é desenhado.
+$sphere.tZone	Zona
+$sphere.tZone.help	Onde a zona fica no seu nó e qual o tamanho dela: a escala é o diâmetro da zona. A rotação não afeta uma esfera.
+$sphere.tZonePA	Zona na armadura potente
+$sphere.tZonePA.help	Onde a zona fica na armadura potente e qual o tamanho dela: a escala é o diâmetro da zona.
+$sphere.sPrimaryHaptic	Háptico principal
+$sphere.sPrimaryHaptic.help	Tocado quando o atalho dela dispara.
+$sphere.kSecondaryBinding	Ativação secundária
+$sphere.kSecondaryBinding.help	Uma segunda forma de dispará-la, e Nenhum para nenhuma segunda forma.
+$sphere.sSecondaryHaptic	Háptico secundário
+$sphere.sSecondaryHaptic.help	Tocado quando o segundo atalho dispara.
+$sphere.sIcon	Ícone
+$sphere.sIcon.help	A imagem desenhada no meio da zona.
+$sphere.cIconColor	Cor do ícone
+$sphere.cIconColor.help	O tom do ícone, e a opacidade dele.
+$sphere.fIconSize	Tamanho do ícone
+$sphere.fIconSize.help	O lado maior do ícone, em unidades do jogo.
+$sphere.sShowBindingIcon	Mostrar ícone do atalho
+$sphere.sShowBindingIcon.help	Quando os ícones dos botões que a disparam são desenhados, em uma fileira voltada para você.
+$sphere.sBindingIcons.inside	Da mão dentro
+$sphere.sBindingIcons.inside.help	Os atalhos de uma mão que está na zona.
+$sphere.sBindingIcons.all	Todos
+$sphere.sBindingIcons.all.help	Os dois atalhos.
+$sphere.sBindingIcons.primary	Principal
+$sphere.sBindingIcons.primary.help	Só o atalho principal.
+$sphere.sBindingIcons.secondary	Secundário
+$sphere.sBindingIcons.secondary.help	Só o atalho secundário.
+$sphere.sBindingIcons	Ícones dos atalhos
+$sphere.sBindingIcons.help	Quais atalhos têm ícone. Um que o gesto não pode usar agora não tem.
+$sphere.tBindingIcon	Posição e tamanho do ícone do atalho
+$sphere.tBindingIcon.help	Onde a fileira de ícones fica em relação ao centro da zona: x para a direita, y para cima, z na direção dos seus olhos. Um x positivo começa a fileira ali, um x negativo a termina ali. A escala é o lado maior de cada ícone, em unidades do jogo.
+$sphere.cBindingIconColor	Cor do ícone do atalho
+$sphere.cBindingIconColor.help	O tom dos ícones dos atalhos, e a opacidade deles.
+$sphere.sShowSphere	Mostrar esfera
+$sphere.sShowSphere.help	Quando a esfera que marca a zona é desenhada.
+$sphere.sSphereStyle	Estilo da esfera
+$sphere.sSphereStyle.help	A aparência da esfera.
+$sphere.fSphereScale	Tamanho da esfera
+$sphere.fSphereScale.help	O tamanho desenhado em relação à zona. A zona em si fica como está.
+$sphere.sSphereOrientation.body	Corpo
+$sphere.sSphereOrientation.hmd	Cabeça
+$sphere.sSphereOrientation.world	Mundo
+$sphere.sSphereOrientation	Orientação da esfera
+$sphere.sSphereOrientation.help	Para onde a esfera está voltada, o que só uma aparência com padrão mostra.
+$sphere.cSphereColor	Cor da esfera
+$sphere.cSphereColor.help	A cor da esfera sobre a do estilo, e a opacidade dela.
+$sphere.fSphereGlow	Brilho da esfera
+$sphere.fSphereGlow.help	O quanto a esfera brilha.
+$sphere.sSphereNif	Malha da esfera
+$sphere.sSphereNif.help	A malha com que a esfera é desenhada.
+$sphere.sSphereNif.none	Malha do estilo
+$sphere.sSphereTexture	Textura da esfera
+$sphere.sSphereTexture.help	A textura na malha da esfera.
+$sphere.sSphereTexture.none	Textura do estilo
+$sphere.aSphereFalloff	Atenuação da esfera
+$sphere.section.zone	Posição e tamanho
+$sphere.section.activation	Ativação
+$sphere.section.visuals	Visual
+$sphere.color.white	Branco
+$sphere.color.gray	Cinza
+$sphere.color.cyan	Ciano
+$sphere.color.green	Verde
+$sphere.color.purple	Roxo
+$sphere.color.red	Vermelho
+$sphere.color.amber	Âmbar
+$sphere.color.gold	Dourado
+$sphere.strength.full	completo
+$sphere.strength.medium	médio
+$sphere.strength.subtle	sutil
+$sphere.strength.low	baixo
+$sphere.style	{}, {}
+$sphere.style.debug	Depuração
+$sphere.icons	Ícones
+$sphere.icons.help	Quais ícones aparecem na zona: o ícone dela, os ícones dos atalhos dela, ou ambos. Visual define quando cada um aparece e como ele é.
+$sphere.icons.always	o tempo todo
+$sphere.icons.whenAvailable	enquanto pode ser usada
+$sphere.icons.whenInside	enquanto uma mão está na zona
+$sphere.icons.none	Nenhum
+$sphere.icons.none.help	Nenhum ícone aparece.
+$sphere.icons.icon	Ícone
+$sphere.icons.icon.help	O ícone dela aparece {}.
+$sphere.icons.binding	Atalho
+$sphere.icons.binding.help	Os ícones dos atalhos dela aparecem {}, no lugar do ícone.
+$sphere.icons.both	Ícone e atalho
+$sphere.icons.both.help	O ícone dela aparece {}, e os ícones dos atalhos dela ao lado.
+$sphere.icons.both.helpApart	O ícone dela aparece {}, e os ícones dos atalhos dela ao lado {}.
+
+; The Categories page
+$categories.none	Sem categoria
+$categories.none.help	O mod não está em nenhuma categoria, por último na lista.
+$categories.reset.mod	Redefinir dá {}, a categoria própria do mod.
+$categories.reset.table	Redefinir dá {}, da tabela de mods conhecidos.
+$categories.reset.none	Redefinir dá {}: o mod não tem categoria própria.
+$categories.page.text	Dê outra categoria a um mod. A lista de mods é agrupada por categoria quando é longa: veja Mín. de mods para agrupar por categoria na página Painel.
+$categories.page.mods	Mods
+
+; A value a text shows
+$textStates.unknown	Desconhecido ({})
+
+; The Developer section of the front page, a config spec's report, and its live copy
+$developer.heading	Desenvolvedor
+$developer.heading.help	Os problemas de cada config spec, para o autor dela: o que o menu deixou de fora, e o que ele leu que provavelmente não é o pretendido.
+$developer.heading.folded	Recolhido: {}.
+$developer.heading.foldedBoth	Recolhido: {} e {}.
+$developer.filter	Mostrar
+$developer.filter.help	Quais config specs esta seção lista: as que precisam de atenção, com um erro ou um aviso ou não carregadas, todas, ou só a Config spec das configurações do Mods Config FO4 VR.
+$developer.filter.help.flat	Quais config specs esta seção lista: as que precisam de atenção, com um erro ou um aviso ou não carregadas, todas, ou só a Config spec das configurações do Mods Config FO4.
+$developer.filter.count	{} de {}
+$developer.liveCopy	Cópia de trabalho
+$developer.notLoaded	Não carregada
+$developer.notAvailable	Indisponível
+$developer.noProblems	Sem problemas
+$developer.errors.one	{} erro
+$developer.errors.other	{} erros
+$developer.warnings.one	{} aviso
+$developer.warnings.other	{} avisos
+$developer.row.live	Lida da sua cópia de trabalho.
+$developer.row.notAvailable	Indisponível: {}.
+$developer.row.errors	{}: partes dela ficaram de fora.
+$developer.row.warnings	{}: lida, e provavelmente não como pretendido.
+$developer.row.noProblems	Sem problemas.
+$developer.row.opens	Abre o relatório dela.
+$report.goesToRow	Vai para a linha.
+$report.liveCopy	Cópia de trabalho
+$report.readLiveCopy	Ler a cópia de trabalho
+$report.readLiveCopy.help	Lê esta config spec de uma cópia do seu spec.json em My Games, criada se não houver uma, e de novo cada vez que a cópia é salva. Desligado lê de novo o spec.json instalado, e mantém a cópia. Uma leitura descarta as alterações não salvas do mod.
+$report.liveSpec	spec.json de trabalho
+$report.liveSpec.help	Recarregar, sobrescrever, editar e mostrar a cópia de trabalho.
+$report.reload	Recarregar
+$report.reload.help	Lê a cópia de trabalho de novo agora.
+$report.overwrite	Copiar de novo o spec.json instalado
+$report.overwrite.button	Sobrescrever
+$report.overwrite.help	Copia o spec.json instalado sobre a cópia de trabalho, o que perde as edições da cópia, e o lê.
+$report.stale	O spec.json instalado é mais novo que a cópia de trabalho.
+$report.stale.folded	O instalado é mais novo
+$report.open	Abrir
+$report.edit	Editar na área de trabalho
+$report.edit.help	Abre a cópia de trabalho no editor da área de trabalho para .json.
+$report.folder	Mostrar no explorador de arquivos
+$report.folder.help	Abre a pasta da cópia de trabalho na área de trabalho, com o arquivo selecionado.
+$report.needsLiveCopy	Leia a cópia de trabalho primeiro.
+$report.noProblems	Sem problemas.
+$report.readFrom	Lida de {}.
+$report.readFrom.liveCopy	Lida da cópia de trabalho, {}. Ela é lida de novo cada vez que é salva.
+$report.readFrom.itsSpec	o spec.json dela
+$report.errors	Erros
+$report.errors.help	O que o menu deixou de fora da config spec: tudo, ou uma parte.
+$report.warnings	Avisos
+$report.warnings.help	O que o menu leu que provavelmente não é o pretendido.
+$liveCopy.notRead	Lida às {}: a cópia de trabalho não pode ser lida. O menu mostra a cópia que leu por último.
+$liveCopy.reloaded	Recarregada às {}.
+$liveCopy.reloadedDropped.one	Recarregada às {}: {} alteração não salva foi descartada.
+$liveCopy.reloadedDropped.other	Recarregada às {}: {} alterações não salvas foram descartadas.
+
+; The panel's language: language.name is the file's language in itself, as the menu's Language list names it
+$language.name	Português (Brasil)
+$language.game	Idioma do jogo
+
+; The menu's own config spec
+$ownSpec.help	Este menu: o painel em que ele fica, os botões que o operam e o ponteiro com que você o usa.
+$ownSpec.help.flat	Este menu: as categorias da lista de mods, e as ferramentas para o autor de uma config spec.
+$ownSpec.preset.softGreen	Verde suave
+$ownSpec.preset.pipBoyGreen	Verde Pip-Boy
+$ownSpec.preset.white	Branco
+$ownSpec.preset.amber	Âmbar
+$ownSpec.preset.blue	Azul
+$ownSpec.preset.cyan	Ciano
+$ownSpec.front.version	<font color='#AAAAAA' size=13>Versão: {clientState:modVersion}</font>
+$ownSpec.section.about	Sobre
+$ownSpec.front.about	Um menu de configuração moderno, feito primeiro para VR, para mods de Fallout 4 VR: as configurações de todos os mods em um só lugar, alteradas no headset com as suas mãos. O menu fica no mundo ao seu lado e nunca pausa o jogo, então você vê e sente as alterações enquanto ele está aberto, sem fechá-lo e abri-lo entre as tentativas. Um mod que suporta isso mostra cada alteração ao vivo, enquanto você a faz. Ele lê a config spec de um mod, ou o menu MCM que ele já tem.
+$ownSpec.front.about.flat	Um menu de configuração moderno para mods de Fallout 4: as configurações de todos os mods em um só lugar. Um mod que suporta isso mostra cada alteração ao vivo, enquanto você a faz. Ele lê a config spec de um mod, ou o menu MCM que ele já tem.
+$ownSpec.section.language	Idioma
+$ownSpec.main.language	Idioma
+$ownSpec.main.language.help	O idioma dos textos do menu: o do jogo, ou um cujo arquivo de tradução esteja instalado. Os arquivos de tradução próprios de uma config spec e os mods feitos com o CommonFramework o seguem; os menus MCM ficam no idioma do jogo.
+$ownSpec.section.help	Ajuda
+$ownSpec.button.wiki	Wiki do Mods Config FO4 VR
+$ownSpec.button.wiki.flat	Wiki do Mods Config FO4
+$ownSpec.button.wiki.help	Abre a wiki do Mods Config FO4 VR no seu navegador. Tire o headset para lê-la no monitor.
+$ownSpec.button.wiki.help.flat	Abre a wiki do Mods Config FO4 no seu navegador.
+$ownSpec.button.open	Abrir
+$ownSpec.front.helpText	Veja ? / Ajuda, na barra de título, para saber como o menu funciona.
+$ownSpec.page.panel	Painel
+$ownSpec.page.panel.help	O tamanho do menu, e onde ele fica.
+$ownSpec.section.sizeAndPlace	Tamanho e posição
+$ownSpec.panel.scale	Escala
+$ownSpec.panel.scale.help	O tamanho do menu, com o texto e as linhas. Para ler melhor, aumente-o ou traga-o para mais perto.
+$ownSpec.panel.distance	Distância
+$ownSpec.panel.distance.help	A que distância dos seus olhos o menu fica, em unidades do jogo de cerca de 1,4 cm.
+$ownSpec.panel.height	Elevação
+$ownSpec.panel.height.help	A que altura acima dos seus olhos o menu fica, em unidades do jogo. Abaixo de zero é abaixo dos olhos.
+$ownSpec.panel.backgroundOpacity	Opacidade do fundo
+$ownSpec.panel.backgroundOpacity.help	O quanto o fundo esconde o mundo atrás do menu: 0 é transparente, 255 é sólido. Aumente se o texto estiver difícil de ler contra um céu claro.
+$ownSpec.section.layoutAndScrolling	Layout e rolagem
+$ownSpec.section.layoutAndScrolling.help	O quanto o menu mostra, com o texto do mesmo tamanho, e a velocidade da rolagem.
+$ownSpec.pointer.scrollSpeed	Velocidade de rolagem
+$ownSpec.pointer.scrollSpeed.help	A velocidade com que o analógico da mão que aponta rola o menu, em linhas por segundo empurrado até o fim. 0 é sem rolagem.
+$ownSpec.panel.panelWidth	Largura
+$ownSpec.panel.panelWidth.help	O espaço que o menu tem para as linhas, na horizontal. Um menu mais largo mostra mais de uma linha.
+$ownSpec.panel.panelHeight	Altura
+$ownSpec.panel.panelHeight.help	O espaço que o menu tem para as linhas, na vertical. Um menu mais alto mostra mais de uma página.
+$ownSpec.panel.treeWidth	Largura da lista de mods
+$ownSpec.panel.treeWidth.help	A largura da lista de mods à esquerda. Alargue-a se os nomes dos seus mods estiverem cortados.
+$ownSpec.panel.categoriesMinMods	Mín. de mods para agrupar por categoria
+$ownSpec.panel.categoriesMinMods.help	A lista de mods é agrupada por categoria quando tem pelo menos esta quantidade de mods. Uma lista mais curta é uma lista só, por nome. 0 sempre a agrupa.
+$ownSpec.section.placement	Posicionamento
+$ownSpec.section.placement.help	O formato do menu, e como ele segue você e a sua mão.
+$ownSpec.panel.tilt	Inclinação
+$ownSpec.panel.tilt.help	O quanto o topo do menu se inclina para trás, em graus.
+$ownSpec.panel.curve	Curvatura
+$ownSpec.panel.curve.help	O quanto o menu se curva ao seu redor: em 1 os lados ficam tão longe dos seus olhos quanto o meio, mais alto é mais plano, e 0 é plano.
+$ownSpec.panel.recenterDistance	Distância para recentralizar
+$ownSpec.panel.recenterDistance.help	O menu volta para a sua frente quando você está mais longe dele que isto, em unidades do jogo. 0 o deixa onde está. Vale na próxima vez que o menu abrir.
+$ownSpec.panel.moveSmoothing	Suavização do movimento
+$ownSpec.panel.moveSmoothing.help	Quanto tempo o menu leva para alcançar a mão que o move, em segundos. Mais alto é mais estável. 0 é sem suavização.
+$ownSpec.page.panel.help.flat	O texto do menu, a janela, a tecla que o abre e as velocidades do controle.
+$ownSpec.panel.textSize	Tamanho do texto
+$ownSpec.panel.textSize.help	O tamanho do texto do menu. Um texto maior deixa menos linhas na janela.
+$ownSpec.panel.backgroundOpacity.help.flat	O quanto o fundo esconde o jogo atrás do menu: 0 é transparente, 255 é sólido.
+$ownSpec.main.openMenuKey	Tecla de abrir
+$ownSpec.main.openMenuKey.help	A tecla que abre e fecha o menu, e o mostra de novo quando minimizado, com Ctrl, Alt e Shift segurados. Enquanto um controle estiver conectado, a segunda caixa é o botão dele.
+$ownSpec.main.openMenuPad	Tecla de abrir (controle)
+$ownSpec.main.openMenuPad.help	O botão do controle que abre e fecha o menu, ou um acorde: segure botões, pressione o último e solte. Os botões dele também chegam ao jogo.
+$ownSpec.section.sizeAndPlace.help	A janela do menu, que movê-la e redimensioná-la com o mouse também define, e a lista de mods nela.
+$ownSpec.panel.screenWidth	Largura
+$ownSpec.panel.screenWidth.help	Quanto da largura da tela a janela ocupa. Uma janela mais larga tem mais espaço para as linhas.
+$ownSpec.panel.screenHeight	Altura
+$ownSpec.panel.screenHeight.help	Quanto da altura da tela a janela ocupa. Uma janela mais alta tem mais espaço para as linhas.
+$ownSpec.panel.screenX	Posição horizontal
+$ownSpec.panel.screenX.help	Onde fica o meio da janela, da borda esquerda da tela (0) à borda direita (1). A janela fica dentro da tela.
+$ownSpec.panel.screenY	Posição vertical
+$ownSpec.panel.screenY.help	Onde fica o meio da janela, da borda de cima da tela (0) à borda de baixo (1). A janela fica dentro da tela.
+$ownSpec.panel.treeWidth.flat	Largura da árvore
+$ownSpec.panel.treeWidth.help.flat	A largura da lista de mods à esquerda. Alargue-a se os nomes dos seus mods estiverem cortados. Arrastar o espaço ao lado dela com o mouse também a define.
+$ownSpec.button.resetWindow	Redefinir tamanho e posição
+$ownSpec.button.resetWindow.help	Coloca a janela de volta no meio da tela com o tamanho inicial, e a lista de mods com a largura inicial. Salvar mantém isso.
+$ownSpec.button.reset	Redefinir
+$ownSpec.section.gamepad	Controle
+$ownSpec.section.gamepad.help	Com um controle, o analógico direito move o cursor, A ou RT pressiona, B volta, e o analógico esquerdo rola, e ajusta um controle deslizante empurrado para um lado.
+$ownSpec.gamepad.cursorSpeed	Velocidade do cursor
+$ownSpec.gamepad.cursorSpeed.help	A velocidade com que o analógico direito move o cursor empurrado até o fim, em alturas de tela por segundo. Um empurrão menor o move mais devagar.
+$ownSpec.gamepad.scrollSpeed	Velocidade de rolagem
+$ownSpec.gamepad.scrollSpeed.help	A velocidade com que o analógico esquerdo rola empurrado até o fim, em linhas de texto por segundo.
+$ownSpec.page.controls	Controles
+$ownSpec.page.controls.help	Os botões que abrem, movem e operam o menu.
+$ownSpec.section.bindings	Atalhos
+$ownSpec.main.openMenuBinding	Abrir o menu
+$ownSpec.main.openMenuBinding.help	Abre e fecha este menu. Com o FRIK instalado, a configuração própria do FRIK não abre mais com ele.
+$ownSpec.main.backBinding	Voltar
+$ownSpec.main.backBinding.help	Um passo atrás, na mão que aponta para o menu. Na página inicial do menu, fecha o menu.
+$ownSpec.panel.moveBinding	Mover o menu
+$ownSpec.panel.moveBinding.help	Aponte para o menu e segure isto nessa mão: o menu segue a mão até você soltar. Deixe-o mais longo que o toque de Voltar no mesmo botão.
+$ownSpec.panel.recenterBinding	Recentralizar o menu
+$ownSpec.panel.recenterBinding.help	Traz o menu de volta para a sua frente, para onde você olha agora, também depois de tê-lo movido.
+$ownSpec.section.feedback	Resposta
+$ownSpec.pointer.pressHaptic	Háptico ao pressionar
+$ownSpec.pointer.pressHaptic.help	O pulso que a mão que aponta recebe quando a pressão dela faz algo, como mostrar a página de um mod.
+$ownSpec.page.pointer	Ponteiro
+$ownSpec.page.pointer.help	O raio da sua mão, e a marca onde ele encontra o menu.
+$ownSpec.section.ray	Raio
+$ownSpec.pointer.rayColor	Cor
+$ownSpec.pointer.rayColor.help	A cor do raio, e o quanto ele é opaco.
+$ownSpec.pointer.rayWidth	Largura
+$ownSpec.pointer.rayWidth.help	A largura do raio, em unidades do jogo.
+$ownSpec.pointer.rayMaxLength	Comprimento
+$ownSpec.pointer.rayMaxLength.help	O comprimento máximo do raio, em unidades do jogo. Ele termina na marca quando o menu está mais perto.
+$ownSpec.pointer.rayFade	Esmaecimento
+$ownSpec.pointer.rayFade.help	Por quanto o raio esmaece ao surgir e sumir nas duas pontas, em unidades do jogo.
+$ownSpec.section.mark	Marca
+$ownSpec.pointer.markColor	Cor
+$ownSpec.pointer.markColor.help	A cor da marca, e o quanto ela é opaca.
+$ownSpec.pointer.markSize	Tamanho
+$ownSpec.pointer.markSize.help	O raio da marca. Ela mantém o tamanho no menu a qualquer distância.
+$ownSpec.pointer.markBorderColor	Cor da borda
+$ownSpec.pointer.markBorderColor.help	A cor da borda da marca, e o quanto ela é opaca.
+$ownSpec.pointer.markBorderWidth	Largura da borda
+$ownSpec.pointer.markBorderWidth.help	A largura da borda, na parte de fora da marca. 0 é sem borda.
+$ownSpec.section.position	Posição
+$ownSpec.pointer.rayOffset	Raio na mão
+$ownSpec.pointer.rayOffset.help	Onde o raio começa na mão, e para onde aponta. Definido para a mão direita, e espelhado na esquerda.
+$ownSpec.page.categories	Categorias
+$ownSpec.page.categories.help	A categoria de cada mod enquanto a lista de mods está agrupada.
+$ownSpec.page.developer	Desenvolvedor
+$ownSpec.page.developer.help	Para o autor de uma config spec: os problemas de cada config spec na página inicial do menu, o log e o layout de desenvolvimento da UI VR.
+$ownSpec.page.developer.help.flat	Para o autor de uma config spec: os problemas de cada config spec na página inicial do menu, e o log.
+$ownSpec.developer.developerTools	Ferramentas de desenvolvedor
+$ownSpec.developer.developerTools.help	Mostra a seção Desenvolvedor na página inicial do menu, com os erros e avisos de cada config spec. O log os tem de qualquer forma.
+$ownSpec.developer.showConfigSpecs	Mostrar config specs
+$ownSpec.developer.showConfigSpecs.help	Quais config specs a página inicial lista: as que precisam de atenção (erros, avisos, ou não carregadas), todas, ou só a config spec abaixo.
+$ownSpec.developer.showConfigSpecs.needingAttention	Precisando de atenção
+$ownSpec.developer.showConfigSpecs.all	Todas
+$ownSpec.developer.showConfigSpecs.onlyOne	Só uma
+$ownSpec.developer.configSpec	Config spec
+$ownSpec.developer.configSpec.help	A config spec que a página inicial lista sozinha enquanto Mostrar config specs está em Só uma: aquela em que você está trabalhando, com ou sem problemas.
+$ownSpec.section.log	Log
+$ownSpec.debug.logLevel	Nível do log
+$ownSpec.debug.logLevel.help	O quanto o mod escreve no log.
+$ownSpec.debug.logLevel.info	Info
+$ownSpec.debug.logLevel.info.help	O log básico.
+$ownSpec.debug.logLevel.debug	Depuração
+$ownSpec.debug.logLevel.debug.help	Mais logs, para encontrar um problema.
+$ownSpec.debug.logLevel.trace	Trace
+$ownSpec.debug.logLevel.trace.help	Muitos logs, a cada quadro. Deixa o jogo lento.
+$ownSpec.section.vrUI	UI VR
+$ownSpec.debug.vruiDevLayout	Layout de desenvolvimento da UI VR
+$ownSpec.debug.vruiDevLayout.help	Ajusta o posicionamento do painel e dos botões de pulso por um arquivo de layout de desenvolvimento enquanto o jogo roda.
+$ownSpec.button.openDevLayoutFile	Arquivo de layout de desenvolvimento
+$ownSpec.button.openDevLayoutFile.help	Abre o arquivo de layout de desenvolvimento na sua área de trabalho. Tire o headset para editá-lo; uma edição salva aparece no jogo na hora.
+
+; The framework's own texts
+$f4cf.switcher.off	Não
+$f4cf.switcher.on	Sim
+$f4cf.keyboard.space	Espaço
+$f4cf.keyboard.clear	Limpar
+$f4cf.keyboard.done	Concluído

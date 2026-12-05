@@ -4,7 +4,7 @@
 
 1. Copy `ModsConfigFO4_en.txt`, which the mod installs in `Data\Interface\Translations`, to `ModsConfigFO4_<language>.txt`, with your game's code for the language, as in its own `Fallout4_<language>.txt` there (`de`, `fr`, `ru`).
 2. Change the text after each tab, and keep the key before it. `language.name` is your language's name, as the **Language** row lists it.
-3. Keep `{}`, `{0}` and `{1}`: the menu puts values there. A `.one` key is the text for one, `.other` for any other number. A `.flat` key is the text in flat Fallout 4 where it differs.
+3. Keep `{}`, `{0}` and `{1}`: the menu puts values there. A `.one` key is the text for one, `.other` for any other number: where your language words 2 and 5 differently, put the number where any form reads right, as `Niezapisane zmiany: {}` in Polish. A `.flat` key is the text in flat Fallout 4 where it differs.
 4. Save it as UTF-8.
 
 ## Install and Test It

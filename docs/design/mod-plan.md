@@ -57,7 +57,7 @@ How a mod's own texts are translated, the same in every mod on the framework (Ch
 - **M185**: API version 3 gives the panel's language, and a `LanguageChanged` menu event, which a client of an older header leaves alone.
 - **F101**: the framework's client loads the mod's `common::Texts` in the menu's language as it connects and on the event, so a mod on the framework follows the menu with no code of its own. What the mod handed the menu once as a text, as a quick launch entry's, is handed again.
 - **F102**: the game's `esmx` reads `ModsConfigFO4_es.txt`, so one Spanish file serves both.
-- **M186**, **M188**: the mod ships `ModsConfigFO4_<language>.txt` in `data/mod/Interface/Translations`, UTF-8, translated by machine and open to fixes, for every language of the game whose letters Roboto has. A unit test checks each has every key of the English and the framework's, with its values (`{}`, `{1}`, their formats) and tags. Japanese and Chinese wait for F98.
+- **M186**, **M188**: the mod ships `ModsConfigFO4_<language>.txt` in `data/mod/Interface/Translations`, UTF-8, translated by machine and open to fixes, for every language of the game whose letters Roboto has. A unit test checks each has every key of the English and the framework's, with its values (`{}`, `{1}`, their formats) and tags. Polish and Russian have more plural forms than `.one` and `.other`, so their `.other` puts the number where any form reads right (`Niezapisane zmiany: 5`). Japanese and Chinese wait for F98.
 - **F98**: the canvas font is the embedded Roboto (Latin, Greek, Cyrillic, Vietnamese). Chinese, Japanese, Korean or Arabic text needs a fallback font merged into it.
 
 ### 15. Advanced features

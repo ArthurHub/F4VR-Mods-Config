@@ -1,0 +1,873 @@
+; Mods Config FO4's Polish texts (Polski), translated by machine from its English: a better wording is welcome, on
+; GitHub (https://github.com/ArthurHub/F4VR-Mods-Config/issues) or Nexus.
+; Each line is a $ token, a tab and the text. Keep each {} and tag; {1} {0} puts the values in another order.
+; A counted text's .one is for 1, and its .other for every other number: "Niezapisane zmiany: {}" reads right with any.
+
+; The binding editor
+$bindingEditor.hand.primary	Ręka główna
+$bindingEditor.hand.primary.help	Ręka, w której trzymasz broń: prawa, albo lewa, gdy grasz jako leworęczny.
+$bindingEditor.hand.offhand	Ręka pomocnicza
+$bindingEditor.hand.offhand.help	Druga ręka: lewa, albo prawa, gdy grasz jako leworęczny.
+$bindingEditor.hand.right	Prawa ręka
+$bindingEditor.hand.right.help	Prawy kontroler, także gdy grasz jako leworęczny.
+$bindingEditor.hand.left	Lewa ręka
+$bindingEditor.hand.left.help	Lewy kontroler, także gdy grasz jako leworęczny.
+$bindingEditor.hand.any	Dowolna ręka
+$bindingEditor.hand.any.help	Którykolwiek kontroler: przypisanie działa na ręce, która go użyje.
+$bindingEditor.how.tap	Stuknięcie
+$bindingEditor.how.tap.help	Naciśnij przycisk i szybko go puść, w ciągu 0,3 s.
+$bindingEditor.how.press	Naciśnięcie
+$bindingEditor.how.press.help	Chwila, w której przycisk zostaje wciśnięty.
+$bindingEditor.how.release	Puszczenie
+$bindingEditor.how.release.help	Chwila, w której przycisk zostaje puszczony, po przytrzymaniu nie dłuższym niż Czas, a bez niego dowolnie długim.
+$bindingEditor.how.longPress	Długie naciśnięcie
+$bindingEditor.how.longPress.help	Przytrzymaj przycisk dłużej niż przez pewien czas: 0,6 s, chyba że Czas mówi inaczej.
+$bindingEditor.how.doublePress	Podwójne naciśnięcie
+$bindingEditor.how.doublePress.help	Dwa naciśnięcia w pewnym czasie: 0,4 s, chyba że Czas mówi inaczej.
+$bindingEditor.how.hold	Przytrzymanie
+$bindingEditor.how.hold.help	Każda chwila, gdy przycisk jest przytrzymany, od czasu podanego w Czas albo od razu.
+$bindingEditor.how.touch	Dotyk
+$bindingEditor.how.touch.help	Dotknięcie przycisku, bez potrzeby naciskania.
+$bindingEditor.how.push	Pchnięcie
+$bindingEditor.how.push.help	Pchnij gałkę w bok albo pociągnij spust lub chwyt, poza Próg.
+$bindingEditor.button.trigger	Spust
+$bindingEditor.button.trigger.words	spust
+$bindingEditor.button.trigger.help	Spust, pod palcem wskazującym.
+$bindingEditor.button.grip	Chwyt
+$bindingEditor.button.grip.words	chwyt
+$bindingEditor.button.grip.help	Chwyt, pod palcem środkowym.
+$bindingEditor.button.a	A
+$bindingEditor.button.a.words	przycisk A
+$bindingEditor.button.a.help	Dolny przycisk na froncie: A na prawym kontrolerze i X na lewym.
+$bindingEditor.button.x	X
+$bindingEditor.button.x.words	przycisk X
+$bindingEditor.button.b	B
+$bindingEditor.button.b.words	przycisk B
+$bindingEditor.button.b.help	Górny przycisk na froncie: B na prawym kontrolerze i Y na lewym.
+$bindingEditor.button.y	Y
+$bindingEditor.button.y.words	przycisk Y
+$bindingEditor.button.thumbstick	Gałka
+$bindingEditor.button.thumbstick.words	gałka
+$bindingEditor.button.thumbstick.help	Gałka, wciśnięta.
+$bindingEditor.button.system	System
+$bindingEditor.button.system.words	przycisk systemowy
+$bindingEditor.button.system.help	Przycisk systemowy, którego używa też SteamVR.
+$bindingEditor.direction.up	W górę
+$bindingEditor.direction.down	W dół
+$bindingEditor.direction.left	W lewo
+$bindingEditor.direction.right	W prawo
+$bindingEditor.direction.any	Dowolny
+$bindingEditor.direction.upDown	Góra/Dół
+$bindingEditor.direction.leftRight	Lewo/Prawo
+$bindingEditor.duration	Czas
+$bindingEditor.duration.longPress.help	Jak długo przycisk jest przytrzymany, zanim przypisanie zadziała.
+$bindingEditor.duration.doublePress.help	Najdłuższy czas między dwoma naciśnięciami.
+$bindingEditor.duration.hold.help	Jak długo przycisk jest przytrzymany, zanim przypisanie zadziała, a potem w każdej chwili, gdy jest przytrzymany.
+$bindingEditor.duration.release.help	Najdłużej, ile przycisk może być przytrzymany, by jego puszczenie się liczyło.
+$bindingEditor.duration.none.help	Stuknięcie, naciśnięcie i dotyk nie mają czasu.
+$bindingEditor.duration.any	Dowolny
+$bindingEditor.duration.seconds	{:.2f} s
+$bindingEditor.duration.off.help	Wyłączone przypisanie nie ma czasu.
+$bindingEditor.duration.default	{} Domyślnie.
+$bindingEditor.threshold	Próg
+$bindingEditor.threshold.help	Jak daleko trzeba pchnąć lub pociągnąć, zanim przypisanie zadziała, do 1,00 do oporu.
+$bindingEditor.handWords.primary	ręka główna
+$bindingEditor.handWords.offhand	ręka pomocnicza
+$bindingEditor.handWords.right	prawa ręka
+$bindingEditor.handWords.left	lewa ręka
+$bindingEditor.handWords.any	dowolna ręka
+$bindingEditor.handWords.same	ta sama ręka
+$bindingEditor.button	Przycisk
+$bindingEditor.button.words	przycisk
+$bindingEditor.button.help	Naciskany przycisk, tak jak opisuje go kontroler jego ręki.
+$bindingEditor.button.off.help	Wyłączone przypisanie nie ma przycisku.
+$bindingEditor.holding	Przytrzymując
+$bindingEditor.holding.nothing	Nic
+$bindingEditor.holding.nothing.help	Nie trzeba przytrzymywać żadnego przycisku.
+$bindingEditor.holding.choice	{}, {}
+$bindingEditor.holding.choice.help	Podczas naciskania przypisania przytrzymany jest: {} – {}.
+$bindingEditor.holding.off.help	Wyłączone przypisanie nie ma przycisku do przytrzymania.
+$bindingEditor.holding.button.help	Przycisk przytrzymany podczas naciskania przypisania, na tej samej ręce lub na drugiej. Teraz: {} – {}.
+$bindingEditor.holding.none.help	Przycisk przytrzymany podczas naciskania przypisania, na tej samej ręce lub na drugiej. Teraz: nic.
+$bindingEditor.hand	Ręka
+$bindingEditor.hand.help	Ręka, na której naciska się przypisanie, albo Brak dla wyłączonego przypisania.
+$bindingEditor.hand.none	Brak
+$bindingEditor.hand.none.help	Przypisanie jest wyłączone.
+$bindingEditor.how	Jak
+$bindingEditor.how.help	Jak używa się przycisku: sposoby, które ma.
+$bindingEditor.how.off.help	Wyłączone przypisanie nie jest używane.
+$bindingEditor.how.pull	Pociągnięcie
+$bindingEditor.how.pull.help	Pociągnij poza Próg, jak oś, a nie jak naciśnięcie przycisku.
+$bindingEditor.direction	Kierunek
+$bindingEditor.direction.help	Strona, w którą pchnięta jest gałka.
+$bindingEditor.direction.moved.help	Gałka jest poruszana, a nie pchnięta w bok: mod sam odczytuje, jak daleko.
+$bindingEditor.suppress	Ukryj przed grą
+$bindingEditor.suppress.help	Ukrywa przycisk przed grą, gdy przypisanie jest w użyciu, jak w strefie jego sfery aktywacji.
+$bindingEditor.suppress.off.help	Wyłączone przypisanie nie ma nic do ukrycia.
+$bindingEditor.cancel.help	Przywróć przypisanie, które miało przy otwarciu edytora.
+$bindingEditor.done.help	Zachowaj przypisanie.
+
+; An editor's footer
+$editor.cancel	Anuluj
+$editor.done	Gotowe
+
+; A binding in a sentence
+$bindingSentence.none	Brak
+$bindingSentence.button	{} {} {}
+$bindingSentence.bothHands	{} {}
+$bindingSentence.thumbstick	{} {}
+$bindingSentence.pull	Pociągnij {} {}
+$bindingSentence.threshold	{}, poza {:.2f}
+$bindingSentence.holding	{}, trzymając {}
+$bindingSentence.holdingOnHand	{}, trzymając {} {}
+$bindingSentence.duration.longPress	{} przez {:g} s
+$bindingSentence.duration.hold	{}, od {:g} s
+$bindingSentence.duration.doublePress	{}, naciśnięcia w ciągu {:g} s
+$bindingSentence.duration.release	{}, trzymany nie dłużej niż {:g} s
+$bindingSentence.verb.press	Naciśnij
+$bindingSentence.verb.touch	Dotknij
+$bindingSentence.verb.hold	Przytrzymaj
+$bindingSentence.verb.release	Puść
+$bindingSentence.verb.tap	Krótko naciśnij
+$bindingSentence.verb.longPress	Długo naciśnij
+$bindingSentence.verb.doublePress	Dwukrotnie naciśnij
+$bindingSentence.hand.primary	ręką główną
+$bindingSentence.hand.offhand	ręką pomocniczą
+$bindingSentence.hand.right	prawą ręką
+$bindingSentence.hand.left	lewą ręką
+$bindingSentence.hand.any	dowolną ręką
+$bindingSentence.button.a	przycisk A
+$bindingSentence.button.x	przycisk X
+$bindingSentence.button.b	przycisk B
+$bindingSentence.button.y	przycisk Y
+$bindingSentence.button.system	przycisk systemowy
+$bindingSentence.button.trigger	spust
+$bindingSentence.button.grip	chwyt
+$bindingSentence.button.thumbstick	gałkę
+$bindingSentence.button.other	przycisk {}
+$bindingSentence.either.a	przycisk A lub X
+$bindingSentence.either.b	przycisk B lub Y
+$bindingSentence.both.a	przyciski A i X
+$bindingSentence.both.b	przyciski B i Y
+$bindingSentence.both.system	oba przyciski systemowe
+$bindingSentence.both.trigger	oba spusty
+$bindingSentence.both.grip	oba chwyty
+$bindingSentence.both.thumbstick	obie gałki
+$bindingSentence.both.other	oba przyciski {}
+$bindingSentence.axis.trigger	spust
+$bindingSentence.axis.grip	chwyt
+$bindingSentence.thumbstick.move	Porusz gałką
+$bindingSentence.thumbstick.moveUpDown	Porusz gałką w górę lub w dół
+$bindingSentence.thumbstick.moveLeftRight	Porusz gałką w lewo lub w prawo
+$bindingSentence.thumbstick.pushUp	Pchnij gałkę w górę
+$bindingSentence.thumbstick.pushDown	Pchnij gałkę w dół
+$bindingSentence.thumbstick.pushLeft	Pchnij gałkę w lewo
+$bindingSentence.thumbstick.pushRight	Pchnij gałkę w prawo
+
+; The Help page's controls
+$helpControls.openClose	Otwórz / Zamknij
+$helpControls.openClose.text	{}, aby otworzyć lub zamknąć menu. To przywraca też zminimalizowane menu.
+$helpControls.point	Wskaż i wybierz
+$helpControls.point.text	Menu steruje naraz tylko jedna ręka, oznaczona znacznikiem na końcu jej promienia. Spustem tej ręki wybierasz, a gałką przewijasz. Gdy wskazujesz menu, gra nie dostaje tych przycisków. Wskaż gdzie indziej, aby użyć spustu w grze bez przypadkowego wybrania czegoś.
+$helpControls.back	Wstecz
+$helpControls.back.text	{}, wskazując menu, aby zamknąć okienko, anulować edycję lub cofnąć się o stronę. Z Pomocy wraca do poprzedniej strony. Na stronie głównej zamyka menu.
+$helpControls.move	Przesuń menu
+$helpControls.move.text	{}, wskazując menu, aby je chwycić. Porusz ręką, aby je przestawić, i puść.
+$helpControls.recenter	Wyśrodkuj
+$helpControls.recenter.text	{}, aby przywołać menu przed siebie. Wraca też samo, gdy odejdziesz za daleko.
+$helpControls.navigate	Poruszanie się po stronach
+$helpControls.navigate.text	Ścieżka na pasku tytułu pokazuje, gdzie jesteś. Wybierz wcześniejszą stronę, aby do niej wrócić, albo MODS CONFIG FO4, aby wrócić na stronę główną.
+$helpControls.minimize	Minimalizuj
+$helpControls.minimize.text	Wybierz – na pasku tytułu, aby ukryć menu i obejrzeć zmiany w grze. Bieżąca strona i niezapisane zmiany zostają zachowane. Użyj Przywróć na nadgarstku ręki pomocniczej, aby je przywrócić i odświeżyć wartości, albo Wyjdź, aby zamknąć menu (z ostrzeżeniem, jeśli masz niezapisane zmiany).
+$helpControls.keyOrKey	{} lub {}
+$flatHelpControls.pauseMenu	Wybierz MODS CONFIG FO4 w Ustawieniach menu pauzy
+$flatHelpControls.pressKey	Naciśnij {}
+$flatHelpControls.open.text	{}, aby otworzyć menu. To przywraca też zminimalizowane menu. Klawisz do otwierania i zamykania ustawisz na stronie Panel.
+$flatHelpControls.openClose.text	{}, aby otworzyć lub zamknąć menu. To przywraca też zminimalizowane menu.
+$flatHelpControls.point.text	Myszą wybierasz, a kółkiem przewijasz. Gdy menu jest otwarte, gra nie dostaje przycisków myszy ani klawiszy i dalej działa.
+$flatHelpControls.back.text	Naciśnij Esc, aby zamknąć okienko, anulować edycję lub cofnąć się o stronę. Z Pomocy wraca do poprzedniej strony. Na stronie głównej zamyka menu.
+$flatHelpControls.type	Pisanie
+$flatHelpControls.type.text	Wybierz pole tekstowe i pisz na klawiaturze.
+$flatHelpControls.minimize.text	Wybierz – na pasku tytułu, aby ukryć menu i obejrzeć zmiany w grze. Bieżąca strona i niezapisane zmiany zostają zachowane. {}, aby je przywrócić i odświeżyć wartości.
+
+; The Help page
+$helpPage.intro	Menu nie pauzuje gry, więc widzisz zmiany w świecie na bieżąco. Poniższe sterowanie odpowiada twojemu obecnemu układowi przycisków.
+$helpPage.navigation	Nawigacja
+$helpPage.search	Wyszukiwanie
+$helpPage.changes	Zmiany
+$helpPage.marks	Oznaczenia
+$helpPage.mcm	MCM
+$helpPage.changes.save	Zapisz
+$helpPage.changes.save.text	Zmiany czekają, aż wybierzesz Zapisz, które je zapisuje, albo Odrzuć, które je porzuca. Mod MCM stosuje zmianę od razu: patrz MCM poniżej. Zmiany każdego moda są osobne, a przy opuszczaniu moda lub zamykaniu menu z niezapisanymi zmianami najpierw padnie pytanie.
+$helpPage.changes.undo	Cofnij jedną zmianę
+$helpPage.changes.undo.text	Zmieniona wartość robi się bursztynowa. Wybierz strzałkę cofania za nią, aby cofnąć tylko tę zmianę. Odrzuć, w stopce, cofa wszystkie.
+$helpPage.changes.reset	Resetuj
+$helpPage.changes.reset.text	Ustawia domyślną wartość moda, jak każda inna zmiana. Wiersz pomocy pokazuje wartość domyślną.
+$helpPage.changes.buttons	Przyciski
+$helpPage.changes.buttons.text	Przycisk uruchamiający skrypt moda prosi najpierw o zapis, bo skrypt czyta zapisane wartości. Przyciski moda MCM nie pytają.
+$helpPage.changes.applies	Kiedy zmiana zaczyna działać
+$helpPage.changes.applies.text	Mod może to pokazać oznaczeniem za nazwą ustawienia:
+$helpPage.changes.live	Na żywo
+$helpPage.changes.live.text	Mod stosuje zmianę na bieżąco, więc widzisz ją w grze przed zapisaniem. Nadal nie jest zapisana: Zapisz ją zachowuje, a Odrzuć lub wyjście bez zapisu przywraca też starą wartość w grze.
+$helpPage.changes.onSave	Zapis
+$helpPage.changes.onSave.text	Mod stosuje zmianę, gdy zapiszesz.
+$helpPage.changes.restart	Restart
+$helpPage.changes.restart.text	Zmiana działa po ponownym uruchomieniu gry. Strona główna przypomina o tym do tego czasu.
+$helpPage.changes.noMark	Bez oznaczenia
+$helpPage.changes.noMark.text	Mod tego nie mówi. Mody MCM nigdy tego nie mówią.
+$helpPage.search.search	Wyszukiwanie
+$helpPage.search.search.text	Pisz w polu nad listą modów, aby znaleźć ustawienie po nazwie we wszystkich modach: początek każdego słowa, w dowolnej kolejności. Lista pokazuje pasujące mody i strony wraz z liczbą trafień.
+$helpPage.search.filtered	Strona przefiltrowana
+$helpPage.search.filtered.text	Strona otwarta podczas wyszukiwania pokazuje tylko pasujące ustawienia, z podkreślonym trafieniem, i (przefiltrowana) za nazwą na pasku tytułu. Wstecz pokazuje całą stronę.
+$helpPage.search.clear	Wyczyść
+$helpPage.search.clear.text	Wybierz krzyżyk w polu albo Wstecz, wskazując pole, aby wyczyścić wyszukiwanie i znów pokazać wszystkie mody.
+$helpPage.marks.amber	Bursztynowa wartość
+$helpPage.marks.amber.text	Zmieniona, ale jeszcze niezapisana ani niezachowana.
+$helpPage.marks.red	Czerwona wartość
+$helpPage.marks.red.text	Nieprawidłowa. Wiersz pomocy wyjaśnia dlaczego.
+$helpPage.marks.warning	Ostrzeżenie
+$helpPage.marks.warning.text	Coś, o czym warto wiedzieć przy obecnej wartości. Wiersz pomocy to wyjaśnia.
+$helpPage.marks.result	Wynik
+$helpPage.marks.result.text	Przycisk zwrócił wynik. Wskaż jego wiersz, aby go przeczytać.
+$helpPage.marks.greyed	Wyszarzony wiersz
+$helpPage.marks.greyed.text	Nie można go zmienić. Wskaż go, a wiersz pomocy wyjaśni dlaczego.
+$helpPage.mcm.tag	Znacznik MCM
+$helpPage.mcm.tag.text	Widoczny za nazwą moda na liście, gdy jego menu pochodzi z MCM. Jego zmiany działają jak opisano poniżej.
+$helpPage.mcm.keepRevert	Zachowaj i Cofnij
+$helpPage.mcm.keepRevert.text	Zmiany działają na bieżąco, jak we własnym menu MCM, więc widzisz je w grze, a skrypt przycisku je czyta. Zachowaj akceptuje zmianę, a niektóre mody stosują ją dopiero wtedy. Cofnij ją wycofuje i ponownie uruchamia dla niej skrypt moda.
+
+; Hotkeys and key bindings
+$hotkey.waiting	Naciśnij klawisz...
+$hotkey.clearKey.help	Prawy przycisk myszy lub Del czyści klawisz.
+$hotkey.pick.help	Naciśnij, aby wybrać klawisz.
+$hotkey.press.help	Naciśnij klawisz do przypisania. Esc anuluje.
+$hotkey.press.modifiers.help	Naciśnij klawisz do przypisania, z przytrzymanym Shift, Ctrl lub Alt, jeśli chcesz. Esc anuluje.
+$hotkey.slot.undo.help	Odrzuć zmianę, powrót do {}.
+$hotkey.slot.clear.help	Wyczyść klawisz: skrót nie będzie miał żadnego.
+$hotkey.refused.mouse	{} nie może być klawiszem skrótu: MCM nie uruchamia na nim skrótów. Naciśnij inny.
+$hotkey.refused.openKey	{} otwiera to menu, więc nie może być klawiszem skrótu. Naciśnij inny.
+$keyBinding.press.gamepad.help	Naciśnij przycisk pada do przypisania. Esc anuluje.
+$keyBinding.press.gamepadChord.help	Naciśnij przycisk pada do przypisania albo kilka jego przycisków razem, przypisanych po puszczeniu. Esc anuluje.
+$keyBinding.press.noModifiers.help	Naciśnij klawisz do przypisania. Shift, Ctrl i Alt nie są zachowywane. Esc anuluje.
+$keyBinding.press.any.help	Naciśnij klawisz do przypisania, z przytrzymanym Shift, Ctrl lub Alt, jeśli chcesz, albo kilka przycisków pada razem, przypisanych po puszczeniu. Esc anuluje.
+$keyBinding.refused.gamepad	{} to przycisk pada: naciśnij go w polu pada.
+$keyBinding.refused.notGamepad	{} to nie przycisk pada: naciśnij któryś z przycisków pada.
+$keyBinding.refused.noScanCode	{} nie ma kodu skanowania, więc nie może być tym klawiszem. Naciśnij inny.
+$keyBinding.refused.openKey	{} otwiera to menu, więc nie może być tym klawiszem. Naciśnij inny.
+$keyConflict.game	Klawisz używany przez grę
+$keyConflict.game.text	{} to klawisz gry dla:
+$keyConflict.shared	Klawisz używany gdzie indziej
+$keyConflict.hotkey	Klawisz zajęty przez inny skrót
+$keyConflict.mod.text	{} jest używany przez moda:
+$keyConflict.for	dla:
+$keyConflict.both	Po przypisaniu wykonają się obie akcje.
+$keyConflict.replace.text	Zastąpienie usunie klawisz z drugiego skrótu.
+$keyConflict.bindAnyway	Przypisz mimo to
+$keyConflict.replace	Zastąp
+
+; A dialog
+$dialogButton.cancel	Anuluj
+
+; The color editor
+$colorEditor.basic.white	Biały
+$colorEditor.basic.black	Czarny
+$colorEditor.basic.red	Czerwony
+$colorEditor.basic.green	Zielony
+$colorEditor.basic.blue	Niebieski
+$colorEditor.channel.red	Czerwony
+$colorEditor.channel.red.help	Czerwień koloru, od 0 do 255. Gałka zmienia ją o 1.
+$colorEditor.channel.green	Zielony
+$colorEditor.channel.green.help	Zieleń koloru, od 0 do 255. Gałka zmienia ją o 1.
+$colorEditor.channel.blue	Niebieski
+$colorEditor.channel.blue.help	Błękit koloru, od 0 do 255. Gałka zmienia go o 1.
+$colorEditor.channel.alpha	Alfa
+$colorEditor.channel.alpha.help	Krycie koloru, od przezroczystego przy 0 do pełnego przy 255. Gałka zmienia je o 1.
+$colorEditor.now	Teraz
+$colorEditor.before	Przedtem
+$colorEditor.before.help	Kolor przy otwarciu edytora. Naciśnij, aby do niego wrócić.
+$colorEditor.picker	Kolor
+$colorEditor.picker.help	Przeciągaj w kwadracie, aby ustawić nasycenie i jasność koloru, a na pasku jego odcień.
+$colorEditor.preset	Gotowy kolor
+$colorEditor.swatch.help	{}. Naciśnij, aby ustawić ten kolor.
+$colorEditor.cancel.help	Przywróć kolor, który był przy otwarciu edytora.
+$colorEditor.done.help	Zachowaj kolor.
+
+; A slider
+$sliders.typeValue.help	Naciśnij wartość, aby ją wpisać.
+
+; The transform editor
+$transformEditor.adjust	Dostosuj w świecie
+$transformEditor.adjust.help	Ustaw to kontrolerami, patrząc na to, z nadgarstka.
+$transformEditor.axis.x	X
+$transformEditor.axis.x.help	Przesuwa: {} wzdłuż X, od {} do {}, o {} na krok.
+$transformEditor.axis.y	Y
+$transformEditor.axis.y.help	Przesuwa: {} wzdłuż Y, od {} do {}, o {} na krok.
+$transformEditor.axis.z	Z
+$transformEditor.axis.z.help	Przesuwa: {} wzdłuż Z, od {} do {}, o {} na krok.
+$transformEditor.axis.heading	Kurs
+$transformEditor.axis.heading.help	Obraca: {} według kursu, od {} do {}, o {} na krok.
+$transformEditor.axis.roll	Przechył
+$transformEditor.axis.roll.help	Obraca: {} według przechyłu, od {} do {}, o {} na krok.
+$transformEditor.axis.attitude	Pochylenie
+$transformEditor.axis.attitude.help	Obraca: {} według pochylenia, od {} do {}, o {} na krok.
+$transformEditor.axis.scale	Skala
+$transformEditor.axis.scale.help	Skaluje: {}, od {} do {}, o {} na krok.
+$transformEditor.axis.default	{} Domyślnie {}.
+$transformEditor.cancel.help	Przywróć wartość, która była przy otwarciu edytora.
+$transformEditor.done.help	Zachowaj wartość.
+
+; The panel
+$fullPanel.status.noUnsaved	Brak niezapisanych zmian
+$fullPanel.status.filtered	Widać tylko pasujące ustawienia. Wstecz pokazuje całą stronę.
+$fullPanel.status.saved	Zapisano
+$fullPanel.status.noneMade	Nie wprowadzono zmian
+$fullPanel.status.kept	Zachowano
+$fullPanel.status.invalid.one	{} nieprawidłowa wartość
+$fullPanel.status.invalid.other	Nieprawidłowe wartości: {}
+$fullPanel.status.notSaved	Nie zapisano: {}.
+$fullPanel.status.made.one	{} wprowadzona zmiana
+$fullPanel.status.made.other	Wprowadzone zmiany: {}
+$fullPanel.status.unsaved.one	{} niezapisana zmiana
+$fullPanel.status.unsaved.other	Niezapisane zmiany: {}
+$fullPanel.status.restarts.one	{}, {} zadziała po restarcie
+$fullPanel.status.restarts.other	{0}, po restarcie zadziałają: {1}
+$fullPanel.status.savedRestart.one	Zapisano. {} zmiana zadziała po ponownym uruchomieniu gry.
+$fullPanel.status.savedRestart.other	Zapisano. Zmiany, które zadziałają po ponownym uruchomieniu gry: {}.
+$fullPanel.search.hidden	To, co pasuje do „{}” na tej stronie, ukrywają wartości innych ustawień. Wstecz pokazuje całą stronę.
+$fullPanel.search.none	Nic nie pasuje do „{}”. Wyszukiwanie znajduje nazwy modów, stron, sekcji i ustawień.
+$fullPanel.search.matches.one	{} ustawienie pasuje do „{}”. Wybierz stronę w drzewie, aby je zmienić.
+$fullPanel.search.matches.other	Ustawienia pasujące do „{1}”: {0}. Wybierz stronę w drzewie, aby je zmienić.
+$footer.discard	Odrzuć
+$footer.save	Zapisz
+$footer.revert	Cofnij
+$footer.keep	Zachowaj
+$unsavedDialog.next.closeMenu	zamkniesz menu
+$unsavedDialog.next.report	otworzysz raport {}
+$unsavedDialog.next.mod	otworzysz {}
+$unsavedDialog.next.frontPage	przejdziesz na stronę główną menu
+
+; The unsaved changes dialog
+$unsavedDialog.title	Niezapisane zmiany
+$unsavedDialog.madeTitle	Zachować zmiany?
+$unsavedDialog.made.one	W {0} jest {1} wprowadzona zmiana. Zachować ją, zanim {2}?
+$unsavedDialog.made.other	W {0} są wprowadzone zmiany ({1}). Zachować je, zanim {2}?
+$unsavedDialog.unsaved.one	W {0} jest {1} niezapisana zmiana. Zapisać ją, zanim {2}?
+$unsavedDialog.unsaved.other	W {0} są niezapisane zmiany ({1}). Zapisać je, zanim {2}?
+$unsavedDialog.oneInvalid	W {0} jest {1} niezapisana zmiana i jest nieprawidłowa. Odrzucić ją, zanim {2}?
+$unsavedDialog.someInvalid.one	W {0} są niezapisane zmiany ({1}), a {3} z nich jest nieprawidłowa. Odrzucić je, zanim {2}?
+$unsavedDialog.someInvalid.other	W {0} są niezapisane zmiany ({1}), w tym nieprawidłowe ({3}). Odrzucić je, zanim {2}?
+
+; A button's confirmation
+$confirmDialog.unsavedTitle	Niezapisane zmiany
+$confirmDialog.saveFirst.one	Masz {} niezapisaną zmianę, a skrypt przycisku czyta zapisane wartości. Zapisać ją przed jego uruchomieniem?
+$confirmDialog.saveFirst.other	Masz niezapisane zmiany ({}), a skrypt przycisku czyta zapisane wartości. Zapisać je przed jego uruchomieniem?
+$confirmDialog.oneInvalid	Masz {} niezapisaną zmianę i jest ona nieprawidłowa. Skrypt przycisku czyta zapisane wartości: popraw ją lub odrzuć, aby zapisać przed jego uruchomieniem.
+$confirmDialog.someInvalid.one	Masz niezapisane zmiany ({0}), a {1} z nich jest nieprawidłowa. Skrypt przycisku czyta zapisane wartości: popraw je lub odrzuć, aby zapisać przed jego uruchomieniem.
+$confirmDialog.someInvalid.other	Masz niezapisane zmiany ({0}), w tym nieprawidłowe ({1}). Skrypt przycisku czyta zapisane wartości: popraw je lub odrzuć, aby zapisać przed jego uruchomieniem.
+$confirmDialog.saveAndRun	Zapisz i uruchom
+$confirmDialog.run	Uruchom
+$confirmDialog.runWithoutSaving	Uruchom bez zapisu
+
+; A setting's row
+$settingRow.overridden	Nadpisane przez: {}.
+$settingRow.overridden.inEffect	Nadpisane przez: {}, obowiązuje: {}.
+$settingRow.overridden.one	{} Zmiana zostaje zapisana i zadziała, gdy {} przestanie to ustawiać.
+$settingRow.overridden.many	{} Ustawia to też: {}. Zmiana zostaje zapisana i zadziała, gdy żaden z nich nie będzie tego ustawiać.
+$settingRow.overridden.owners	{}, {}
+$settingRow.value.on	wł.
+$settingRow.value.off	wył.
+$settingRow.keyAndPad	{} i {}
+$settingRow.file.help	W {}.
+$settingRow.slot.discard	Odrzuć zmianę.
+$settingRow.slot.discardTo	Odrzuć zmianę, powrót do {}.
+$settingRow.slot.revert	Cofnij zmianę.
+$settingRow.slot.revertTo	Cofnij zmianę, powrót do {}.
+$settingRow.slot.reset	Resetuj do {}
+$settingRow.haptic.playing	Odtwarza {} na ręce, która wskazuje.
+$settingRow.invalid.binding	{} Zmień przypisanie.
+$settingRow.invalid.binding.reset	{} Zmień przypisanie albo zresetuj je do {}.
+$settingRow.invalid.haptic	{} Wybierz któryś.
+$settingRow.invalid.haptic.reset	{} Wybierz któryś albo zresetuj do {}.
+$settingRow.invalid.color	{} Wybierz kolor.
+$settingRow.invalid.color.reset	{} Wybierz kolor albo zresetuj go do {}.
+$settingRow.invalid.transform	{} Zmień transformację.
+$settingRow.invalid.transform.reset	{} Zmień transformację albo zresetuj ją do {}.
+$settingRow.gamepad	Pad: {}
+$settingRow.default	(Domyślnie: {})
+$settingRow.noFiles	Brak plików
+
+; The title bar
+$titleBar.help	Pomoc
+$titleBar.help.help	Jak działa menu, z przyciskami z twojej konfiguracji.
+$titleBar.filtered	 (przefiltrowana)
+$titleBar.minimize	Minimalizuj
+$titleBar.minimize.help	Ukrywa menu tak, jak je zostawiłeś. Przywróć na nadgarstku ręki pomocniczej pokazuje je znowu.
+$titleBar.minimize.help.flat	Ukrywa menu tak, jak je zostawiłeś. Jego klawisz otwierania pokazuje je znowu.
+$titleBar.close	Zamknij
+$titleBar.close.help	Zamyka menu.
+
+; The tree of mods and pages
+$modTree.mcm.help	Menu MCM: zmiana działa w grze od razu, gdy ją wprowadzasz. Zachowaj ją akceptuje, a Cofnij ją wycofuje.
+$modTree.unsaved.one	{} niezapisana zmiana.
+$modTree.unsaved.other	Niezapisane zmiany: {}.
+$modTree.page.disabled	Ta strona jest wyłączona.
+$modTree.noMatch	Żaden mod nie pasuje
+$modTree.notAvailable	Niedostępny: {}.
+
+; The front page
+$frontPage.intro	Ustawienia zainstalowanych modów. Wybierz moda po lewej, aby zobaczyć jego ustawienia.
+$frontPage.version	Wersja {}
+$frontPage.quickLaunch	Szybkie uruchamianie
+$frontPage.quickLaunch.help	Mody z własną konfiguracją, która otwiera się stąd.
+$frontPage.notices	Powiadomienia
+$frontPage.notices.help	To, co wymaga uwagi: restart gry albo niedostępny mod.
+$frontPage.open	Otwórz
+$frontPage.restart.one	Uruchom grę ponownie: {} ma {} zapisaną zmianę, która wtedy zadziała.
+$frontPage.restart.other	Uruchom grę ponownie: {} ma zapisane zmiany ({}), które wtedy zadziałają.
+$frontPage.notAvailable	{} jest niedostępny: {}.
+
+; A mod's page
+$modPage.hidden.name	„{}”
+$modPage.hidden.onPage	{} ({})
+$modPage.hidden.frontPage	strona główna moda
+$modPage.hidden.nextName	{}, {}
+$modPage.hidden.lastName	{} i {}
+$modPage.hidden.whileOff	Ukryte, gdy {} jest wyłączone.
+$modPage.hidden.byValues.one	Ukryte przez wartość: {}.
+$modPage.hidden.byValues.other	Ukryte przez wartości: {}.
+$modPage.placeholder.typed	Niedostępne: menu nie ma kontrolki {}.
+$modPage.placeholder.untyped	Niedostępne: wiersz nie ma typu kontrolki.
+$sections.folded	Zwinięte: {}.
+$sections.folded.both	{}, {}
+$sections.count.invalid	nieprawidłowe: {}
+$sections.count.unsaved	niezapisane: {}
+$choices.typed	Wpisz własną
+$choices.typed.help	Otwiera klawiaturę, aby wpisać wartość spoza listy.
+
+; The search field
+$searchField.placeholder.one	Szukaj w {} modzie
+$searchField.placeholder.other	Szukaj w modach ({})
+$searchField.search	Szukaj
+$searchField.help	Znajduje ustawienie po nazwie we wszystkich modach: początek każdego słowa, w dowolnej kolejności.
+$searchField.clear	Wyczyść
+$searchField.clear.help	Czyści wyszukiwanie i znów pokazuje wszystkie mody.
+
+; When a change takes effect
+$appliesTag.live	Na żywo
+$appliesTag.save	Zapis
+$appliesTag.restart	Restart
+
+; Rows, buttons and images
+$badge.restore.pauseMenu	Przywróć z menu pauzy
+$badge.restore.key	{}, aby przywrócić
+$pageRows.readOnly	(Tylko do odczytu)
+$pageRows.vrOnly	(tylko VR)
+$pageRows.flatOnly	(tylko na ekranie)
+$buttons.failed	Nie udało się.
+$buttons.saveFirst.help	Naciśnięcie najpierw prosi o zapisanie niezapisanych zmian.
+$buttons.notSaved	Nie uruchomiono, bo zmiany nie są zapisane: {}.
+$pageImages.notLoaded	Nie wczytano: {}
+$pageImages.notLoaded.help	Nie wczytano: gra go nie wczytała.
+$pageImages.notLoaded.error	Nie wczytano: {}.
+$pageImages.flashControls	Tu są własne kontrolki moda. Są zrobione we Flashu, którego to menu nie uruchamia: użyj ich w menu MCM.
+$choices.files.one	{} plik
+$choices.files.other	Pliki: {}
+$quickLaunch.frik	Konfiguracja FRIK
+$quickLaunch.frik.help	Otwiera własną konfigurację FRIK w świecie: wzrost ciała, długość rąk oraz położenie broni i Pip-Boya.
+
+; Adjust in world, on the wrist
+$adjustInWorld.title	Mods Config: {}
+$adjustInWorld.cancel	ANULUJ
+$adjustInWorld.done	GOTOWE
+$adjustInWorld.adjust	DOSTOSUJ:
+$adjustInWorld.rotation	OBRÓT:
+$adjustInWorld.scale	SKALA:
+
+; Keys
+$keys.none	Brak
+$keys.code	Klawisz {}
+
+; Haptics
+$haptic.none	Brak
+$haptic.none.help	Bez impulsu.
+$haptic.tick	Tyk
+$haptic.tick.help	Najlżejsze pojedyncze stuknięcie. Przy zmianie wyboru.
+$haptic.click	Klik
+$haptic.click.help	Wyraźne pojedyncze stuknięcie. Przy naciśnięciu.
+$haptic.doubleClick	Podwójny klik
+$haptic.doubleClick.help	Dwa szybkie stuknięcia. Przy włączeniu czegoś lub zmianie trybu.
+$haptic.tripleClick	Potrójny klik
+$haptic.tripleClick.help	Trzy szybkie stuknięcia. Przy rzadkiej akcji.
+$haptic.success	Sukces
+$haptic.success.help	Lekkie stuknięcie, potem mocne. Gdy coś się udało.
+$haptic.warning	Ostrzeżenie
+$haptic.warning.help	Mocne stuknięcie, potem słabe. Gdy coś wymaga uwagi.
+$haptic.error	Błąd
+$haptic.error.help	Dwa krótkie brzęczenia, potem długie i mocne. Gdy coś się nie udało.
+$haptic.notification	Powiadomienie
+$haptic.notification.help	Długie brzęczenie, potem dwa lekkie stuknięcia. Gdy coś stało się gdzie indziej.
+$haptic.start	Start
+$haptic.start.help	Narastanie do stałej wibracji. Gdy coś się zaczęło.
+$haptic.stop	Stop
+$haptic.stop.help	Stała wibracja, potem opadanie. Gdy coś się skończyło.
+$haptic.rampUp	Narastanie
+$haptic.rampUp.help	Płynne narastanie od zera do pełni. Przy ładowaniu lub napełnianiu.
+$haptic.rampDown	Opadanie
+$haptic.rampDown.help	Płynne opadanie od pełni do zera. Przy opróżnianiu lub wyłączaniu.
+$haptic.heartbeat1	Bicie serca 1
+$haptic.heartbeat1.help	Jedno uderzenie serca.
+$haptic.heartbeat2	Bicie serca 2
+$haptic.heartbeat2.help	Dwa uderzenia serca.
+$haptic.heartbeat3	Bicie serca 3
+$haptic.heartbeat3.help	Trzy uderzenia serca.
+$haptic.buzz	Brzęczenie
+$haptic.buzz.help	Krótkie, równe drżenie.
+$haptic.midBuzz	Średnie brzęczenie
+$haptic.midBuzz.help	Równe drżenie.
+$haptic.longBuzz	Długie brzęczenie
+$haptic.longBuzz.help	Długie, mocniejsze drżenie.
+$haptic.length	{} {:.2f} s.
+
+; A value that is not one of its setting's
+$settingValues.notHaptic	{} nie jest wzorem haptycznym, więc nic nie jest odtwarzane
+$settingValues.notWhole	nie jest liczbą całkowitą
+$settingValues.notNumber	nie jest liczbą
+$settingValues.notInRange	nie mieści się w zakresie od {} do {}
+$settingValues.notInFolder	nie jest w {}
+$settingValues.notOption	nie jest żadną z opcji
+$settingValues.tooShort.one	ma {} znak, a potrzebuje co najmniej {}
+$settingValues.tooShort.other	ma za mało znaków ({}), potrzebuje co najmniej {}
+$settingValues.tooLong	ma za dużo znaków ({}), może mieć najwyżej {}
+$storeReason.invalid	Nieprawidłowe: {}.
+$storeReason.invalidValue	Nieprawidłowe: {} {}.
+$storeReason.invalidInFile	Nieprawidłowe: {} to {} w {}, a ta wartość {}.
+$storeReason.theText	tekst
+
+; An activation sphere's rows
+$sphere.kPrimaryBinding	Aktywacja
+$sphere.kPrimaryBinding.help	To, co ją uruchamia, gdy ręka jest w strefie.
+$sphere.sEntryHaptic	Haptyka wejścia
+$sphere.sEntryHaptic.help	Odtwarzana raz, gdy ręka wchodzi do strefy.
+$sphere.visibility.never	Nigdy
+$sphere.visibility.never.help	Nierysowana.
+$sphere.visibility.always	Zawsze
+$sphere.visibility.always.help	Rysowana cały czas, co pokazuje, gdzie jest strefa.
+$sphere.visibility.wheninside	Gdy w środku
+$sphere.visibility.wheninside.help	Rysowana, gdy ręka wykonująca gest jest w strefie.
+$sphere.visibility.whenavailable	Gdy dostępna
+$sphere.visibility.whenavailable.help	Rysowana, gdy gestu można użyć, na przykład gest wymagający dobytej broni, gdy broń jest dobyta.
+$sphere.sShowIcon	Pokaż ikonę
+$sphere.sShowIcon.help	Kiedy rysowana jest ikona na środku strefy.
+$sphere.tZone	Strefa
+$sphere.tZone.help	Gdzie jest strefa na swoim węźle i jak jest duża: jej skala to średnica strefy. Obrót nic nie zmienia w sferze.
+$sphere.tZonePA	Strefa w pancerzu wspomaganym
+$sphere.tZonePA.help	Gdzie jest strefa w pancerzu wspomaganym i jak jest duża: jej skala to średnica strefy.
+$sphere.sPrimaryHaptic	Haptyka główna
+$sphere.sPrimaryHaptic.help	Odtwarzana, gdy działa jej przypisanie.
+$sphere.kSecondaryBinding	Aktywacja dodatkowa
+$sphere.kSecondaryBinding.help	Drugi sposób uruchomienia, a Brak to brak drugiego sposobu.
+$sphere.sSecondaryHaptic	Haptyka dodatkowa
+$sphere.sSecondaryHaptic.help	Odtwarzana, gdy działa drugie przypisanie.
+$sphere.sIcon	Ikona
+$sphere.sIcon.help	Obraz rysowany na środku strefy.
+$sphere.cIconColor	Kolor ikony
+$sphere.cIconColor.help	Odcień ikony i jej krycie.
+$sphere.fIconSize	Rozmiar ikony
+$sphere.fIconSize.help	Dłuższy bok ikony, w jednostkach gry.
+$sphere.sShowBindingIcon	Pokaż ikonę przypisania
+$sphere.sShowBindingIcon.help	Kiedy rysowane są ikony przycisków, które ją uruchamiają, w rzędzie zwróconym do ciebie.
+$sphere.sBindingIcons.inside	Ręki w środku
+$sphere.sBindingIcons.inside.help	Przypisania ręki, która jest w strefie.
+$sphere.sBindingIcons.all	Wszystkie
+$sphere.sBindingIcons.all.help	Oba przypisania.
+$sphere.sBindingIcons.primary	Główne
+$sphere.sBindingIcons.primary.help	Tylko główne przypisanie.
+$sphere.sBindingIcons.secondary	Dodatkowe
+$sphere.sBindingIcons.secondary.help	Tylko dodatkowe przypisanie.
+$sphere.sBindingIcons	Ikony przypisań
+$sphere.sBindingIcons.help	Które przypisania mają ikonę. To, którego gest nie może teraz użyć, nie ma jej.
+$sphere.tBindingIcon	Położenie i rozmiar ikony przypisania
+$sphere.tBindingIcon.help	Gdzie jest rząd ikon względem środka strefy: x w prawo, y w górę, z w stronę oczu. Dodatnie x zaczyna tam rząd, ujemne x tam go kończy. Jego skala to dłuższy bok każdej ikony, w jednostkach gry.
+$sphere.cBindingIconColor	Kolor ikony przypisania
+$sphere.cBindingIconColor.help	Odcień ikon przypisań i ich krycie.
+$sphere.sShowSphere	Pokaż sferę
+$sphere.sShowSphere.help	Kiedy rysowana jest sfera oznaczająca strefę.
+$sphere.sSphereStyle	Styl sfery
+$sphere.sSphereStyle.help	Jak wygląda sfera.
+$sphere.fSphereScale	Rozmiar sfery
+$sphere.fSphereScale.help	Rysowany rozmiar względem strefy. Sama strefa się nie zmienia.
+$sphere.sSphereOrientation.body	Ciało
+$sphere.sSphereOrientation.hmd	Głowa
+$sphere.sSphereOrientation.world	Świat
+$sphere.sSphereOrientation	Orientacja sfery
+$sphere.sSphereOrientation.help	W którą stronę zwrócona jest sfera, co widać tylko przy wzorzystym wyglądzie.
+$sphere.cSphereColor	Kolor sfery
+$sphere.cSphereColor.help	Kolor sfery na kolorze jej stylu i jego krycie.
+$sphere.fSphereGlow	Poświata sfery
+$sphere.fSphereGlow.help	Jak jasna jest sfera.
+$sphere.sSphereNif	Siatka sfery
+$sphere.sSphereNif.help	Siatka, którą rysowana jest sfera.
+$sphere.sSphereNif.none	Siatka stylu
+$sphere.sSphereTexture	Tekstura sfery
+$sphere.sSphereTexture.help	Tekstura na siatce sfery.
+$sphere.sSphereTexture.none	Tekstura stylu
+$sphere.aSphereFalloff	Zanikanie sfery
+$sphere.section.zone	Położenie i rozmiar
+$sphere.section.activation	Aktywacja
+$sphere.section.visuals	Wygląd
+$sphere.color.white	Biały
+$sphere.color.gray	Szary
+$sphere.color.cyan	Cyjan
+$sphere.color.green	Zielony
+$sphere.color.purple	Fioletowy
+$sphere.color.red	Czerwony
+$sphere.color.amber	Bursztynowy
+$sphere.color.gold	Złoty
+$sphere.strength.full	pełny
+$sphere.strength.medium	średni
+$sphere.strength.subtle	delikatny
+$sphere.strength.low	słaby
+$sphere.style	{}, {}
+$sphere.style.debug	Debugowanie
+$sphere.icons	Ikony
+$sphere.icons.help	Które ikony widać przy strefie: jej ikonę, ikony jej przypisań albo oba. Wygląd ustala, kiedy każda się pojawia i jak wygląda.
+$sphere.icons.always	cały czas
+$sphere.icons.whenAvailable	gdy można jej użyć
+$sphere.icons.whenInside	gdy ręka jest w strefie
+$sphere.icons.none	Brak
+$sphere.icons.none.help	Żadna ikona się nie pojawia.
+$sphere.icons.icon	Ikona
+$sphere.icons.icon.help	Jej ikona pojawia się {}.
+$sphere.icons.binding	Przypisanie
+$sphere.icons.binding.help	Ikony jej przypisań pojawiają się {}, w miejscu ikony.
+$sphere.icons.both	Ikona i przypisanie
+$sphere.icons.both.help	Jej ikona pojawia się {}, a ikony jej przypisań obok.
+$sphere.icons.both.helpApart	Jej ikona pojawia się {}, a ikony jej przypisań obok {}.
+
+; The Categories page
+$categories.none	Bez kategorii
+$categories.none.help	Mod nie ma kategorii i jest ostatni na liście.
+$categories.reset.mod	Reset daje {}, własną kategorię moda.
+$categories.reset.table	Reset daje {}, z tabeli znanych modów.
+$categories.reset.none	Reset daje {}: mod nie ma własnej kategorii.
+$categories.page.text	Nadaj modowi inną kategorię. Lista modów jest grupowana według kategorii, gdy jest długa: patrz Min. modów do grupowania na stronie Panel.
+$categories.page.mods	Mody
+
+; A value a text shows
+$textStates.unknown	Nieznane ({})
+
+; The Developer section of the front page, a config spec's report, and its live copy
+$developer.heading	Deweloper
+$developer.heading.help	Problemy każdego config spec, dla jego autora: co menu z niego pominęło i co odczytało, choć zapewne nie tak miało być.
+$developer.heading.folded	Zwinięte: {}.
+$developer.heading.foldedBoth	Zwinięte: {} i {}.
+$developer.filter	Pokaż
+$developer.filter.help	Które config spec ta sekcja wyświetla: wymagające uwagi, z błędem, ostrzeżeniem albo niewczytane, wszystkie albo tylko Config spec z ustawień Mods Config FO4 VR.
+$developer.filter.help.flat	Które config spec ta sekcja wyświetla: wymagające uwagi, z błędem, ostrzeżeniem albo niewczytane, wszystkie albo tylko Config spec z ustawień Mods Config FO4.
+$developer.filter.count	{} z {}
+$developer.liveCopy	Kopia robocza
+$developer.notLoaded	Niewczytany
+$developer.notAvailable	Niedostępny
+$developer.noProblems	Bez problemów
+$developer.errors.one	{} błąd
+$developer.errors.other	Błędy: {}
+$developer.warnings.one	{} ostrzeżenie
+$developer.warnings.other	Ostrzeżenia: {}
+$developer.row.live	Odczytany z kopii roboczej.
+$developer.row.notAvailable	Niedostępny: {}.
+$developer.row.errors	{}: części zostały pominięte.
+$developer.row.warnings	{}: odczytany, ale zapewne nie tak miało być.
+$developer.row.noProblems	Bez problemów.
+$developer.row.opens	Otwiera jego raport.
+$report.goesToRow	Przechodzi do wiersza.
+$report.liveCopy	Kopia robocza
+$report.readLiveCopy	Czytaj kopię roboczą
+$report.readLiveCopy.help	Czyta ten config spec z kopii jego spec.json w My Games, tworzonej, jeśli jej nie ma, i ponownie przy każdym zapisie kopii. Wyłączone czyta znowu zainstalowany spec.json i zachowuje kopię. Odczyt porzuca niezapisane zmiany moda.
+$report.liveSpec	Roboczy spec.json
+$report.liveSpec.help	Wczytaj ponownie, nadpisz, edytuj i pokaż kopię roboczą.
+$report.reload	Wczytaj ponownie
+$report.reload.help	Czyta kopię roboczą ponownie teraz.
+$report.overwrite	Skopiuj ponownie zainstalowany spec.json
+$report.overwrite.button	Nadpisz
+$report.overwrite.help	Kopiuje zainstalowany spec.json na kopię roboczą, co traci jej zmiany, i go czyta.
+$report.stale	Zainstalowany spec.json jest nowszy niż kopia robocza.
+$report.stale.folded	Zainstalowany jest nowszy
+$report.open	Otwórz
+$report.edit	Edytuj na pulpicie
+$report.edit.help	Otwiera kopię roboczą w edytorze pulpitu dla plików .json.
+$report.folder	Pokaż w eksploratorze plików
+$report.folder.help	Otwiera folder kopii roboczej na pulpicie, z zaznaczonym plikiem.
+$report.needsLiveCopy	Najpierw czytaj kopię roboczą.
+$report.noProblems	Bez problemów.
+$report.readFrom	Odczytany z: {}.
+$report.readFrom.liveCopy	Odczytany z kopii roboczej, {}. Jest czytany ponownie przy każdym zapisie.
+$report.readFrom.itsSpec	jego spec.json
+$report.errors	Błędy
+$report.errors.help	Co menu pominęło z config spec: całość albo część.
+$report.warnings	Ostrzeżenia
+$report.warnings.help	Co menu odczytało, choć zapewne nie tak miało być.
+$liveCopy.notRead	Odczyt o {}: nie można odczytać kopii roboczej. Menu pokazuje ostatnio odczytaną kopię.
+$liveCopy.reloaded	Wczytano ponownie o {}.
+$liveCopy.reloadedDropped.one	Wczytano ponownie o {}: porzucono {} niezapisaną zmianę.
+$liveCopy.reloadedDropped.other	Wczytano ponownie o {}: porzucone niezapisane zmiany: {}.
+
+; The panel's language: language.name is the file's language in itself, as the menu's Language list names it
+$language.name	Polski
+$language.game	Język gry
+
+; The menu's own config spec
+$ownSpec.help	To menu: panel, na którym stoi, przyciski, którymi się je obsługuje, i wskaźnik, którym go używasz.
+$ownSpec.help.flat	To menu: kategorie listy modów i narzędzia dla autora config spec.
+$ownSpec.preset.softGreen	Łagodna zieleń
+$ownSpec.preset.pipBoyGreen	Zieleń Pip-Boya
+$ownSpec.preset.white	Biały
+$ownSpec.preset.amber	Bursztynowy
+$ownSpec.preset.blue	Niebieski
+$ownSpec.preset.cyan	Cyjan
+$ownSpec.front.version	<font color='#AAAAAA' size=13>Wersja: {clientState:modVersion}</font>
+$ownSpec.section.about	O menu
+$ownSpec.front.about	Nowoczesne menu konfiguracji modów do Fallout 4 VR, projektowane przede wszystkim z myślą o VR: ustawienia wszystkich modów w jednym miejscu, zmieniane w goglach własnymi rękami. Menu stoi w świecie obok ciebie i nigdy nie pauzuje gry, więc widzisz i czujesz zmiany, gdy jest otwarte, bez zamykania i otwierania go między próbami. Mod, który to obsługuje, pokazuje każdą zmianę na żywo, gdy ją wprowadzasz. Czyta config spec moda albo menu MCM, które mod już ma.
+$ownSpec.front.about.flat	Nowoczesne menu konfiguracji modów do Fallout 4: ustawienia wszystkich modów w jednym miejscu. Mod, który to obsługuje, pokazuje każdą zmianę na żywo, gdy ją wprowadzasz. Czyta config spec moda albo menu MCM, które mod już ma.
+$ownSpec.section.language	Język
+$ownSpec.main.language	Język
+$ownSpec.main.language.help	Język tekstów menu: język gry albo ten, którego plik tłumaczenia jest zainstalowany. Własne pliki tłumaczeń config spec i mody oparte na CommonFramework podążają za nim; menu MCM zostają w języku gry.
+$ownSpec.section.help	Pomoc
+$ownSpec.button.wiki	Wiki Mods Config FO4 VR
+$ownSpec.button.wiki.flat	Wiki Mods Config FO4
+$ownSpec.button.wiki.help	Otwiera wiki Mods Config FO4 VR w przeglądarce. Zdejmij gogle, aby przeczytać je na monitorze.
+$ownSpec.button.wiki.help.flat	Otwiera wiki Mods Config FO4 w przeglądarce.
+$ownSpec.button.open	Otwórz
+$ownSpec.front.helpText	Zobacz ? / Pomoc na pasku tytułu, aby dowiedzieć się, jak działa menu.
+$ownSpec.page.panel	Panel
+$ownSpec.page.panel.help	Jak duże jest menu i gdzie stoi.
+$ownSpec.section.sizeAndPlace	Rozmiar i położenie
+$ownSpec.panel.scale	Skala
+$ownSpec.panel.scale.help	Jak duże jest menu, z tekstem i wierszami. Aby lepiej je czytać, powiększ je lub przybliż.
+$ownSpec.panel.distance	Odległość
+$ownSpec.panel.distance.help	Jak daleko od oczu stoi menu, w jednostkach gry po około 1,4 cm.
+$ownSpec.panel.height	Uniesienie
+$ownSpec.panel.height.help	Jak wysoko nad oczami stoi menu, w jednostkach gry. Poniżej zera to poniżej oczu.
+$ownSpec.panel.backgroundOpacity	Krycie tła
+$ownSpec.panel.backgroundOpacity.help	Jak bardzo tło zasłania świat za menu: 0 to przezroczyste, 255 to pełne. Zwiększ, jeśli tekst trudno czytać na tle jasnego nieba.
+$ownSpec.section.layoutAndScrolling	Układ i przewijanie
+$ownSpec.section.layoutAndScrolling.help	Ile menu pokazuje przy tym samym rozmiarze tekstu i jak szybko się przewija.
+$ownSpec.pointer.scrollSpeed	Szybkość przewijania
+$ownSpec.pointer.scrollSpeed.help	Jak szybko gałka ręki wskazującej przewija menu, w wierszach na sekundę przy pchnięciu do oporu. 0 to brak przewijania.
+$ownSpec.panel.panelWidth	Szerokość
+$ownSpec.panel.panelWidth.help	Miejsce, jakie menu ma na wiersze, w poziomie. Szersze menu pokazuje więcej z wiersza.
+$ownSpec.panel.panelHeight	Wysokość
+$ownSpec.panel.panelHeight.help	Miejsce, jakie menu ma na wiersze, w pionie. Wyższe menu pokazuje więcej ze strony.
+$ownSpec.panel.treeWidth	Szerokość listy modów
+$ownSpec.panel.treeWidth.help	Jak szeroka jest lista modów po lewej. Poszerz ją, jeśli nazwy modów są ucięte.
+$ownSpec.panel.categoriesMinMods	Min. modów do grupowania
+$ownSpec.panel.categoriesMinMods.help	Lista modów jest grupowana według kategorii, gdy ma co najmniej tyle modów. Krótsza lista to jedna lista według nazw. 0 grupuje ją zawsze.
+$ownSpec.section.placement	Umiejscowienie
+$ownSpec.section.placement.help	Kształt menu i to, jak podąża za tobą i twoją ręką.
+$ownSpec.panel.tilt	Nachylenie
+$ownSpec.panel.tilt.help	Jak bardzo góra menu odchyla się do tyłu, w stopniach.
+$ownSpec.panel.curve	Zakrzywienie
+$ownSpec.panel.curve.help	Jak bardzo menu wygina się wokół ciebie: przy 1 jego boki są tak daleko od oczu jak środek, wyżej jest bardziej płasko, a 0 to płasko.
+$ownSpec.panel.recenterDistance	Odległość wyśrodkowania
+$ownSpec.panel.recenterDistance.help	Menu wraca przed ciebie, gdy jesteś od niego dalej niż ta odległość, w jednostkach gry. 0 zostawia je na miejscu. Działa przy następnym otwarciu menu.
+$ownSpec.panel.moveSmoothing	Wygładzanie ruchu
+$ownSpec.panel.moveSmoothing.help	Ile czasu menu potrzebuje, by dogonić rękę, która je przesuwa, w sekundach. Wyżej jest stabilniej. 0 to brak wygładzania.
+$ownSpec.page.panel.help.flat	Tekst menu, jego okno, klawisz, który je otwiera, i szybkości pada.
+$ownSpec.panel.textSize	Rozmiar tekstu
+$ownSpec.panel.textSize.help	Jak duży jest tekst menu. Większy tekst zostawia mniej wierszy w oknie.
+$ownSpec.panel.backgroundOpacity.help.flat	Jak bardzo tło zasłania grę za menu: 0 to przezroczyste, 255 to pełne.
+$ownSpec.main.openMenuKey	Klawisz otwierania
+$ownSpec.main.openMenuKey.help	Klawisz, który otwiera i zamyka menu oraz pokazuje je znowu po zminimalizowaniu, z przytrzymanymi Ctrl, Alt i Shift. Gdy pad jest podłączony, drugie pole to jego przycisk.
+$ownSpec.main.openMenuPad	Klawisz otwierania (pad)
+$ownSpec.main.openMenuPad.help	Przycisk pada, który otwiera i zamyka menu, albo akord: przytrzymaj przyciski, naciśnij ostatni i puść. Jego przyciski nadal docierają też do gry.
+$ownSpec.section.sizeAndPlace.help	Okno menu, które ustawia się też, przesuwając je i zmieniając jego rozmiar myszą, oraz lista modów w nim.
+$ownSpec.panel.screenWidth	Szerokość
+$ownSpec.panel.screenWidth.help	Jaką część szerokości ekranu zajmuje okno. Szersze okno ma więcej miejsca na wiersze.
+$ownSpec.panel.screenHeight	Wysokość
+$ownSpec.panel.screenHeight.help	Jaką część wysokości ekranu zajmuje okno. Wyższe okno ma więcej miejsca na wiersze.
+$ownSpec.panel.screenX	Położenie w poziomie
+$ownSpec.panel.screenX.help	Gdzie jest środek okna, od lewej krawędzi ekranu (0) do prawej (1). Okno zostaje na ekranie.
+$ownSpec.panel.screenY	Położenie w pionie
+$ownSpec.panel.screenY.help	Gdzie jest środek okna, od górnej krawędzi ekranu (0) do dolnej (1). Okno zostaje na ekranie.
+$ownSpec.panel.treeWidth.flat	Szerokość drzewa
+$ownSpec.panel.treeWidth.help.flat	Jak szeroka jest lista modów po lewej. Poszerz ją, jeśli nazwy modów są ucięte. Przeciąganie przerwy obok niej myszą też ją ustawia.
+$ownSpec.button.resetWindow	Resetuj rozmiar i położenie
+$ownSpec.button.resetWindow.help	Ustawia okno z powrotem na środku ekranu w pierwotnym rozmiarze, a listę modów w pierwotnej szerokości. Zapisz to zachowuje.
+$ownSpec.button.reset	Resetuj
+$ownSpec.section.gamepad	Pad
+$ownSpec.section.gamepad.help	Na padzie prawa gałka porusza kursorem, A lub RT naciska, B cofa, a lewa gałka przewija i zmienia suwak pchnięta w bok.
+$ownSpec.gamepad.cursorSpeed	Szybkość kursora
+$ownSpec.gamepad.cursorSpeed.help	Jak szybko prawa gałka porusza kursorem pchnięta do oporu, w wysokościach ekranu na sekundę. Słabsze pchnięcie porusza go wolniej.
+$ownSpec.gamepad.scrollSpeed	Szybkość przewijania
+$ownSpec.gamepad.scrollSpeed.help	Jak szybko lewa gałka przewija pchnięta do oporu, w wierszach tekstu na sekundę.
+$ownSpec.page.controls	Sterowanie
+$ownSpec.page.controls.help	Przyciski, które otwierają, przesuwają i obsługują menu.
+$ownSpec.section.bindings	Przypisania
+$ownSpec.main.openMenuBinding	Otwórz menu
+$ownSpec.main.openMenuBinding.help	Otwiera i zamyka to menu. Gdy FRIK jest zainstalowany, jego własna konfiguracja przestaje się tym otwierać.
+$ownSpec.main.backBinding	Wstecz
+$ownSpec.main.backBinding.help	Krok wstecz, na ręce wskazującej menu. Na stronie głównej menu zamyka menu.
+$ownSpec.panel.moveBinding	Przesuń menu
+$ownSpec.panel.moveBinding.help	Wskaż menu i przytrzymaj to na tej ręce: menu podąża za ręką, aż puścisz. Ustaw dłuższe niż stuknięcie Wstecz na tym samym przycisku.
+$ownSpec.panel.recenterBinding	Wyśrodkuj menu
+$ownSpec.panel.recenterBinding.help	Przywołuje menu przed ciebie, tam gdzie teraz patrzysz, także po jego przesunięciu.
+$ownSpec.section.feedback	Sygnały zwrotne
+$ownSpec.pointer.pressHaptic	Haptyka naciśnięcia
+$ownSpec.pointer.pressHaptic.help	Impuls, który dostaje ręka wskazująca, gdy jej naciśnięcie coś robi, na przykład pokazuje stronę moda.
+$ownSpec.page.pointer	Wskaźnik
+$ownSpec.page.pointer.help	Promień z twojej ręki i znacznik tam, gdzie trafia w menu.
+$ownSpec.section.ray	Promień
+$ownSpec.pointer.rayColor	Kolor
+$ownSpec.pointer.rayColor.help	Kolor promienia i jego krycie.
+$ownSpec.pointer.rayWidth	Szerokość
+$ownSpec.pointer.rayWidth.help	Jak szeroki jest promień, w jednostkach gry.
+$ownSpec.pointer.rayMaxLength	Długość
+$ownSpec.pointer.rayMaxLength.help	Największa długość promienia, w jednostkach gry. Kończy się na znaczniku, gdy menu jest bliżej.
+$ownSpec.pointer.rayFade	Zanikanie
+$ownSpec.pointer.rayFade.help	Na jakim odcinku promień pojawia się i zanika na obu końcach, w jednostkach gry.
+$ownSpec.section.mark	Znacznik
+$ownSpec.pointer.markColor	Kolor
+$ownSpec.pointer.markColor.help	Kolor znacznika i jego krycie.
+$ownSpec.pointer.markSize	Rozmiar
+$ownSpec.pointer.markSize.help	Promień znacznika. Na menu ma ten sam rozmiar z każdej odległości.
+$ownSpec.pointer.markBorderColor	Kolor obramowania
+$ownSpec.pointer.markBorderColor.help	Kolor obramowania znacznika i jego krycie.
+$ownSpec.pointer.markBorderWidth	Szerokość obramowania
+$ownSpec.pointer.markBorderWidth.help	Jak szerokie jest obramowanie, na zewnątrz znacznika. 0 to brak obramowania.
+$ownSpec.section.position	Położenie
+$ownSpec.pointer.rayOffset	Promień na ręce
+$ownSpec.pointer.rayOffset.help	Gdzie promień zaczyna się na ręce i dokąd wskazuje. Ustawione dla prawej ręki i odbite na lewej.
+$ownSpec.page.categories	Kategorie
+$ownSpec.page.categories.help	Kategoria każdego moda, gdy lista modów jest grupowana.
+$ownSpec.page.developer	Deweloper
+$ownSpec.page.developer.help	Dla autora config spec: problemy każdego config spec na stronie głównej menu, log i układ deweloperski VR UI.
+$ownSpec.page.developer.help.flat	Dla autora config spec: problemy każdego config spec na stronie głównej menu i log.
+$ownSpec.developer.developerTools	Narzędzia deweloperskie
+$ownSpec.developer.developerTools.help	Pokazuje sekcję Deweloper na stronie głównej menu, z błędami i ostrzeżeniami każdego config spec. Log i tak je zawiera.
+$ownSpec.developer.showConfigSpecs	Pokaż config spec
+$ownSpec.developer.showConfigSpecs.help	Które config spec wyświetla strona główna: wymagające uwagi (błędy, ostrzeżenia albo niewczytane), wszystkie albo tylko config spec poniżej.
+$ownSpec.developer.showConfigSpecs.needingAttention	Wymagające uwagi
+$ownSpec.developer.showConfigSpecs.all	Wszystkie
+$ownSpec.developer.showConfigSpecs.onlyOne	Tylko jeden
+$ownSpec.developer.configSpec	Config spec
+$ownSpec.developer.configSpec.help	Config spec, który strona główna wyświetla sam, gdy Pokaż config spec ma wartość Tylko jeden: ten, nad którym pracujesz, z problemami lub bez.
+$ownSpec.section.log	Log
+$ownSpec.debug.logLevel	Poziom logu
+$ownSpec.debug.logLevel.help	Ile mod zapisuje w swoim logu.
+$ownSpec.debug.logLevel.info	Info
+$ownSpec.debug.logLevel.info.help	Podstawowy log.
+$ownSpec.debug.logLevel.debug	Debug
+$ownSpec.debug.logLevel.debug.help	Więcej logów, aby znaleźć problem.
+$ownSpec.debug.logLevel.trace	Trace
+$ownSpec.debug.logLevel.trace.help	Bardzo dużo logów, w każdej klatce. Spowalnia grę.
+$ownSpec.section.vrUI	VR UI
+$ownSpec.debug.vruiDevLayout	Układ deweloperski VR UI
+$ownSpec.debug.vruiDevLayout.help	Dostraja położenie panelu i jego przycisków na nadgarstku przez plik układu deweloperskiego podczas działania gry.
+$ownSpec.button.openDevLayoutFile	Plik układu deweloperskiego
+$ownSpec.button.openDevLayoutFile.help	Otwiera plik układu deweloperskiego na pulpicie. Zdejmij gogle, aby go edytować; zapisaną zmianę od razu widać w grze.
+
+; The framework's own texts
+$f4cf.switcher.off	Wył.
+$f4cf.switcher.on	Wł.
+$f4cf.keyboard.space	Spacja
+$f4cf.keyboard.clear	Wyczyść
+$f4cf.keyboard.done	Gotowe
