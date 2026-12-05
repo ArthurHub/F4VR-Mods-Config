@@ -1047,10 +1047,11 @@ Every player-visible text (mod and page names, sections, settings, helps, option
 { "text": { "token": "$MyMod_PlayerHeight", "fallback": "Player Height" } }
 ```
 
-Translations are the game's translation files, as MCM mods already have: `Data/Interface/Translations/MyMod_en.txt`, `MyMod_fr.txt`. Each line is a token, a tab, the text; files are UTF-16 LE with a BOM (the only form F4SE reads).
+Translations are the game's translation files, as MCM mods already have: `Data/Interface/Translations/MyMod_en.txt`, `MyMod_fr.txt`. Each line is a token, a tab, the text; files are UTF-16 LE with a BOM (the only form F4SE reads; the menu reads UTF-8 too).
 
-- F4SE loads `<plugin>_<language>.txt` for each enabled plugin in the game's language, with no English fallback; tokens are looked up among them as for MCM.
-- A mod without a game plugin: the host reads `<modName>_<language>.txt` itself.
+- The menu reads the config spec's own files, `<modName>_<language>.txt` in the menu's language and then `<modName>_en.txt`, with or without a game plugin. The menu's language is the game's, or the one its Language row picks, and a change applies on Save.
+- A token neither file has is looked up in the game's translations, in the game's language: F4SE loads `<plugin>_<language>.txt` for each enabled plugin, with no English fallback, as for MCM.
+- In flat Fallout 4 a token of the config spec's own files is looked up as `<token>.flat` first, as `$MyMod_Height.flat`: the text worded for flat, where it differs.
 - The `fallback` shows when no file has the token, so English fallbacks need no English file.
 - A token without a fallback that no file has shows as written, with a diagnostic, as in MCM.
 

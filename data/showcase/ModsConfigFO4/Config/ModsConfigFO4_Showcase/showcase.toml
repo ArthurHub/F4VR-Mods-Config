@@ -258,6 +258,7 @@ bHolstersChanged = true
 [Texts]
 bPlain = true
 bFallback = true
+bFromFile = true
 bToken = true
 
 [Mistakes]

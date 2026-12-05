@@ -4,6 +4,7 @@
 #include <array>
 #include <format>
 #include <fstream>
+#include <functional>
 #include <map>
 #include <memory>
 #include <optional>
@@ -30,6 +31,12 @@ using namespace mods_config;
 namespace
 {
     using namespace spec;
+
+#ifdef ENABLE_FALLOUT_VR
+    constexpr bool FLAT = false;
+#else
+    constexpr bool FLAT = true;
+#endif
 
     // The fields each object of a config spec can have, as the schema has them (docs/design/schema.md). Any other is
     // reported as one the menu does not know. A field the schema has and the menu does not read yet is known.
@@ -95,27 +102,81 @@ namespace
     }
 
     /**
-     * Adds the panel's text of each `$` token in a config spec's JSON, which the menu's own config spec is read with in
-     * place of the game's translations. A token the panel has no text of is left out, so it is reported as it is read.
+     * Calls a function with each `$` token of a config spec's JSON: each text that starts with `$`, in any field.
      */
-    void addPanelTexts(const Json& value, model::Translations& texts)
+    void forEachToken(const Json& value, const std::function<void(const std::string& token)>& call)
     {
         if (value.is_structured()) {
             for (const auto& item : value) {
-                addPanelTexts(item, texts);
+                forEachToken(item, call);
             }
-            return;
+        } else if (value.is_string() && value.get_ref<const std::string&>().starts_with('$')) {
+            call(value.get_ref<const std::string&>());
         }
-        if (!value.is_string()) {
-            return;
+    }
+
+    /**
+     * A config spec's translation files, `Interface\Translations\<modName>_<language>.txt` of the Data folder, in the
+     * panel's language and in English, each a layer looked up before the next. None where the Data folder is not known.
+     * A file in the panel's language logs the keys it misses of the English file, for a translator.
+     */
+    common::Strings modTranslationFiles(const std::string& modName, const FileFolders& folders)
+    {
+        common::Strings strings(FLAT);
+        if (folders.data.empty()) {
+            return strings;
         }
-        const auto& token = value.get_ref<const std::string&>();
-        if (!token.starts_with('$') || texts.has(token)) {
-            return;
+        const auto& language = common::Texts::get().language();
+        std::vector<std::filesystem::path> read;
+        for (const auto& fileLanguage : language == "en" ? std::vector<std::string>{ "en" } : std::vector<std::string>{ language, "en" }) {
+            const auto file = folders.data / "Interface" / "Translations" / std::format("{}_{}.txt", modName, fileLanguage);
+            std::ifstream stream(file, std::ios::binary);
+            if (!stream) {
+                continue;
+            }
+            std::ostringstream bytes;
+            bytes << stream.rdbuf();
+            strings.addFile(bytes.str());
+            read.push_back(file);
         }
-        if (const auto key = std::string_view(token).substr(1); common::Texts::get().has(key)) {
-            texts.add(token, common::text(key));
+        if (read.size() == 2) {
+            logger::info("Config spec '{}': its texts are read from '{}', which misses {} keys of '{}'",
+                modName,
+                read[0].string(),
+                strings.missingKeys(0).size(),
+                read[1].string());
+        } else if (read.size() == 1) {
+            logger::info("Config spec '{}': its texts are read from '{}'", modName, read[0].string());
         }
+        return strings;
+    }
+
+    /**
+     * The texts of a config spec's `$` tokens, which it is read with. The menu's own config spec's are the panel's
+     * texts. Another's are its translation files', in the panel's language, and else the game's translations, in the
+     * game's language: a token of the game's texts, or of a game plugin's file of another name. A token none has is
+     * left out, so it is reported as it is read.
+     */
+    model::Translations tokenTexts(const Json& configSpec, const std::string& modName, const model::Translations& game, const FileFolders& folders)
+    {
+        model::Translations texts;
+        if (isOwnConfigSpec(modName)) {
+            forEachToken(configSpec, [&texts](const std::string& token) {
+                if (const auto key = std::string_view(token).substr(1); common::Texts::get().has(key)) {
+                    texts.add(token, common::text(key));
+                }
+            });
+            return texts;
+        }
+        const auto files = modTranslationFiles(modName, folders);
+        forEachToken(configSpec, [&](const std::string& token) {
+            if (const auto key = std::string_view(token).substr(1); files.has(key)) {
+                texts.add(token, files.get(key));
+            } else if (game.has(token)) {
+                texts.add(token, game.translate(token));
+            }
+        });
+        return texts;
     }
 
     /**
@@ -340,12 +401,8 @@ namespace mods_config::spec
         }
         const auto sharedLists = configSpec.find("sharedLists");
         const auto sharedPresetLists = configSpec.find("sharedPresetLists");
-        model::Translations panelTexts;
-        const bool own = isOwnConfigSpec(mod.name);
-        if (own) {
-            addPanelTexts(configSpec, panelTexts);
-        }
-        ConfigSpecReading reading{ .translations = own ? panelTexts : translations,
+        const auto texts = tokenTexts(configSpec, mod.name, translations, folders);
+        ConfigSpecReading reading{ .translations = texts,
             .files = {},
             .modName = mod.name,
             .sharedLists = sharedLists != configSpec.end() && sharedLists->is_object() ? &*sharedLists : nullptr,

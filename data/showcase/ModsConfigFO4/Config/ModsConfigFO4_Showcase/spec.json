@@ -3887,6 +3887,20 @@
                   "help": "A token with no fallback, which no translation file has, is shown as it is written.",
                   "default": true,
                   "storage": { "path": ["Texts", "bToken"] }
+                },
+                {
+                  "type": "switcher",
+                  "valueType": "bool",
+                  "text": {
+                    "token": "$ModsConfigFO4_Showcase_FromFile",
+                    "fallback": "A token of its translation file, not installed"
+                  },
+                  "help": {
+                    "token": "$ModsConfigFO4_Showcase_FromFileHelp",
+                    "fallback": "Its translation file is not installed, so it is its fallback."
+                  },
+                  "default": true,
+                  "storage": { "path": ["Texts", "bFromFile"] }
                 }
               ]
             }

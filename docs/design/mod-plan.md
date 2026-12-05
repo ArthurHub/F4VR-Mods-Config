@@ -40,7 +40,7 @@ How a mod's own texts are translated, the same in every mod on the framework (Ch
 - The framework's own texts are `f4cf.` keys in its `f4cf_en.txt`, embedded in the framework and looked up after the mod's English. A mod rewords a framework text by giving its key. The release's `<Mod>_en.txt` is both files in one, so a translator has one file.
 - A text whose wording differs on flat is a second key, `<key>.flat`, in the same file.
 - A text is looked up file by file: `Data\Interface\Translations\<Mod>_<language>.txt` on disk, then `<Mod>_en.txt` on disk, then the mod's embedded English, then the framework's, else the key shows. On flat each file is asked for `<key>.flat` before `<key>`, so a translation without flat wording still shows its language. A file is UTF-16 LE with its BOM or UTF-8; the keys a disk file misses are logged.
-- The language is the game's `sLanguage`, or the mod config's when it sets one, as a language the game has no translation of (`uk`). It covers the mod's own texts, the files M90 reads and, from F101, the texts of the mods on the framework; MCM mods and config specs with a game plugin stay in the game's language, as F4SE loads theirs.
+- The language is the game's `sLanguage`, or the mod config's when it sets one, as a language the game has no translation of (`uk`). It covers the mod's own texts, the config specs' own files M90 reads and, from F101, the texts of the mods on the framework; MCM mods and config specs with a game plugin stay in the game's language, as F4SE loads theirs.
 - Stay English: the Developer tools pages, the log, the spec checker. Key names are translated.
 - A text too long for its place ends in an ellipsis and shows in full on hover or the help line.
 - Contributed translations ship in the release.
@@ -48,7 +48,7 @@ How a mod's own texts are translated, the same in every mod on the framework (Ch
 - **F99** moves Cheat Tools' string table and file reader into the framework, with the lookup above and the packaging function that writes the release's English. M180 moves FallUI's file reader onto its decoding.
 - **M181**: the Language row on the menu's front page lists the game's language and each installed `ModsConfigFO4_<language>.txt`, by the name its `language.name` gives. A Save of another loads the panel's texts again and reads every config spec again, at once, as a config spec's texts are translated when it is read.
 - **M182**: the menu's own `spec.json` gives tokens without a fallback, translated by the mod's own texts; the spec checker reads the embedded English.
-- **M90** reads `Interface\Translations\<modName>_<language>.txt` itself: F4SE loads translations only for an enabled game plugin, so a DLL-only mod has none.
+- **M90** reads a config spec's own `Interface\Translations\<modName>_<language>.txt`, in the panel's language and then English, with `.flat` keys, before the game's translations: F4SE loads translations only for an enabled game plugin, in the game's language.
 - **F100**: the VR keyboard, the controls' own texts and the flat pause menu's entry.
 - **M185**: API version 3 gives the panel's language, and a `LanguageChanged` menu event, which a client of an older header leaves alone.
 - **F101**: the framework's client loads the mod's `common::Texts` in the menu's language as it connects and on the event, so a mod on the framework follows the menu with no code of its own. What the mod handed the menu once as a text, as a quick launch entry's, is handed again.

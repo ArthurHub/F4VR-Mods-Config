@@ -817,6 +817,78 @@ TEST_CASE("ConfigSpecLoader: a config spec that cannot be read, and two with one
     }
 }
 
+namespace
+{
+    /**
+     * The panel's texts loaded in a language while this lives, and in English again after, as the tests run in.
+     */
+    struct PanelLanguage
+    {
+        explicit PanelLanguage(const std::string_view language)
+        {
+            load(language);
+        }
+
+        PanelLanguage(const PanelLanguage&) = delete;
+        PanelLanguage& operator=(const PanelLanguage&) = delete;
+
+        ~PanelLanguage()
+        {
+            load("en");
+        }
+
+        static void load(const std::string_view language)
+        {
+            std::ostringstream english;
+            english << std::ifstream(MODS_CONFIG_STRINGS_EN, std::ios::binary).rdbuf();
+            common::Texts::get().load("ModsConfigFO4", english.str(), language, std::filesystem::path(MODS_CONFIG_TEST_OUTPUT_DIR) / "no-translations");
+        }
+    };
+}
+
+TEST_CASE("ConfigSpecLoader: a config spec's tokens are its translation files', in the panel's language, over the game's translations")
+{
+    const test_files::TempFolder data;
+    data.write("Interface/Translations/MyMod_en.txt", "$mymod.height\tHeight\r\n$mymod.both\tFrom the file\r\n");
+    data.write("Interface/Translations/MyMod_de.txt", "$mymod.height\tHoehe\r\n");
+    model::Translations game;
+    game.add("$mymod.both", "From the game");
+    game.add("$Game_Text", "The game's");
+    const auto read = [&data, &game] {
+        auto mod = spec::loadConfigSpec(R"({ "minSchemaVersion": 1, "modName": "MyMod", "help": "$mymod.height",
+            "pages": [ { "pageDisplayName": "$mymod.both", "help": "$Game_Text", "content": [] } ] })",
+            game,
+            {},
+            { .data = data.path, .myGames = {} });
+        REQUIRE(mod);
+        REQUIRE(mod->pages.size() == 1);
+        return std::move(*mod);
+    };
+
+    SECTION("in English")
+    {
+        const auto mod = read();
+        CHECK(mod.help == "Height");
+        CHECK(mod.pages[0].name == "From the file");
+        // a token its files do not have is the game's
+        CHECK(mod.pages[0].help == "The game's");
+    }
+    SECTION("in the panel's language, with English where its file has no text")
+    {
+        const PanelLanguage german("de");
+        const auto mod = read();
+        CHECK(mod.help == "Hoehe");
+        CHECK(mod.pages[0].name == "From the file");
+        CHECK(mod.pages[0].help == "The game's");
+    }
+    SECTION("with no Data folder, the game's alone")
+    {
+        const auto mod = spec::loadConfigSpec(R"({ "minSchemaVersion": 1, "modName": "MyMod", "help": "$mymod.both", "content": [] })", game);
+        REQUIRE(mod);
+        CHECK(mod->help == "From the game");
+    }
+}
+
 TEST_CASE("ConfigSpecLoader: the mod's own config spec shows the panel's texts of its tokens, and another config spec does not")
 {
     for (const bool isVR : { true, false }) {
