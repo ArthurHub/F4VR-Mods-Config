@@ -10,8 +10,8 @@ namespace
     // the breadcrumb of the Help page, after the menu's
     constexpr auto HELP_CRUMB = "titleBar.help";
 
-    // the breadcrumb of the front page's Developer section, before a config spec's report
-    constexpr auto DEVELOPER_CRUMB = "Developer";
+    // the breadcrumb of the front page's Developer section, before a config spec's report: the section's heading
+    constexpr auto DEVELOPER_CRUMB = "developer.heading";
 }
 
 namespace mods_config::ui
@@ -30,7 +30,7 @@ namespace mods_config::ui
         if (helpShown) {
             crumbs.push_back({ .text = common::text(HELP_CRUMB), .look = CrumbLook::Current });
         } else if (report) {
-            crumbs.push_back({ .text = DEVELOPER_CRUMB, .look = CrumbLook::Link, .target = ToDeveloperSection{} });
+            crumbs.push_back({ .text = common::text(DEVELOPER_CRUMB), .look = CrumbLook::Link, .target = ToDeveloperSection{} });
             crumbs.push_back({ .text = report->displayName, .look = CrumbLook::Current });
         } else if (selection.mod) {
             crumbs.push_back({ .text = mods[*selection.mod].displayName, .look = CrumbLook::Link, .target = Selection{ .mod = selection.mod, .page = {} } });

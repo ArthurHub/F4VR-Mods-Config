@@ -11,6 +11,7 @@
 
 #include "Drawing.h"
 #include "PageRows.h"
+#include "Plural.h"
 #include "Theme.h"
 #include "core/perf/Perf.h"
 
@@ -20,14 +21,6 @@ namespace
 
     // what stands between where a problem is on its page and in spec.json: U+00B7, as its bytes in UTF-8
     constexpr auto WHERE_PATH_SEPARATOR = " \xC2\xB7 ";
-
-    /**
-     * A count of a thing: `1 error`, `2 errors`.
-     */
-    std::string countOf(const std::size_t count, const std::string_view thing)
-    {
-        return std::format("{} {}{}", count, thing, count == 1 ? "" : "s");
-    }
 
     /**
      * What the help line says of a problem: its message, then where it is, on its page and in spec.json, and
@@ -44,35 +37,10 @@ namespace
             help += " " + where + ".";
         }
         if (goes) {
-            help += " Goes to the row.";
+            help += " " + common::text("report.goesToRow");
         }
         return help;
     }
-
-    // the rows of the live copy, and what the help line says of them
-    constexpr auto LIVE_COPY = "Live copy";
-    constexpr auto READ_LIVE_COPY = "Read the live copy";
-    constexpr auto READ_LIVE_COPY_HELP =
-        "Reads this config spec from a copy of its spec.json in My Games, made where there is none, and again each time the copy is saved. Off reads its installed "
-        "spec.json again, and keeps the copy. A read drops the mod's unsaved changes.";
-    constexpr auto LIVE_SPEC = "Live spec.json";
-    constexpr auto RELOAD = "Reload";
-    constexpr auto RELOAD_HELP = "Reads the live copy again now.";
-    constexpr auto OVERWRITE = "Re-copy the installed spec.json";
-    constexpr auto OVERWRITE_HELP = "Copies the installed spec.json over the live copy, which loses the copy's edits, and reads it.";
-    constexpr auto STALE = "The installed spec.json is newer than the live copy.";
-    constexpr auto EDIT = "Edit on desktop";
-    constexpr auto EDIT_HELP = "Opens the live copy in the desktop's editor for .json.";
-    constexpr auto FOLDER = "Reveal in file explorer";
-    constexpr auto FOLDER_HELP = "Opens the live copy's folder on the desktop, with the file selected.";
-
-    // what the help line says of a row of the live copy while the switch is off
-    constexpr auto NEEDS_LIVE_COPY = " Read the live copy first.";
-
-    // what the help line says of the sub-section of the copy, and what its heading says while it is folded and the copy
-    // is stale
-    constexpr auto LIVE_SPEC_HELP = "Reload, overwrite, edit and reveal the live copy.";
-    constexpr auto STALE_FOLDED = "Installed is newer";
 
     // the button of a row of the live copy, in the panel's pixels: as wide as a button's of a page
     constexpr float BUTTON_WIDTH = 160.0f;
@@ -99,8 +67,8 @@ namespace
      */
     struct LiveCopyRow
     {
-        const char* text = nullptr;
-        const char* button = nullptr;
+        std::string text;
+        std::string button;
         bool enabled = true;
         controls::Mark mark = controls::Mark::None;
     };
@@ -113,7 +81,7 @@ namespace
      */
     bool drawLiveCopyRow(const LiveCopyRow& row, const bool on, bool& pointed)
     {
-        ImGui::PushID(row.text);
+        ImGui::PushID(row.text.c_str());
         const auto pos = ImGui::GetCursorScreenPos();
         const float width = controls::rowWidth();
         const auto added = controls::addRow(row.enabled);
@@ -124,7 +92,7 @@ namespace
         const float right = pos.x + width - look().controlHeight - look().space2;
         ImGui::BeginDisabled(!row.enabled);
         float left = right;
-        if (row.button) {
+        if (!row.button.empty()) {
             const auto box = controls::controlBox(right - BUTTON_WIDTH, pos.y, BUTTON_WIDTH);
             controls::drawOutline(box.Min, box.Max, colors().frameBorder);
             controls::drawTextIn(box, row.button, colors().accent, 0.5f, look().space3);
@@ -149,30 +117,30 @@ namespace
     void drawLiveCopy(const model::Mod& mod, ui::LiveCopyRead* read, bool& folded, ui::ReportDrawn& drawn)
     {
         const bool live = !mod.liveCopy.empty();
-        controls::sectionHeading(LIVE_COPY, ImGui::GetCursorScreenPos().x + controls::rowWidth());
+        controls::sectionHeading(common::text("report.liveCopy"), ImGui::GetCursorScreenPos().x + controls::rowWidth());
         ImGui::Indent(look().space3);
-        const auto help = [live](const char* text) {
-            return std::string(text) + (live ? "" : NEEDS_LIVE_COPY);
+        // a row's help, which says to read the copy first while it is not read
+        const auto help = [live](const char* key) {
+            return common::text(key) + (live ? "" : " " + common::text("report.needsLiveCopy"));
         };
 
         bool pointed = false;
-        if (drawLiveCopyRow({ .text = READ_LIVE_COPY }, live, pointed)) {
+        const auto readLiveCopy = common::text("report.readLiveCopy");
+        if (drawLiveCopyRow({ .text = readLiveCopy }, live, pointed)) {
             drawn.liveCopy = live ? ui::LiveCopyAction::TurnOff : ui::LiveCopyAction::TurnOn;
         }
         if (pointed) {
-            drawn.pointed = ui::PointedRow{ .text = READ_LIVE_COPY, .help = READ_LIVE_COPY_HELP, .warning = {}, .invalid = false };
+            drawn.pointed = ui::PointedRow{ .text = readLiveCopy, .help = common::text("report.readLiveCopy.help"), .warning = {}, .invalid = false };
         }
 
         // the sub-section of the copy, whose heading starts where the rows do, and whose rows are a level further in
         const bool stale = live && read && read->stale;
         const float headingLeft = ImGui::GetCursorScreenPos().x;
-        const std::array staleCount{ controls::MarkedCount{ .mark = controls::CountMark::Warning, .text = STALE_FOLDED, .color = colors().warning } };
-        if (foldingHeading("liveSpec",
-                LIVE_SPEC,
-                folded,
-                drawn.pressActed,
-                stale ? std::span<const controls::MarkedCount>(staleCount) : std::span<const controls::MarkedCount>())) {
-            drawn.pointed = ui::PointedRow{ .text = LIVE_SPEC, .help = LIVE_SPEC_HELP, .warning = folded && stale ? STALE : "", .invalid = false };
+        const auto staleText = common::text("report.stale");
+        const auto liveSpec = common::text("report.liveSpec");
+        const std::array staleCount{ controls::MarkedCount{ .mark = controls::CountMark::Warning, .text = common::text("report.stale.folded"), .color = colors().warning } };
+        if (foldingHeading("liveSpec", liveSpec, folded, drawn.pressActed, stale ? std::span<const controls::MarkedCount>(staleCount) : std::span<const controls::MarkedCount>())) {
+            drawn.pointed = ui::PointedRow{ .text = liveSpec, .help = common::text("report.liveSpec.help"), .warning = folded && stale ? staleText : "", .invalid = false };
         }
         if (folded) {
             drawn.pressActed = drawn.pressActed || drawn.liveCopy != ui::LiveCopyAction::None;
@@ -185,12 +153,13 @@ namespace
         const bool hasResult = read && !read->result.empty();
         const bool failed = hasResult && read->failed;
         const auto mark = failed ? controls::Mark::Error : hasResult && !read->seen ? controls::Mark::Info : controls::Mark::None;
-        if (drawLiveCopyRow({ .text = RELOAD, .button = RELOAD, .enabled = live, .mark = mark }, live, pointed)) {
+        const auto reload = common::text("report.reload");
+        if (drawLiveCopyRow({ .text = reload, .button = reload, .enabled = live, .mark = mark }, live, pointed)) {
             drawn.liveCopy = ui::LiveCopyAction::Reload;
         }
         if (pointed) {
-            drawn.pointed = ui::PointedRow{ .text = RELOAD,
-                .help = failed ? read->result : help(RELOAD_HELP),
+            drawn.pointed = ui::PointedRow{ .text = reload,
+                .help = failed ? read->result : help("report.reload.help"),
                 .warning = {},
                 .invalid = failed,
                 .result = hasResult && !failed ? std::string_view(read->result) : std::string_view() };
@@ -200,24 +169,29 @@ namespace
             read->seeing = pointed;
         }
 
-        if (drawLiveCopyRow({ .text = OVERWRITE, .button = "Overwrite", .enabled = live, .mark = stale ? controls::Mark::Warning : controls::Mark::None }, live, pointed)) {
+        const auto overwrite = common::text("report.overwrite");
+        const auto overwriteButton = common::text("report.overwrite.button");
+        if (drawLiveCopyRow({ .text = overwrite, .button = overwriteButton, .enabled = live, .mark = stale ? controls::Mark::Warning : controls::Mark::None }, live, pointed)) {
             drawn.liveCopy = ui::LiveCopyAction::Overwrite;
         }
         if (pointed) {
-            drawn.pointed = ui::PointedRow{ .text = OVERWRITE, .help = help(OVERWRITE_HELP), .warning = stale ? STALE : "", .invalid = false };
+            drawn.pointed = ui::PointedRow{ .text = overwrite, .help = help("report.overwrite.help"), .warning = stale ? staleText : "", .invalid = false };
         }
 
-        if (drawLiveCopyRow({ .text = EDIT, .button = "Open", .enabled = live }, live, pointed)) {
+        const auto open = common::text("report.open");
+        const auto edit = common::text("report.edit");
+        if (drawLiveCopyRow({ .text = edit, .button = open, .enabled = live }, live, pointed)) {
             drawn.liveCopy = ui::LiveCopyAction::Open;
         }
         if (pointed) {
-            drawn.pointed = ui::PointedRow{ .text = EDIT, .help = help(EDIT_HELP), .warning = {}, .invalid = false };
+            drawn.pointed = ui::PointedRow{ .text = edit, .help = help("report.edit.help"), .warning = {}, .invalid = false };
         }
-        if (drawLiveCopyRow({ .text = FOLDER, .button = "Open", .enabled = live }, live, pointed)) {
+        const auto folder = common::text("report.folder");
+        if (drawLiveCopyRow({ .text = folder, .button = open, .enabled = live }, live, pointed)) {
             drawn.liveCopy = ui::LiveCopyAction::Show;
         }
         if (pointed) {
-            drawn.pointed = ui::PointedRow{ .text = FOLDER, .help = help(FOLDER_HELP), .warning = {}, .invalid = false };
+            drawn.pointed = ui::PointedRow{ .text = folder, .help = help("report.folder.help"), .warning = {}, .invalid = false };
         }
         // the sub-section's line, from under its heading to its last row, short of the rows
         const float rowsEnd = ImGui::GetCursorScreenPos().y;
@@ -260,12 +234,12 @@ namespace mods_config::ui
             errors += problem.severity == model::Severity::Error ? 1 : 0;
         }
         const auto warnings = mod.problems.size() - errors;
-        const auto* noProblems = mod.problems.empty() ? "\nNo problems." : "";
+        const auto noProblems = mod.problems.empty() ? "\n" + common::text("report.noProblems") : std::string();
         if (!mod.liveCopy.empty()) {
-            drawPageText(std::format("Read from the live copy, {}. It is read again each time it is saved.{}", mod.liveCopy, noProblems));
+            drawPageText(common::formatText("report.readFrom.liveCopy", mod.liveCopy) + noProblems);
         } else {
-            const auto file = mod.folder.empty() ? std::string("its spec.json") : std::format(R"(Data\ModsConfigFO4\Config\{}\spec.json)", mod.folder);
-            drawPageText(std::format("Read from {}.{}", file, noProblems));
+            const auto file = mod.folder.empty() ? common::text("report.readFrom.itsSpec") : std::format(R"(Data\ModsConfigFO4\Config\{}\spec.json)", mod.folder);
+            drawPageText(common::formatText("report.readFrom", file) + noProblems);
         }
         if (!mod.folder.empty()) {
             drawLiveCopy(mod, read, _liveSpecFolded, drawn);
@@ -279,10 +253,10 @@ namespace mods_config::ui
                 continue;
             }
             auto& folded = isError ? _errorsFolded : _warningsFolded;
-            const auto heading = countOf(count, isError ? "error" : "warning");
+            const auto heading = pluralText(isError ? "developer.errors" : "developer.warnings", count, count);
             if (foldingHeading(isError ? "errors" : "warnings", heading, folded, drawn.pressActed, {}, isError ? controls::Mark::Error : controls::Mark::Warning)) {
-                drawn.pointed = PointedRow{ .text = isError ? "Errors" : "Warnings",
-                    .help = isError ? "What the menu left out of the config spec: all of it, or a part." : "What the menu read that is likely not what is meant.",
+                drawn.pointed = PointedRow{ .text = common::text(isError ? "report.errors" : "report.warnings"),
+                    .help = common::text(isError ? "report.errors.help" : "report.warnings.help"),
                     .warning = {},
                     .invalid = false };
             }

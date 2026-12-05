@@ -5,7 +5,7 @@ What is left to build, in order, and the design questions still open. The design
 ## How the work is done
 
 - One commit at a time, reviewed and tried in the game before it is committed. A milestone ends with its "done when", tried in the headset.
-- Numbering: mod commits `M`, framework `F`, devbench (its own repository) `D`. A new commit takes the next free number: M188, F103, D2.
+- Numbering: mod commits `M`, framework `F`, devbench (its own repository) `D`. A new commit takes the next free number: M189, F103, D2.
 - Game-free code is unit tested ([testing](../agents/testing.md)); the commit that draws a control adds its parsing and tests.
 - A commit that settles an open question updates the design docs.
 
@@ -33,7 +33,8 @@ What is left to build, in order, and the design questions still open. The design
 | M183 | mod       | docs: installing and writing a translation                                     |
 | F102 | framework | A regional language with no file of its own reads its language's (`esmx`)      |
 | M186 | mod       | The menu ships German, and a test checks each shipped file against the English |
-| M187 | mod       | The menu ships French, Spanish, Italian, Polish, Brazilian Portuguese, Russian |
+| M187 | mod       | The Developer section and a config spec's report are translated               |
+| M188 | mod       | The menu ships French, Spanish, Italian, Polish, Brazilian Portuguese, Russian |
 | F98  | framework | imgui: glyphs beyond Western European languages, if a translation needs them   |
 
 How a mod's own texts are translated, the same in every mod on the framework (Cheat Tools moves to it in its own series):
@@ -44,7 +45,7 @@ How a mod's own texts are translated, the same in every mod on the framework (Ch
 - A text whose wording differs on flat is a second key, `<key>.flat`, in the same file.
 - A text is looked up file by file: `Data\Interface\Translations\<Mod>_<language>.txt` on disk, then `<Mod>_en.txt` on disk, then the mod's embedded English, then the framework's, else the key shows. On flat each file is asked for `<key>.flat` before `<key>`, so a translation without flat wording still shows its language. A file is UTF-16 LE with its BOM or UTF-8; the keys a disk file misses are logged.
 - The language is the game's `sLanguage`, or the mod config's when it sets one, as a language the game has no translation of (`uk`). It covers the mod's own texts, the config specs' own files M90 reads and, from F101, the texts of the mods on the framework; MCM mods and config specs with a game plugin stay in the game's language, as F4SE loads theirs.
-- Stay English: the Developer tools pages, the log, the spec checker. Key names are translated.
+- Stay English: the log, the spec checker, and a config spec's problem messages, which the Developer section and a config spec's report show as the log has them. Key names are translated.
 - A text too long for its place ends in an ellipsis and shows in full on hover or the help line.
 - Contributed translations ship in the release.
 
@@ -56,7 +57,7 @@ How a mod's own texts are translated, the same in every mod on the framework (Ch
 - **M185**: API version 3 gives the panel's language, and a `LanguageChanged` menu event, which a client of an older header leaves alone.
 - **F101**: the framework's client loads the mod's `common::Texts` in the menu's language as it connects and on the event, so a mod on the framework follows the menu with no code of its own. What the mod handed the menu once as a text, as a quick launch entry's, is handed again.
 - **F102**: the game's `esmx` reads `ModsConfigFO4_es.txt`, so one Spanish file serves both.
-- **M186**, **M187**: the mod ships `ModsConfigFO4_<language>.txt` in `data/mod/Interface/Translations`, UTF-8, translated by machine and open to fixes, for every language of the game whose letters Roboto has. A unit test checks each has every key of the English and the framework's, with its values (`{}`, `{1}`, their formats) and tags. Japanese and Chinese wait for F98.
+- **M186**, **M188**: the mod ships `ModsConfigFO4_<language>.txt` in `data/mod/Interface/Translations`, UTF-8, translated by machine and open to fixes, for every language of the game whose letters Roboto has. A unit test checks each has every key of the English and the framework's, with its values (`{}`, `{1}`, their formats) and tags. Japanese and Chinese wait for F98.
 - **F98**: the canvas font is the embedded Roboto (Latin, Greek, Cyrillic, Vietnamese). Chinese, Japanese, Korean or Arabic text needs a fallback font merged into it.
 
 ### 15. Advanced features

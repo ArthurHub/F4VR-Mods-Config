@@ -655,6 +655,61 @@ $categories.page.mods	Mods
 ; A value a text shows
 $textStates.unknown	Unbekannt ({})
 
+; The Developer section of the front page, a config spec's report, and its live copy
+$developer.heading	Entwickler
+$developer.heading.help	Die Probleme jeder Config-Spec, für ihren Autor: was das Menü davon ausgelassen hat und was es gelesen hat, das wahrscheinlich nicht so gemeint ist.
+$developer.heading.folded	Eingeklappt: {}.
+$developer.heading.foldedBoth	Eingeklappt: {} und {}.
+$developer.filter	Zeigen
+$developer.filter.help	Welche Config-Specs dieser Abschnitt auflistet: die mit Handlungsbedarf, mit einem Fehler oder einer Warnung oder nicht geladen, alle oder nur die Config-Spec aus den Einstellungen von Mods Config FO4 VR.
+$developer.filter.help.flat	Welche Config-Specs dieser Abschnitt auflistet: die mit Handlungsbedarf, mit einem Fehler oder einer Warnung oder nicht geladen, alle oder nur die Config-Spec aus den Einstellungen von Mods Config FO4.
+$developer.filter.count	{} von {}
+$developer.liveCopy	Live-Kopie
+$developer.notLoaded	Nicht geladen
+$developer.notAvailable	Nicht verfügbar
+$developer.noProblems	Keine Probleme
+$developer.errors.one	{} Fehler
+$developer.errors.other	{} Fehler
+$developer.warnings.one	{} Warnung
+$developer.warnings.other	{} Warnungen
+$developer.row.live	Aus ihrer Live-Kopie gelesen.
+$developer.row.notAvailable	Nicht verfügbar: {}.
+$developer.row.errors	{}: Teile davon sind ausgelassen.
+$developer.row.warnings	{}: gelesen, aber wahrscheinlich nicht so gemeint.
+$developer.row.noProblems	Keine Probleme.
+$developer.row.opens	Öffnet ihren Bericht.
+$report.goesToRow	Springt zur Zeile.
+$report.liveCopy	Live-Kopie
+$report.readLiveCopy	Live-Kopie lesen
+$report.readLiveCopy.help	Liest diese Config-Spec aus einer Kopie ihrer spec.json in My Games, die angelegt wird, wo es keine gibt, und erneut bei jedem Speichern der Kopie. Aus liest wieder ihre installierte spec.json und behält die Kopie. Ein Lesen verwirft die ungespeicherten Änderungen der Mod.
+$report.liveSpec	Live-spec.json
+$report.liveSpec.help	Live-Kopie neu laden, überschreiben, bearbeiten und anzeigen.
+$report.reload	Neu laden
+$report.reload.help	Liest die Live-Kopie jetzt erneut.
+$report.overwrite	Installierte spec.json erneut kopieren
+$report.overwrite.button	Überschreiben
+$report.overwrite.help	Kopiert die installierte spec.json über die Live-Kopie, wodurch deren Änderungen verloren gehen, und liest sie.
+$report.stale	Die installierte spec.json ist neuer als die Live-Kopie.
+$report.stale.folded	Installierte ist neuer
+$report.open	Öffnen
+$report.edit	Auf dem Desktop bearbeiten
+$report.edit.help	Öffnet die Live-Kopie im Editor des Desktops für .json.
+$report.folder	Im Datei-Explorer zeigen
+$report.folder.help	Öffnet den Ordner der Live-Kopie auf dem Desktop, mit der Datei ausgewählt.
+$report.needsLiveCopy	Lies zuerst die Live-Kopie.
+$report.noProblems	Keine Probleme.
+$report.readFrom	Gelesen aus {}.
+$report.readFrom.liveCopy	Gelesen aus der Live-Kopie, {}. Sie wird bei jedem Speichern erneut gelesen.
+$report.readFrom.itsSpec	ihrer spec.json
+$report.errors	Fehler
+$report.errors.help	Was das Menü von der Config-Spec ausgelassen hat: alles oder einen Teil.
+$report.warnings	Warnungen
+$report.warnings.help	Was das Menü gelesen hat, das wahrscheinlich nicht so gemeint ist.
+$liveCopy.notRead	Gelesen um {}: Die Live-Kopie kann nicht gelesen werden. Das Menü zeigt die zuletzt gelesene Kopie.
+$liveCopy.reloaded	Neu geladen um {}.
+$liveCopy.reloadedDropped.one	Neu geladen um {}: {} ungespeicherte Änderung wurde verworfen.
+$liveCopy.reloadedDropped.other	Neu geladen um {}: {} ungespeicherte Änderungen wurden verworfen.
+
 ; The panel's language: language.name is the file's language in itself, as the menu's Language list names it
 $language.name	Deutsch
 $language.game	Sprache des Spiels

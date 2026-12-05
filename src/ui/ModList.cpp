@@ -5,6 +5,7 @@
 #include <functional>
 #include <numeric>
 
+#include "Plural.h"
 #include "core/common/CommonUtils.h"
 
 namespace
@@ -97,8 +98,7 @@ namespace mods_config::ui
                 .where = {},
                 .path = {},
                 .place = {} });
-        _liveCopyReads[std::string(folder)] =
-            LiveCopyRead{ .result = std::format("Read at {}: the live copy cannot be read. The menu shows the copy it read last.", time), .failed = true };
+        _liveCopyReads[std::string(folder)] = LiveCopyRead{ .result = common::formatText("liveCopy.notRead", time), .failed = true };
     }
 
     /**
@@ -167,8 +167,7 @@ namespace mods_config::ui
 
         group();
         _liveCopyReads[folder] =
-            LiveCopyRead{ .result = dropped == 0 ? std::format("Reloaded at {}.", time)
-                                                 : std::format("Reloaded at {}: {} unsaved change{} dropped.", time, dropped, dropped == 1 ? " was" : "s were"),
+            LiveCopyRead{ .result = dropped == 0 ? common::formatText("liveCopy.reloaded", time) : pluralText("liveCopy.reloadedDropped", dropped, time, dropped),
                 .failed = false };
         return placeOfOld;
     }

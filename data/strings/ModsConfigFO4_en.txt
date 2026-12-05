@@ -656,6 +656,61 @@ $categories.page.mods	Mods
 ; A value a text shows
 $textStates.unknown	Unknown ({})
 
+; The Developer section of the front page, a config spec's report, and its live copy
+$developer.heading	Developer
+$developer.heading.help	The problems of each config spec, for its author: what the menu left out of it, and what it read that is likely not meant.
+$developer.heading.folded	Folded: {}.
+$developer.heading.foldedBoth	Folded: {} and {}.
+$developer.filter	Show
+$developer.filter.help	Which config specs this section lists: those that need attention, with an error or a warning or not loaded, all of them, or only the Config spec of Mods Config FO4 VR's settings.
+$developer.filter.help.flat	Which config specs this section lists: those that need attention, with an error or a warning or not loaded, all of them, or only the Config spec of Mods Config FO4's settings.
+$developer.filter.count	{} of {}
+$developer.liveCopy	Live copy
+$developer.notLoaded	Not loaded
+$developer.notAvailable	Not available
+$developer.noProblems	No problems
+$developer.errors.one	{} error
+$developer.errors.other	{} errors
+$developer.warnings.one	{} warning
+$developer.warnings.other	{} warnings
+$developer.row.live	Read from its live copy.
+$developer.row.notAvailable	Not available: {}.
+$developer.row.errors	{}: parts of it are left out.
+$developer.row.warnings	{}: read, and likely not what is meant.
+$developer.row.noProblems	No problems.
+$developer.row.opens	Opens its report.
+$report.goesToRow	Goes to the row.
+$report.liveCopy	Live copy
+$report.readLiveCopy	Read the live copy
+$report.readLiveCopy.help	Reads this config spec from a copy of its spec.json in My Games, made where there is none, and again each time the copy is saved. Off reads its installed spec.json again, and keeps the copy. A read drops the mod's unsaved changes.
+$report.liveSpec	Live spec.json
+$report.liveSpec.help	Reload, overwrite, edit and reveal the live copy.
+$report.reload	Reload
+$report.reload.help	Reads the live copy again now.
+$report.overwrite	Re-copy the installed spec.json
+$report.overwrite.button	Overwrite
+$report.overwrite.help	Copies the installed spec.json over the live copy, which loses the copy's edits, and reads it.
+$report.stale	The installed spec.json is newer than the live copy.
+$report.stale.folded	Installed is newer
+$report.open	Open
+$report.edit	Edit on desktop
+$report.edit.help	Opens the live copy in the desktop's editor for .json.
+$report.folder	Reveal in file explorer
+$report.folder.help	Opens the live copy's folder on the desktop, with the file selected.
+$report.needsLiveCopy	Read the live copy first.
+$report.noProblems	No problems.
+$report.readFrom	Read from {}.
+$report.readFrom.liveCopy	Read from the live copy, {}. It is read again each time it is saved.
+$report.readFrom.itsSpec	its spec.json
+$report.errors	Errors
+$report.errors.help	What the menu left out of the config spec: all of it, or a part.
+$report.warnings	Warnings
+$report.warnings.help	What the menu read that is likely not what is meant.
+$liveCopy.notRead	Read at {}: the live copy cannot be read. The menu shows the copy it read last.
+$liveCopy.reloaded	Reloaded at {}.
+$liveCopy.reloadedDropped.one	Reloaded at {}: {} unsaved change was dropped.
+$liveCopy.reloadedDropped.other	Reloaded at {}: {} unsaved changes were dropped.
+
 ; The panel's language: language.name is the file's language in itself, as the menu's Language list names it
 $language.name	English
 $language.game	Game's language

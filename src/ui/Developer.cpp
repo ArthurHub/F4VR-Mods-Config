@@ -9,6 +9,7 @@
 
 #include "Drawing.h"
 #include "PageRows.h"
+#include "Plural.h"
 #include "Theme.h"
 #include "core/common/CommonUtils.h"
 #include "core/imgui/controls/Choices.h"
@@ -18,19 +19,9 @@ namespace
 {
     using namespace mods_config;
 
-    // the texts of the section's heading and of its filter, and what the help line says of them
-    constexpr auto HEADING = "Developer";
-    constexpr auto HEADING_HELP = "The problems of each config spec, for its author: what the menu left out of it, and what it read that is likely not meant.";
-    constexpr auto FILTER = "Show";
-    constexpr auto FILTER_HELP =
-        "Which config specs this section lists: those that need attention, with an error or a warning or not loaded, all of them, or only the Config spec of Mods Config FO4 VR's "
-        "settings.";
-
-    // the tag of a config spec's row while it is read from its live copy
-    constexpr auto LIVE_COPY_TAG = "Live copy";
-
-    // the options of the filter, as Mods Config FO4 VR's settings have them: the third is the name of its Config spec
-    constexpr std::array FILTER_OPTIONS{ "Needing attention", "All" };
+    // the options of the filter, as Mods Config FO4 VR's settings have them, by the keys of their texts: the third is
+    // the name of its Config spec
+    constexpr std::array FILTER_OPTIONS{ "ownSpec.developer.showConfigSpecs.needingAttention", "ownSpec.developer.showConfigSpecs.all" };
 
     /**
      * What a config spec's row tells: how many errors and warnings it has, and whether it is not loaded, as one that
@@ -56,11 +47,16 @@ namespace
     }
 
     /**
-     * A count of a thing: `1 error`, `2 errors`.
+     * A count of errors, `1 error`, `2 errors`, or of warnings.
      */
-    std::string countOf(const std::size_t count, const std::string_view thing)
+    std::string errorsText(const std::size_t count)
     {
-        return std::format("{} {}{}", count, thing, count == 1 ? "" : "s");
+        return pluralText("developer.errors", count, count);
+    }
+
+    std::string warningsText(const std::size_t count)
+    {
+        return pluralText("developer.warnings", count, count);
     }
 
     /**
@@ -111,10 +107,10 @@ namespace
     {
         std::vector<controls::MarkedCount> counts;
         if (errors > 0) {
-            counts.push_back({ .mark = controls::CountMark::Error, .text = countOf(errors, "error"), .color = colors().error });
+            counts.push_back({ .mark = controls::CountMark::Error, .text = errorsText(errors), .color = colors().error });
         }
         if (warnings > 0) {
-            counts.push_back({ .mark = controls::CountMark::Warning, .text = countOf(warnings, "warning"), .color = colors().warning });
+            counts.push_back({ .mark = controls::CountMark::Warning, .text = warningsText(warnings), .color = colors().warning });
         }
         return counts;
     }
@@ -125,22 +121,29 @@ namespace
      */
     ui::PointedRow configSpecHelp(const model::Mod& mod, const ConfigSpecState& state)
     {
-        const std::string live = mod.liveCopy.empty() ? "" : "Read from its live copy. ";
+        // its sentences, each after the one before with a space
+        std::string help = mod.liveCopy.empty() ? std::string() : common::text("developer.row.live");
+        const auto add = [&help](const std::string& sentence) {
+            help += (help.empty() ? "" : " ") + sentence;
+        };
+        bool invalid = false;
         if (state.notLoaded) {
-            const auto error = std::ranges::find(mod.problems, model::Severity::Error, &model::Problem::severity);
-            return { .text = mod.displayName, .help = live + error->message + " Opens its report.", .warning = {}, .invalid = true };
+            add(std::ranges::find(mod.problems, model::Severity::Error, &model::Problem::severity)->message);
+            invalid = true;
+        } else if (state.notAvailable) {
+            add(common::formatText("developer.row.notAvailable", mod.notAvailable));
+        } else if (state.errors == 0 && state.warnings == 0) {
+            add(common::text("developer.row.noProblems"));
+        } else {
+            if (state.errors > 0) {
+                add(common::formatText("developer.row.errors", errorsText(state.errors)));
+            }
+            if (state.warnings > 0) {
+                add(common::formatText("developer.row.warnings", warningsText(state.warnings)));
+            }
         }
-        if (state.notAvailable) {
-            return { .text = mod.displayName, .help = std::format("{}Not available: {}. Opens its report.", live, mod.notAvailable), .warning = {}, .invalid = false };
-        }
-        std::string help;
-        if (state.errors > 0) {
-            help = countOf(state.errors, "error") + ": parts of it are left out.";
-        }
-        if (state.warnings > 0) {
-            help += (help.empty() ? "" : " ") + countOf(state.warnings, "warning") + ": read, and likely not what is meant.";
-        }
-        return { .text = mod.displayName, .help = live + (help.empty() ? "No problems." : help) + " Opens its report.", .warning = {}, .invalid = false };
+        add(common::text("developer.row.opens"));
+        return { .text = mod.displayName, .help = std::move(help), .warning = {}, .invalid = invalid };
     }
 }
 
@@ -182,13 +185,16 @@ namespace mods_config::ui
             warnings += state.warnings;
         }
         const auto hidden = view.folded ? problemCounts(errors, warnings) : std::vector<controls::MarkedCount>{};
-        controls::drawFoldingHeading(HEADING, headingPos, width, view.folded, hidden);
+        const auto heading = common::text("developer.heading");
+        controls::drawFoldingHeading(heading, headingPos, width, view.folded, hidden);
         if (onHeading) {
-            auto help = std::string(HEADING_HELP);
-            if (!hidden.empty()) {
-                help += " Folded: " + hidden.front().text + (hidden.size() > 1 ? " and " + hidden.back().text : "") + ".";
+            auto help = common::text("developer.heading.help");
+            if (hidden.size() == 1) {
+                help += " " + common::formatText("developer.heading.folded", hidden.front().text);
+            } else if (hidden.size() > 1) {
+                help += " " + common::formatText("developer.heading.foldedBoth", hidden.front().text, hidden.back().text);
             }
-            drawn.pointed = PointedRow{ .text = HEADING, .help = std::move(help), .warning = {}, .invalid = false };
+            drawn.pointed = PointedRow{ .text = heading, .help = std::move(help), .warning = {}, .invalid = false };
         }
         if (view.folded) {
             return drawn;
@@ -202,8 +208,8 @@ namespace mods_config::ui
         // the filter
         const float right = headingPos.x + width - look().controlHeight - look().space2;
         std::vector<model::Option> options;
-        for (const auto* text : FILTER_OPTIONS) {
-            options.push_back({ .value = static_cast<int>(options.size()), .text = text });
+        for (const auto* key : FILTER_OPTIONS) {
+            options.push_back({ .value = static_cast<int>(options.size()), .text = common::text(key) });
         }
         if (const auto* configSpec = namedConfigSpec(mods, view.configSpec)) {
             options.push_back({ .value = static_cast<int>(options.size()), .text = configSpec->displayName });
@@ -224,10 +230,13 @@ namespace mods_config::ui
         }
         const auto filterText = chosen ? std::string_view(options[*chosen].text) : std::string_view();
         const float stepperLeft = controls::drawStepper(right, filterPos.y, row, filterText, controls::Tone::Normal, chosen, options.size());
-        controls::drawText(textLeft, stepperLeft - look().space3, filterPos.y, look().controlHeight, colors().accent, FILTER);
-        controls::drawTag(textLeft + controls::textWidth(FILTER) + look().space2, filterPos.y + look().controlHeight * 0.5f, std::format("{} of {}", listed.size(), configSpecs));
+        const auto filter = common::text("developer.filter");
+        controls::drawText(textLeft, stepperLeft - look().space3, filterPos.y, look().controlHeight, colors().accent, filter);
+        controls::drawTag(textLeft + controls::textWidth(filter) + look().space2,
+            filterPos.y + look().controlHeight * 0.5f,
+            common::formatText("developer.filter.count", listed.size(), configSpecs));
         if (row.pointed) {
-            drawn.pointed = PointedRow{ .text = FILTER, .help = FILTER_HELP, .warning = {}, .invalid = false };
+            drawn.pointed = PointedRow{ .text = filter, .help = common::text("developer.filter.help"), .warning = {}, .invalid = false };
         }
 
         // a row for each config spec
@@ -250,18 +259,19 @@ namespace mods_config::ui
                 colors().accent);
             float left = right;
             if (state.notLoaded) {
-                const std::array counts{ controls::MarkedCount{ .mark = controls::CountMark::Error, .text = "Not loaded", .color = colors().error } };
+                const std::array counts{ controls::MarkedCount{ .mark = controls::CountMark::Error, .text = common::text("developer.notLoaded"), .color = colors().error } };
                 left = controls::drawMarkedCounts(right, pos.y, counts);
             } else if (state.errors > 0 || state.warnings > 0) {
                 left = controls::drawMarkedCounts(right, pos.y, problemCounts(state.errors, state.warnings));
             } else {
-                const auto* text = state.notAvailable ? "Not available" : "No problems";
+                const auto text = common::text(state.notAvailable ? "developer.notAvailable" : "developer.noProblems");
                 left = std::floor(right - controls::textWidth(text));
                 controls::drawText(left, right, pos.y, look().controlHeight, colors().muted, text);
             }
             if (!mod.liveCopy.empty()) {
-                left -= controls::tagWidth(LIVE_COPY_TAG) + look().space3;
-                controls::drawTag(left, pos.y + look().controlHeight * 0.5f, LIVE_COPY_TAG);
+                const auto tag = common::text("developer.liveCopy");
+                left -= controls::tagWidth(tag) + look().space3;
+                controls::drawTag(left, pos.y + look().controlHeight * 0.5f, tag);
             }
             controls::drawText(textLeft, left - look().space3, pos.y, look().controlHeight, colors().accent, mod.displayName);
             if (onRow) {
