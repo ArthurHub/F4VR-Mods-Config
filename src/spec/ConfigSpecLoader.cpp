@@ -21,6 +21,7 @@
 #include "RequirementSpec.h"
 #include "StorageSpec.h"
 #include "core/common/CommonUtils.h"
+#include "core/common/Texts.h"
 #include "core/config/ConfigBase.h"
 #include "model/Categories.h"
 
@@ -81,6 +82,40 @@ namespace
             reading.report(model::Severity::Error, "The page's rows are given by its mod's client, as its contentFromClientCallback says: its content is not read.");
         }
         return true;
+    }
+
+    /**
+     * Whether a config spec is the menu's own, by its modName in either game: its texts are `$` tokens of the panel's
+     * texts, as the code's are, so they are in the panel's language.
+     */
+    bool isOwnConfigSpec(const std::string& modName)
+    {
+        const auto name = common::str_tolower(modName);
+        return name == "modsconfigfo4vr" || name == "modsconfigfo4";
+    }
+
+    /**
+     * Adds the panel's text of each `$` token in a config spec's JSON, which the menu's own config spec is read with in
+     * place of the game's translations. A token the panel has no text of is left out, so it is reported as it is read.
+     */
+    void addPanelTexts(const Json& value, model::Translations& texts)
+    {
+        if (value.is_structured()) {
+            for (const auto& item : value) {
+                addPanelTexts(item, texts);
+            }
+            return;
+        }
+        if (!value.is_string()) {
+            return;
+        }
+        const auto& token = value.get_ref<const std::string&>();
+        if (!token.starts_with('$') || texts.has(token)) {
+            return;
+        }
+        if (const auto key = std::string_view(token).substr(1); common::Texts::get().has(key)) {
+            texts.add(token, common::text(key));
+        }
     }
 
     /**
@@ -305,7 +340,12 @@ namespace mods_config::spec
         }
         const auto sharedLists = configSpec.find("sharedLists");
         const auto sharedPresetLists = configSpec.find("sharedPresetLists");
-        ConfigSpecReading reading{ .translations = translations,
+        model::Translations panelTexts;
+        const bool own = isOwnConfigSpec(mod.name);
+        if (own) {
+            addPanelTexts(configSpec, panelTexts);
+        }
+        ConfigSpecReading reading{ .translations = own ? panelTexts : translations,
             .files = {},
             .modName = mod.name,
             .sharedLists = sharedLists != configSpec.end() && sharedLists->is_object() ? &*sharedLists : nullptr,

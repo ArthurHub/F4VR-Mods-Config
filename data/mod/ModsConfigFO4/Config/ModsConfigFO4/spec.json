@@ -2,10 +2,7 @@
   "minSchemaVersion": 1,
   "modName": { "vr": "ModsConfigFO4VR", "flat": "ModsConfigFO4" },
   "displayName": { "vr": "Mods Config FO4 VR", "flat": "Mods Config FO4" },
-  "help": {
-    "vr": "This menu: the panel it stands on, the buttons that work it, and the pointer you use it with.",
-    "flat": "This menu: the categories of its mod list, and the tools for a config spec's author."
-  },
+  "help": "$ownSpec.help",
   "category": "Interface",
   "specVersion": 1,
   "files": {
@@ -25,45 +22,42 @@
   "applies": "live",
   "sharedPresetLists": {
     "pointer": [
-      { "rgb": [190, 255, 190], "text": "Soft green" },
-      { "rgb": [10, 250, 120], "text": "Pip-Boy green" },
-      { "rgb": [255, 255, 255], "text": "White" },
-      { "rgb": [255, 182, 66], "text": "Amber" },
-      { "rgb": [120, 160, 255], "text": "Blue" },
-      { "rgb": [95, 212, 255], "text": "Cyan" }
+      { "rgb": [190, 255, 190], "text": "$ownSpec.preset.softGreen" },
+      { "rgb": [10, 250, 120], "text": "$ownSpec.preset.pipBoyGreen" },
+      { "rgb": [255, 255, 255], "text": "$ownSpec.preset.white" },
+      { "rgb": [255, 182, 66], "text": "$ownSpec.preset.amber" },
+      { "rgb": [120, 160, 255], "text": "$ownSpec.preset.blue" },
+      { "rgb": [95, 212, 255], "text": "$ownSpec.preset.cyan" }
     ]
   },
   "content": [
     { "type": "image", "texture": { "vr": "ModsConfigFO4VR/banner.dds", "flat": "ModsConfigFO4/banner.dds" }, "width": 720 },
     {
       "type": "text",
-      "text": "<font color='#AAAAAA' size=13>Version: {clientState:modVersion}</font>",
+      "text": "$ownSpec.front.version",
       "html": true
     },
     {
       "type": "section",
-      "text": "About",
+      "text": "$ownSpec.section.about",
       "content": [
         {
           "type": "text",
-          "text": {
-            "vr": "A modern, VR-first configuration menu for Fallout 4 VR mods: every mod's settings in one place, changed in the headset with your hands. The menu stands in the world beside you and never pauses the game, so you see and feel your changes while it is open, without closing and opening it between tries. A mod that supports it shows each change live, as you make it. It reads a mod's config spec, or the MCM menu it already has.",
-            "flat": "A modern configuration menu for Fallout 4 mods: every mod's settings in one place. A mod that supports it shows each change live, as you make it. It reads a mod's config spec, or the MCM menu it already has."
-          }
+          "text": "$ownSpec.front.about"
         }
       ]
     },
     { "type": "spacer" },
     {
       "type": "section",
-      "text": "Language",
+      "text": "$ownSpec.section.language",
       "content": [
         {
           "type": "dropdown",
           "valueType": "string",
           "id": "panelLanguage",
-          "text": "Language",
-          "help": "The language of the menu's own texts: the game's, or one whose translation file is installed. Other mods' texts stay in the game's language.",
+          "text": "$ownSpec.main.language",
+          "help": "$ownSpec.main.language.help",
           "default": "",
           "valueOptions": { "listFromClientCallback": true },
           "storage": { "path": ["Main", "sLanguage"] }
@@ -73,16 +67,13 @@
     { "type": "spacer" },
     {
       "type": "section",
-      "text": "Help",
+      "text": "$ownSpec.section.help",
       "content": [
         {
           "type": "button",
-          "text": { "vr": "Mods Config FO4 VR wiki", "flat": "Mods Config FO4 wiki" },
-          "help": {
-            "vr": "Opens the Mods Config FO4 VR wiki in your browser. Take off the headset to read it on your monitor.",
-            "flat": "Opens the Mods Config FO4 wiki in your browser."
-          },
-          "buttonText": "Open",
+          "text": "$ownSpec.button.wiki",
+          "help": "$ownSpec.button.wiki.help",
+          "buttonText": "$ownSpec.button.open",
           "action": {
             "type": "OpenURL",
             "url": "https://github.com/ArthurHub/F4VR-Mods-Config/blob/main/docs/README.md"
@@ -91,26 +82,26 @@
         { "type": "spacer" },
         {
           "type": "text",
-          "text": "See ? / Help, in the title bar, for how the menu works."
+          "text": "$ownSpec.front.helpText"
         }
       ]
     }
   ],
   "pages": [
     {
-      "pageDisplayName": "Panel",
-      "help": "How big the menu is, and where it stands.",
+      "pageDisplayName": "$ownSpec.page.panel",
+      "help": "$ownSpec.page.panel.help",
       "visibleWhen": { "game": "vr" },
       "content": [
         {
           "type": "section",
-          "text": "Size and place",
+          "text": "$ownSpec.section.sizeAndPlace",
           "content": [
             {
               "type": "slider",
               "valueType": "float",
-              "text": "Scale",
-              "help": "How large the menu is, with its text and its rows. To read it better, make it larger or bring it nearer.",
+              "text": "$ownSpec.panel.scale",
+              "help": "$ownSpec.panel.scale.help",
               "default": 6.0,
               "valueOptions": { "min": 3.0, "max": 12.0, "step": 0.5 },
               "storage": { "path": ["Panel", "fScale"] }
@@ -118,8 +109,8 @@
             {
               "type": "slider",
               "valueType": "float",
-              "text": "Distance",
-              "help": "How far from your eyes the menu stands, in game units of about 1.4 cm.",
+              "text": "$ownSpec.panel.distance",
+              "help": "$ownSpec.panel.distance.help",
               "default": 160.0,
               "valueOptions": { "min": 40.0, "max": 300.0, "step": 5.0 },
               "storage": { "path": ["Panel", "fDistance"] }
@@ -127,8 +118,8 @@
             {
               "type": "slider",
               "valueType": "float",
-              "text": "Raise",
-              "help": "How far above your eyes the menu stands, in game units. Below zero is below the eyes.",
+              "text": "$ownSpec.panel.height",
+              "help": "$ownSpec.panel.height.help",
               "default": -40.0,
               "valueOptions": { "min": -100.0, "max": 100.0, "step": 5.0 },
               "storage": { "path": ["Panel", "fHeight"] }
@@ -136,8 +127,8 @@
             {
               "type": "slider",
               "valueType": "int",
-              "text": "Background opacity",
-              "help": "How much the background hides the world behind the menu: 0 is clear, 255 is solid. Raise it if the text is hard to read against a bright sky.",
+              "text": "$ownSpec.panel.backgroundOpacity",
+              "help": "$ownSpec.panel.backgroundOpacity.help",
               "default": 217,
               "valueOptions": { "min": 0, "max": 255, "step": 1 },
               "storage": { "path": ["Panel", "iBackgroundOpacity"] }
@@ -147,14 +138,14 @@
         { "type": "spacer" },
         {
           "type": "section",
-          "text": "Layout and scrolling",
-          "help": "How much the menu shows, with its text at the same size, and how fast it scrolls.",
+          "text": "$ownSpec.section.layoutAndScrolling",
+          "help": "$ownSpec.section.layoutAndScrolling.help",
           "content": [
             {
               "type": "slider",
               "valueType": "float",
-              "text": "Scroll speed",
-              "help": "How fast the thumbstick of the hand that points scrolls the menu, in lines a second when pushed all the way. 0 is no scrolling.",
+              "text": "$ownSpec.pointer.scrollSpeed",
+              "help": "$ownSpec.pointer.scrollSpeed.help",
               "default": 50.0,
               "valueOptions": { "min": 0.0, "max": 100.0, "step": 1.0 },
               "storage": { "path": ["Pointer", "fScrollSpeed"] }
@@ -162,8 +153,8 @@
             {
               "type": "slider",
               "valueType": "float",
-              "text": "Width",
-              "help": "The room the menu has for its rows, across. A wider menu shows more of a row.",
+              "text": "$ownSpec.panel.panelWidth",
+              "help": "$ownSpec.panel.panelWidth.help",
               "default": 30.0,
               "valueOptions": { "min": 16.0, "max": 60.0, "step": 1.0 },
               "storage": { "path": ["Panel", "fPanelWidth"] }
@@ -171,8 +162,8 @@
             {
               "type": "slider",
               "valueType": "float",
-              "text": "Height",
-              "help": "The room the menu has for its rows, up and down. A higher menu shows more of a page.",
+              "text": "$ownSpec.panel.panelHeight",
+              "help": "$ownSpec.panel.panelHeight.help",
               "default": 16.0,
               "valueOptions": { "min": 10.0, "max": 40.0, "step": 1.0 },
               "storage": { "path": ["Panel", "fPanelHeight"] }
@@ -180,8 +171,8 @@
             {
               "type": "slider",
               "valueType": "float",
-              "text": "Mod list width",
-              "help": "How wide the list of mods on the left is. Widen it if your mods' names are cut short.",
+              "text": "$ownSpec.panel.treeWidth",
+              "help": "$ownSpec.panel.treeWidth.help",
               "default": 8.0,
               "valueOptions": { "min": 4.0, "max": 20.0, "step": 0.5 },
               "storage": { "path": ["Panel", "fTreeWidth"] }
@@ -189,8 +180,8 @@
             {
               "type": "slider",
               "valueType": "int",
-              "text": "Min mods to group by category",
-              "help": "The mod list is grouped by category when it has at least this many mods. A shorter list is one list by name. 0 always groups it.",
+              "text": "$ownSpec.panel.categoriesMinMods",
+              "help": "$ownSpec.panel.categoriesMinMods.help",
               "default": 20,
               "valueOptions": { "min": 0, "max": 100, "step": 1 },
               "storage": { "path": ["Panel", "iCategoriesMinMods"] }
@@ -200,16 +191,16 @@
         { "type": "spacer" },
         {
           "type": "section",
-          "text": "Placement",
-          "help": "The menu's shape, and how it follows you and your hand.",
+          "text": "$ownSpec.section.placement",
+          "help": "$ownSpec.section.placement.help",
           "isCollapsible": true,
           "collapsed": true,
           "content": [
             {
               "type": "slider",
               "valueType": "float",
-              "text": "Tilt",
-              "help": "How far the top of the menu leans back, in degrees.",
+              "text": "$ownSpec.panel.tilt",
+              "help": "$ownSpec.panel.tilt.help",
               "default": 6.0,
               "valueOptions": { "min": -45.0, "max": 45.0, "step": 1.0 },
               "storage": { "path": ["Panel", "fTilt"] }
@@ -217,8 +208,8 @@
             {
               "type": "slider",
               "valueType": "float",
-              "text": "Curve",
-              "help": "How much the menu curves around you: at 1 its sides are as far from your eyes as its middle, higher is flatter, and 0 is flat.",
+              "text": "$ownSpec.panel.curve",
+              "help": "$ownSpec.panel.curve.help",
               "default": 1.0,
               "valueOptions": { "min": 0.0, "max": 3.0, "step": 0.05 },
               "storage": { "path": ["Panel", "fCurve"] }
@@ -226,8 +217,8 @@
             {
               "type": "slider",
               "valueType": "float",
-              "text": "Recenter distance",
-              "help": "The menu comes back in front of you when you are further than this from it, in game units. 0 leaves it where it is. Applies the next time the menu opens.",
+              "text": "$ownSpec.panel.recenterDistance",
+              "help": "$ownSpec.panel.recenterDistance.help",
               "default": 350.0,
               "valueOptions": { "min": 0.0, "max": 1000.0, "step": 10.0 },
               "storage": { "path": ["Panel", "fRecenterDistance"] }
@@ -235,8 +226,8 @@
             {
               "type": "slider",
               "valueType": "float",
-              "text": "Move smoothing",
-              "help": "How long the menu takes to catch up with the hand that moves it, in seconds. Higher is steadier. 0 is no smoothing.",
+              "text": "$ownSpec.panel.moveSmoothing",
+              "help": "$ownSpec.panel.moveSmoothing.help",
               "default": 0.05,
               "valueOptions": { "min": 0.0, "max": 0.5, "step": 0.01 },
               "storage": { "path": ["Panel", "fMoveSmoothing"] }
@@ -246,15 +237,15 @@
       ]
     },
     {
-      "pageDisplayName": "Panel",
-      "help": "The menu's text, its window, the key that opens it, and the gamepad's speeds.",
+      "pageDisplayName": "$ownSpec.page.panel",
+      "help": "$ownSpec.page.panel.help",
       "visibleWhen": { "game": "flat" },
       "content": [
         {
           "type": "slider",
           "valueType": "float",
-          "text": "Text size",
-          "help": "How big the menu's text is. Larger text leaves fewer rows in the window.",
+          "text": "$ownSpec.panel.textSize",
+          "help": "$ownSpec.panel.textSize.help",
           "default": 1.0,
           "valueOptions": { "min": 0.6, "max": 1.6, "step": 0.05 },
           "storage": { "path": ["Panel", "fTextSize"] }
@@ -263,8 +254,8 @@
           "type": "slider",
           "valueType": "int",
           "id": "flatBackgroundOpacity",
-          "text": "Background opacity",
-          "help": "How much the background hides the game behind the menu: 0 is clear, 255 is solid.",
+          "text": "$ownSpec.panel.backgroundOpacity",
+          "help": "$ownSpec.panel.backgroundOpacity.help",
           "default": 217,
           "valueOptions": { "min": 0, "max": 255, "step": 1 },
           "storage": { "path": ["Panel", "iBackgroundOpacity"] }
@@ -273,8 +264,8 @@
           "type": "keyBinding",
           "id": "openKey",
           "valueType": "string",
-          "text": "Open key",
-          "help": "The key that opens and closes the menu, and shows it again when it is minimized, with the Ctrl, Alt and Shift held. While a gamepad is connected, the second box is its button.",
+          "text": "$ownSpec.main.openMenuKey",
+          "help": "$ownSpec.main.openMenuKey.help",
           "default": "36",
           "storage": { "path": ["Main", "sOpenMenuKey"] },
           "gamepad": "openPad"
@@ -283,22 +274,22 @@
           "type": "keyBinding",
           "id": "openPad",
           "valueType": "string",
-          "text": "Open key (gamepad)",
-          "help": "The gamepad's button that opens and closes the menu, or a chord: hold buttons, press the last, and let go. Its buttons still reach the game too.",
+          "text": "$ownSpec.main.openMenuPad",
+          "help": "$ownSpec.main.openMenuPad.help",
           "default": "272+276",
           "storage": { "path": ["Main", "sOpenMenuPad"] }
         },
         { "type": "spacer" },
         {
           "type": "section",
-          "text": "Size and place",
-          "help": "The menu's window, which moving and resizing it with the mouse sets too, and the list of mods in it.",
+          "text": "$ownSpec.section.sizeAndPlace",
+          "help": "$ownSpec.section.sizeAndPlace.help",
           "content": [
             {
               "type": "slider",
               "valueType": "float",
-              "text": "Width",
-              "help": "How much of the screen's width the window takes. A wider window has more room for its rows.",
+              "text": "$ownSpec.panel.screenWidth",
+              "help": "$ownSpec.panel.screenWidth.help",
               "default": 0.7,
               "valueOptions": { "min": 0.2, "max": 1.0, "step": 0.01 },
               "storage": { "path": ["Panel", "fScreenWidth"] }
@@ -306,8 +297,8 @@
             {
               "type": "slider",
               "valueType": "float",
-              "text": "Height",
-              "help": "How much of the screen's height the window takes. A taller window has more room for its rows.",
+              "text": "$ownSpec.panel.screenHeight",
+              "help": "$ownSpec.panel.screenHeight.help",
               "default": 0.667,
               "valueOptions": { "min": 0.2, "max": 1.0, "step": 0.01 },
               "storage": { "path": ["Panel", "fScreenHeight"] }
@@ -315,8 +306,8 @@
             {
               "type": "slider",
               "valueType": "float",
-              "text": "Horizontal place",
-              "help": "Where the window's middle is, from the screen's left edge (0) to its right edge (1). The window stays on the screen.",
+              "text": "$ownSpec.panel.screenX",
+              "help": "$ownSpec.panel.screenX.help",
               "default": 0.5,
               "valueOptions": { "min": 0.0, "max": 1.0, "step": 0.01 },
               "storage": { "path": ["Panel", "fScreenX"] }
@@ -324,8 +315,8 @@
             {
               "type": "slider",
               "valueType": "float",
-              "text": "Vertical place",
-              "help": "Where the window's middle is, from the screen's top edge (0) to its bottom edge (1). The window stays on the screen.",
+              "text": "$ownSpec.panel.screenY",
+              "help": "$ownSpec.panel.screenY.help",
               "default": 0.5,
               "valueOptions": { "min": 0.0, "max": 1.0, "step": 0.01 },
               "storage": { "path": ["Panel", "fScreenY"] }
@@ -334,8 +325,8 @@
               "type": "slider",
               "valueType": "float",
               "id": "flatTreeWidth",
-              "text": "Tree width",
-              "help": "How wide the list of mods on the left is. Widen it if your mods' names are cut short. Dragging the gap beside it with the mouse sets it too.",
+              "text": "$ownSpec.panel.treeWidth",
+              "help": "$ownSpec.panel.treeWidth.help",
               "default": 8.0,
               "valueOptions": { "min": 4.0, "max": 20.0, "step": 0.5 },
               "storage": { "path": ["Panel", "fTreeWidth"] }
@@ -344,17 +335,17 @@
               "type": "slider",
               "valueType": "int",
               "id": "flatCategoriesMinMods",
-              "text": "Min mods to group by category",
-              "help": "The mod list is grouped by category when it has at least this many mods. A shorter list is one list by name. 0 always groups it.",
+              "text": "$ownSpec.panel.categoriesMinMods",
+              "help": "$ownSpec.panel.categoriesMinMods.help",
               "default": 20,
               "valueOptions": { "min": 0, "max": 100, "step": 1 },
               "storage": { "path": ["Panel", "iCategoriesMinMods"] }
             },
             {
               "type": "button",
-              "text": "Reset size and place",
-              "help": "Puts the window back in the middle of the screen at its first size, and the list of mods at its first width. Save keeps it.",
-              "buttonText": "Reset",
+              "text": "$ownSpec.button.resetWindow",
+              "help": "$ownSpec.button.resetWindow.help",
+              "buttonText": "$ownSpec.button.reset",
               "action": { "type": "CallNativeFunction", "function": "resetWindow" }
             }
           ]
@@ -362,14 +353,14 @@
         { "type": "spacer" },
         {
           "type": "section",
-          "text": "Gamepad",
-          "help": "With a gamepad, the right stick moves the cursor, A or RT presses, B goes back, and the left stick scrolls, and steps a slider pushed to a side.",
+          "text": "$ownSpec.section.gamepad",
+          "help": "$ownSpec.section.gamepad.help",
           "content": [
             {
               "type": "slider",
               "valueType": "float",
-              "text": "Cursor speed",
-              "help": "How fast the right stick moves the cursor pushed all the way, in the screen's heights a second. A smaller push moves it slower.",
+              "text": "$ownSpec.gamepad.cursorSpeed",
+              "help": "$ownSpec.gamepad.cursorSpeed.help",
               "default": 0.8,
               "valueOptions": { "min": 0.0, "max": 3.0, "step": 0.05 },
               "storage": { "path": ["Gamepad", "fCursorSpeed"] }
@@ -377,8 +368,8 @@
             {
               "type": "slider",
               "valueType": "float",
-              "text": "Scroll speed",
-              "help": "How fast the left stick scrolls pushed all the way, in lines of text a second.",
+              "text": "$ownSpec.gamepad.scrollSpeed",
+              "help": "$ownSpec.gamepad.scrollSpeed.help",
               "default": 50.0,
               "valueOptions": { "min": 0.0, "max": 100.0, "step": 1.0 },
               "storage": { "path": ["Gamepad", "fScrollSpeed"] }
@@ -388,18 +379,18 @@
       ]
     },
     {
-      "pageDisplayName": "Controls",
-      "help": "The buttons that open, move and work the menu.",
+      "pageDisplayName": "$ownSpec.page.controls",
+      "help": "$ownSpec.page.controls.help",
       "visibleWhen": { "game": "vr" },
       "content": [
         {
           "type": "section",
-          "text": "Bindings",
+          "text": "$ownSpec.section.bindings",
           "content": [
             {
               "type": "cf.inputBinding",
-              "text": "Open the menu",
-              "help": "Opens and closes this menu. With FRIK installed, FRIK's own config no longer opens with it.",
+              "text": "$ownSpec.main.openMenuBinding",
+              "help": "$ownSpec.main.openMenuBinding.help",
               "default": {
                 "hand": "primary",
                 "type": "longpress",
@@ -411,8 +402,8 @@
             },
             {
               "type": "cf.inputBinding",
-              "text": "Back",
-              "help": "One step back, on the hand that points at the menu. On the menu's front page it closes the menu.",
+              "text": "$ownSpec.main.backBinding",
+              "help": "$ownSpec.main.backBinding.help",
               "default": { "hand": "any", "type": "tap", "button": "grip" },
               "valueOptions": {
                 "types": ["tap", "press", "release", "longpress", "double"],
@@ -422,8 +413,8 @@
             },
             {
               "type": "cf.inputBinding",
-              "text": "Move the menu",
-              "help": "Point at the menu and hold this on that hand: the menu follows the hand until you let go. Make it longer than Back's tap on the same button.",
+              "text": "$ownSpec.panel.moveBinding",
+              "help": "$ownSpec.panel.moveBinding.help",
               "default": {
                 "hand": "any",
                 "type": "hold",
@@ -438,8 +429,8 @@
             },
             {
               "type": "cf.inputBinding",
-              "text": "Recenter the menu",
-              "help": "Brings the menu back in front of you, where you look now, also after you moved it.",
+              "text": "$ownSpec.panel.recenterBinding",
+              "help": "$ownSpec.panel.recenterBinding.help",
               "default": {
                 "hand": "offhand",
                 "type": "longpress",
@@ -452,12 +443,12 @@
         { "type": "spacer" },
         {
           "type": "section",
-          "text": "Feedback",
+          "text": "$ownSpec.section.feedback",
           "content": [
             {
               "type": "cf.haptic",
-              "text": "Press haptic",
-              "help": "The pulse the hand that points gets when its press does something, as showing a mod's page.",
+              "text": "$ownSpec.pointer.pressHaptic",
+              "help": "$ownSpec.pointer.pressHaptic.help",
               "default": "Tick",
               "storage": { "path": ["Pointer", "sPressHaptic"] }
             }
@@ -466,18 +457,18 @@
       ]
     },
     {
-      "pageDisplayName": "Pointer",
-      "help": "The ray from your hand, and the mark where it meets the menu.",
+      "pageDisplayName": "$ownSpec.page.pointer",
+      "help": "$ownSpec.page.pointer.help",
       "visibleWhen": { "game": "vr" },
       "content": [
         {
           "type": "section",
-          "text": "Ray",
+          "text": "$ownSpec.section.ray",
           "content": [
             {
               "type": "cf.color",
-              "text": "Color",
-              "help": "The ray's color, and how opaque it is.",
+              "text": "$ownSpec.pointer.rayColor",
+              "help": "$ownSpec.pointer.rayColor.help",
               "default": { "rgb": [190, 255, 190], "alpha": 200 },
               "valueOptions": { "sharedPresets": "pointer" },
               "storage": { "path": ["Pointer", "cRayColor"] }
@@ -485,8 +476,8 @@
             {
               "type": "slider",
               "valueType": "float",
-              "text": "Width",
-              "help": "How wide the ray is, in game units.",
+              "text": "$ownSpec.pointer.rayWidth",
+              "help": "$ownSpec.pointer.rayWidth.help",
               "default": 0.2,
               "valueOptions": { "min": 0.05, "max": 1.0, "step": 0.05 },
               "storage": { "path": ["Pointer", "fRayWidth"] }
@@ -494,8 +485,8 @@
             {
               "type": "slider",
               "valueType": "float",
-              "text": "Length",
-              "help": "The longest the ray gets, in game units. It ends at the mark when the menu is nearer.",
+              "text": "$ownSpec.pointer.rayMaxLength",
+              "help": "$ownSpec.pointer.rayMaxLength.help",
               "default": 25.0,
               "valueOptions": { "min": 5.0, "max": 100.0, "step": 1.0 },
               "storage": { "path": ["Pointer", "fRayMaxLength"] }
@@ -503,8 +494,8 @@
             {
               "type": "slider",
               "valueType": "float",
-              "text": "Fade",
-              "help": "How long the ray fades in and out at its two ends, in game units.",
+              "text": "$ownSpec.pointer.rayFade",
+              "help": "$ownSpec.pointer.rayFade.help",
               "default": 4.0,
               "valueOptions": { "min": 0.0, "max": 20.0, "step": 0.5 },
               "storage": { "path": ["Pointer", "fRayFade"] }
@@ -514,12 +505,12 @@
         { "type": "spacer" },
         {
           "type": "section",
-          "text": "Mark",
+          "text": "$ownSpec.section.mark",
           "content": [
             {
               "type": "cf.color",
-              "text": "Color",
-              "help": "The mark's color, and how opaque it is.",
+              "text": "$ownSpec.pointer.markColor",
+              "help": "$ownSpec.pointer.markColor.help",
               "default": { "rgb": [215, 255, 215], "alpha": 180 },
               "valueOptions": { "sharedPresets": "pointer" },
               "storage": { "path": ["Pointer", "cMarkColor"] }
@@ -527,16 +518,16 @@
             {
               "type": "slider",
               "valueType": "float",
-              "text": "Size",
-              "help": "The mark's radius. It keeps its size on the menu at any distance.",
+              "text": "$ownSpec.pointer.markSize",
+              "help": "$ownSpec.pointer.markSize.help",
               "default": 0.45,
               "valueOptions": { "min": 0.1, "max": 2.0, "step": 0.05 },
               "storage": { "path": ["Pointer", "fMarkSize"] }
             },
             {
               "type": "cf.color",
-              "text": "Border color",
-              "help": "The color of the mark's border, and how opaque it is.",
+              "text": "$ownSpec.pointer.markBorderColor",
+              "help": "$ownSpec.pointer.markBorderColor.help",
               "default": { "rgb": [215, 255, 215], "alpha": 100 },
               "valueOptions": { "sharedPresets": "pointer" },
               "storage": { "path": ["Pointer", "cMarkBorderColor"] }
@@ -544,8 +535,8 @@
             {
               "type": "slider",
               "valueType": "float",
-              "text": "Border width",
-              "help": "How wide the border is, at the outside of the mark. 0 is no border.",
+              "text": "$ownSpec.pointer.markBorderWidth",
+              "help": "$ownSpec.pointer.markBorderWidth.help",
               "default": 0.08,
               "valueOptions": { "min": 0.0, "max": 0.5, "step": 0.01 },
               "storage": { "path": ["Pointer", "fMarkBorderWidth"] }
@@ -555,14 +546,14 @@
         { "type": "spacer" },
         {
           "type": "section",
-          "text": "Position",
+          "text": "$ownSpec.section.position",
           "isCollapsible": true,
           "collapsed": true,
           "content": [
             {
               "type": "cf.transform",
-              "text": "Ray on the hand",
-              "help": "Where the ray starts on the hand, and where it points. Set for the right hand, and mirrored on the left.",
+              "text": "$ownSpec.pointer.rayOffset",
+              "help": "$ownSpec.pointer.rayOffset.help",
               "default": { "pos": [-2.0, 3.0, -1.0], "rot": [-18.0, 0.0, -5.0] },
               "valueOptions": { "position": { "min": -10, "max": 10, "step": 0.1 }, "scale": false },
               "storage": { "path": ["Pointer", "tRayOffset"] }
@@ -572,25 +563,22 @@
       ]
     },
     {
-      "pageDisplayName": "Categories",
+      "pageDisplayName": "$ownSpec.page.categories",
       "id": "categories",
-      "help": "The category each mod is under while the mod list is grouped.",
+      "help": "$ownSpec.page.categories.help",
       "defaultFile": "categories",
       "applies": "save",
       "contentFromClientCallback": true
     },
     {
-      "pageDisplayName": "Developer",
-      "help": {
-        "vr": "For a config spec's author: each config spec's problems on the menu's front page, the log, and the VR UI dev layout.",
-        "flat": "For a config spec's author: each config spec's problems on the menu's front page, and the log."
-      },
+      "pageDisplayName": "$ownSpec.page.developer",
+      "help": "$ownSpec.page.developer.help",
       "content": [
         {
           "type": "switcher",
           "valueType": "bool",
-          "text": "Developer tools",
-          "help": "Shows the Developer section on the menu's front page, with each config spec's errors and warnings. The log has them either way.",
+          "text": "$ownSpec.developer.developerTools",
+          "help": "$ownSpec.developer.developerTools.help",
           "default": false,
           "storage": { "path": ["Developer", "bDeveloperTools"] }
         },
@@ -598,14 +586,14 @@
           "type": "stepper",
           "valueType": "string",
           "id": "showConfigSpecs",
-          "text": "Show config specs",
-          "help": "Which config specs the front page lists: those that need attention (errors, warnings, or not loaded), all of them, or only the config spec below.",
+          "text": "$ownSpec.developer.showConfigSpecs",
+          "help": "$ownSpec.developer.showConfigSpecs.help",
           "default": "attention",
           "valueOptions": {
             "options": [
-              { "value": "attention", "text": "Needing attention" },
-              { "value": "all", "text": "All" },
-              { "value": "one", "text": "Only one" }
+              { "value": "attention", "text": "$ownSpec.developer.showConfigSpecs.needingAttention" },
+              { "value": "all", "text": "$ownSpec.developer.showConfigSpecs.all" },
+              { "value": "one", "text": "$ownSpec.developer.showConfigSpecs.onlyOne" }
             ]
           },
           "storage": { "path": ["Developer", "sShowConfigSpecs"] }
@@ -614,8 +602,8 @@
           "type": "dropdown",
           "valueType": "string",
           "id": "developerConfigSpec",
-          "text": "Config spec",
-          "help": "The config spec the front page lists alone while Show config specs is Only one: the one you are working on, with or without problems.",
+          "text": "$ownSpec.developer.configSpec",
+          "help": "$ownSpec.developer.configSpec.help",
           "default": "",
           "valueOptions": { "listFromClientCallback": true },
           "enabledWhen": { "setting": "showConfigSpecs", "equals": "one" },
@@ -624,19 +612,19 @@
         { "type": "spacer" },
         {
           "type": "section",
-          "text": "Log",
+          "text": "$ownSpec.section.log",
           "content": [
             {
               "type": "stepper",
               "valueType": "int",
-              "text": "Log level",
-              "help": "How much the mod writes to its log.",
+              "text": "$ownSpec.debug.logLevel",
+              "help": "$ownSpec.debug.logLevel.help",
               "default": 2,
               "valueOptions": {
                 "options": [
-                  { "value": 2, "text": "Info", "help": "The basic log." },
-                  { "value": 1, "text": "Debug", "help": "More logs, to find a problem." },
-                  { "value": 0, "text": "Trace", "help": "A lot of logs, every frame. Slows the game." }
+                  { "value": 2, "text": "$ownSpec.debug.logLevel.info", "help": "$ownSpec.debug.logLevel.info.help" },
+                  { "value": 1, "text": "$ownSpec.debug.logLevel.debug", "help": "$ownSpec.debug.logLevel.debug.help" },
+                  { "value": 0, "text": "$ownSpec.debug.logLevel.trace", "help": "$ownSpec.debug.logLevel.trace.help" }
                 ]
               },
               "storage": { "path": ["Debug", "iLogLevel"] }
@@ -645,22 +633,22 @@
         },
         {
           "type": "section",
-          "text": "VR UI",
+          "text": "$ownSpec.section.vrUI",
           "visibleWhen": { "game": "vr" },
           "content": [
             {
               "type": "switcher",
               "valueType": "bool",
-              "text": "VR UI dev layout",
-              "help": "Tunes the placement of the panel and its wrist buttons through a dev layout file while the game runs.",
+              "text": "$ownSpec.debug.vruiDevLayout",
+              "help": "$ownSpec.debug.vruiDevLayout.help",
               "default": false,
               "storage": { "path": ["Debug", "bVRUIDevLayout"] }
             },
             {
               "type": "button",
-              "text": "Dev layout file",
-              "help": "Opens the dev layout file on your desktop. Take off the headset to edit it; a saved edit shows in the game at once.",
-              "buttonText": "Open",
+              "text": "$ownSpec.button.openDevLayoutFile",
+              "help": "$ownSpec.button.openDevLayoutFile.help",
+              "buttonText": "$ownSpec.button.open",
               "icon": "window",
               "action": {
                 "type": "CallNativeFunction",

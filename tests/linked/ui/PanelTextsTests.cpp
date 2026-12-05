@@ -6,10 +6,11 @@
 #include <set>
 #include <sstream>
 #include <string>
+#include <vector>
 
 // The keys of the panel's English (data/strings/ModsConfigFO4_en.txt) against the keys the code shows. A key is written
 // whole in the code, as a string literal: `common::text("footer.save")`, a table's field, or a `$` token in a made row's
-// JSON. `pluralText("<key>"` uses `<key>.one` and `<key>.other`, and a `<key>.flat` is used where its key is.
+// JSON or in the menu's own config spec. `pluralText("<key>"` uses `<key>.one` and `<key>.other`, and a `<key>.flat` is used where its key is.
 
 namespace
 {
@@ -51,8 +52,8 @@ namespace
     };
 
     /**
-     * The keys the code under src/ writes: the string literals that look like a key of an area the English file has,
-     * and the keys of `pluralText`.
+     * The keys the code under src/ and the menu's own config spec write: the string literals that look like a key of an
+     * area the English file has, and the keys of `pluralText`.
      */
     CodeKeys codeKeys(const std::set<std::string>& areas)
     {
@@ -60,12 +61,19 @@ namespace
         static const std::regex literal(R"re("\$?([a-z][A-Za-z0-9]*(\.[A-Za-z][A-Za-z0-9]*)+)")re");
         static const std::regex plural(R"re(pluralText\(\s*"([A-Za-z0-9.]+)")re");
         CodeKeys found;
+        std::vector<std::filesystem::path> files;
         for (const auto& entry : std::filesystem::recursive_directory_iterator(MODS_CONFIG_SOURCE_DIR)) {
-            const auto extension = entry.path().extension();
-            if (extension != ".cpp" && extension != ".h") {
-                continue;
+            if (const auto extension = entry.path().extension(); extension == ".cpp" || extension == ".h") {
+                files.push_back(entry.path());
             }
-            const auto text = readFile(entry.path());
+        }
+        for (const auto& entry : std::filesystem::recursive_directory_iterator(MODS_CONFIG_SPECS_DIR)) {
+            if (entry.path().filename() == "spec.json") {
+                files.push_back(entry.path());
+            }
+        }
+        for (const auto& file : files) {
+            const auto text = readFile(file);
             for (std::sregex_iterator it(text.begin(), text.end(), plural), end; it != end; ++it) {
                 found.plurals.insert((*it)[1]);
             }

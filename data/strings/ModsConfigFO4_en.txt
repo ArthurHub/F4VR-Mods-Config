@@ -659,3 +659,153 @@ $textStates.unknown	Unknown ({})
 ; The panel's language: language.name is the file's language in itself, as the menu's Language list names it
 $language.name	English
 $language.game	Game's language
+
+; The menu's own config spec
+$ownSpec.help	This menu: the panel it stands on, the buttons that work it, and the pointer you use it with.
+$ownSpec.help.flat	This menu: the categories of its mod list, and the tools for a config spec's author.
+$ownSpec.preset.softGreen	Soft green
+$ownSpec.preset.pipBoyGreen	Pip-Boy green
+$ownSpec.preset.white	White
+$ownSpec.preset.amber	Amber
+$ownSpec.preset.blue	Blue
+$ownSpec.preset.cyan	Cyan
+$ownSpec.front.version	<font color='#AAAAAA' size=13>Version: {clientState:modVersion}</font>
+$ownSpec.section.about	About
+$ownSpec.front.about	A modern, VR-first configuration menu for Fallout 4 VR mods: every mod's settings in one place, changed in the headset with your hands. The menu stands in the world beside you and never pauses the game, so you see and feel your changes while it is open, without closing and opening it between tries. A mod that supports it shows each change live, as you make it. It reads a mod's config spec, or the MCM menu it already has.
+$ownSpec.front.about.flat	A modern configuration menu for Fallout 4 mods: every mod's settings in one place. A mod that supports it shows each change live, as you make it. It reads a mod's config spec, or the MCM menu it already has.
+$ownSpec.section.language	Language
+$ownSpec.main.language	Language
+$ownSpec.main.language.help	The language of the menu's own texts: the game's, or one whose translation file is installed. Other mods' texts stay in the game's language.
+$ownSpec.section.help	Help
+$ownSpec.button.wiki	Mods Config FO4 VR wiki
+$ownSpec.button.wiki.flat	Mods Config FO4 wiki
+$ownSpec.button.wiki.help	Opens the Mods Config FO4 VR wiki in your browser. Take off the headset to read it on your monitor.
+$ownSpec.button.wiki.help.flat	Opens the Mods Config FO4 wiki in your browser.
+$ownSpec.button.open	Open
+$ownSpec.front.helpText	See ? / Help, in the title bar, for how the menu works.
+$ownSpec.page.panel	Panel
+$ownSpec.page.panel.help	How big the menu is, and where it stands.
+$ownSpec.section.sizeAndPlace	Size and place
+$ownSpec.panel.scale	Scale
+$ownSpec.panel.scale.help	How large the menu is, with its text and its rows. To read it better, make it larger or bring it nearer.
+$ownSpec.panel.distance	Distance
+$ownSpec.panel.distance.help	How far from your eyes the menu stands, in game units of about 1.4 cm.
+$ownSpec.panel.height	Raise
+$ownSpec.panel.height.help	How far above your eyes the menu stands, in game units. Below zero is below the eyes.
+$ownSpec.panel.backgroundOpacity	Background opacity
+$ownSpec.panel.backgroundOpacity.help	How much the background hides the world behind the menu: 0 is clear, 255 is solid. Raise it if the text is hard to read against a bright sky.
+$ownSpec.section.layoutAndScrolling	Layout and scrolling
+$ownSpec.section.layoutAndScrolling.help	How much the menu shows, with its text at the same size, and how fast it scrolls.
+$ownSpec.pointer.scrollSpeed	Scroll speed
+$ownSpec.pointer.scrollSpeed.help	How fast the thumbstick of the hand that points scrolls the menu, in lines a second when pushed all the way. 0 is no scrolling.
+$ownSpec.panel.panelWidth	Width
+$ownSpec.panel.panelWidth.help	The room the menu has for its rows, across. A wider menu shows more of a row.
+$ownSpec.panel.panelHeight	Height
+$ownSpec.panel.panelHeight.help	The room the menu has for its rows, up and down. A higher menu shows more of a page.
+$ownSpec.panel.treeWidth	Mod list width
+$ownSpec.panel.treeWidth.help	How wide the list of mods on the left is. Widen it if your mods' names are cut short.
+$ownSpec.panel.categoriesMinMods	Min mods to group by category
+$ownSpec.panel.categoriesMinMods.help	The mod list is grouped by category when it has at least this many mods. A shorter list is one list by name. 0 always groups it.
+$ownSpec.section.placement	Placement
+$ownSpec.section.placement.help	The menu's shape, and how it follows you and your hand.
+$ownSpec.panel.tilt	Tilt
+$ownSpec.panel.tilt.help	How far the top of the menu leans back, in degrees.
+$ownSpec.panel.curve	Curve
+$ownSpec.panel.curve.help	How much the menu curves around you: at 1 its sides are as far from your eyes as its middle, higher is flatter, and 0 is flat.
+$ownSpec.panel.recenterDistance	Recenter distance
+$ownSpec.panel.recenterDistance.help	The menu comes back in front of you when you are further than this from it, in game units. 0 leaves it where it is. Applies the next time the menu opens.
+$ownSpec.panel.moveSmoothing	Move smoothing
+$ownSpec.panel.moveSmoothing.help	How long the menu takes to catch up with the hand that moves it, in seconds. Higher is steadier. 0 is no smoothing.
+$ownSpec.page.panel.help.flat	The menu's text, its window, the key that opens it, and the gamepad's speeds.
+$ownSpec.panel.textSize	Text size
+$ownSpec.panel.textSize.help	How big the menu's text is. Larger text leaves fewer rows in the window.
+$ownSpec.panel.backgroundOpacity.help.flat	How much the background hides the game behind the menu: 0 is clear, 255 is solid.
+$ownSpec.main.openMenuKey	Open key
+$ownSpec.main.openMenuKey.help	The key that opens and closes the menu, and shows it again when it is minimized, with the Ctrl, Alt and Shift held. While a gamepad is connected, the second box is its button.
+$ownSpec.main.openMenuPad	Open key (gamepad)
+$ownSpec.main.openMenuPad.help	The gamepad's button that opens and closes the menu, or a chord: hold buttons, press the last, and let go. Its buttons still reach the game too.
+$ownSpec.section.sizeAndPlace.help	The menu's window, which moving and resizing it with the mouse sets too, and the list of mods in it.
+$ownSpec.panel.screenWidth	Width
+$ownSpec.panel.screenWidth.help	How much of the screen's width the window takes. A wider window has more room for its rows.
+$ownSpec.panel.screenHeight	Height
+$ownSpec.panel.screenHeight.help	How much of the screen's height the window takes. A taller window has more room for its rows.
+$ownSpec.panel.screenX	Horizontal place
+$ownSpec.panel.screenX.help	Where the window's middle is, from the screen's left edge (0) to its right edge (1). The window stays on the screen.
+$ownSpec.panel.screenY	Vertical place
+$ownSpec.panel.screenY.help	Where the window's middle is, from the screen's top edge (0) to its bottom edge (1). The window stays on the screen.
+$ownSpec.panel.treeWidth.flat	Tree width
+$ownSpec.panel.treeWidth.help.flat	How wide the list of mods on the left is. Widen it if your mods' names are cut short. Dragging the gap beside it with the mouse sets it too.
+$ownSpec.button.resetWindow	Reset size and place
+$ownSpec.button.resetWindow.help	Puts the window back in the middle of the screen at its first size, and the list of mods at its first width. Save keeps it.
+$ownSpec.button.reset	Reset
+$ownSpec.section.gamepad	Gamepad
+$ownSpec.section.gamepad.help	With a gamepad, the right stick moves the cursor, A or RT presses, B goes back, and the left stick scrolls, and steps a slider pushed to a side.
+$ownSpec.gamepad.cursorSpeed	Cursor speed
+$ownSpec.gamepad.cursorSpeed.help	How fast the right stick moves the cursor pushed all the way, in the screen's heights a second. A smaller push moves it slower.
+$ownSpec.gamepad.scrollSpeed	Scroll speed
+$ownSpec.gamepad.scrollSpeed.help	How fast the left stick scrolls pushed all the way, in lines of text a second.
+$ownSpec.page.controls	Controls
+$ownSpec.page.controls.help	The buttons that open, move and work the menu.
+$ownSpec.section.bindings	Bindings
+$ownSpec.main.openMenuBinding	Open the menu
+$ownSpec.main.openMenuBinding.help	Opens and closes this menu. With FRIK installed, FRIK's own config no longer opens with it.
+$ownSpec.main.backBinding	Back
+$ownSpec.main.backBinding.help	One step back, on the hand that points at the menu. On the menu's front page it closes the menu.
+$ownSpec.panel.moveBinding	Move the menu
+$ownSpec.panel.moveBinding.help	Point at the menu and hold this on that hand: the menu follows the hand until you let go. Make it longer than Back's tap on the same button.
+$ownSpec.panel.recenterBinding	Recenter the menu
+$ownSpec.panel.recenterBinding.help	Brings the menu back in front of you, where you look now, also after you moved it.
+$ownSpec.section.feedback	Feedback
+$ownSpec.pointer.pressHaptic	Press haptic
+$ownSpec.pointer.pressHaptic.help	The pulse the hand that points gets when its press does something, as showing a mod's page.
+$ownSpec.page.pointer	Pointer
+$ownSpec.page.pointer.help	The ray from your hand, and the mark where it meets the menu.
+$ownSpec.section.ray	Ray
+$ownSpec.pointer.rayColor	Color
+$ownSpec.pointer.rayColor.help	The ray's color, and how opaque it is.
+$ownSpec.pointer.rayWidth	Width
+$ownSpec.pointer.rayWidth.help	How wide the ray is, in game units.
+$ownSpec.pointer.rayMaxLength	Length
+$ownSpec.pointer.rayMaxLength.help	The longest the ray gets, in game units. It ends at the mark when the menu is nearer.
+$ownSpec.pointer.rayFade	Fade
+$ownSpec.pointer.rayFade.help	How long the ray fades in and out at its two ends, in game units.
+$ownSpec.section.mark	Mark
+$ownSpec.pointer.markColor	Color
+$ownSpec.pointer.markColor.help	The mark's color, and how opaque it is.
+$ownSpec.pointer.markSize	Size
+$ownSpec.pointer.markSize.help	The mark's radius. It keeps its size on the menu at any distance.
+$ownSpec.pointer.markBorderColor	Border color
+$ownSpec.pointer.markBorderColor.help	The color of the mark's border, and how opaque it is.
+$ownSpec.pointer.markBorderWidth	Border width
+$ownSpec.pointer.markBorderWidth.help	How wide the border is, at the outside of the mark. 0 is no border.
+$ownSpec.section.position	Position
+$ownSpec.pointer.rayOffset	Ray on the hand
+$ownSpec.pointer.rayOffset.help	Where the ray starts on the hand, and where it points. Set for the right hand, and mirrored on the left.
+$ownSpec.page.categories	Categories
+$ownSpec.page.categories.help	The category each mod is under while the mod list is grouped.
+$ownSpec.page.developer	Developer
+$ownSpec.page.developer.help	For a config spec's author: each config spec's problems on the menu's front page, the log, and the VR UI dev layout.
+$ownSpec.page.developer.help.flat	For a config spec's author: each config spec's problems on the menu's front page, and the log.
+$ownSpec.developer.developerTools	Developer tools
+$ownSpec.developer.developerTools.help	Shows the Developer section on the menu's front page, with each config spec's errors and warnings. The log has them either way.
+$ownSpec.developer.showConfigSpecs	Show config specs
+$ownSpec.developer.showConfigSpecs.help	Which config specs the front page lists: those that need attention (errors, warnings, or not loaded), all of them, or only the config spec below.
+$ownSpec.developer.showConfigSpecs.needingAttention	Needing attention
+$ownSpec.developer.showConfigSpecs.all	All
+$ownSpec.developer.showConfigSpecs.onlyOne	Only one
+$ownSpec.developer.configSpec	Config spec
+$ownSpec.developer.configSpec.help	The config spec the front page lists alone while Show config specs is Only one: the one you are working on, with or without problems.
+$ownSpec.section.log	Log
+$ownSpec.debug.logLevel	Log level
+$ownSpec.debug.logLevel.help	How much the mod writes to its log.
+$ownSpec.debug.logLevel.info	Info
+$ownSpec.debug.logLevel.info.help	The basic log.
+$ownSpec.debug.logLevel.debug	Debug
+$ownSpec.debug.logLevel.debug.help	More logs, to find a problem.
+$ownSpec.debug.logLevel.trace	Trace
+$ownSpec.debug.logLevel.trace.help	A lot of logs, every frame. Slows the game.
+$ownSpec.section.vrUI	VR UI
+$ownSpec.debug.vruiDevLayout	VR UI dev layout
+$ownSpec.debug.vruiDevLayout.help	Tunes the placement of the panel and its wrist buttons through a dev layout file while the game runs.
+$ownSpec.button.openDevLayoutFile	Dev layout file
+$ownSpec.button.openDevLayoutFile.help	Opens the dev layout file on your desktop. Take off the headset to edit it; a saved edit shows in the game at once.

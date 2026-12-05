@@ -15,6 +15,7 @@
 #include "TestFiles.h"
 #include "TestOwnConfigSpec.h"
 #include "core/common/CommonUtils.h"
+#include "core/common/Texts.h"
 #include "core/common/TomlEditor.h"
 #include "model/Categories.h"
 #include "model/Colors.h"
@@ -814,6 +815,30 @@ TEST_CASE("ConfigSpecLoader: a config spec that cannot be read, and two with one
     for (const std::size_t place : { 1u, 2u }) {
         CHECK(problemLines(mods[place]) == Lines{ std::format("E spec.json: Another config spec has the modName \"{}\": neither is read. [] modName", mods[place].name) });
     }
+}
+
+TEST_CASE("ConfigSpecLoader: the mod's own config spec shows the panel's texts of its tokens, and another config spec does not")
+{
+    for (const bool isVR : { true, false }) {
+        const auto mods = test_own_config_spec::ownConfigSpecs(isVR);
+        REQUIRE(mods.size() == 1);
+        const auto& mod = mods[0];
+        CHECK(mod.help == common::text("ownSpec.help"));
+        for (const auto& page : mod.pages) {
+            INFO(page.name);
+            CHECK_FALSE(page.name.starts_with('$'));
+            CHECK_FALSE(page.help.starts_with('$'));
+        }
+        for (const auto& setting : settingsOf(mod)) {
+            INFO(setting.id);
+            CHECK_FALSE(setting.text.starts_with('$'));
+            CHECK_FALSE(setting.help.starts_with('$'));
+        }
+    }
+
+    // a token of the panel's texts is looked up in the game's translations, as any other
+    const auto other = loaded(R"({ "minSchemaVersion": 1, "modName": "MyMod", "help": "$ownSpec.help", "content": [] })");
+    CHECK(other.help == "$ownSpec.help");
 }
 
 TEST_CASE("ConfigSpecLoader: the mod's own config spec has no problems, and the config spec showcase's are on its Mistakes page")
