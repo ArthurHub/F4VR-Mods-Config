@@ -49,7 +49,7 @@ How a mod's own texts are translated, the same in every mod on the framework (Ch
 - **M181**: the Language row on the menu's front page lists the game's language and each installed `ModsConfigFO4_<language>.txt`, by the name its `language.name` gives. A Save of another loads the panel's texts again and reads every config spec again, at once, as a config spec's texts are translated when it is read.
 - **M182**: the menu's own `spec.json` gives tokens without a fallback, translated by the mod's own texts; the spec checker reads the embedded English.
 - **M90** reads a config spec's own `Interface\Translations\<modName>_<language>.txt`, in the panel's language and then English, with `.flat` keys, before the game's translations: F4SE loads translations only for an enabled game plugin, in the game's language.
-- **F100**: the VR keyboard, the controls' own texts and the flat pause menu's entry.
+- **F100**: a switcher's Off and On and the VR keyboard's Space, Clear and Done are `f4cf.` keys; its Shift, Caps, Backspace and Enter are drawn as symbols. The flat pause menu's entry is the mod's text, a brand name.
 - **M185**: API version 3 gives the panel's language, and a `LanguageChanged` menu event, which a client of an older header leaves alone.
 - **F101**: the framework's client loads the mod's `common::Texts` in the menu's language as it connects and on the event, so a mod on the framework follows the menu with no code of its own. What the mod handed the menu once as a text, as a quick launch entry's, is handed again.
 - **F98**: the canvas font is the embedded Roboto (Latin, Greek, Cyrillic, Vietnamese). Chinese, Japanese, Korean or Arabic text needs a fallback font merged into it.

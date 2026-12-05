@@ -34,6 +34,12 @@ namespace mods_config
             return _frikGestureTaken;
         }
 
+        // the language the panel's texts are in, lower case, which the native API gives: empty until they are loaded
+        const std::string& language() const
+        {
+            return _language;
+        }
+
     protected:
         virtual void onModLoaded(const F4SE::LoadInterface* f4SE) override;
         virtual void onGameLoaded() override;
@@ -68,6 +74,9 @@ namespace mods_config
 
         // the mods are loaded in the first frame after the game loaded
         bool _modsLoaded = false;
+
+        // the language the panel's texts were loaded in last
+        std::string _language;
     };
 
     // The ONE global to rule them ALL

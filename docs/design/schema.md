@@ -1054,6 +1054,7 @@ Translations are the game's translation files, as MCM mods already have: `Data/I
 - In flat Fallout 4 a token of the config spec's own files is looked up as `<token>.flat` first, as `$MyMod_Height.flat`: the text worded for flat, where it differs.
 - The `fallback` shows when no file has the token, so English fallbacks need no English file.
 - A token without a fallback that no file has shows as written, with a diagnostic, as in MCM.
+- Name tokens after the mod, `$MyMod_Height`: the game's translations are one table for every mod's files, MCM menus and the game's own texts, so a token another file has too is either one's text there.
 
 A language shows only if the UI font has its glyphs: Western European today; wider coverage is open. MCM texts carry over to a config spec as they are.
 

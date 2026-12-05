@@ -675,7 +675,7 @@ $ownSpec.front.about	A modern, VR-first configuration menu for Fallout 4 VR mods
 $ownSpec.front.about.flat	A modern configuration menu for Fallout 4 mods: every mod's settings in one place. A mod that supports it shows each change live, as you make it. It reads a mod's config spec, or the MCM menu it already has.
 $ownSpec.section.language	Language
 $ownSpec.main.language	Language
-$ownSpec.main.language.help	The language of the menu's own texts: the game's, or one whose translation file is installed. Other mods' texts stay in the game's language.
+$ownSpec.main.language.help	The language of the menu's texts: the game's, or one whose translation file is installed. A config spec's own translation files and the mods on the CommonFramework follow it; MCM menus stay in the game's language.
 $ownSpec.section.help	Help
 $ownSpec.button.wiki	Mods Config FO4 VR wiki
 $ownSpec.button.wiki.flat	Mods Config FO4 wiki

@@ -706,6 +706,26 @@ TEST_CASE("MenuController: the quick launch list has each client's entry with it
     CHECK(alpha.runs == 0);
 }
 
+TEST_CASE("MenuController: a quick launch entry's token is its mod's translation file's, over the game's translations")
+{
+    Menu menu;
+    menu.folder.write("Data/Interface/Translations/Alpha_en.txt", "$AlphaOpen\tFrom the file\r\n");
+    model::Translations translations;
+    translations.add("$AlphaOpen", "From the game");
+    translations.add("$AlphaHelp", "The game's help");
+    menu.controller.setMods({ configSpecOf(MY_MOD) }, std::move(translations), {});
+    NullClient alpha("openUi");
+    REQUIRE(menu.controller.nativeClients().registerClient("Alpha", api::MODS_CONFIG_FO4_API_VERSION, &alpha));
+    REQUIRE(menu.controller.nativeClients().addQuickLaunch(&alpha, "$AlphaOpen", "$AlphaHelp", "Run", "openUi"));
+    menu.controller.open();
+
+    const auto& entries = menu.controller.fullPanel().quickLaunch();
+    REQUIRE(entries.size() == 1);
+    CHECK(entries[0].name == "From the file");
+    CHECK(entries[0].help == "The game's help");
+    CHECK(entries[0].buttonText == "Run");
+}
+
 TEST_CASE("MenuController: the quick launch list has the menu's own entry for FRIK while FRIK is installed and its client added none")
 {
     Menu menu;

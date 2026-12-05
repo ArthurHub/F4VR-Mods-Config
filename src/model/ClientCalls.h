@@ -24,8 +24,9 @@ namespace mods_config::model
     };
 
     /**
-     * What happens in the menu, which a mod's client is told: the menu opened or closed, which every client is told,
-     * and its mod or a page of its config spec shown or left.
+     * What happens in the menu, which a mod's client is told: the menu opened or closed, and the panel's texts loaded in
+     * a language, which every client is told, and its mod or a page of its config spec shown or left. The values are
+     * the API's events', whose 6 is what the ray is on, told apart.
      */
     enum class ClientEvent : std::uint8_t
     {
@@ -35,6 +36,7 @@ namespace mods_config::model
         ModLeft,
         PageShown,
         PageLeft,
+        LanguageChanged = 7,
     };
 
     /**

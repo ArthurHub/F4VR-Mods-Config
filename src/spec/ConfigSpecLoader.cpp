@@ -116,46 +116,10 @@ namespace
     }
 
     /**
-     * A config spec's translation files, `Interface\Translations\<modName>_<language>.txt` of the Data folder, in the
-     * panel's language and in English, each a layer looked up before the next. None where the Data folder is not known.
-     * A file in the panel's language logs the keys it misses of the English file, for a translator.
-     */
-    common::Strings modTranslationFiles(const std::string& modName, const FileFolders& folders)
-    {
-        common::Strings strings(FLAT);
-        if (folders.data.empty()) {
-            return strings;
-        }
-        const auto& language = common::Texts::get().language();
-        std::vector<std::filesystem::path> read;
-        for (const auto& fileLanguage : language == "en" ? std::vector<std::string>{ "en" } : std::vector<std::string>{ language, "en" }) {
-            const auto file = folders.data / "Interface" / "Translations" / std::format("{}_{}.txt", modName, fileLanguage);
-            std::ifstream stream(file, std::ios::binary);
-            if (!stream) {
-                continue;
-            }
-            std::ostringstream bytes;
-            bytes << stream.rdbuf();
-            strings.addFile(bytes.str());
-            read.push_back(file);
-        }
-        if (read.size() == 2) {
-            logger::info("Config spec '{}': its texts are read from '{}', which misses {} keys of '{}'",
-                modName,
-                read[0].string(),
-                strings.missingKeys(0).size(),
-                read[1].string());
-        } else if (read.size() == 1) {
-            logger::info("Config spec '{}': its texts are read from '{}'", modName, read[0].string());
-        }
-        return strings;
-    }
-
-    /**
      * The texts of a config spec's `$` tokens, which it is read with. The menu's own config spec's are the panel's
      * texts. Another's are its translation files', in the panel's language, and else the game's translations, in the
-     * game's language: a token of the game's texts, or of a game plugin's file of another name. A token none has is
-     * left out, so it is reported as it is read.
+     * game's language: a token of the game's texts, or of a game plugin's file of another name. Its files are read
+     * only for a config spec with tokens. A token none has is left out, so it is reported as it is read.
      */
     model::Translations tokenTexts(const Json& configSpec, const std::string& modName, const model::Translations& game, const FileFolders& folders)
     {
@@ -168,14 +132,19 @@ namespace
             });
             return texts;
         }
-        const auto files = modTranslationFiles(modName, folders);
-        forEachToken(configSpec, [&](const std::string& token) {
-            if (const auto key = std::string_view(token).substr(1); files.has(key)) {
-                texts.add(token, files.get(key));
-            } else if (game.has(token)) {
-                texts.add(token, game.translate(token));
-            }
+        std::vector<std::string> tokens;
+        forEachToken(configSpec, [&tokens](const std::string& token) {
+            tokens.push_back(token);
         });
+        if (tokens.empty()) {
+            return texts;
+        }
+        const auto files = modTranslationFiles(modName, folders);
+        for (const auto& token : tokens) {
+            if (files.has(std::string_view(token).substr(1)) || game.has(token)) {
+                texts.add(token, translateModText(token, files, game));
+            }
+        }
         return texts;
     }
 
@@ -361,6 +330,51 @@ namespace
 
 namespace mods_config::spec
 {
+    /**
+     * A mod's translation files, `Interface\Translations\<modName>_<language>.txt` of the Data folder, in the panel's
+     * language and in English, each a layer looked up before the next: its config spec's and its quick launch entries'
+     * texts. None where the Data folder is not known. A file in the panel's language logs the keys it misses of the
+     * English file, for a translator.
+     */
+    common::Strings modTranslationFiles(const std::string& modName, const FileFolders& folders)
+    {
+        common::Strings strings(FLAT);
+        if (folders.data.empty()) {
+            return strings;
+        }
+        const auto& language = common::Texts::get().language();
+        std::vector<std::filesystem::path> read;
+        for (const auto& fileLanguage : language == "en" ? std::vector<std::string>{ "en" } : std::vector<std::string>{ language, "en" }) {
+            const auto file = folders.data / "Interface" / "Translations" / std::format("{}_{}.txt", modName, fileLanguage);
+            std::ifstream stream(file, std::ios::binary);
+            if (!stream) {
+                continue;
+            }
+            std::ostringstream bytes;
+            bytes << stream.rdbuf();
+            strings.addFile(bytes.str());
+            read.push_back(file);
+        }
+        if (read.size() == 2) {
+            logger::debug("The texts of '{}' are read from '{}', which misses {} keys of '{}'", modName, read[0].string(), strings.missingKeys(0).size(), read[1].string());
+        } else if (read.size() == 1) {
+            logger::debug("The texts of '{}' are read from '{}'", modName, read[0].string());
+        }
+        return strings;
+    }
+
+    /**
+     * A text a mod gives in the panel's language: a `$` token is its text in the mod's translation files, and else in
+     * the game's translations, and stays as it is written where neither has it. Any other text is as it is written.
+     */
+    std::string translateModText(const std::string& text, const common::Strings& files, const model::Translations& game)
+    {
+        if (const auto key = std::string_view(text).substr((std::min)(text.size(), std::size_t{ 1 })); text.starts_with('$') && files.has(key)) {
+            return files.get(key);
+        }
+        return game.translate(text);
+    }
+
     /**
      * Reads the text of a config spec's `spec.json` into the model: the mod and its help, its files, its front
      * page and its pages, which nest, with their help, and their sections, which nest and fold, with their

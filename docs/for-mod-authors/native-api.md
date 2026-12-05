@@ -267,6 +267,10 @@ const bool spheresShown = modsConfig.shownPage() == "spheres";
 
 Immersive Flashlight VR draws its activation spheres in the world while the page of its spheres is shown.
 
+## The Menu's Language
+
+The menu's texts are in the game's language, or the one the player picks on its front page. `modsConfig.language()` gives it, lower case (`"de"`), and a `LanguageChanged` menu event tells each change, also the first, as the menu loads its texts. A mod on the CommonFramework does nothing for it: the framework loads the mod's `common::Texts` in the menu's language. The menu asks your options, your page content and your functions' messages as it shows them, so they come in the new language. A quick launch entry's texts are given once: give them as `$` tokens, which the menu looks up as it shows them in your `Data\Interface\Translations\<name>_<language>.txt`, in its language and then in English, by the name your client registers under, and else in the game's translations. Name your keys after your mod (`$MyMod_Open`, or `mymod.open` in a CommonFramework mod's texts): a game plugin of the same name as the file has F4SE load it into the game's translations, one table for every mod, where a key of another's name would take its place. It needs a menu of API version 3: on an older one, `language()` is empty and no event comes.
+
 ## What the Ray Is On
 
 Your DLL is told what the ray is on in your config spec, so you can show in the world what that row sets: light a zone while the player points at its settings. Give the section, activation sphere or button an `id`, and ask for it:

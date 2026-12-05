@@ -1,12 +1,14 @@
 #pragma once
 
 #include <chrono>
+#include <map>
 #include <optional>
 #include <string>
 #include <string_view>
 #include <vector>
 
 #include "api/NativeClients.h"
+#include "core/common/Strings.h"
 #include "mcm/McmStore.h"
 #include "menu/MenuPort.h"
 #include "model/Categories.h"
@@ -61,6 +63,7 @@ namespace mods_config::menu
         void requestClose(bool discardChanges);
         void requestReadAgain(std::string_view modName);
         void requestReadConfigSpecsAgain();
+        void tellLanguageChanged();
 
         void setMods(std::vector<model::Mod> mods, model::Translations translations, model::CategoryTable categories);
         void readCategoryChoices();
@@ -156,6 +159,10 @@ namespace mods_config::menu
 
         // the texts of the game's language, which a config spec is read again with
         model::Translations _translations;
+
+        // the translation files of each mod with quick launch entries, by its client's name in lower case, read as the
+        // menu opens first in a language
+        std::map<std::string, common::Strings, std::less<>> _quickLaunchTexts;
 
         // the live copies of the config specs' spec.json, and when the frame update last looked for a copy that was saved
         spec::LiveCopies _liveCopies;

@@ -183,7 +183,7 @@ A mod's DLL talks to the host through [`ModsConfigFO4Api.h`](../../src/api/ModsC
 
 ### Versions
 
-The API only grows: methods and fields are added at the end, nothing changes or is removed, and `getVersion` counts additions. A client registers with its header's version, so the host calls only the `IClient` methods it has; one that needs a newer menu asks `connect` for that version. Version 2 adds `closeMenu`, `giveOverrides` and `giveContent`.
+The API only grows: methods and fields are added at the end, nothing changes or is removed, and `getVersion` counts additions. A client registers with its header's version, so the host calls only the `IClient` methods it has; one that needs a newer menu asks `connect` for that version. Version 2 adds `closeMenu`, `giveOverrides` and `giveContent`, and version 3 `getLanguage` and the `LanguageChanged` menu event: the language of the panel's texts, lower case, which the host tells every client of version 3 as it loads its texts, at first and on each change, and which a CommonFramework mod's texts follow.
 
 ### The client
 

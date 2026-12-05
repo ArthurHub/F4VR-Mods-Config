@@ -70,6 +70,11 @@ namespace
         {
             g_modsConfig.menu().requestClose(discardChanges);
         }
+
+        const char* getLanguage() const override
+        {
+            return g_modsConfig.language().c_str();
+        }
     };
 
     // the API, which is the same for the whole run of the game

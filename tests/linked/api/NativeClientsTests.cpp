@@ -334,6 +334,26 @@ TEST_CASE("NativeClients: a client answers a state, in its type, and none while 
     CHECK(asked == 6);
 }
 
+TEST_CASE("NativeClients: the panel's language changed is told to every client of version 3 or later")
+{
+    Clients clients;
+    FakeClient client;
+    FakeClient old;
+    std::vector<std::string> told;
+    client.event = [&told](const api::MenuEvent* event) {
+        told.push_back(event->type == api::MenuEventType::LanguageChanged ? "MyMod" : "other");
+    };
+    old.event = [&told](const api::MenuEvent*) {
+        told.push_back("Old");
+    };
+    REQUIRE(clients.add("MyMod", client));
+    REQUIRE(clients.clients.registerClient("Old", 2, &old));
+
+    clients.calls.sendToAll(model::ClientEvent::LanguageChanged);
+
+    CHECK(told == std::vector<std::string>{ "MyMod" });
+}
+
 TEST_CASE("NativeClients: a client is told the menu's events, and one that throws is cut off")
 {
     Clients clients;

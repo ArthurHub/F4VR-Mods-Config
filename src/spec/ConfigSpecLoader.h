@@ -8,6 +8,7 @@
 #include <string_view>
 #include <vector>
 
+#include "core/common/Strings.h"
 #include "model/ConfigDefinition.h"
 #include "model/FileChoices.h"
 #include "model/Translations.h"
@@ -69,4 +70,6 @@ namespace mods_config::spec
         const FileFolders& folders = {});
     std::vector<model::Mod> loadInstalledConfigSpecs(const model::Translations& translations = {});
     std::vector<model::Mod> withConfigSpecs(std::vector<model::Mod> mcmMods, std::vector<model::Mod> configSpecs);
+    common::Strings modTranslationFiles(const std::string& modName, const FileFolders& folders);
+    std::string translateModText(const std::string& text, const common::Strings& files, const model::Translations& game);
 }

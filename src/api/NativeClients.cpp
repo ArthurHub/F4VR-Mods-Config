@@ -13,6 +13,7 @@ using namespace mods_config;
 namespace
 {
     static_assert(static_cast<int>(api::MenuEventType::PageLeft) == static_cast<int>(model::ClientEvent::PageLeft), "the API's events are the model's, in its order");
+    static_assert(static_cast<int>(api::MenuEventType::LanguageChanged) == static_cast<int>(model::ClientEvent::LanguageChanged), "the API's events are the model's");
     static_assert(static_cast<int>(api::FileFormat::Toml) == static_cast<int>(model::FileFormat::Toml), "the API's file formats are the model's, in its order");
 
     constexpr auto CUT_OFF_REASON = "Not available: its mod's client failed, and is cut off until the game is restarted.";
@@ -94,6 +95,8 @@ namespace
             return "PageShown";
         case model::ClientEvent::PageLeft:
             return "PageLeft";
+        case model::ClientEvent::LanguageChanged:
+            return "LanguageChanged";
         }
         return "Unknown";
     }
@@ -559,10 +562,14 @@ namespace mods_config::api
 
     /**
      * Tells a client an event of the menu, inside the guard, and publishes it as the devbench event `client.event`, with
-     * whether the client was told: one that is cut off is not.
+     * whether the client was told: one that is cut off is not. A language that changed is told only to a client of
+     * version 3 or later, which knows it.
      */
     void NativeClients::tellEvent(Registered& registered, const model::ClientEvent event, const std::string_view pageId) const
     {
+        if (event == model::ClientEvent::LanguageChanged && registered.version < 3) {
+            return;
+        }
         const std::string page(pageId);
         const MenuEvent menuEvent{ .type = static_cast<MenuEventType>(event), .pageId = page.empty() ? nullptr : page.c_str(), .pointedIds = nullptr, .pointedCount = 0 };
         auto tell = [&registered, &menuEvent] {

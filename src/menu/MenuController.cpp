@@ -834,9 +834,21 @@ namespace mods_config::menu
     }
 
     /**
+     * Tells every mod's client that the panel's texts were loaded in a language, at first and at each change, so a mod
+     * shows its own texts in it too, and has the quick launch entries' translation files read again in it.
+     */
+    void MenuController::tellLanguageChanged()
+    {
+        // the quick launch entries' files are read again, in it
+        _quickLaunchTexts.clear();
+        _configSpecStore.clientCalls().sendToAll(model::ClientEvent::LanguageChanged);
+    }
+
+    /**
      * Reads every config spec again, each from its live copy where that is on and else from its installed spec.json, as
-     * a Reload of a live copy does. The language changes on a Save of the menu's own config spec, which leaves it
-     * no unsaved changes to drop, and the other mods have none while it is selected.
+     * a Reload of a live copy does, and the quick launch entries of an open menu, whose texts are translated too. The
+     * language changes on a Save of the menu's own config spec, which leaves it no unsaved changes to drop, and the other
+     * mods have none while it is selected.
      */
     void MenuController::readConfigSpecsAgain()
     {
@@ -847,6 +859,9 @@ namespace mods_config::menu
             }
         }
         logger::info("The panel's language is '{}': its {} config specs are read again", common::Texts::get().language(), folders.size());
+        if (isOpen()) {
+            _fullPanel.setQuickLaunch(quickLaunchEntries());
+        }
         for (const auto& folder : folders) {
             if (_liveCopies.isOn(folder)) {
                 readLiveCopy(folder);
@@ -903,18 +918,28 @@ namespace mods_config::menu
             entries.push_back(std::move(*frik));
         }
         // the clients' entries, whose function opens the mod's own UI and minimizes the menu, or does a quick action
+        // and their texts in the panel's language: a `$` token of the mod's translation files, else of the game's
         const auto& calls = _configSpecStore.clientCalls();
         for (const auto& entry : calls.quickLaunch()) {
-            auto name = _translations.translate(entry.text);
+            auto found = _quickLaunchTexts.find(common::str_tolower(entry.modName));
+            if (found == _quickLaunchTexts.end()) {
+                found = _quickLaunchTexts.emplace(common::str_tolower(entry.modName), spec::modTranslationFiles(entry.modName, { .data = _setup.data, .myGames = _setup.myGames }))
+                            .first;
+            }
+            const auto& files = found->second;
+            const auto translate = [&files, this](const std::string& text) {
+                return spec::translateModText(text, files, _translations);
+            };
+            auto name = translate(entry.text);
             auto notAvailable = calls.notRunnable(entry.modName, name, entry.function);
             entries.push_back({ .name = std::move(name),
-                .help = _translations.translate(entry.help),
+                .help = translate(entry.help),
                 .open =
                     [&calls, entry] {
                         auto result = calls.call(entry.modName, entry.function, {});
                         return ui::QuickLaunchResult{ .failed = !result.done, .message = std::move(result.message) };
                     },
-                .buttonText = _translations.translate(entry.buttonText),
+                .buttonText = translate(entry.buttonText),
                 .notAvailable = std::move(notAvailable) });
         }
         // as the mods are listed
