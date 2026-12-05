@@ -148,6 +148,7 @@ namespace mods_config
             }
         });
 #endif
+        _gameLoaded = true;
     }
 
     /**
@@ -190,7 +191,8 @@ namespace mods_config
      * Loads the MCM mods and the config specs, in the game's language, once: what a mod's menu holds does not change
      * while the game runs. Called in the first frame after the game loaded, not on F4SE's kGameLoaded: a mod without a
      * plugin, as Uneducated Shooter, adds its translation file to the game's table on kGameLoaded, which F4SE sends to
-     * this plugin before the ones whose names sort after it.
+     * this plugin before the ones whose names sort after it. The frame update runs before it too, at the main menu, and
+     * the rows the menu makes for a config spec take their texts from the panel's, which onGameLoaded loads.
      */
     void ModsConfigFO4::loadMods()
     {
@@ -219,7 +221,7 @@ namespace mods_config
     {
         F4CF_PERF_FUNCTION();
         // before the player is loaded, so the mods are there before the menu can open
-        if (!_modsLoaded) {
+        if (!_modsLoaded && _gameLoaded) {
             loadMods();
         }
         if (!game::isPlayerLoaded()) {

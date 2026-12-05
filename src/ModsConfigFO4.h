@@ -72,7 +72,8 @@ namespace mods_config
         // FRIK's own open-config binding is turned off for the session
         bool _frikGestureTaken = false;
 
-        // the mods are loaded in the first frame after the game loaded
+        // the mods are loaded in the first frame after the game loaded, with the panel's texts
+        bool _gameLoaded = false;
         bool _modsLoaded = false;
 
         // the language the panel's texts were loaded in last

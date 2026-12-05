@@ -45,6 +45,8 @@ TEST_CASE("Languages: the translation files of the folder, named as they name th
     folder.write("ModsConfigFO4_.txt", "$language.name\tNone\r\n");
     folder.write("OtherMod_es.txt", "$language.name\tEspanol\r\n");
     folder.write("ModsConfigFO4_it.json", "{}");
+    // another mod's file whose name starts with the panel's
+    folder.write("ModsConfigFO4_Showcase_en.txt", "$language.name\tShowcase\r\n");
 
     const auto languages = model::panelLanguages(folder.path);
 

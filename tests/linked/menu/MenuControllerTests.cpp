@@ -871,3 +871,29 @@ TEST_CASE("MenuController: a Save of the menu's own config spec reads the player
     menu.frame();
     CHECK(hasGameplay());
 }
+
+TEST_CASE("MenuController: the config specs read again for a language replace the shown mod while a live change is previewed, and a change after it previews again")
+{
+    Menu menu;
+    std::string live = MY_MOD;
+    live.replace(live.find(R"("defaultFile": "main",)"), std::string_view(R"("defaultFile": "main",)").size(), R"("defaultFile": "main", "applies": "live",)");
+    menu.folder.write(MY_MOD_SPEC, live);
+    auto myMod = configSpecOf(live.c_str());
+    myMod.folder = "MyMod";
+    menu.controller.setMods({ std::move(myMod), configSpecOf(OTHER_MOD) }, {}, {});
+    NullClient client;
+    REQUIRE(menu.controller.nativeClients().registerClient("MyMod", api::MODS_CONFIG_FO4_API_VERSION, &client));
+    menu.openAtMyMod();
+    menu.changeScale();
+    menu.frame();
+
+    menu.controller.requestReadConfigSpecsAgain();
+    menu.frame();
+    menu.controller.requestReadConfigSpecsAgain();
+    menu.frame();
+    CHECK(common::fEqual(menu.scale(), 1.25f));
+
+    menu.changeScale();
+    menu.frame();
+    CHECK(common::fEqual(menu.scale(), 0.5f));
+}

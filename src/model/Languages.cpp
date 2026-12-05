@@ -41,9 +41,9 @@ namespace
 namespace mods_config::model
 {
     /**
-     * The languages of the panel's translation files in the folder, `<name>_<code>.txt`, by their codes in order, each
-     * named as its file names itself, or by its code where it does not, and English, which the panel embeds, with or
-     * without a file.
+     * The languages of the panel's translation files in the folder, `<name>_<code>.txt` with a code of letters alone,
+     * by their codes in order, each named as its file names itself, or by its code where it does not, and English,
+     * which the panel embeds, with or without a file.
      */
     std::vector<PanelLanguage> panelLanguages(const std::filesystem::path& folder, const std::string_view name)
     {
@@ -56,6 +56,13 @@ namespace mods_config::model
                 continue;
             }
             auto code = file.substr(prefix.size(), file.size() - prefix.size() - 4);
+            // a language's code is letters alone: another mod's file whose name starts with the panel's, as
+            // `ModsConfigFO4_Showcase_en.txt`, is not a language of the panel
+            if (!std::ranges::all_of(code, [](const char c) {
+                    return c >= 'a' && c <= 'z';
+                })) {
+                continue;
+            }
             auto shown = nameInFile(it->path());
             languages.push_back({ .code = code, .name = shown.empty() ? code : std::move(shown) });
         }

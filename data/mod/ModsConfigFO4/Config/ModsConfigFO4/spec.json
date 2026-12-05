@@ -50,23 +50,6 @@
     { "type": "spacer" },
     {
       "type": "section",
-      "text": "$ownSpec.section.language",
-      "content": [
-        {
-          "type": "dropdown",
-          "valueType": "string",
-          "id": "panelLanguage",
-          "text": "$ownSpec.main.language",
-          "help": "$ownSpec.main.language.help",
-          "default": "",
-          "valueOptions": { "listFromClientCallback": true },
-          "storage": { "path": ["Main", "sLanguage"] }
-        }
-      ]
-    },
-    { "type": "spacer" },
-    {
-      "type": "section",
       "text": "$ownSpec.section.help",
       "content": [
         {
@@ -83,6 +66,24 @@
         {
           "type": "text",
           "text": "$ownSpec.front.helpText"
+        }
+      ]
+    },
+    { "type": "spacer" },
+    {
+      "type": "section",
+      "text": "$ownSpec.section.language",
+      "content": [
+        {
+          "type": "dropdown",
+          "valueType": "string",
+          "id": "panelLanguage",
+          "text": "$ownSpec.main.language",
+          "help": "$ownSpec.main.language.help",
+          "default": "",
+          "applies": "save",
+          "valueOptions": { "listFromClientCallback": true },
+          "storage": { "path": ["Main", "sLanguage"] }
         }
       ]
     }
