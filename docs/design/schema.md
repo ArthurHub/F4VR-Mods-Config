@@ -1047,7 +1047,7 @@ Every player-visible text (mod and page names, sections, settings, helps, option
 { "text": { "token": "$MyMod_PlayerHeight", "fallback": "Player Height" } }
 ```
 
-Translations are the game's translation files, as MCM mods already have: `Data/Interface/Translations/MyMod_en.txt`, `MyMod_fr.txt`. Each line is a token, a tab, the text; files are UTF-16 LE with a BOM (the only form F4SE reads; the menu reads UTF-8 too).
+Translations are the game's translation files, as MCM mods already have: `Data/Interface/Translations/MyMod_en.txt`, `MyMod_fr.txt`. Each line is a token, a tab, the text; a file is UTF-8, as the showcase's, or UTF-16 LE with a BOM, which a mod with a game plugin ships, as F4SE reads no other form.
 
 - The menu reads the config spec's own files, `<modName>_<language>.txt` in the menu's language and then `<modName>_en.txt`, with or without a game plugin. The menu's language is the game's, or the one its Language row picks, and a change applies on Save.
 - A token neither file has is looked up in the game's translations, in the game's language: F4SE loads `<plugin>_<language>.txt` for each enabled plugin, with no English fallback, as for MCM.

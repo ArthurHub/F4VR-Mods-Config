@@ -16,4 +16,4 @@
 
 ## Share It
 
-You may publish your translation as a mod of its own, with only the file. Contributions are welcome too: send it on [GitHub](https://github.com/ArthurHub/F4VR-Mods-Config/issues) or Nexus, and it ships with the mod, so every player has it.
+You may publish your translation as a mod of its own, with only the file. Contributions are welcome too: send it on [GitHub](https://github.com/ArthurHub/F4VR-Mods-Config/issues) or Nexus, and it ships with the mod, so every player has it. The languages the mod ships are translated by machine, so a better wording of one is welcome as well: start from its file, `ModsConfigFO4_de.txt` for German.

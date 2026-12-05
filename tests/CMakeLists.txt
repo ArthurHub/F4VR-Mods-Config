@@ -204,6 +204,9 @@ target_compile_definitions(${PROJECT_NAME}_linked_tests PRIVATE _UNICODE
   # the panel's English, which the DLL embeds, and the sources whose keys the texts test checks against it
   MODS_CONFIG_STRINGS_EN="${ROOT_DIR}/data/strings/ModsConfigFO4_en.txt"
   MODS_CONFIG_SOURCE_DIR="${SOURCE_DIR}"
+  # the translations the mod ships, and the framework's English, whose keys each of them has too
+  MODS_CONFIG_TRANSLATIONS_DIR="${ROOT_DIR}/data/mod/Interface/Translations"
+  MODS_CONFIG_FRAMEWORK_STRINGS_EN="${F4VR_COMMON_FRAMEWORK_PATH_SELECTED}/data/strings/f4cf_en.txt"
 )
 # linked/ for the helpers the tests share ("TestPanel.h")
 target_include_directories(${PROJECT_NAME}_linked_tests PRIVATE ${BUILD_DIR}/include ${SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR}/linked)

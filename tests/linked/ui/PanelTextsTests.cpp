@@ -2,6 +2,8 @@
 
 #include <filesystem>
 #include <fstream>
+#include <map>
+#include <ranges>
 #include <regex>
 #include <set>
 #include <sstream>
@@ -11,6 +13,7 @@
 // The keys of the panel's English (data/strings/ModsConfigFO4_en.txt) against the keys the code shows. A key is written
 // whole in the code, as a string literal: `common::text("footer.save")`, a table's field, or a `$` token in a made row's
 // JSON or in the menu's own config spec. `pluralText("<key>"` uses `<key>.one` and `<key>.other`, and a `<key>.flat` is used where its key is.
+// The translations the mod ships, in data/mod/Interface/Translations, against the English and the framework's.
 
 namespace
 {
@@ -22,19 +25,58 @@ namespace
     }
 
     /**
-     * The keys of the English file: each line a `$` token, a tab and the text.
+     * The texts of a texts file by their keys: each line a `$` token, a tab and the text, without a line's `\r`.
+     */
+    std::map<std::string, std::string> textsOf(const std::filesystem::path& path)
+    {
+        std::map<std::string, std::string> texts;
+        std::istringstream lines(readFile(path));
+        std::string line;
+        while (std::getline(lines, line)) {
+            if (line.ends_with('\r')) {
+                line.pop_back();
+            }
+            if (const auto tab = line.find('\t'); line.starts_with('$') && tab != std::string::npos) {
+                texts.emplace(line.substr(1, tab - 1), line.substr(tab + 1));
+            }
+        }
+        return texts;
+    }
+
+    /**
+     * The keys of the English file.
      */
     std::set<std::string> englishKeys()
     {
         std::set<std::string> keys;
-        std::istringstream lines(readFile(MODS_CONFIG_STRINGS_EN));
-        std::string line;
-        while (std::getline(lines, line)) {
-            if (const auto tab = line.find('\t'); line.starts_with('$') && tab != std::string::npos) {
-                keys.insert(line.substr(1, tab - 1));
-            }
+        for (const auto& key : textsOf(MODS_CONFIG_STRINGS_EN) | std::views::keys) {
+            keys.insert(key);
         }
         return keys;
+    }
+
+    /**
+     * The parts of a text a translation keeps: each value the code puts in, by its place and with its format, `{}` the
+     * next value and `{1}` the second, so a translation may write the places to put them in another order; a client
+     * state's `{clientState:modVersion}`; and the tags of a text shown as HTML, as `<b>`.
+     */
+    std::multiset<std::string> keptParts(const std::string& text)
+    {
+        static const std::regex part(R"re(\{([0-9]*|[A-Za-z]+)(:[^{}]*)?\}|<[^<>]+>)re");
+        std::multiset<std::string> parts;
+        std::size_t next = 0;
+        for (std::sregex_iterator it(text.begin(), text.end(), part), end; it != end; ++it) {
+            if (it->str().starts_with('<')) {
+                parts.insert(it->str());
+                continue;
+            }
+            std::string place = (*it)[1];
+            if (place.empty()) {
+                place = std::to_string(next++);
+            }
+            parts.insert("{" + place + std::string((*it)[2]) + "}");
+        }
+        return parts;
     }
 
     /**
@@ -133,5 +175,38 @@ TEST_CASE("PanelTexts: every key of the English file is shown by the code")
     for (const auto& key : english) {
         INFO(key);
         CHECK(used(key));
+    }
+}
+
+TEST_CASE("PanelTexts: each translation the mod ships has every key of the English and the framework's, keeping their values and tags")
+{
+    auto english = textsOf(MODS_CONFIG_STRINGS_EN);
+    english.merge(textsOf(MODS_CONFIG_FRAMEWORK_STRINGS_EN));
+    std::vector<std::filesystem::path> translations;
+    for (const auto& entry : std::filesystem::directory_iterator(MODS_CONFIG_TRANSLATIONS_DIR)) {
+        if (const auto name = entry.path().filename().string(); name.starts_with("ModsConfigFO4_") && name.ends_with(".txt")) {
+            translations.push_back(entry.path());
+        }
+    }
+    REQUIRE_FALSE(translations.empty());
+
+    for (const auto& path : translations) {
+        INFO(path.filename().string());
+        const auto translated = textsOf(path);
+        CHECK(translated.at("language.name") != english.at("language.name"));
+        for (const auto& [key, text] : english) {
+            INFO(key);
+            const auto found = translated.find(key);
+            if (found == translated.end()) {
+                CHECK(translated.contains(key));
+                continue;
+            }
+            CHECK_FALSE(found->second.empty());
+            CHECK(keptParts(found->second) == keptParts(text));
+        }
+        for (const auto& key : translated | std::views::keys) {
+            INFO(key);
+            CHECK(english.contains(key));
+        }
     }
 }
