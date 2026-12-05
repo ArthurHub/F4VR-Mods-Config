@@ -187,6 +187,10 @@ namespace mods_config::ui
             keep(_leaving->to.mod);
             keep(_leaving->report);
         }
+        // the sort moves every mod: the session of another mod that is shown keeps its mod at its new place
+        if (!selected && _selection.mod) {
+            _session.moved(_modList.mod(*_selection.mod));
+        }
 
         if (selected) {
             _leaving.reset();

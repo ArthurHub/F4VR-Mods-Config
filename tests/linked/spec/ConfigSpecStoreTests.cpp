@@ -3172,6 +3172,29 @@ namespace
     }
 }
 
+TEST_CASE("ConfigSpecStore: a mod moved while its session is open is the store's at its new place, with its changes kept")
+{
+    Session session;
+    session.mod = wheelConfigSpec();
+    session.store.clientCalls().addClient("MyMod",
+        test_clients::TestClient{ .pages = { { "wheel",
+                                      [] {
+                                          return "[" + clientRow("Apple", "bApple") + "]";
+                                      } } } }
+            .calls());
+    session.open("[Main]\r\nbEnable = false\r\n[Wheel]\r\nbApple = true\r\n");
+    CHECK(session.store.set(session.setting(0), true));
+
+    // as the menu sorts its mods again: the mod's pages and rows keep their places
+    auto moved = std::move(session.mod);
+    session.store.modMoved(moved);
+
+    auto& wheel = moved.pages.at(0).pages.at(0);
+    CHECK(session.store.readPageContent(moved, wheel));
+    CHECK(wheel.items.size() == 1);
+    CHECK(session.store.dirtyCount() == 1);
+}
+
 TEST_CASE("ConfigSpecStore: a page's rows are its client's, read with their values, and asked for again only while none of them has a change")
 {
     Session session;

@@ -29,6 +29,8 @@ namespace test_store
         model::StoredValue byId;
         bool atOnce = false;
         std::string notRunnableReason;
+        // where the mod of the session was moved to last: none while it was not
+        const model::Mod* movedTo = nullptr;
 
         bool writesChangesAtOnce() const override
         {
@@ -48,6 +50,12 @@ namespace test_store
         void close() override
         {
             calls.emplace_back("close");
+        }
+
+        void modMoved(const model::Mod& mod) override
+        {
+            calls.push_back("modMoved " + mod.name);
+            movedTo = &mod;
         }
 
         void pageShown() override

@@ -201,6 +201,13 @@ namespace mods_config::model
         virtual void close() = 0;
 
         /**
+         * The mod whose session it is was moved, as the menu sorts its mods again after another one is read: a store that
+         * keeps the mod reads it at its new place from now on. Its pages and rows did not move.
+         */
+        virtual void modMoved(const Mod& /*mod*/)
+        {}
+
+        /**
          * Another page of the mod whose session it is is shown: a store reads the values it keeps in files again.
          */
         virtual void pageShown() = 0;

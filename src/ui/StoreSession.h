@@ -20,6 +20,7 @@ namespace mods_config::ui
         bool readPageContent(model::Mod& mod, model::Page& page);
         void point(const model::Item* item);
         void startFrame() const;
+        void moved(const model::Mod& mod) const;
         void end();
 
         // the item whose row the ray is on, which the store was told last: none for no row

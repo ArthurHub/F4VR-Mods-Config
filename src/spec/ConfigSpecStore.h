@@ -94,6 +94,7 @@ namespace mods_config::spec
 
         void open(const model::Mod& mod) override;
         void close() override;
+        void modMoved(const model::Mod& mod) override;
         void pageShown() override;
         void readTexts(model::Mod& mod) override;
         bool readPageContent(model::Mod& mod, model::Page& page) override;

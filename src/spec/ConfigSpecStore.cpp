@@ -638,6 +638,17 @@ namespace mods_config::spec
     }
 
     /**
+     * Keeps the mod whose session it is at its new place, as the menu's mods are sorted again after another one is
+     * read: the place it had is freed. Its settings, which the session keeps by their addresses, did not move.
+     */
+    void ConfigSpecStore::modMoved(const model::Mod& mod)
+    {
+        if (_mod && mod.name == _modName) {
+            _mod = &mod;
+        }
+    }
+
+    /**
      * Reads the values of the mod's files and of the game as the baseline of its settings, with why one is not
      * available or is invalid, as `open` has it.
      */

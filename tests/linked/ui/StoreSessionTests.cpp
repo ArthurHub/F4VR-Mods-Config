@@ -306,19 +306,22 @@ TEST_CASE("a config spec read again with no page that was shown shows its front 
     CHECK(store.calls == Calls{ "close", "open Alpha", "readTexts Alpha", "showPage front" });
 }
 
-TEST_CASE("a config spec read again while another mod is shown tells the store nothing, also as the mods are sorted again")
+TEST_CASE("a config spec read again while another mod is shown keeps that one's session, at its mod's new place")
 {
     RecordingStore store;
     auto panel = twoConfigSpecs(store);
     panel.select(selectionOf(1));
     store.calls.clear();
 
-    // its new display name sorts it after Beta, which is the first mod now
+    // its new display name sorts it after Beta, which is the first mod now: the sort moves every mod
     auto renamed = configSpec("Alpha");
     renamed.displayName = "Zeta";
     panel.replaceMod(std::move(renamed), "10:42:05");
-    CHECK(store.calls.empty());
+    CHECK(store.calls == Calls{ "modMoved Beta" });
+    CHECK(store.movedTo == &panel.mods()[*panel.selection().mod]);
+    CHECK(panel.mods()[*panel.selection().mod].name == "Beta");
 
+    store.calls.clear();
     panel.select(selectionOf(1));
     CHECK(store.calls == Calls{ "open Alpha", "readTexts Alpha", "showPage front" });
 }

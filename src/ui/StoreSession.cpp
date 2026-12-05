@@ -77,6 +77,17 @@ namespace mods_config::ui
     }
 
     /**
+     * The shown mod is at another place, as the panel sorts its mods again after another one is read: its store is
+     * told, as it keeps the mod. Nothing for another mod, and with no session.
+     */
+    void StoreSession::moved(const model::Mod& mod) const
+    {
+        if (_store && mod.name == _modName) {
+            _store->modMoved(mod);
+        }
+    }
+
+    /**
      * Ends the session of the shown mod, as the menu closes, its mods are replaced, or the shown mod is read again:
      * its store ends it, and tells its client no row and no page. Nothing with no session.
      */
