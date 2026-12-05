@@ -75,6 +75,7 @@ Mods Config also displays your existing MCM menus in the same interface, without
 [*][size=3][size=3][b]Categories:[/b] Large mod lists are grouped into categories such as Gameplay, Interface, and Settlements. Reassign mods or create your own categories.[/size][/size][/*]
 [*][size=3][size=3][b]Quick launch:[/b] Open a mod's original configuration interface, such as FRIK's, directly from Mods Config. The menu returns when that interface closes.[/size][/size][/*]
 [*][size=3][size=3][b]Helpful notices:[/b] See why a mod cannot be configured, such as a missing dependency, or which saved settings require a game restart.[/size][/size][/*]
+[*][size=3][size=3][b]Your language:[/b] The menu follows your game's language where a translation is installed, or the one you pick.[/size][/size][/*]
 [/list]
 
 [center][url=https://raw.githubusercontent.com/ArthurHub/F4VR-Mods-Config/main/docs/assets/search.jpg][img width=355]https://raw.githubusercontent.com/ArthurHub/F4VR-Mods-Config/main/docs/assets/search.jpg[/img][/url] [url=https://raw.githubusercontent.com/ArthurHub/F4VR-Mods-Config/main/docs/assets/categories-page.jpg][img width=355]https://raw.githubusercontent.com/ArthurHub/F4VR-Mods-Config/main/docs/assets/categories-page.jpg[/img][/url][/center]
@@ -101,7 +102,7 @@ Mods Config also displays your existing MCM menus in the same interface, without
 [size=4][b]First Release — Feedback Welcome[/b][/size]
 This is the first release, and I'd particularly appreciate feedback on how the menu feels to use in VR. Are the controls intuitive? Is the interface comfortable? Is anything confusing or awkward?
 [size=3]
-Editing lists and hand poses, along with some translation support, is still planned.
+Editing lists and hand poses is still planned. Want the menu in your language? See [url=https://github.com/ArthurHub/F4VR-Mods-Config/blob/main/docs/translating.md]Translating the Menu[/url] and send your file.
 
 If you encounter a bug, please report it on [url=https://github.com/ArthurHub/F4VR-Mods-Config/issues]GitHub[/url] or in the Nexus Bugs tab.[/size]
 

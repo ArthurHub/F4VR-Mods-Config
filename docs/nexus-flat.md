@@ -62,6 +62,7 @@ Mods Config also displays your existing MCM menus in the same interface, without
 [*][size=3][b]Search across mods:[/b] Search for a setting by name, even if you don't remember which mod it belongs to. Matching mods and pages show their result counts, and pages filter to matching settings.[/size][/*]
 [*][size=3][b]Categories:[/b] Large mod lists are grouped into categories such as Gameplay, Interface, and Settlements. Reassign mods or create your own categories.[/size][/*]
 [*][size=3][b]Helpful notices:[/b] See why a mod cannot be configured, such as a missing dependency, or which saved settings require a game restart.[/size][/*]
+[*][size=3][b]Your language:[/b] The menu follows your game's language where a translation is installed, or the one you pick. [url=https://github.com/ArthurHub/F4VR-Mods-Config/blob/main/docs/translating.md]Translate it[/url].[/size][/*]
 [/list]
 
 [center][url=https://raw.githubusercontent.com/ArthurHub/F4VR-Mods-Config/main/docs/assets/flat-search.jpg][img width=355]https://raw.githubusercontent.com/ArthurHub/F4VR-Mods-Config/main/docs/assets/flat-search.jpg[/img][/url][/center]

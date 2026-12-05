@@ -177,6 +177,14 @@ To switch, point the other hand at the panel and move the first hand away. If bo
 </details>
 
 <details>
+  <summary>The menu is in English, or some letters show as boxes</summary>
+&#10240;
+
+The menu is English where no translation for your language is installed, and a text a translation lacks is English too. **Language**, on the menu's own front page, lists the installed ones. Chinese, Japanese, Korean and Arabic letters don't show yet. See [Translating the Menu](translating.md).
+
+</details>
+
+<details>
   <summary>The menu is too small, too big, or too far away</summary>
 &#10240;
 

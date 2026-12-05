@@ -13,6 +13,7 @@ Flat Fallout 4 has the same menu, **Mods Config FO4**, a [download of its own](h
 - [Search](#search)
 - [Mod Categories](#mod-categories)
 - [The Menu's Own Settings](#the-menus-own-settings)
+- [Language](#language)
 - [Flat Fallout 4](#flat-fallout-4)
 
 
@@ -64,6 +65,7 @@ The menu is in its own list: pick **Mods Config FO4 VR**. Its changes apply as y
 
 | Page | What's there |
 | --- | --- |
+| Front page | **Language**. See [Language](#language). |
 | **Panel** | How big the menu is and where it stands: its scale, its distance and how high it is, the background's opacity, its width and height, the mod list's width, the scroll speed, its tilt and curve, how far you walk before it comes back in front of you, how smoothly it follows your hand as you move it, and from how many mods the list is grouped by category. |
 | **Controls** | The bindings that open the menu, go back, move it and bring it in front of you, each changed with its editor, and the haptic a press gives. |
 | **Pointer** | The ray's color, width, length and fade, the mark where it meets the menu, and where the ray starts on your hand. |
@@ -77,6 +79,10 @@ They are kept in a file the running game reloads as you save it, so you can edit
 - Config: `%USERPROFILE%\Documents\My Games\Fallout4VR\Mods_Config\ModsConfigFO4VR\ModsConfigFO4VR.toml`
 - Your categories: `Categories.toml` beside it, one line per mod you moved.
 - Log: `%USERPROFILE%\Documents\My Games\Fallout4VR\F4SE\ModsConfigFO4VR.log`
+
+## Language
+
+The menu follows your game's language where a translation is installed, and is English otherwise. **Language**, on the front page of **Mods Config FO4 VR**, picks another, applied on Save. MCM menus stay in the game's language. Chinese, Japanese, Korean and Arabic letters don't show yet. To make a translation: [Translating the Menu](translating.md).
 
 ## Flat Fallout 4
 
