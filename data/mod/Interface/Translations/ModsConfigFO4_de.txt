@@ -651,6 +651,18 @@ $categories.reset.table	Zurücksetzen ergibt {}, aus der Tabelle bekannter Mods.
 $categories.reset.none	Zurücksetzen ergibt {}: Die Mod hat keine eigene Kategorie.
 $categories.page.text	Gib einer Mod eine andere Kategorie. Die Mod-Liste wird nach Kategorien gruppiert, wenn sie lang ist: siehe Mindestzahl Mods für Kategorien auf der Seite Panel.
 $categories.page.mods	Mods
+$categories.name.gameplay	Spielmechanik
+$categories.name.survival	Überleben
+$categories.name.combat	Kampf
+$categories.name.weaponsAndArmor	Waffen und Rüstung
+$categories.name.settlements	Siedlungen
+$categories.name.characters	Charaktere
+$categories.name.interface	Oberfläche
+$categories.name.visuals	Grafik
+$categories.name.audio	Audio
+$categories.name.performance	Leistung
+$categories.name.vr	VR
+$categories.name.utilities	Werkzeuge
 
 ; A value a text shows
 $textStates.unknown	Unbekannt ({})

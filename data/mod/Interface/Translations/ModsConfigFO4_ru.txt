@@ -652,6 +652,18 @@ $categories.reset.table	Сброс дает {}, из таблицы извест
 $categories.reset.none	Сброс дает {}: у мода нет собственной категории.
 $categories.page.text	Дайте моду другую категорию. Длинный список модов группируется по категориям: см. Мин. модов для групп на странице Панель.
 $categories.page.mods	Моды
+$categories.name.gameplay	Геймплей
+$categories.name.survival	Выживание
+$categories.name.combat	Бой
+$categories.name.weaponsAndArmor	Оружие и броня
+$categories.name.settlements	Поселения
+$categories.name.characters	Персонажи
+$categories.name.interface	Интерфейс
+$categories.name.visuals	Графика
+$categories.name.audio	Звук
+$categories.name.performance	Производительность
+$categories.name.vr	VR
+$categories.name.utilities	Утилиты
 
 ; A value a text shows
 $textStates.unknown	Неизвестно ({})

@@ -2,6 +2,7 @@
 #include "Store.h"
 
 #include <algorithm>
+#include <array>
 #include <format>
 #include <fstream>
 #include <ranges>
@@ -18,12 +19,37 @@ namespace
 {
     using Json = nlohmann::json;
 
+    // the key of the text of each shipped name, which a translation gives in its language. The names stay English in
+    // every config, so a translation changes only what is shown
+    constexpr std::array<std::pair<std::string_view, std::string_view>, 12> SHIPPED_NAME_KEYS{ {
+        { "Gameplay", "categories.name.gameplay" },
+        { "Survival", "categories.name.survival" },
+        { "Combat", "categories.name.combat" },
+        { "Weapons and Armor", "categories.name.weaponsAndArmor" },
+        { "Settlements", "categories.name.settlements" },
+        { "Characters", "categories.name.characters" },
+        { "Interface", "categories.name.interface" },
+        { "Visuals", "categories.name.visuals" },
+        { "Audio", "categories.name.audio" },
+        { "Performance", "categories.name.performance" },
+        { "VR", "categories.name.vr" },
+        { "Utilities", "categories.name.utilities" },
+    } };
+
     /**
      * Whether two names are the same category.
      */
     bool sameName(const std::string_view one, const std::string_view other)
     {
         return mods_config::model::categoryKey(one) == mods_config::model::categoryKey(other);
+    }
+
+    /**
+     * Whether a category is before another as the menu lists them: by the texts they show, without regard to case.
+     */
+    bool shownBefore(const std::string_view one, const std::string_view other)
+    {
+        return mods_config::model::categoryKey(mods_config::model::categoryText(one)) < mods_config::model::categoryKey(mods_config::model::categoryText(other));
     }
 }
 
@@ -56,6 +82,21 @@ namespace mods_config::model
     std::string categoryKey(const std::string_view name)
     {
         return common::str_tolower(std::string(name));
+    }
+
+    /**
+     * The text a category shows in the panel's language: a shipped name's translation, in any case, `No category` for
+     * no name, and any other name as it is.
+     */
+    std::string categoryText(const std::string_view name)
+    {
+        if (name.empty()) {
+            return common::text(NO_CATEGORY);
+        }
+        const auto shipped = std::ranges::find_if(SHIPPED_NAME_KEYS, [name](const auto& entry) {
+            return sameName(entry.first, name);
+        });
+        return shipped != SHIPPED_NAME_KEYS.end() ? common::text(shipped->second) : std::string(name);
     }
 
     /**
@@ -196,10 +237,10 @@ namespace mods_config::model
     }
 
     /**
-     * The mods of a list by their categories: the categories in the order of their names, without regard to case,
-     * and the mods with none last, each with its mods in the list's order. A category is known by its name without
-     * regard to case, and is spelled as the first of its mods writes it, a shipped name as the table spells it.
-     * A category with no mod is not there.
+     * The mods of a list by their categories: the categories in the order of the texts they show (`categoryText`),
+     * without regard to case, and the mods with none last, each with its mods in the list's order. A category is known
+     * by its name without regard to case, and is spelled as the first of its mods writes it, a shipped name as the
+     * table spells it. A category with no mod is not there.
      */
     std::vector<CategoryGroup> groupByCategory(const std::vector<Mod>& mods, const CategoryTable& table, const CategoryChoices& choices)
     {
@@ -220,6 +261,7 @@ namespace mods_config::model
                 groups.push_back(std::move(group));
             }
         }
+        std::ranges::stable_sort(groups, shownBefore, &CategoryGroup::name);
         if (const auto none = byName.find(std::string()); none != byName.end()) {
             groups.push_back(std::move(none->second));
         }
@@ -227,7 +269,7 @@ namespace mods_config::model
     }
 
     /**
-     * The names a mod can be given, in the order of their names without regard to case: the shipped ones, and the
+     * The names a mod can be given, in the order of the texts they show without regard to case: the shipped ones, and the
      * others in use, the category each mod has and the one it has without the player's choice, which Reset gives it.
      * A name is there once, a shipped one as the table spells it and any other as the first mod that has it writes it.
      */
@@ -249,18 +291,20 @@ namespace mods_config::model
         for (auto& name : byKey | std::views::values) {
             names.push_back(std::move(name));
         }
+        std::ranges::stable_sort(names, shownBefore);
         return names;
     }
 
     /**
-     * The options of a mod's row of the Categories page: each name a mod can be given, and no category last, whose
-     * value is an empty text.
+     * The options of a mod's row of the Categories page: each name a mod can be given, showing its text in the panel's
+     * language, and no category last, whose value is an empty text.
      */
     std::vector<Option> categoryOptions(const std::vector<Mod>& mods, const CategoryTable& table, const CategoryChoices& choices)
     {
         std::vector<Option> options;
         for (auto& name : categoryNames(mods, table, choices)) {
-            options.push_back({ .value = name, .text = name, .help = {} });
+            auto text = categoryText(name);
+            options.push_back({ .value = std::move(name), .text = std::move(text), .help = {} });
         }
         options.push_back({ .value = std::string(), .text = common::text(NO_CATEGORY), .help = common::text("categories.none.help") });
         return options;
@@ -285,9 +329,10 @@ namespace mods_config::model
         auto rows = Json::array();
         for (const auto* mod : listed) {
             const auto [name, source] = ownCategory(*mod, table);
-            const auto help = source == CategorySource::Mod     ? common::formatText("categories.reset.mod", name)
-                              : source == CategorySource::Table ? common::formatText("categories.reset.table", name)
-                                                                : common::formatText("categories.reset.none", common::text(NO_CATEGORY));
+            const auto text = categoryText(name);
+            const auto help = source == CategorySource::Mod     ? common::formatText("categories.reset.mod", text)
+                              : source == CategorySource::Table ? common::formatText("categories.reset.table", text)
+                                                                : common::formatText("categories.reset.none", text);
             rows.push_back({ { "type", "dropdown" },
                 { "valueType", "string" },
                 { "id", CATEGORY_SETTING_ID + mod->name },

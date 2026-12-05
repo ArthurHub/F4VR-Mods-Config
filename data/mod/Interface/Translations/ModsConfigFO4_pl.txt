@@ -652,6 +652,18 @@ $categories.reset.table	Reset daje {}, z tabeli znanych modów.
 $categories.reset.none	Reset daje {}: mod nie ma własnej kategorii.
 $categories.page.text	Nadaj modowi inną kategorię. Lista modów jest grupowana według kategorii, gdy jest długa: patrz Min. modów do grupowania na stronie Panel.
 $categories.page.mods	Mody
+$categories.name.gameplay	Rozgrywka
+$categories.name.survival	Przetrwanie
+$categories.name.combat	Walka
+$categories.name.weaponsAndArmor	Broń i pancerze
+$categories.name.settlements	Osady
+$categories.name.characters	Postacie
+$categories.name.interface	Interfejs
+$categories.name.visuals	Grafika
+$categories.name.audio	Dźwięk
+$categories.name.performance	Wydajność
+$categories.name.vr	VR
+$categories.name.utilities	Narzędzia
 
 ; A value a text shows
 $textStates.unknown	Nieznane ({})

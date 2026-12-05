@@ -651,6 +651,18 @@ $categories.reset.table	Ripristina dà {}, dalla tabella delle mod conosciute.
 $categories.reset.none	Ripristina dà {}: la mod non ha una categoria propria.
 $categories.page.text	Dai a una mod un'altra categoria. L'elenco delle mod è raggruppato per categoria quando è lungo: vedi Mod min. per raggruppare per categoria nella pagina Pannello.
 $categories.page.mods	Mod
+$categories.name.gameplay	Gameplay
+$categories.name.survival	Sopravvivenza
+$categories.name.combat	Combattimento
+$categories.name.weaponsAndArmor	Armi e armature
+$categories.name.settlements	Insediamenti
+$categories.name.characters	Personaggi
+$categories.name.interface	Interfaccia
+$categories.name.visuals	Grafica
+$categories.name.audio	Audio
+$categories.name.performance	Prestazioni
+$categories.name.vr	VR
+$categories.name.utilities	Utilità
 
 ; A value a text shows
 $textStates.unknown	Sconosciuto ({})

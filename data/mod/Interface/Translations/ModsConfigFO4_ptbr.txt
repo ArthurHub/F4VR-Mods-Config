@@ -651,6 +651,18 @@ $categories.reset.table	Redefinir dá {}, da tabela de mods conhecidos.
 $categories.reset.none	Redefinir dá {}: o mod não tem categoria própria.
 $categories.page.text	Dê outra categoria a um mod. A lista de mods é agrupada por categoria quando é longa: veja Mín. de mods para agrupar por categoria na página Painel.
 $categories.page.mods	Mods
+$categories.name.gameplay	Jogabilidade
+$categories.name.survival	Sobrevivência
+$categories.name.combat	Combate
+$categories.name.weaponsAndArmor	Armas e armaduras
+$categories.name.settlements	Assentamentos
+$categories.name.characters	Personagens
+$categories.name.interface	Interface
+$categories.name.visuals	Visual
+$categories.name.audio	Áudio
+$categories.name.performance	Desempenho
+$categories.name.vr	VR
+$categories.name.utilities	Utilitários
 
 ; A value a text shows
 $textStates.unknown	Desconhecido ({})

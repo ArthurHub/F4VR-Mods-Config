@@ -651,6 +651,18 @@ $categories.reset.table	Réinitialiser donne {}, d'après la table des mods conn
 $categories.reset.none	Réinitialiser donne {} : le mod n'a pas de catégorie propre.
 $categories.page.text	Donnez une autre catégorie à un mod. La liste des mods est groupée par catégorie quand elle est longue : voir Mods min. pour grouper par catégorie sur la page Panneau.
 $categories.page.mods	Mods
+$categories.name.gameplay	Gameplay
+$categories.name.survival	Survie
+$categories.name.combat	Combat
+$categories.name.weaponsAndArmor	Armes et armures
+$categories.name.settlements	Colonies
+$categories.name.characters	Personnages
+$categories.name.interface	Interface
+$categories.name.visuals	Graphismes
+$categories.name.audio	Audio
+$categories.name.performance	Performances
+$categories.name.vr	VR
+$categories.name.utilities	Utilitaires
 
 ; A value a text shows
 $textStates.unknown	Inconnu ({})

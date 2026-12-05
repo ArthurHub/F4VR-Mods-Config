@@ -72,7 +72,7 @@ One number that only grows. A config spec ships with its mod and isn't updated w
 
 - A plain English name, never a `$` token, which is a warning and isn't read: grouping is by the name, case-insensitive.
 - Shipped names, in English: `Gameplay`, `Survival`, `Combat`, `Weapons and Armor`, `Settlements`, `Characters`, `Interface`, `Visuals`, `Audio`, `Performance`, `VR`, `Utilities`. Any other name is accepted.
-- A shipped name shows as the list spells it; any other as the player typed it, else as the first mod writes it.
+- A shipped name shows in the panel's language (its `categories.name.*` text), and is kept in English in every file; any other shows as the player typed it, else as the first mod writes it. Categories are listed in the order of the names they show.
 - An MCM config may have the same root field.
 
 Published MCM mods get categories from a shipped table, `Data/ModsConfigFO4/Categories.json`, which also holds the name list. It has the MCM mods of the author's four mod lists and those of the Nexus mods with 100,000 downloads or more, by `modName` in any case. A Nexus mod is listed by its config's folder, which is the `modName` of most mods:

@@ -652,6 +652,18 @@ $categories.reset.table	Reset gives {}, from the table of known mods.
 $categories.reset.none	Reset gives {}: the mod has no category of its own.
 $categories.page.text	Give a mod another category. The mod list is grouped by category when it is long: see Min mods to group by category on the Panel page.
 $categories.page.mods	Mods
+$categories.name.gameplay	Gameplay
+$categories.name.survival	Survival
+$categories.name.combat	Combat
+$categories.name.weaponsAndArmor	Weapons and Armor
+$categories.name.settlements	Settlements
+$categories.name.characters	Characters
+$categories.name.interface	Interface
+$categories.name.visuals	Visuals
+$categories.name.audio	Audio
+$categories.name.performance	Performance
+$categories.name.vr	VR
+$categories.name.utilities	Utilities
 
 ; A value a text shows
 $textStates.unknown	Unknown ({})

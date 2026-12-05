@@ -92,6 +92,7 @@ namespace mods_config::model
 
     std::string categoryName(std::string_view text);
     std::string categoryKey(std::string_view name);
+    std::string categoryText(std::string_view name);
     std::expected<CategoryTable, std::string> readCategoryTable(std::string_view text);
     CategoryTable loadCategoryTable(const std::filesystem::path& file);
     std::expected<CategoryChoices, std::string> readCategoryChoices(std::string_view text);

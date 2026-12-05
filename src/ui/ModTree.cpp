@@ -157,7 +157,7 @@ namespace mods_config::ui
             const bool hasSelected = selection.mod && std::ranges::find(category.mods, *selection.mod) != category.mods.end();
             // closed, it tells the unsaved changes of the selected mod it hides
             const std::size_t unsaved = !open && hasSelected && _unsavedStore ? model::unsavedChanges(mods[*selection.mod], *_unsavedStore) : 0;
-            const auto name = category.name.empty() ? common::text(model::NO_CATEGORY) : category.name;
+            const auto name = model::categoryText(category.name);
             // not a number, which a mod's place is
             ImGui::PushID(key.c_str());
             const auto row = controls::treeGroupRow(name, category.mods.size(), open, unsaved > 0, rowWidth);

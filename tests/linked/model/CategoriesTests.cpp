@@ -1,6 +1,9 @@
 #include <catch2/catch_test_macros.hpp>
 
 #include <algorithm>
+#include <filesystem>
+#include <fstream>
+#include <sstream>
 #include <string>
 #include <vector>
 
@@ -33,6 +36,32 @@ namespace
         mod.category = std::move(category);
         return mod;
     }
+
+    /**
+     * The panel's texts in a language the mod ships while it lives, and in English again after it.
+     */
+    struct PanelLanguage
+    {
+        explicit PanelLanguage(const std::string_view language)
+        {
+            load(language);
+        }
+
+        PanelLanguage(const PanelLanguage&) = delete;
+        PanelLanguage& operator=(const PanelLanguage&) = delete;
+
+        ~PanelLanguage()
+        {
+            load("en");
+        }
+
+        static void load(const std::string_view language)
+        {
+            std::ostringstream english;
+            english << std::ifstream(MODS_CONFIG_STRINGS_EN, std::ios::binary).rdbuf();
+            common::Texts::get().load("ModsConfigFO4", english.str(), language, MODS_CONFIG_TRANSLATIONS_DIR);
+        }
+    };
 }
 
 TEST_CASE("Categories: a category's name is the text without the spaces around it, and a `$` token is none")
@@ -127,6 +156,50 @@ TEST_CASE("Categories: the shipped table has the twelve shipped names, and every
         INFO(modName << ": " << category);
         CHECK(std::ranges::find(shipped.names, category) != shipped.names.end());
     }
+    // each shipped name has a text, which a translation gives
+    for (const auto& name : shipped.names) {
+        CHECK(model::categoryText(name) == name);
+    }
+}
+
+TEST_CASE("Categories: a shipped name shows its text in the panel's language, in any case, and any other name as it is")
+{
+    CHECK(model::categoryText("") == "No category");
+    CHECK(model::categoryText("My Own") == "My Own");
+
+    const PanelLanguage german("de");
+    CHECK(model::categoryText("Combat") == "Kampf");
+    CHECK(model::categoryText("weapons AND armor") == "Waffen und Rüstung");
+    CHECK(model::categoryText("") == "Keine Kategorie");
+    CHECK(model::categoryText("My Own") == "My Own");
+}
+
+TEST_CASE("Categories: in another language the groups and the options are in the order of their texts, and keep the English names")
+{
+    const auto known = table(R"({ "categories": ["Combat", "Interface", "Visuals"] })");
+    const std::vector<model::Mod> mods{ mod("Alpha", "Interface"), mod("Beta", "Combat"), mod("Gamma", "Visuals"), mod("Delta", "My Own") };
+    const PanelLanguage german("de");
+
+    // Grafik, Kampf, My Own, Oberfläche
+    const auto groups = model::groupByCategory(mods, known);
+    REQUIRE(groups.size() == 4);
+    CHECK(groups[0] == model::CategoryGroup{ .name = "Visuals", .mods = { 2 } });
+    CHECK(groups[1] == model::CategoryGroup{ .name = "Combat", .mods = { 1 } });
+    CHECK(groups[2] == model::CategoryGroup{ .name = "My Own", .mods = { 3 } });
+    CHECK(groups[3] == model::CategoryGroup{ .name = "Interface", .mods = { 0 } });
+
+    const auto options = model::categoryOptions(mods, known, {});
+    REQUIRE(options.size() == 5);
+    CHECK(options[1].value == model::Value(std::string("Combat")));
+    CHECK(options[1].text == "Kampf");
+    CHECK(options[4].text == "Keine Kategorie");
+    // a translated name typed is the shipped one
+    CHECK(model::typedOptionValue("kampf", options) == model::Value(std::string("Combat")));
+
+    const auto content = nlohmann::json::parse(model::categoryPageContent({ mods[1] }, known));
+    const auto& row = content[1]["content"][0];
+    CHECK(row["default"] == "Combat");
+    CHECK(row["help"].get<std::string>().find("Kampf") != std::string::npos);
 }
 
 TEST_CASE("Categories: a list is grouped from a number of mods, and any list with 0")
