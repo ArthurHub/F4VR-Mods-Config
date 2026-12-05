@@ -5,18 +5,6 @@
 using namespace mods_config;
 using model::KeyCodes;
 
-TEST_CASE("Keys: a key is named as MCM's menu names it, and one it has no name for is its code")
-{
-    CHECK(model::keyName('G') == "G");
-    CHECK(model::keyName('7') == "7");
-    CHECK(model::keyName(0x79) == "F10");
-    CHECK(model::keyName(0x63) == "NumPad3");
-    CHECK(model::keyName(0x21) == "PgUp");
-    CHECK(model::keyName(0x13) == "Pause");
-    CHECK(model::keyName(260) == "Mouse5");
-    CHECK(model::keyName(0xFF) == "Key 255");
-}
-
 TEST_CASE("Keys: a key takes a key of the keyboard but Esc and a modifier alone, and mouse buttons 3 to 8")
 {
     CHECK(model::isBindableKey('G'));
@@ -36,9 +24,6 @@ TEST_CASE("Keys: a key takes a key of the keyboard but Esc and a modifier alone,
     CHECK(model::isBindableKey(266));
     CHECK(model::isBindableKey(281));
     CHECK_FALSE(model::isBindableKey(282));
-    CHECK(model::keyName(266) == "Pad DPad Up");
-    CHECK(model::keyName(276) == "Pad A");
-    CHECK(model::keyName(281) == "Pad RT");
 }
 
 TEST_CASE("Keys: a key setting's code is the key's virtual-key code, or its DirectInput scan code, and a mouse button's is the same in both")
@@ -79,7 +64,6 @@ TEST_CASE("Keys: a key binding takes what a hotkey takes, and the left and right
     CHECK_FALSE(model::isKeyBindingKey(0x1B));
     CHECK_FALSE(model::isKeyBindingKey(264));
     CHECK(model::virtualKeyOf(KeyCodes::ScanCode, 256) == 256u);
-    CHECK(model::keyName(256) == "Left click");
 }
 
 TEST_CASE("Keys: a whole number is a key alone, named None for 0, by its key, and by its code for no key it takes, which is its problem")
@@ -104,13 +88,6 @@ TEST_CASE("Keys: a text is a key with its modifiers and the codes held, read in 
     CHECK(model::keyComboOf(KeyCodes::ScanCode, "274+276"s) == KeyCombo{ .modifiers = 0, .held = { 274 }, .key = 276 });
     CHECK(model::keyValueName(KeyCodes::VirtualKey, "274+276"s) == "Pad LB-A");
     CHECK(model::keyValueName(KeyCodes::VirtualKey, "Ctrl+65+276"s) == "Ctrl-A-Pad A");
-
-    // what a box that waits says of the keys held so far
-    CHECK(model::keysHeldName(0, {}).empty());
-    CHECK(model::keysHeldName(3, {}) == "Ctrl-Shift-...");
-    const std::vector<std::uint32_t> chord{ 274, 275 };
-    CHECK(model::keysHeldName(0, chord) == "Pad LB-RB-...");
-    CHECK(model::keysHeldName(2, chord) == "Ctrl-Pad LB-RB-...");
     CHECK(model::keyComboOf(KeyCodes::ScanCode, "Alt+68"s) == KeyCombo{ .modifiers = 4, .held = {}, .key = 0x79 });
     CHECK(model::keyComboOf(KeyCodes::VirtualKey, ""s) == KeyCombo{});
     CHECK(model::keyComboOf(KeyCodes::VirtualKey, "0"s) == KeyCombo{});

@@ -19,24 +19,6 @@ namespace
     constexpr std::uint32_t PAD_LS = 272;
     constexpr std::uint32_t PAD_A = 276;
 
-    /**
-     * A key binding's text in the config, as a key binding of the menu writes it (`Ctrl+121`, `274+275+271`): the
-     * fallback for a text that is no key binding, with a warning.
-     */
-    mods_config::model::KeyCombo keyComboValue(const toml::node_view<const toml::node> section, const std::string_view key, const mods_config::model::KeyCombo& fallback)
-    {
-        const auto text = section[key].value<std::string>();
-        if (!text) {
-            return fallback;
-        }
-        auto combo = mods_config::model::keyComboOf(mods_config::model::KeyCodes::VirtualKey, *text);
-        if (!combo) {
-            logger::warn("{} = \"{}\" {}; using {}", key, *text, combo.error(), mods_config::model::keyComboName(fallback));
-            return fallback;
-        }
-        return *combo;
-    }
-
     // the shipped Back, as the TOML has it: a tap is shorter than 0.3 s, and the framework's move takes hold after it
     constexpr input::InputBinding BACK_BINDING{ .hand = input::Hand::Any, .type = input::ActivationType::Tap, .button = vr::k_EButton_Grip };
 
@@ -84,8 +66,8 @@ namespace mods_config
         highlightHelp = config[DEFAULT_SECTION]["bHighlightHelp"].value_or(true);
         language = config[DEFAULT_SECTION]["sLanguage"].value_or(""s);
 
-        openMenuKey = keyComboValue(config[DEFAULT_SECTION], "sOpenMenuKey", { .modifiers = 0, .held = {}, .key = OPEN_MENU_KEY });
-        openMenuPad = keyComboValue(config[DEFAULT_SECTION], "sOpenMenuPad", { .modifiers = 0, .held = { PAD_LS }, .key = PAD_A });
+        openMenuKey = getKeyComboValue(config, DEFAULT_SECTION, "sOpenMenuKey", { .modifiers = 0, .held = {}, .key = OPEN_MENU_KEY });
+        openMenuPad = getKeyComboValue(config, DEFAULT_SECTION, "sOpenMenuPad", { .modifiers = 0, .held = { PAD_LS }, .key = PAD_A });
 
         // a panel has a size and stands in front of the player, and its window is on the screen, whatever the file says
         panel = imgui::readPanelSettings(config, panelDefaults());

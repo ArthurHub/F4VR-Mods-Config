@@ -157,7 +157,7 @@ TEST_CASE("MenuControls: on flat with no open key, the Help page opens the menu 
 
 TEST_CASE("MenuControls: the open keys are named as their rows show them, joined by or, and none is left out")
 {
-    const model::KeyCombo ctrlF10{ .modifiers = model::MODIFIER_CONTROL, .held = {}, .key = 0x79 };
+    const model::KeyCombo ctrlF10{ .modifiers = input::MODIFIER_CONTROL, .held = {}, .key = 0x79 };
     const model::KeyCombo padChord{ .modifiers = 0, .held = { 274, 275 }, .key = 271 };
     CHECK(ui::openKeysName({ ctrlF10, padChord }) == "Ctrl-F10 or Pad LB-RB-Back");
     CHECK(ui::openKeysName({ ctrlF10, {} }) == "Ctrl-F10");

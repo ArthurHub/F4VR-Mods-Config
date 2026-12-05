@@ -2,8 +2,7 @@
 
 #include <algorithm>
 #include <array>
-#include <cctype>
-#include <charconv>
+#include <climits>
 #include <format>
 #include <ranges>
 #include <string_view>
@@ -11,82 +10,6 @@
 
 namespace
 {
-    using KeyName = std::pair<std::uint32_t, std::string_view>;
-
-    // the keys MCM's menu has a name for, beside the letters, the digits, the function keys and the digits of the number
-    // pad, and the locks, Pause, the left and right mouse buttons and a gamepad's buttons, which it prints as their codes.
-    // A gamepad's are an Xbox pad's, as Fallout 4 shows them on a PC
-    constexpr std::array KEY_NAMES{
-        KeyName{ 8, "Backspace" },
-        KeyName{ 9, "Tab" },
-        KeyName{ 13, "Enter" },
-        KeyName{ 16, "Shift" },
-        KeyName{ 17, "Ctrl" },
-        KeyName{ 18, "Alt" },
-        KeyName{ 19, "Pause" },
-        KeyName{ 20, "Caps Lock" },
-        KeyName{ 27, "Escape" },
-        KeyName{ 32, "Space" },
-        KeyName{ 33, "PgUp" },
-        KeyName{ 34, "PgDn" },
-        KeyName{ 35, "End" },
-        KeyName{ 36, "Home" },
-        KeyName{ 37, "Left" },
-        KeyName{ 38, "Up" },
-        KeyName{ 39, "Right" },
-        KeyName{ 40, "Down" },
-        KeyName{ 45, "Insert" },
-        KeyName{ 46, "Delete" },
-        KeyName{ 106, "NumPad*" },
-        KeyName{ 107, "NumPad+" },
-        KeyName{ 109, "NumPad-" },
-        KeyName{ 110, "NumPad." },
-        KeyName{ 111, "NumPad/" },
-        KeyName{ 144, "Num Lock" },
-        KeyName{ 145, "Scroll Lock" },
-        KeyName{ 160, "L Shift" },
-        KeyName{ 161, "R Shift" },
-        KeyName{ 162, "L Ctrl" },
-        KeyName{ 163, "R Ctrl" },
-        KeyName{ 164, "L Alt" },
-        KeyName{ 165, "R Alt" },
-        KeyName{ 186, ";" },
-        KeyName{ 187, "=" },
-        KeyName{ 188, "," },
-        KeyName{ 189, "-" },
-        KeyName{ 190, "." },
-        KeyName{ 191, "/" },
-        KeyName{ 192, "`" },
-        KeyName{ 219, "[" },
-        KeyName{ 220, "\\" },
-        KeyName{ 221, "]" },
-        KeyName{ 222, "'" },
-        KeyName{ 256, "Left click" },
-        KeyName{ 257, "Right click" },
-        KeyName{ 258, "Mouse3" },
-        KeyName{ 259, "Mouse4" },
-        KeyName{ 260, "Mouse5" },
-        KeyName{ 261, "Mouse6" },
-        KeyName{ 262, "Mouse7" },
-        KeyName{ 263, "Mouse8" },
-        KeyName{ 266, "Pad DPad Up" },
-        KeyName{ 267, "Pad DPad Down" },
-        KeyName{ 268, "Pad DPad Left" },
-        KeyName{ 269, "Pad DPad Right" },
-        KeyName{ 270, "Pad Start" },
-        KeyName{ 271, "Pad Back" },
-        KeyName{ 272, "Pad LS" },
-        KeyName{ 273, "Pad RS" },
-        KeyName{ 274, "Pad LB" },
-        KeyName{ 275, "Pad RB" },
-        KeyName{ 276, "Pad A" },
-        KeyName{ 277, "Pad B" },
-        KeyName{ 278, "Pad X" },
-        KeyName{ 279, "Pad Y" },
-        KeyName{ 280, "Pad LT" },
-        KeyName{ 281, "Pad RT" },
-    };
-
     using ScanCode = std::pair<std::uint32_t, int>;
 
     // the DirectInput scan code of each key a key takes that has one, by its virtual-key code. The keys of the extended
@@ -197,18 +120,8 @@ namespace
     constexpr std::uint32_t LAST_GAMEPAD_BUTTON = 281;
     constexpr std::uint32_t KEYBOARD_KEYS = 256;
 
-    // the word before a gamepad button's name, so its A is not taken for the A key
-    constexpr std::string_view PAD_PREFIX = "Pad ";
-
     // Esc, which is Back and cancels the wait for a key
     constexpr std::uint32_t ESCAPE = 0x1B;
-
-    // the Shift, Ctrl and Alt of a key, as bits of its modifiers, and their words in a key binding's text, in the order
-    // the text has them
-    using ModifierWord = std::pair<std::uint32_t, std::string_view>;
-    constexpr std::array MODIFIER_WORDS{ ModifierWord{ mods_config::model::MODIFIER_CONTROL, "Ctrl" },
-        ModifierWord{ mods_config::model::MODIFIER_ALT, "Alt" },
-        ModifierWord{ mods_config::model::MODIFIER_SHIFT, "Shift" } };
 
     /**
      * Whether a key is Shift, Ctrl or Alt, of either side, which are held with a hotkey's key and are none alone.
@@ -219,109 +132,17 @@ namespace
     }
 
     /**
-     * A text without the spaces around it.
+     * The F4SE code of a code a key binding's text has, in the codes it keeps: as `virtualKeyOf`, and none for a code too
+     * large to be one.
      */
-    std::string_view trimmed(std::string_view text)
+    std::optional<std::uint32_t> virtualKeyOfText(const mods_config::model::KeyCodes codes, const std::uint32_t code)
     {
-        while (!text.empty() && std::isspace(static_cast<unsigned char>(text.front()))) {
-            text.remove_prefix(1);
-        }
-        while (!text.empty() && std::isspace(static_cast<unsigned char>(text.back()))) {
-            text.remove_suffix(1);
-        }
-        return text;
-    }
-
-    /**
-     * The bit of a modifier's word, in any letter case. None for a text that is no modifier's word.
-     */
-    std::optional<std::uint32_t> modifierOf(const std::string_view word)
-    {
-        for (const auto& [bit, name] : MODIFIER_WORDS) {
-            if (word.size() == name.size() && std::ranges::equal(word, name, [](const char a, const char b) {
-                    return std::tolower(static_cast<unsigned char>(a)) == std::tolower(static_cast<unsigned char>(b));
-                })) {
-                return bit;
-            }
-        }
-        return std::nullopt;
-    }
-
-    /**
-     * A part of a key binding's text that is a code: a whole number of digits alone. None for any other.
-     */
-    std::optional<int> codeOf(const std::string_view part)
-    {
-        int code = 0;
-        const auto* end = part.data() + part.size();
-        const auto [read, error] = std::from_chars(part.data(), end, code);
-        return !part.empty() && error == std::errc() && read == end && code >= 0 ? std::optional(code) : std::nullopt;
-    }
-
-    /**
-     * A key binding's text as it is written, read with no check of its codes: its modifiers, the codes held, and the
-     * code of the key, as `Ctrl+Shift+121` writes them. An empty text is no key. Else why it is no key binding.
-     */
-    struct KeyText
-    {
-        std::uint32_t modifiers = 0;
-        std::vector<int> held;
-        int key = 0;
-    };
-
-    std::expected<KeyText, std::string> readKeyText(const std::string_view text)
-    {
-        KeyText read;
-        const auto whole = trimmed(text);
-        if (whole.empty()) {
-            return read;
-        }
-        std::vector<std::string_view> parts;
-        for (const auto part : std::views::split(whole, '+')) {
-            parts.push_back(trimmed(std::string_view(part.begin(), part.end())));
-        }
-        for (std::size_t i = 0; i < parts.size(); ++i) {
-            const bool last = i + 1 == parts.size();
-            if (const auto bit = modifierOf(parts[i]); bit && !last) {
-                read.modifiers |= *bit;
-                continue;
-            }
-            const auto code = codeOf(parts[i]);
-            if (!code) {
-                return std::unexpected(
-                    last ? std::format("it ends with \"{}\", which is no key's code", parts[i]) : std::format("\"{}\" is not Ctrl, Alt, Shift or a code", parts[i]));
-            }
-            if (last) {
-                read.key = *code;
-            } else {
-                read.held.push_back(*code);
-            }
-        }
-        return read;
+        return code <= static_cast<std::uint32_t>(INT_MAX) ? mods_config::model::virtualKeyOf(codes, static_cast<int>(code)) : std::nullopt;
     }
 }
 
 namespace mods_config::model
 {
-    /**
-     * The name of one key by its F4SE code, as MCM's menu names it, and the left and right mouse buttons, which it does
-     * not name. A key the menu has no name for is its code.
-     */
-    std::string keyName(const std::uint32_t virtualKey)
-    {
-        if ((virtualKey >= 'A' && virtualKey <= 'Z') || (virtualKey >= '0' && virtualKey <= '9')) {
-            return std::string(1, static_cast<char>(virtualKey));
-        }
-        if (virtualKey >= 112 && virtualKey <= 123) {
-            return std::format("F{}", virtualKey - 111);
-        }
-        if (virtualKey >= 96 && virtualKey <= 105) {
-            return std::format("NumPad{}", virtualKey - 96);
-        }
-        const auto named = std::ranges::find(KEY_NAMES, virtualKey, &KeyName::first);
-        return named != KEY_NAMES.end() ? std::string(named->second) : std::format("Key {}", virtualKey);
-    }
-
     /**
      * Whether a hotkey takes a key, by its F4SE code, as MCM runs hotkeys: a key of the keyboard but Esc and a modifier,
      * mouse button 3 to 8, or a gamepad's button.
@@ -386,7 +207,7 @@ namespace mods_config::model
      */
     std::expected<KeyCombo, std::string> keyComboOf(const KeyCodes codes, const Value& value)
     {
-        const auto untaken = [codes](const int code) {
+        const auto untaken = [codes](const std::uint32_t code) {
             return std::unexpected(codes == KeyCodes::ScanCode ? std::format("has {}, which is the scan code of no key it takes", code)
                                                                : std::format("has {}, which is the code of no key it takes", code));
         };
@@ -404,20 +225,20 @@ namespace mods_config::model
         if (!text) {
             return std::unexpected("is not a key binding");
         }
-        const auto read = readKeyText(*text);
+        const auto read = f4cf::input::parseKeyCombo(*text);
         if (!read) {
             return std::unexpected(std::format("is not a key binding, as {}", read.error()));
         }
         KeyCombo combo{ .modifiers = read->modifiers, .held = {}, .key = 0 };
-        for (const int held : read->held) {
-            const auto key = virtualKeyOf(codes, held);
+        for (const auto held : read->held) {
+            const auto key = virtualKeyOfText(codes, held);
             if (!key) {
                 return untaken(held);
             }
             combo.held.push_back(*key);
         }
         if (read->key != 0) {
-            const auto key = virtualKeyOf(codes, read->key);
+            const auto key = virtualKeyOfText(codes, read->key);
             if (!key) {
                 return untaken(read->key);
             }
@@ -439,19 +260,11 @@ namespace mods_config::model
         if (valueType != StoredType::String) {
             return codeOfKey(combo.key);
         }
-        if (combo.key == 0) {
-            return std::string();
-        }
-        std::string text;
-        for (const auto& [bit, word] : MODIFIER_WORDS) {
-            if (combo.modifiers & bit) {
-                text += std::format("{}+", word);
-            }
-        }
+        KeyCombo kept{ .modifiers = combo.modifiers, .held = {}, .key = static_cast<std::uint32_t>(codeOfKey(combo.key)) };
         for (const auto held : combo.held) {
-            text += std::format("{}+", codeOfKey(held));
+            kept.held.push_back(static_cast<std::uint32_t>(codeOfKey(held)));
         }
-        return text + std::format("{}", codeOfKey(combo.key));
+        return f4cf::input::keyComboText(kept);
     }
 
     /**
@@ -463,58 +276,12 @@ namespace mods_config::model
     }
 
     /**
-     * The words of the modifiers, then the names of the keys, joined by `-`: a gamepad's button after another says `Pad`
-     * once, as `Pad LB-A`.
-     */
-    std::string joinedKeyNames(const std::uint32_t modifiers, const std::span<const std::uint32_t> codes)
-    {
-        std::vector<std::string> parts;
-        for (const auto& [bit, word] : MODIFIER_WORDS) {
-            if (modifiers & bit) {
-                parts.emplace_back(word);
-            }
-        }
-        bool afterPad = false;
-        for (const auto code : codes) {
-            const bool pad = isGamepadButton(code);
-            auto part = keyName(code);
-            if (pad && afterPad && part.starts_with(PAD_PREFIX)) {
-                part.erase(0, PAD_PREFIX.size());
-            }
-            afterPad = pad;
-            parts.push_back(std::move(part));
-        }
-        std::string name;
-        for (const auto& part : parts) {
-            name += name.empty() ? part : std::format("-{}", part);
-        }
-        return name;
-    }
-
-    /**
      * A key as its row shows it, as MCM's menu names a hotkey's: the keys held with it, then its name, as `Ctrl-Shift-F10`,
      * and `None` for no key, the one word of it in the language loaded. Key names stay as MCM prints them.
      */
     std::string keyComboName(const KeyCombo& combo)
     {
-        if (combo.key == 0) {
-            return common::text("keys.none");
-        }
-        std::vector<std::uint32_t> codes = combo.held;
-        codes.push_back(combo.key);
-        return joinedKeyNames(combo.modifiers, codes);
-    }
-
-    /**
-     * What a box that waits for a key says of the keys held so far, before the key: `Ctrl-Shift-...`, `Pad LB-...`. Empty
-     * while none is held.
-     */
-    std::string keysHeldName(const std::uint32_t modifiers, const std::span<const std::uint32_t> held)
-    {
-        if (modifiers == 0 && held.empty()) {
-            return {};
-        }
-        return joinedKeyNames(modifiers, held) + "-...";
+        return combo.key == 0 ? common::text("keys.none") : f4cf::input::keyComboName(combo);
     }
 
     /**
@@ -524,7 +291,7 @@ namespace mods_config::model
     std::string keyValueName(const KeyCodes codes, const Value& value)
     {
         if (const auto combo = keyComboOf(codes, value)) {
-            return keyComboName(*combo);
+            return model::keyComboName(*combo);
         }
         if (const auto* code = std::get_if<int>(&value)) {
             return common::formatText("keys.code", *code);
@@ -549,22 +316,7 @@ namespace mods_config::model
      */
     std::optional<std::string> canonicalKeyText(const std::string_view text)
     {
-        const auto read = readKeyText(text);
-        if (!read) {
-            return std::nullopt;
-        }
-        if (read->key == 0) {
-            return std::string();
-        }
-        std::string canonical;
-        for (const auto& [bit, word] : MODIFIER_WORDS) {
-            if (read->modifiers & bit) {
-                canonical += std::format("{}+", word);
-            }
-        }
-        for (const int held : read->held) {
-            canonical += std::format("{}+", held);
-        }
-        return canonical + std::format("{}", read->key);
+        const auto read = f4cf::input::parseKeyCombo(text);
+        return read ? std::optional(f4cf::input::keyComboText(*read)) : std::nullopt;
     }
 }

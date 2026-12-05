@@ -16,11 +16,6 @@ namespace
 {
     using Json = nlohmann::json;
 
-    // the keys that are held with a hotkey's key, as bits of its `modifiers`
-    constexpr std::uint32_t MODIFIER_SHIFT = 1 << 0;
-    constexpr std::uint32_t MODIFIER_CONTROL = 1 << 1;
-    constexpr std::uint32_t MODIFIER_ALT = 1 << 2;
-
     /**
      * A text in small letters: MCM knows a mod and a hotkey by their names in any letter case.
      */
@@ -88,17 +83,7 @@ namespace mods_config::mcm
         if (keycode == 0) {
             return "None";
         }
-        std::string name;
-        if (modifiers & MODIFIER_CONTROL) {
-            name += "Ctrl-";
-        }
-        if (modifiers & MODIFIER_ALT) {
-            name += "Alt-";
-        }
-        if (modifiers & MODIFIER_SHIFT) {
-            name += "Shift-";
-        }
-        return name + model::keyName(keycode);
+        return input::keyComboName({ .modifiers = modifiers, .held = {}, .key = keycode });
     }
 
     /**

@@ -3959,7 +3959,7 @@ TEST_CASE("FullPanel: a key binding refuses the menu's open keys by the whole ke
     panel.select(selectionOf(0));
     const auto& combo = std::get<model::Setting>(panel.mods()[0].frontPage.items[0]);
     // the open keys: Ctrl-F10, and A while LB is held
-    const std::vector<model::KeyCombo> openKeys{ { .modifiers = model::MODIFIER_CONTROL, .held = {}, .key = 0x79 }, { .modifiers = 0, .held = { 274 }, .key = 276 } };
+    const std::vector<model::KeyCombo> openKeys{ { .modifiers = input::MODIFIER_CONTROL, .held = {}, .key = 0x79 }, { .modifiers = 0, .held = { 274 }, .key = 276 } };
     const auto frame = [&](std::vector<model::HotkeyKey> presses, std::vector<std::uint32_t> releases = {}) {
         panel.setHotkeyInput({ .bindable = false, .notBindable = {}, .presses = std::move(presses), .openKeys = openKeys, .releases = std::move(releases) });
         drawFrames(panel, 1);
@@ -3970,7 +3970,7 @@ TEST_CASE("FullPanel: a key binding refuses the menu's open keys by the whole ke
 
     // Ctrl-F10 is refused, and the wait goes on
     CHECK(pressActs(panel, pageRow(0)));
-    frame({ { .keyCode = 0x79, .modifiers = model::MODIFIER_CONTROL } });
+    frame({ { .keyCode = 0x79, .modifiers = input::MODIFIER_CONTROL } });
     CHECK(panel.isWaitingForHotkey());
     point(panel, pageRow(0));
     CHECK(panel.helpLine().text() == "Combo: Ctrl-F10 opens this menu, so it can't be this key. Press another.");

@@ -34,26 +34,6 @@ namespace
         return controllers.isPressHeldDown(hand, binding.button) && controllers.isPressHeldDown(binding.modifier->hand.value_or(hand), binding.modifier->button);
     }
 }
-#else
-namespace
-{
-    /**
-     * Whether a key binding's key went down in this frame with the same Shift, Ctrl and Alt, and with the keys and
-     * buttons it holds before it held, as a gamepad's chord. No key is never pressed.
-     */
-    bool wasPressed(const mods_config::model::KeyCombo& combo)
-    {
-        if (combo.key == 0) {
-            return false;
-        }
-        const auto& input = f4cf::game::GameInput::get();
-        return std::ranges::any_of(input.pressedKeys(), [&](const f4cf::game::GameInput::KeyPress& press) {
-            return press.keyCode == combo.key && press.modifiers == combo.modifiers && std::ranges::all_of(combo.held, [&](const std::uint32_t held) {
-                return input.isHeld(held);
-            });
-        });
-    }
-}
 #endif
 
 // F4SE's entry points, which hand its calls to the mod
@@ -252,7 +232,7 @@ namespace mods_config
 #else
         // the open key does what VR's gesture does. It opens the menu only while no game menu takes the input: over the
         // pause menu, its row does. The keyboard's is a key typed while a text field takes the typing
-        if ((!_menu.isTyping() && wasPressed(g_config.openMenuKey)) || wasPressed(g_config.openMenuPad)) {
+        if ((!_menu.isTyping() && game::GameInput::get().wasPressed(g_config.openMenuKey)) || game::GameInput::get().wasPressed(g_config.openMenuPad)) {
             if (_menu.isMinimized()) {
                 _menu.requestRestore();
             } else if (_menu.isOpen() && !_menu.isWaitingForKey()) {

@@ -223,7 +223,7 @@ namespace mods_config::ui
     {
         for (const auto& press : _input.presses) {
             if (press.keyCode == LEFT_MOUSE_BUTTON || press.keyCode == RIGHT_MOUSE_BUTTON) {
-                _refused = common::formatText("hotkey.refused.mouse", model::keyName(press.keyCode));
+                _refused = common::formatText("hotkey.refused.mouse", input::keyName(press.keyCode));
                 continue;
             }
             if (!model::isBindableKey(press.keyCode)) {
@@ -324,15 +324,15 @@ namespace mods_config::ui
             }
             const bool pad = model::isGamepadButton(press.keyCode);
             if (_waitingTakes == KeyKinds::NotGamepad && pad) {
-                _refused = common::formatText("keyBinding.refused.gamepad", model::keyName(press.keyCode));
+                _refused = common::formatText("keyBinding.refused.gamepad", input::keyName(press.keyCode));
                 continue;
             }
             if (_waitingTakes == KeyKinds::Gamepad && !pad) {
-                _refused = common::formatText("keyBinding.refused.notGamepad", model::keyName(press.keyCode));
+                _refused = common::formatText("keyBinding.refused.notGamepad", input::keyName(press.keyCode));
                 continue;
             }
             if (!model::keyCodeOf(codes, press.keyCode)) {
-                _refused = common::formatText("keyBinding.refused.noScanCode", model::keyName(press.keyCode));
+                _refused = common::formatText("keyBinding.refused.noScanCode", input::keyName(press.keyCode));
                 continue;
             }
             if (keepsText && pad) {
@@ -410,9 +410,9 @@ namespace mods_config::ui
         std::uint32_t modifiers = 0;
         if (keepsModifiers && ImGui::GetCurrentContext()) {
             const auto& io = ImGui::GetIO();
-            modifiers = (io.KeyShift ? model::MODIFIER_SHIFT : 0) | (io.KeyCtrl ? model::MODIFIER_CONTROL : 0) | (io.KeyAlt ? model::MODIFIER_ALT : 0);
+            modifiers = (io.KeyShift ? input::MODIFIER_SHIFT : 0) | (io.KeyCtrl ? input::MODIFIER_CONTROL : 0) | (io.KeyAlt ? input::MODIFIER_ALT : 0);
         }
-        auto name = model::keysHeldName(modifiers, chord);
+        auto name = input::keysHeldName(modifiers, chord);
         return name.empty() ? common::text(WAITING_FOR_KEY) : name;
     }
 
