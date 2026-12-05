@@ -8,7 +8,7 @@ namespace
     constexpr auto TITLE = "MODS CONFIG FO4";
 
     // the breadcrumb of the Help page, after the menu's
-    constexpr auto HELP_CRUMB = "Help";
+    constexpr auto HELP_CRUMB = "titleBar.help";
 
     // the breadcrumb of the front page's Developer section, before a config spec's report
     constexpr auto DEVELOPER_CRUMB = "Developer";
@@ -28,7 +28,7 @@ namespace mods_config::ui
         std::vector<Crumb> crumbs;
         crumbs.push_back({ .text = TITLE, .look = CrumbLook::Link, .target = Selection{} });
         if (helpShown) {
-            crumbs.push_back({ .text = HELP_CRUMB, .look = CrumbLook::Current });
+            crumbs.push_back({ .text = common::text(HELP_CRUMB), .look = CrumbLook::Current });
         } else if (report) {
             crumbs.push_back({ .text = DEVELOPER_CRUMB, .look = CrumbLook::Link, .target = ToDeveloperSection{} });
             crumbs.push_back({ .text = report->displayName, .look = CrumbLook::Current });

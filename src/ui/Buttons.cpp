@@ -25,10 +25,10 @@ namespace
     constexpr float BUTTON_WIDTH = 160.0f;
 
     // what the help line says of a run that failed with no message of its own
-    constexpr auto FAILED = "It failed.";
+    constexpr auto FAILED = "buttons.failed";
 
     // what the help of a button that calls a script says while its mod has unsaved changes
-    constexpr auto SAVE_FIRST_HELP = "A press asks to save the unsaved changes first.";
+    constexpr auto SAVE_FIRST_HELP = "buttons.saveFirst.help";
 
     /**
      * The color of a button's text and icon, and of the outline of one with a style.
@@ -52,7 +52,7 @@ namespace
      */
     void drawButtonContent(const model::Button& button, const ImRect& box, const ImU32 color)
     {
-        const auto text = button.buttonText.empty() ? std::string_view("Run") : std::string_view(button.buttonText);
+        const auto text = button.buttonText.empty() ? common::text("confirmDialog.run") : button.buttonText;
         if (button.icon == model::ButtonIcon::None) {
             controls::drawTextIn(box, text, color, 0.5f, look().space3);
             return;
@@ -132,7 +132,7 @@ namespace mods_config::ui
             .help = view.reason.empty() ? model::resolveClientText(button.help, store) : std::move(view.reason),
             .warning = std::string(warning) };
         if (view.asksToSaveFirst) {
-            pointed.help += pointed.help.empty() ? SAVE_FIRST_HELP : std::string(" ") + SAVE_FIRST_HELP;
+            pointed.help += pointed.help.empty() ? common::text(SAVE_FIRST_HELP) : " " + common::text(SAVE_FIRST_HELP);
         }
         if (result && result->failed) {
             pointed.help = result->message;
@@ -171,7 +171,7 @@ namespace mods_config::ui
         }
         if (answer == ConfirmAnswer::Confirm && saveFirst) {
             if (const auto saved = store->save(); !saved) {
-                _results.insert_or_assign(button, Result{ .failed = true, .message = std::format("Not run, as the changes are not saved: {}.", saved.error()) });
+                _results.insert_or_assign(button, Result{ .failed = true, .message = common::formatText("buttons.notSaved", saved.error()) });
                 return true;
             }
         }
@@ -207,7 +207,7 @@ namespace mods_config::ui
         auto result = store.run(button.action);
         _results.erase(&button);
         if (result.ran && (result.failed || !result.message.empty())) {
-            _results.emplace(&button, Result{ .failed = result.failed, .message = result.message.empty() ? std::string(FAILED) : std::move(result.message) });
+            _results.emplace(&button, Result{ .failed = result.failed, .message = result.message.empty() ? common::text(FAILED) : std::move(result.message) });
         }
         return result.ran;
     }

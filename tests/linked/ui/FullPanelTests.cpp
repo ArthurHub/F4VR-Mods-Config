@@ -2526,9 +2526,9 @@ TEST_CASE("FullPanel: a press on the box of a slider's value types one, which st
     const ImVec2 valueBox(sliderTrackRight() + theme::SPACE_1 + 24.0f + theme::SPACE_2 + theme::VALUE_WIDTH * 0.5f, pageRow(0).y);
 
     test_panel::drawFrame(panel, valueBox);
-    CHECK(panel.helpLine().text().find(ui::TYPE_VALUE_HELP) != std::string::npos);
+    CHECK(panel.helpLine().text().find(common::text(ui::TYPE_VALUE_HELP)) != std::string::npos);
     test_panel::drawFrame(panel, sliderTrack(0, 0.5f));
-    CHECK(panel.helpLine().text().find(ui::TYPE_VALUE_HELP) == std::string::npos);
+    CHECK(panel.helpLine().text().find(common::text(ui::TYPE_VALUE_HELP)) == std::string::npos);
 
     CHECK(pressActs(panel, valueBox));
     drawFrames(panel, 1);
@@ -6036,7 +6036,7 @@ TEST_CASE("FullPanel: a press on a color opens its editor, whose channels set it
     // a press on a channel's value types it, put in 0 to 255
     const ImVec2 redValue(colorTrack(0).Max.x + theme::SPACE_2 + theme::VALUE_WIDTH * 0.5f, colorTrack(0).GetCenter().y);
     point(panel, redValue);
-    CHECK(panel.helpLine().text().ends_with(ui::TYPE_VALUE_HELP));
+    CHECK(panel.helpLine().text().ends_with(common::text(ui::TYPE_VALUE_HELP)));
     CHECK(pressActs(panel, redValue));
     drawFrames(panel, 1);
     typeText(panel, "300");

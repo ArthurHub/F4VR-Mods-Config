@@ -19,7 +19,7 @@ namespace
     constexpr float MARKUP_BODY_SIZE = 20.0f;
 
     // the text of the Restart mark
-    constexpr auto RESTART_TEXT = "Restart";
+    constexpr auto RESTART_TEXT = "appliesTag.restart";
 
     /**
      * The face of the canvas font a run is drawn in: bold for a `<b>`, italic for an `<i>`, and bold for a text
@@ -218,12 +218,12 @@ namespace mods_config::ui
      */
     float restartMarkWidth()
     {
-        return controls::tagWidth(RESTART_TEXT);
+        return controls::tagWidth(common::text(RESTART_TEXT));
     }
 
     void drawRestartMark(const float left, const float middle)
     {
-        controls::drawTag(left, middle, RESTART_TEXT);
+        controls::drawTag(left, middle, common::text(RESTART_TEXT));
     }
 
     /**

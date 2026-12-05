@@ -78,11 +78,11 @@ namespace mods_config::ui
         const bool pointed = ImGui::IsItemHovered();
         if (pointed) {
             const auto error = drawer.textureError ? drawer.textureError(image.texture) : std::string();
-            reason = error.empty() ? std::string("Not loaded: the game has not loaded it.") : std::format("Not loaded: {}.", error);
+            reason = error.empty() ? common::text("pageImages.notLoaded.help") : common::formatText("pageImages.notLoaded.error", error);
         }
         controls::drawDashedOutline(topLeft, bottomRight, colors().frameBorder);
         ImGui::PushFont(nullptr, look().detailFontSize);
-        const auto text = "Not loaded: " + image.texture;
+        const auto text = common::formatText("pageImages.notLoaded", image.texture);
         const float left = (std::max)(topLeft.x + look().space2, std::floor((topLeft.x + bottomRight.x - controls::textWidth(text)) * 0.5f));
         controls::drawText(left, bottomRight.x - look().space2, topLeft.y, size.y, colors().muted, text);
         ImGui::PopFont();
@@ -97,7 +97,7 @@ namespace mods_config::ui
      */
     bool drawFlashControls(const std::string_view text, const float width)
     {
-        constexpr std::string_view EXPLANATION = "The mod's own controls go here. They are made in Flash, which this menu does not run: use them in MCM's menu.";
+        const auto explanationText = common::text("pageImages.flashControls");
         const auto pos = ImGui::GetCursorScreenPos();
         const ImVec2 topLeft(pos.x, pos.y + look().space1);
         const float padding = look().space3;
@@ -107,7 +107,7 @@ namespace mods_config::ui
             const controls::TextPiece label{ .text = text, .color = ImGui::GetColorU32(ImGuiCol_Text) };
             y += controls::drawWrappedText({ &label, 1 }, controls::TextAlign::Center, ImVec2(topLeft.x + padding, y), textWidth) + look().space1;
         }
-        const controls::TextPiece explanation{ .text = EXPLANATION, .color = colors().muted };
+        const controls::TextPiece explanation{ .text = explanationText, .color = colors().muted };
         y += controls::drawWrappedText({ &explanation, 1 }, controls::TextAlign::Center, ImVec2(topLeft.x + padding, y), textWidth);
         const ImVec2 bottomRight(topLeft.x + width, y + padding);
         controls::drawDashedOutline(topLeft, bottomRight, colors().frameBorder);

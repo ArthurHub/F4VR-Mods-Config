@@ -1,4 +1,5 @@
 #include "SearchField.h"
+#include "Plural.h"
 
 #include <format>
 
@@ -12,8 +13,8 @@ namespace
     // the field of ImGui that is edited, by its name in the tree's window
     constexpr const char* QUERY_ID = "##searchQuery";
 
-    constexpr auto FIELD_HELP = "Finds a setting by its name in every mod: the start of each word, in any order.";
-    constexpr auto CLEAR_HELP = "Empties the search, and shows every mod again.";
+    constexpr auto FIELD_HELP = "searchField.help";
+    constexpr auto CLEAR_HELP = "searchField.clear.help";
 }
 
 namespace mods_config::ui
@@ -26,7 +27,7 @@ namespace mods_config::ui
     SearchDrawn SearchField::draw(const ImVec2& pos, const float width, const std::size_t mods, const std::optional<std::size_t> matches)
     {
         _queryId = ImGui::GetID(QUERY_ID);
-        const auto placeholder = std::format("Search {} mods", mods);
+        const auto placeholder = pluralText("searchField.placeholder", mods, mods);
         auto field = controls::searchField(QUERY_ID, pos, width, _query, { .placeholder = placeholder, .count = matches });
         if (field.write) {
             _query = std::move(*field.write);
@@ -36,9 +37,9 @@ namespace mods_config::ui
         }
         SearchDrawn drawn{ .pressActed = field.pulse };
         if (field.clearPointed) {
-            drawn.pointed = PointedRow{ .text = "Clear", .help = CLEAR_HELP };
+            drawn.pointed = PointedRow{ .text = common::text("searchField.clear"), .help = common::text(CLEAR_HELP) };
         } else if (field.pointed) {
-            drawn.pointed = PointedRow{ .text = "Search", .help = FIELD_HELP };
+            drawn.pointed = PointedRow{ .text = common::text("searchField.search"), .help = common::text(FIELD_HELP) };
         }
         return drawn;
     }

@@ -8,6 +8,7 @@
 #include <imgui.h>
 
 #include "Drawing.h"
+#include "Plural.h"
 #include "Theme.h"
 
 namespace
@@ -17,8 +18,8 @@ namespace
     // the popup's name: the title is the button's own
     constexpr auto POPUP_ID = "##confirmation";
 
-    // the title of a confirmation that asks only to save the unsaved changes first
-    constexpr std::string_view UNSAVED_TITLE = "Unsaved changes";
+    // the key of the title of a confirmation that asks only to save the unsaved changes first
+    constexpr std::string_view UNSAVED_TITLE = "confirmDialog.unsavedTitle";
 
     /**
      * What a confirmation says of the unsaved changes it can save before the button runs: how many, that the
@@ -26,17 +27,13 @@ namespace
      */
     std::string saveFirstText(const ui::SaveFirst& saveFirst)
     {
-        const bool one = saveFirst.count == 1;
-        const auto has = std::format("You have {} unsaved change{}", saveFirst.count, one ? "" : "s");
         if (saveFirst.invalid == 0) {
-            return std::format("{}, and the button's script reads the saved values. Save {} before it runs?", has, one ? "it" : "them");
+            return pluralText("confirmDialog.saveFirst", saveFirst.count, saveFirst.count);
         }
-        const auto invalid = one ? std::string(", which is invalid") : std::format(", and {} of them {} invalid", saveFirst.invalid, saveFirst.invalid == 1 ? "is" : "are");
-        return std::format("{}{}. The button's script reads the saved values: fix or discard {} to save {} before it runs.",
-            has,
-            invalid,
-            one ? "it" : "them",
-            one ? "it" : "them");
+        if (saveFirst.count == 1) {
+            return common::formatText("confirmDialog.oneInvalid", saveFirst.count);
+        }
+        return pluralText("confirmDialog.someInvalid", saveFirst.invalid, saveFirst.count, saveFirst.invalid);
     }
 
     /**
@@ -69,7 +66,7 @@ namespace mods_config::ui
             return ConfirmAnswer::None;
         }
 
-        const std::string_view title = confirmation ? std::string_view(confirmation->title) : UNSAVED_TITLE;
+        const auto title = confirmation ? confirmation->title : common::text(UNSAVED_TITLE);
         if (!title.empty()) {
             ImGui::PushFont(nullptr, look().titleFontSize);
             ImGui::TextUnformatted(title.data(), title.data() + title.size());
@@ -82,17 +79,19 @@ namespace mods_config::ui
             wrappedText(saveFirstText(*saveFirst));
         }
 
-        const std::string_view confirm = saveFirst                        ? std::string_view("Save and run")
-                                         : !confirmation->confirm.empty() ? std::string_view(confirmation->confirm)
-                                         : !button->buttonText.empty()    ? std::string_view(button->buttonText)
-                                                                          : std::string_view("Run");
+        const auto confirm = saveFirst                        ? common::text("confirmDialog.saveAndRun")
+                             : !confirmation->confirm.empty() ? confirmation->confirm
+                             : !button->buttonText.empty()    ? button->buttonText
+                                                              : common::text("confirmDialog.run");
         const controls::DialogButton confirming{ .label = confirm,
             .look = dangerous ? controls::ButtonLook::Danger : controls::ButtonLook::Primary,
             .disabled = saveFirst && saveFirst->invalid > 0 };
-        const controls::DialogButton cancel{ .label = "Cancel", .look = controls::ButtonLook::Quiet };
+        const auto cancelText = common::text("dialogButton.cancel");
+        const auto runWithoutSaving = common::text("confirmDialog.runWithoutSaving");
+        const controls::DialogButton cancel{ .label = cancelText, .look = controls::ButtonLook::Quiet };
         ConfirmAnswer answer = ConfirmAnswer::None;
         if (saveFirst) {
-            const std::array buttons{ confirming, controls::DialogButton{ .label = "Run without saving", .look = controls::ButtonLook::Secondary }, cancel };
+            const std::array buttons{ confirming, controls::DialogButton{ .label = runWithoutSaving, .look = controls::ButtonLook::Secondary }, cancel };
             constexpr std::array ANSWERS{ ConfirmAnswer::Confirm, ConfirmAnswer::RunWithoutSaving, ConfirmAnswer::Cancel };
             const int pressed = controls::dialogButtons(buttons);
             answer = pressed >= 0 ? ANSWERS[pressed] : ConfirmAnswer::None;

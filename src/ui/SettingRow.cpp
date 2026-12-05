@@ -50,15 +50,15 @@ namespace
         if (name.empty()) {
             name = first.text;
         }
-        auto text = std::format("Overridden by {}{}.", first.owner, name.empty() ? std::string() : ", in effect: " + name);
+        const auto text = name.empty() ? common::formatText("settingRow.overridden", first.owner) : common::formatText("settingRow.overridden.inEffect", first.owner, name);
         if (overrides.size() == 1) {
-            return text + std::format(" A change is saved, and applies once {} stops setting it.", first.owner);
+            return common::formatText("settingRow.overridden.one", text, first.owner);
         }
-        text += " Also set by ";
+        std::string others;
         for (std::size_t i = 1; i < overrides.size(); ++i) {
-            text += (i > 1 ? ", " : "") + overrides[i].owner;
+            others = i > 1 ? common::formatText("settingRow.overridden.owners", others, overrides[i].owner) : overrides[i].owner;
         }
-        return text + ". A change is saved, and applies once none of them sets it.";
+        return common::formatText("settingRow.overridden.many", text, others);
     }
 
     /**
@@ -90,7 +90,7 @@ namespace
             return setting.valueType == model::StoredType::String ? std::format("\"{}\"", *text) : ui::fieldText(setting, *text);
         }
         if (const auto* on = std::get_if<bool>(&value)) {
-            return *on ? "on" : "off";
+            return common::text(*on ? "settingRow.value.on" : "settingRow.value.off");
         }
         if (const auto* number = std::get_if<float>(&value)) {
             return ui::numberText(setting, *number);
@@ -481,7 +481,7 @@ namespace
         const auto namesOf = [&](const std::optional<model::Value>& own, const std::optional<model::Value>& pad) {
             const auto ownName = own ? nameOf(*own) : std::string();
             const auto padName = state.pad && pad ? model::keyValueName(state.pad->valueOptions.keyCodes, *pad) : std::string();
-            return ownName.empty() || padName.empty() ? ownName + padName : std::format("{} and {}", ownName, padName);
+            return ownName.empty() || padName.empty() ? ownName + padName : common::formatText("settingRow.keyAndPad", ownName, padName);
         };
         if (edited.haptic && context.choices.isListOpen(setting)) {
             if (const auto option = context.choices.pointedOption(); option && *option < state.choiceOptions.size()) {
@@ -494,11 +494,11 @@ namespace
             if (const auto option = context.choices.pointedOption(); option && *option < state.choiceOptions.size()) {
                 const auto& pointed = state.choiceOptions[*option];
                 const bool isNone = !files->noneText.empty() && *option == 0;
-                return ui::PointedRow{ .text = pointed.text, .help = isNone ? std::string() : std::format("In {}.", model::folderText(*files)) };
+                return ui::PointedRow{ .text = pointed.text, .help = isNone ? std::string() : common::formatText("settingRow.file.help", model::folderText(*files)) };
             }
         }
         if (setting.valueOptions.typedOption && context.choices.isListOpen(setting) && context.choices.pointedOption() == state.choiceOptions.size()) {
-            return ui::PointedRow{ .text = ui::TYPED_OPTION_TEXT, .help = ui::TYPED_OPTION_HELP };
+            return ui::PointedRow{ .text = common::text(ui::TYPED_OPTION_TEXT), .help = common::text(ui::TYPED_OPTION_HELP) };
         }
         if (context.choices.isListOpen(setting)) {
             if (const auto option = context.choices.pointedOption(); option && *option < state.choiceOptions.size() && !state.choiceOptions[*option].help.empty()) {
@@ -522,48 +522,55 @@ namespace
         } else if (state.discards() && state.onSlot) {
             const auto saved = context.store->savedValue(setting);
             const auto savedName = namesOf(saved, state.pad ? context.store->savedValue(*state.pad) : std::nullopt);
-            const auto* discard = context.store->writesChangesAtOnce() ? "Revert" : "Discard";
-            help = savedName.empty() ? std::format("{} the change.", discard) : std::format("{} the change, back to {}.", discard, savedName);
+            if (context.store->writesChangesAtOnce()) {
+                help = savedName.empty() ? common::text("settingRow.slot.revert") : common::formatText("settingRow.slot.revertTo", savedName);
+            } else {
+                help = savedName.empty() ? common::text("settingRow.slot.discard") : common::formatText("settingRow.slot.discardTo", savedName);
+            }
         } else if (state.view.resets && state.onSlot) {
-            help = std::format("Reset to {}", state.pad ? namesOf(state.view.resetValue, state.padView.resetValue) : nameOf(*state.view.resetValue));
+            help = common::formatText("settingRow.slot.reset", state.pad ? namesOf(state.view.resetValue, state.padView.resetValue) : nameOf(*state.view.resetValue));
         } else if (playing) {
-            help = std::format("Plays {} on the hand that points.", nameOf(stored.value));
+            help = common::formatText("settingRow.haptic.playing", nameOf(stored.value));
         } else if (!stored.reason.empty()) {
             help = std::move(stored.reason);
             invalid = stored.invalid;
             if (edited.binding && invalid) {
-                help += state.view.resetValue ? std::format(" Change the binding, or Reset it to {}.", nameOf(*state.view.resetValue)) : std::string(" Change the binding.");
+                help = state.view.resetValue ? common::formatText("settingRow.invalid.binding.reset", help, nameOf(*state.view.resetValue))
+                                             : common::formatText("settingRow.invalid.binding", help);
             }
             if (edited.haptic && invalid) {
-                help += state.view.resetValue ? std::format(" Pick one, or Reset it to {}.", nameOf(*state.view.resetValue)) : std::string(" Pick one.");
+                help = state.view.resetValue ? common::formatText("settingRow.invalid.haptic.reset", help, nameOf(*state.view.resetValue))
+                                             : common::formatText("settingRow.invalid.haptic", help);
             }
             if (edited.color && invalid) {
-                help += state.view.resetValue ? std::format(" Pick a color, or Reset it to {}.", nameOf(*state.view.resetValue)) : std::string(" Pick a color.");
+                help = state.view.resetValue ? common::formatText("settingRow.invalid.color.reset", help, nameOf(*state.view.resetValue))
+                                             : common::formatText("settingRow.invalid.color", help);
             }
             if (edited.transform && invalid) {
-                help += state.view.resetValue ? std::format(" Change the transform, or Reset it to {}.", nameOf(*state.view.resetValue)) : std::string(" Change the transform.");
+                help = state.view.resetValue ? common::formatText("settingRow.invalid.transform.reset", help, nameOf(*state.view.resetValue))
+                                             : common::formatText("settingRow.invalid.transform", help);
             }
         } else if (state.pad && !state.padView.stored.reason.empty()) {
             // the gamepad box's value that is invalid, or not available
-            help = std::format("Gamepad: {}", state.padView.stored.reason);
+            help = common::formatText("settingRow.gamepad", state.padView.stored.reason);
             invalid = state.padView.stored.invalid;
         } else {
             const auto defaultName = state.pad ? namesOf(state.view.resetValue, state.padView.resetValue) : state.view.resetValue ? nameOf(*state.view.resetValue) : std::string();
-            const auto defaultText = defaultName.empty() ? std::string() : std::format("(Default: {})", defaultName);
+            const auto defaultText = defaultName.empty() ? std::string() : common::formatText("settingRow.default", defaultName);
             // a key binding with a key is cleared by a right click or Del
             const auto hasKey = [&](const model::Setting& keyed, const model::StoredValue& value) {
                 const auto combo = model::keyComboOf(keyed.valueOptions.keyCodes, value.value);
                 return combo && combo->key != 0;
             };
             const bool keyed = edited.key && (hasKey(setting, stored) || (state.padShown && hasKey(*state.pad, state.padView.stored)));
-            const auto clearText = keyed ? std::string(ui::CLEAR_KEY_HELP) : std::string();
+            const auto clearText = keyed ? common::text(ui::CLEAR_KEY_HELP) : std::string();
             const auto settingHelp = model::resolveClientText(setting.help, context.store);
             const auto ownHelp = state.view.otherGameOnly != model::OnlyIn::Any ? ui::onlyInHelp(state.view.otherGameOnly, settingHelp)
                                  : setting.readOnly                             ? ui::readOnlyHelp({}, settingHelp)
                                                                                 : settingHelp;
             // a binding is said in full first, as its row has no room for it
             const auto sentence = edited.binding ? nameOf(stored.value) + "." : std::string();
-            const auto typeText = edited.valuePointed ? std::string(ui::TYPE_VALUE_HELP) : std::string();
+            const auto typeText = edited.valuePointed ? common::text(ui::TYPE_VALUE_HELP) : std::string();
             help = joinHelp({ sentence, ownHelp, numberDetail(setting, stored, edited.sliderValue), typeText, clearText, defaultText });
         }
         // the tag of when it takes effect is told as it is changed
@@ -619,7 +626,7 @@ namespace
             std::string unchosen;
             if (setting.valueOptions.folderOptions) {
                 const auto* text = std::get_if<std::string>(&stored.value);
-                unchosen = stored.available && text ? model::fileNameOf(*text) : state.choiceOptions.empty() ? std::string("No files") : std::string();
+                unchosen = stored.available && text ? model::fileNameOf(*text) : state.choiceOptions.empty() ? common::text("settingRow.noFiles") : std::string();
             }
             left = context.choices.draw(setting, state.choiceOptions, right, top, edited.choiceRow, state.showsValue ? edited.chosen : std::nullopt, look, unchosen);
             break;

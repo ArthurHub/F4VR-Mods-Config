@@ -41,6 +41,10 @@ namespace mods_config
         virtual void onFrameUpdate() override;
 
     private:
+        // the name of the panel's translation files, ModsConfigFO4_<language>.txt, one for both games
+        static constexpr std::string_view TEXTS_NAME = "ModsConfigFO4";
+
+        void loadTexts();
         void loadMods();
 
 #ifdef ENABLE_FALLOUT_VR

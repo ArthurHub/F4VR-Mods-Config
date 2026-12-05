@@ -25,7 +25,7 @@ namespace mods_config::ui
         }
 
         ImGui::PushStyleColor(ImGuiCol_Text, colors().muted);
-        const auto restore = badge.restoreKey.empty() ? std::string("Restore from the pause menu") : std::format("{} to restore", badge.restoreKey);
+        const auto restore = badge.restoreKey.empty() ? common::text("badge.restore.pauseMenu") : common::formatText("badge.restore.key", badge.restoreKey);
         ImGui::TextUnformatted(restore.c_str());
         ImGui::PopStyleColor();
     }

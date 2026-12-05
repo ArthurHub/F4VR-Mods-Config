@@ -10,6 +10,8 @@
 using namespace std::literals;
 
 #include "core/Logger.h"
+// the panel's texts by key, in the language loaded: common::text, common::formatText
+#include "core/common/Texts.h"
 
 using namespace f4cf;
 

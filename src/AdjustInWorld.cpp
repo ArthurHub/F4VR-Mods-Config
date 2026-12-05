@@ -193,7 +193,7 @@ namespace mods_config
         const auto cancelButton = std::make_shared<UIButtonPanel>("ModsConfigFO4_AdjustCancelButton", WRIST_BUTTON_WIDTH, WRIST_BUTTON_HEIGHT);
         cancelButton->setTextHeight(WRIST_BUTTON_TEXT_HEIGHT);
         cancelButton->setImage(CANCEL_ICON);
-        cancelButton->setBottomText("CANCEL");
+        cancelButton->setBottomText(common::text("adjustInWorld.cancel"));
         cancelButton->setOnPressHandler([this](UIButtonPanel*) {
             _cancelRequested = true;
         });
@@ -201,7 +201,7 @@ namespace mods_config
         const auto doneButton = std::make_shared<UIButtonPanel>("ModsConfigFO4_AdjustDoneButton", WRIST_BUTTON_WIDTH, WRIST_BUTTON_HEIGHT);
         doneButton->setTextHeight(WRIST_BUTTON_TEXT_HEIGHT);
         doneButton->setImage(DONE_ICON);
-        doneButton->setBottomText("DONE");
+        doneButton->setBottomText(common::text("adjustInWorld.done"));
         doneButton->setOnPressHandler([this](UIButtonPanel*) {
             _doneRequested = true;
         });
@@ -229,7 +229,7 @@ namespace mods_config
         const auto title = std::make_shared<UITextPanel>("ModsConfigFO4_AdjustTitle");
         title->setStyle(UIPanelStyle{ .color = F4CF_PANEL_STYLE.color });
         title->setTextHeight(TITLE_TEXT_HEIGHT);
-        title->setContent([name = std::format("Mods Config: {}", model::resolveClientText(setting.text, _store))](std::vector<TextRow>& rows) {
+        title->setContent([name = common::formatText("adjustInWorld.title", model::resolveClientText(setting.text, _store))](std::vector<TextRow>& rows) {
             rows.emplace_back(name);
         });
 
@@ -293,30 +293,30 @@ namespace mods_config
         const bool scale = axes[model::TRANSFORM_SCALE].on;
         if (!axes[model::TRANSFORM_POSITION].on) {
             if (rotation) {
-                rows.push_back({ .spans = { { .text = "ROTATION:  " } } });
+                rows.push_back({ .spans = { { .text = common::text("adjustInWorld.rotation") + "  " } } });
                 appendHold(rows.back().spans, vr::k_EButton_Grip);
                 rows.back().spans.push_back({ .text = " + " });
                 appendBothSticks(rows.back().spans, input::Direction::RightLeft);
             }
             if (scale) {
-                rows.push_back({ .spans = { { .text = "SCALE:  " } } });
+                rows.push_back({ .spans = { { .text = common::text("adjustInWorld.scale") + "  " } } });
                 appendHold(rows.back().spans, vr::k_EButton_A);
                 rows.back().spans.push_back({ .text = " + " });
                 appendStick(rows.back().spans, input::Hand::Primary, input::Direction::UpDown);
             }
             return;
         }
-        rows.push_back({ .spans = { { .text = "ADJUST:  " } } });
+        rows.push_back({ .spans = { { .text = common::text("adjustInWorld.adjust") + "  " } } });
         appendBothSticks(rows.back().spans, rotation ? input::Direction::Any : input::Direction::UpDown);
         if (rotation || scale) {
             rows.push_back({});
         }
         if (rotation) {
-            rows.back().spans.push_back({ .text = "+ROTATION: " });
+            rows.back().spans.push_back({ .text = "+" + common::text("adjustInWorld.rotation") + " " });
             appendHold(rows.back().spans, vr::k_EButton_Grip);
         }
         if (scale) {
-            rows.back().spans.push_back({ .text = rotation ? "  +SCALE: " : "+SCALE: " });
+            rows.back().spans.push_back({ .text = (rotation ? "  +" : "+") + common::text("adjustInWorld.scale") + " " });
             appendHold(rows.back().spans, vr::k_EButton_A);
         }
     }

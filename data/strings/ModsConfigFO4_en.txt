@@ -1,0 +1,484 @@
+; Mods Config FO4's own English texts, embedded in its DLL (IDR_STRINGS of src/Resources.h).
+; Each line is a $ token, a tab and the text; a line that is not one, as this one, is skipped.
+; A translation is Data\Interface\Translations\ModsConfigFO4_<language>.txt, with the same keys.
+; A key ending in .flat is the text in flat Fallout 4, where it differs; {} and {0} are put in from the code.
+
+; The binding editor
+$bindingEditor.hand.primary	Primary hand
+$bindingEditor.hand.primary.help	The hand you hold your weapon in: the right one, or the left one when you play left-handed.
+$bindingEditor.hand.offhand	Off hand
+$bindingEditor.hand.offhand.help	The other hand: the left one, or the right one when you play left-handed.
+$bindingEditor.hand.right	Right hand
+$bindingEditor.hand.right.help	The right controller, also when you play left-handed.
+$bindingEditor.hand.left	Left hand
+$bindingEditor.hand.left.help	The left controller, also when you play left-handed.
+$bindingEditor.hand.any	Any hand
+$bindingEditor.hand.any.help	Either controller: the binding fires on the hand that works it.
+$bindingEditor.how.tap	Tap
+$bindingEditor.how.tap.help	Press the button and let go of it quickly, within 0.3 s.
+$bindingEditor.how.press	Press
+$bindingEditor.how.press.help	The moment the button goes down.
+$bindingEditor.how.release	Release
+$bindingEditor.how.release.help	The moment the button is let go, after a hold no longer than Duration, of any time unless it says.
+$bindingEditor.how.longPress	Long press
+$bindingEditor.how.longPress.help	Hold the button past a time, 0.6 s unless Duration says.
+$bindingEditor.how.doublePress	Double press
+$bindingEditor.how.doublePress.help	Two presses within a time, 0.4 s unless Duration says.
+$bindingEditor.how.hold	Hold
+$bindingEditor.how.hold.help	Every moment the button is held, from a time Duration says, or at once.
+$bindingEditor.how.touch	Touch
+$bindingEditor.how.touch.help	A touch of the button, which need not be pressed.
+$bindingEditor.how.push	Push
+$bindingEditor.how.push.help	Push the thumbstick to a side, or pull the trigger or the grip, past Threshold.
+$bindingEditor.button.trigger	Trigger
+$bindingEditor.button.trigger.words	the trigger
+$bindingEditor.button.trigger.help	The trigger, under the index finger.
+$bindingEditor.button.grip	Grip
+$bindingEditor.button.grip.words	the grip
+$bindingEditor.button.grip.help	The grip, under the middle finger.
+$bindingEditor.button.a	A
+$bindingEditor.button.a.words	the A button
+$bindingEditor.button.a.help	The lower face button: A on the right controller, and X on the left one.
+$bindingEditor.button.x	X
+$bindingEditor.button.x.words	the X button
+$bindingEditor.button.b	B
+$bindingEditor.button.b.words	the B button
+$bindingEditor.button.b.help	The upper face button: B on the right controller, and Y on the left one.
+$bindingEditor.button.y	Y
+$bindingEditor.button.y.words	the Y button
+$bindingEditor.button.thumbstick	Thumbstick
+$bindingEditor.button.thumbstick.words	the thumbstick
+$bindingEditor.button.thumbstick.help	The thumbstick, pressed in.
+$bindingEditor.button.system	System
+$bindingEditor.button.system.words	the system button
+$bindingEditor.button.system.help	The system button, which SteamVR also uses.
+$bindingEditor.direction.up	Up
+$bindingEditor.direction.down	Down
+$bindingEditor.direction.left	Left
+$bindingEditor.direction.right	Right
+$bindingEditor.direction.any	Any
+$bindingEditor.direction.upDown	Up/Down
+$bindingEditor.direction.leftRight	Left/Right
+$bindingEditor.duration	Duration
+$bindingEditor.duration.longPress.help	How long the button is held before the binding fires.
+$bindingEditor.duration.doublePress.help	The most time between the two presses.
+$bindingEditor.duration.hold.help	How long the button is held before the binding fires, and then every moment while it is held.
+$bindingEditor.duration.release.help	The longest the button can be held for its release to count.
+$bindingEditor.duration.none.help	A tap, a press and a touch have no time.
+$bindingEditor.duration.any	Any
+$bindingEditor.duration.seconds	{:.2f} s
+$bindingEditor.duration.off.help	A binding that is off has no time.
+$bindingEditor.duration.default	{} Default.
+$bindingEditor.threshold	Threshold
+$bindingEditor.threshold.help	How far it is pushed or pulled before the binding fires, to 1.00 all the way.
+$bindingEditor.handWords.primary	primary hand
+$bindingEditor.handWords.offhand	off hand
+$bindingEditor.handWords.right	right hand
+$bindingEditor.handWords.left	left hand
+$bindingEditor.handWords.any	any hand
+$bindingEditor.handWords.same	same hand
+$bindingEditor.button	Button
+$bindingEditor.button.words	the button
+$bindingEditor.button.help	The button that is pressed, as the controller of its hand prints it.
+$bindingEditor.button.off.help	A binding that is off has no button.
+$bindingEditor.holding	While holding
+$bindingEditor.holding.nothing	Nothing
+$bindingEditor.holding.nothing.help	No button needs to be held.
+$bindingEditor.holding.choice	{}, {}
+$bindingEditor.holding.choice.help	{} is held on the {} while the binding is pressed.
+$bindingEditor.holding.off.help	A binding that is off has no button to hold.
+$bindingEditor.holding.button.help	A button held down while the binding is pressed, on the same hand or the other. Now {} of the {}.
+$bindingEditor.holding.none.help	A button held down while the binding is pressed, on the same hand or the other. Now nothing.
+$bindingEditor.hand	Hand
+$bindingEditor.hand.help	The hand the binding is pressed on, or None for a binding that is off.
+$bindingEditor.hand.none	None
+$bindingEditor.hand.none.help	The binding is off.
+$bindingEditor.how	How
+$bindingEditor.how.help	How the button is worked: the ways it has.
+$bindingEditor.how.off.help	A binding that is off is not worked.
+$bindingEditor.how.pull	Pull
+$bindingEditor.how.pull.help	Pull it past Threshold, as an axis, and not as a press of the button.
+$bindingEditor.direction	Direction
+$bindingEditor.direction.help	The side the thumbstick is pushed to.
+$bindingEditor.direction.moved.help	The thumbstick is moved, not pushed to a side: the mod reads how far itself.
+$bindingEditor.suppress	Suppress from the game
+$bindingEditor.suppress.help	Hides the button from the game while the binding is in use, as in its activation sphere's zone.
+$bindingEditor.suppress.off.help	A binding that is off has nothing to hide.
+$bindingEditor.cancel.help	Give back the binding it had as the editor opened.
+$bindingEditor.done.help	Keep the binding.
+
+; An editor's footer
+$editor.cancel	Cancel
+$editor.done	Done
+
+; A binding in a sentence
+$bindingSentence.none	None
+$bindingSentence.button	{} {} on {}
+$bindingSentence.bothHands	{} {}
+$bindingSentence.thumbstick	{} on {}
+$bindingSentence.pull	Pull the {} on {}
+$bindingSentence.threshold	{}, past {:.2f}
+$bindingSentence.holding	{}, holding {}
+$bindingSentence.holdingOnHand	{}, holding {} on {}
+$bindingSentence.duration.longPress	{} for {:g} s
+$bindingSentence.duration.hold	{}, from {:g} s
+$bindingSentence.duration.doublePress	{}, presses within {:g} s
+$bindingSentence.duration.release	{}, held no longer than {:g} s
+$bindingSentence.verb.press	Press
+$bindingSentence.verb.touch	Touch
+$bindingSentence.verb.hold	Hold
+$bindingSentence.verb.release	Release
+$bindingSentence.verb.tap	Tap
+$bindingSentence.verb.longPress	Long press
+$bindingSentence.verb.doublePress	Double press
+$bindingSentence.hand.primary	the primary hand
+$bindingSentence.hand.offhand	the off hand
+$bindingSentence.hand.right	the right hand
+$bindingSentence.hand.left	the left hand
+$bindingSentence.hand.any	either hand
+$bindingSentence.button.a	the A button
+$bindingSentence.button.x	the X button
+$bindingSentence.button.b	the B button
+$bindingSentence.button.y	the Y button
+$bindingSentence.button.system	the system button
+$bindingSentence.button.trigger	the trigger
+$bindingSentence.button.grip	the grip
+$bindingSentence.button.thumbstick	the thumbstick
+$bindingSentence.button.other	the {}
+$bindingSentence.either.a	the A or X button
+$bindingSentence.either.b	the B or Y button
+$bindingSentence.both.a	the A and X buttons
+$bindingSentence.both.b	the B and Y buttons
+$bindingSentence.both.system	both system buttons
+$bindingSentence.both.trigger	both triggers
+$bindingSentence.both.grip	both grips
+$bindingSentence.both.thumbstick	both thumbsticks
+$bindingSentence.both.other	both {}s
+$bindingSentence.axis.trigger	trigger
+$bindingSentence.axis.grip	grip
+$bindingSentence.thumbstick.move	Move the thumbstick
+$bindingSentence.thumbstick.moveUpDown	Move the thumbstick up or down
+$bindingSentence.thumbstick.moveLeftRight	Move the thumbstick left or right
+$bindingSentence.thumbstick.pushUp	Push the thumbstick up
+$bindingSentence.thumbstick.pushDown	Push the thumbstick down
+$bindingSentence.thumbstick.pushLeft	Push the thumbstick left
+$bindingSentence.thumbstick.pushRight	Push the thumbstick right
+
+; The Help page's controls
+$helpControls.openClose	Open / Close
+$helpControls.openClose.text	{} to open or close the menu. This also restores a minimized menu.
+$helpControls.point	Point and select
+$helpControls.point.text	Only one hand controls the menu at a time, indicated by the mark at the end of its ray. Use that hand's trigger to select and thumbstick to scroll. These inputs are blocked from the game while pointing at the menu. Point away to use the trigger in-game without accidentally selecting anything.
+$helpControls.back	Back
+$helpControls.back.text	{} while pointing at the menu to close a popup, cancel an edit, or go back one page. From Help, it returns to your previous page. From the front page, it closes the menu.
+$helpControls.move	Move the menu
+$helpControls.move.text	{} while pointing at the menu to grab it. Move your hand to reposition it, then release.
+$helpControls.recenter	Recenter
+$helpControls.recenter.text	{} to bring the menu in front of you. It also returns automatically if you move too far away.
+$helpControls.navigate	Navigate pages
+$helpControls.navigate.text	The breadcrumbs in the title bar show your current location. Select any earlier page to jump back, or MODS CONFIG FO4 to return to the front page.
+$helpControls.minimize	Minimize
+$helpControls.minimize.text	Select – in the title bar to hide the menu while inspecting changes in-game. Your current page and unsaved edits are preserved. Use Restore on your offhand wrist to bring it back and refresh its values, or Exit to close the menu (with a warning if you have unsaved changes).
+$helpControls.keyOrKey	{} or {}
+$flatHelpControls.pauseMenu	Select MODS CONFIG FO4 in the pause menu's Settings
+$flatHelpControls.pressKey	Press {}
+$flatHelpControls.open.text	{} to open the menu. This also restores a minimized menu. Set a key to open or close it on the Panel page.
+$flatHelpControls.openClose.text	{} to open or close the menu. This also restores a minimized menu.
+$flatHelpControls.point.text	Use the mouse to select and the wheel to scroll. While the menu is open, the game does not get the mouse buttons or the keys, and it keeps running.
+$flatHelpControls.back.text	Press Esc to close a popup, cancel an edit, or go back one page. From Help, it returns to your previous page. From the front page, it closes the menu.
+$flatHelpControls.type	Type
+$flatHelpControls.type.text	Select a text field and type with the keyboard.
+$flatHelpControls.minimize.text	Select – in the title bar to hide the menu while inspecting changes in-game. Your current page and unsaved edits are preserved. {} to bring it back and refresh its values.
+
+; The Help page
+$helpPage.intro	The menu doesn't pause the game, so you can see changes in the world as you make them. The controls below reflect your current button configuration.
+$helpPage.navigation	Navigation
+$helpPage.search	Search
+$helpPage.changes	Changes
+$helpPage.marks	Marks
+$helpPage.mcm	MCM
+$helpPage.changes.save	Save
+$helpPage.changes.save.text	Changes wait until you select Save, which writes them, or Discard, which drops them. An MCM mod applies a change at once instead: see MCM below. Each mod's changes are separate, and you're asked first when leaving a mod or closing the menu with unsaved changes.
+$helpPage.changes.undo	Undo one change
+$helpPage.changes.undo.text	A changed value turns amber. Select the undo arrow after it to undo just that change. Discard, in the footer, undoes all of them.
+$helpPage.changes.reset	Reset
+$helpPage.changes.reset.text	Sets the mod's default value, like any other change. The help line shows the default.
+$helpPage.changes.buttons	Buttons
+$helpPage.changes.buttons.text	A button that runs a mod's script asks you to save first, since the script reads the saved values. An MCM mod's buttons don't ask.
+$helpPage.changes.applies	When a change takes effect
+$helpPage.changes.applies.text	A mod can show it with a mark after the setting's name:
+$helpPage.changes.live	Live
+$helpPage.changes.live.text	The mod applies the change as you make it, so you see it in the game before saving. It is still unsaved: Save keeps it, and Discard, or leaving without saving, restores the old value in the game too.
+$helpPage.changes.onSave	Save
+$helpPage.changes.onSave.text	The mod applies the change when you save.
+$helpPage.changes.restart	Restart
+$helpPage.changes.restart.text	The change applies after restarting the game. The front page reminds you until then.
+$helpPage.changes.noMark	No mark
+$helpPage.changes.noMark.text	The mod doesn't say. MCM mods never do.
+$helpPage.search.search	Search
+$helpPage.search.search.text	Type in the field above the list of mods to find a setting by its name in every mod: the start of each word, in any order. The list shows the mods and pages that match, with how many.
+$helpPage.search.filtered	Filtered page
+$helpPage.search.filtered.text	A page you open while searching shows only its settings that match, with the match underlined, and (filtered) after its name in the title bar. Back shows the whole page.
+$helpPage.search.clear	Clear
+$helpPage.search.clear.text	Select the cross in the field, or Back while pointing at the field, to empty the search and show every mod again.
+$helpPage.marks.amber	Amber value
+$helpPage.marks.amber.text	Changed, but not saved or kept yet.
+$helpPage.marks.red	Red value
+$helpPage.marks.red.text	Invalid. The help line explains why.
+$helpPage.marks.warning	Warning
+$helpPage.marks.warning.text	Something to know about the current value. The help line explains it.
+$helpPage.marks.result	Result
+$helpPage.marks.result.text	A button returned a result. Point at its row to read it.
+$helpPage.marks.greyed	Greyed row
+$helpPage.marks.greyed.text	Can't be changed. Point at it and the help line explains why.
+$helpPage.mcm.tag	MCM tag
+$helpPage.mcm.tag.text	Shown after a mod's name in the list when its menu comes from MCM. Its changes work as described below.
+$helpPage.mcm.keepRevert	Keep and Revert
+$helpPage.mcm.keepRevert.text	Changes apply as you make them, as in MCM's own menu, so you see them in the game and a button's script reads them. Keep accepts a change, and some mods only apply it then. Revert undoes it and runs the mod's script for it again.
+
+; Hotkeys and key bindings
+$hotkey.waiting	Press a key...
+$hotkey.clearKey.help	Right click or Del clears the key.
+$hotkey.pick.help	Press to pick its key.
+$hotkey.press.help	Press the key to bind. Esc cancels.
+$hotkey.press.modifiers.help	Press the key to bind, with Shift, Ctrl or Alt held as you like. Esc cancels.
+$hotkey.slot.undo.help	Discard the change, back to {}.
+$hotkey.slot.clear.help	Clear the key: the hotkey has none.
+$hotkey.refused.mouse	{} can't be a hotkey's key: MCM runs no hotkey on it. Press another.
+$hotkey.refused.openKey	{} opens this menu, so it can't be a hotkey's key. Press another.
+$keyBinding.press.gamepad.help	Press the gamepad's button to bind. Esc cancels.
+$keyBinding.press.gamepadChord.help	Press the gamepad's button to bind, or its buttons together, bound as you let go. Esc cancels.
+$keyBinding.press.noModifiers.help	Press the key to bind. Shift, Ctrl and Alt are not kept. Esc cancels.
+$keyBinding.press.any.help	Press the key to bind, with Shift, Ctrl or Alt held as you like, or a gamepad's buttons together, bound as you let go. Esc cancels.
+$keyBinding.refused.gamepad	{} is a gamepad's button: press it in the gamepad's box.
+$keyBinding.refused.notGamepad	{} is not a gamepad's button: press one of the gamepad.
+$keyBinding.refused.noScanCode	{} has no scan code, so it can't be this key. Press another.
+$keyBinding.refused.openKey	{} opens this menu, so it can't be this key. Press another.
+$keyConflict.game	Key used by the game
+$keyConflict.game.text	{} is the game's key for:
+$keyConflict.shared	Key used elsewhere
+$keyConflict.hotkey	Key held by another hotkey
+$keyConflict.mod.text	{} is used by the mod:
+$keyConflict.for	for:
+$keyConflict.both	Binding will result in both actions being performed.
+$keyConflict.replace.text	Replacing will unbind the other hotkey.
+$keyConflict.bindAnyway	Bind anyway
+$keyConflict.replace	Replace
+
+; A dialog
+$dialogButton.cancel	Cancel
+
+; The color editor
+$colorEditor.basic.white	White
+$colorEditor.basic.black	Black
+$colorEditor.basic.red	Red
+$colorEditor.basic.green	Green
+$colorEditor.basic.blue	Blue
+$colorEditor.channel.red	Red
+$colorEditor.channel.red.help	The red of the color, 0 to 255. The thumbstick steps it by 1.
+$colorEditor.channel.green	Green
+$colorEditor.channel.green.help	The green of the color, 0 to 255. The thumbstick steps it by 1.
+$colorEditor.channel.blue	Blue
+$colorEditor.channel.blue.help	The blue of the color, 0 to 255. The thumbstick steps it by 1.
+$colorEditor.channel.alpha	Alpha
+$colorEditor.channel.alpha.help	The opacity of the color, from clear at 0 to solid at 255. The thumbstick steps it by 1.
+$colorEditor.now	Now
+$colorEditor.before	Before
+$colorEditor.before.help	The color when the editor opened. Press it to go back to it.
+$colorEditor.picker	Color
+$colorEditor.picker.help	Drag in the square for how strong and how bright the color is, and in the bar for its hue.
+$colorEditor.preset	Preset
+$colorEditor.swatch.help	{}. Press it to set the color.
+$colorEditor.cancel.help	Give back the color it had as the editor opened.
+$colorEditor.done.help	Keep the color.
+
+; A slider
+$sliders.typeValue.help	Press the value to type one.
+
+; The transform editor
+$transformEditor.adjust	Adjust in world
+$transformEditor.adjust.help	Tune it with the controllers while you look at it, from your wrist.
+$transformEditor.axis.x	X
+$transformEditor.axis.x.help	Moves the {} along X, {} to {}, by {} a step.
+$transformEditor.axis.y	Y
+$transformEditor.axis.y.help	Moves the {} along Y, {} to {}, by {} a step.
+$transformEditor.axis.z	Z
+$transformEditor.axis.z.help	Moves the {} along Z, {} to {}, by {} a step.
+$transformEditor.axis.heading	Heading
+$transformEditor.axis.heading.help	Turns the {} by its heading, {} to {}, by {} a step.
+$transformEditor.axis.roll	Roll
+$transformEditor.axis.roll.help	Turns the {} by its roll, {} to {}, by {} a step.
+$transformEditor.axis.attitude	Attitude
+$transformEditor.axis.attitude.help	Turns the {} by its attitude, {} to {}, by {} a step.
+$transformEditor.axis.scale	Scale
+$transformEditor.axis.scale.help	Scales the {}, {} to {}, by {} a step.
+$transformEditor.axis.default	{} Default {}.
+$transformEditor.cancel.help	Give back the value it had as the editor opened.
+$transformEditor.done.help	Keep the value.
+
+; The panel
+$fullPanel.status.noUnsaved	No unsaved changes
+$fullPanel.status.filtered	Only the settings that match are shown. Back shows the whole page.
+$fullPanel.status.saved	Saved
+$fullPanel.status.noneMade	No changes made
+$fullPanel.status.kept	Kept
+$fullPanel.status.invalid.one	{} invalid value
+$fullPanel.status.invalid.other	{} invalid values
+$fullPanel.status.notSaved	Not saved: {}.
+$fullPanel.status.made.one	{} change made
+$fullPanel.status.made.other	{} changes made
+$fullPanel.status.unsaved.one	{} unsaved change
+$fullPanel.status.unsaved.other	{} unsaved changes
+$fullPanel.status.restarts.one	{}, {} takes effect after a restart
+$fullPanel.status.restarts.other	{}, {} take effect after a restart
+$fullPanel.status.savedRestart.one	Saved. {} change takes effect after the game is restarted.
+$fullPanel.status.savedRestart.other	Saved. {} changes take effect after the game is restarted.
+$fullPanel.search.hidden	What matches “{}” on this page is hidden by the values of other settings. Back shows the whole page.
+$fullPanel.search.none	Nothing matches “{}”. Search finds the names of mods, pages, sections and settings.
+$fullPanel.search.matches.one	{} setting matches “{}”. Pick a page in the tree to change it.
+$fullPanel.search.matches.other	{} settings match “{}”. Pick a page in the tree to change them.
+$footer.discard	Discard
+$footer.save	Save
+$footer.revert	Revert
+$footer.keep	Keep
+$unsavedDialog.next.closeMenu	close the menu
+$unsavedDialog.next.report	open the report of {}
+$unsavedDialog.next.mod	open {}
+$unsavedDialog.next.frontPage	go to the menu's front page
+
+; The unsaved changes dialog
+$unsavedDialog.title	Unsaved changes
+$unsavedDialog.madeTitle	Keep changes?
+$unsavedDialog.made.one	{0} has {1} change made. Keep it before you {2}?
+$unsavedDialog.made.other	{0} has {1} changes made. Keep them before you {2}?
+$unsavedDialog.unsaved.one	{0} has {1} unsaved change. Save it before you {2}?
+$unsavedDialog.unsaved.other	{0} has {1} unsaved changes. Save them before you {2}?
+$unsavedDialog.oneInvalid	{0} has {1} unsaved change, which is invalid. Discard it before you {2}?
+$unsavedDialog.someInvalid.one	{0} has {1} unsaved changes, and {3} of them is invalid. Discard them before you {2}?
+$unsavedDialog.someInvalid.other	{0} has {1} unsaved changes, and {3} of them are invalid. Discard them before you {2}?
+
+; A button's confirmation
+$confirmDialog.unsavedTitle	Unsaved changes
+$confirmDialog.saveFirst.one	You have {} unsaved change, and the button's script reads the saved values. Save it before it runs?
+$confirmDialog.saveFirst.other	You have {} unsaved changes, and the button's script reads the saved values. Save them before it runs?
+$confirmDialog.oneInvalid	You have {} unsaved change, which is invalid. The button's script reads the saved values: fix or discard it to save it before it runs.
+$confirmDialog.someInvalid.one	You have {0} unsaved changes, and {1} of them is invalid. The button's script reads the saved values: fix or discard them to save them before it runs.
+$confirmDialog.someInvalid.other	You have {0} unsaved changes, and {1} of them are invalid. The button's script reads the saved values: fix or discard them to save them before it runs.
+$confirmDialog.saveAndRun	Save and run
+$confirmDialog.run	Run
+$confirmDialog.runWithoutSaving	Run without saving
+
+; A setting's row
+$settingRow.overridden	Overridden by {}.
+$settingRow.overridden.inEffect	Overridden by {}, in effect: {}.
+$settingRow.overridden.one	{} A change is saved, and applies once {} stops setting it.
+$settingRow.overridden.many	{} Also set by {}. A change is saved, and applies once none of them sets it.
+$settingRow.overridden.owners	{}, {}
+$settingRow.value.on	on
+$settingRow.value.off	off
+$settingRow.keyAndPad	{} and {}
+$settingRow.file.help	In {}.
+$settingRow.slot.discard	Discard the change.
+$settingRow.slot.discardTo	Discard the change, back to {}.
+$settingRow.slot.revert	Revert the change.
+$settingRow.slot.revertTo	Revert the change, back to {}.
+$settingRow.slot.reset	Reset to {}
+$settingRow.haptic.playing	Plays {} on the hand that points.
+$settingRow.invalid.binding	{} Change the binding.
+$settingRow.invalid.binding.reset	{} Change the binding, or Reset it to {}.
+$settingRow.invalid.haptic	{} Pick one.
+$settingRow.invalid.haptic.reset	{} Pick one, or Reset it to {}.
+$settingRow.invalid.color	{} Pick a color.
+$settingRow.invalid.color.reset	{} Pick a color, or Reset it to {}.
+$settingRow.invalid.transform	{} Change the transform.
+$settingRow.invalid.transform.reset	{} Change the transform, or Reset it to {}.
+$settingRow.gamepad	Gamepad: {}
+$settingRow.default	(Default: {})
+$settingRow.noFiles	No files
+
+; The title bar
+$titleBar.help	Help
+$titleBar.help.help	How the menu works, with the buttons your config has.
+$titleBar.filtered	 (filtered)
+$titleBar.minimize	Minimize
+$titleBar.minimize.help	Hides the menu, as you left it. Restore on your offhand wrist shows it again.
+$titleBar.minimize.help.flat	Hides the menu, as you left it. Its open key shows it again.
+$titleBar.close	Close
+$titleBar.close.help	Closes the menu.
+
+; The tree of mods and pages
+$modTree.mcm.help	An MCM menu: a change is made in the game as you make it. Keep accepts it, and Revert sets it back.
+$modTree.unsaved.one	{} unsaved change.
+$modTree.unsaved.other	{} unsaved changes.
+$modTree.page.disabled	This page is disabled.
+$modTree.noMatch	No mod matches
+$modTree.notAvailable	Not available: {}.
+
+; The front page
+$frontPage.intro	Settings for the mods you have installed. Pick a mod on the left to see its settings.
+$frontPage.version	Version {}
+$frontPage.quickLaunch	Quick launch
+$frontPage.quickLaunch.help	Mods with a configuration of their own, which opens from here.
+$frontPage.notices	Notices
+$frontPage.notices.help	What needs your attention: a restart of the game, or a mod that is not available.
+$frontPage.open	Open
+$frontPage.restart.one	Restart the game: {} has {} saved change that takes effect then.
+$frontPage.restart.other	Restart the game: {} has {} saved changes that take effect then.
+$frontPage.notAvailable	{} is not available: {}.
+
+; A mod's page
+$modPage.hidden.name	“{}”
+$modPage.hidden.onPage	{} ({})
+$modPage.hidden.frontPage	the mod's front page
+$modPage.hidden.nextName	{}, {}
+$modPage.hidden.lastName	{} and {}
+$modPage.hidden.whileOff	Hidden while {} is off.
+$modPage.hidden.byValues.one	Hidden by the value of {}.
+$modPage.hidden.byValues.other	Hidden by the values of {}.
+$modPage.placeholder.typed	Not available: the menu has no {} control.
+$modPage.placeholder.untyped	Not available: the row has no type of control.
+$sections.folded	Folded: {}.
+$sections.folded.both	{}, {}
+$sections.count.invalid	{} invalid
+$sections.count.unsaved	{} unsaved
+$choices.typed	Type your own
+$choices.typed.help	Opens the keyboard to type a value that is not in the list.
+
+; The search field
+$searchField.placeholder.one	Search {} mod
+$searchField.placeholder.other	Search {} mods
+$searchField.search	Search
+$searchField.help	Finds a setting by its name in every mod: the start of each word, in any order.
+$searchField.clear	Clear
+$searchField.clear.help	Empties the search, and shows every mod again.
+
+; When a change takes effect
+$appliesTag.live	Live
+$appliesTag.save	Save
+$appliesTag.restart	Restart
+
+; Rows, buttons and images
+$badge.restore.pauseMenu	Restore from the pause menu
+$badge.restore.key	{} to restore
+$pageRows.readOnly	(Read-only)
+$pageRows.vrOnly	(VR only)
+$pageRows.flatOnly	(flat only)
+$buttons.failed	It failed.
+$buttons.saveFirst.help	A press asks to save the unsaved changes first.
+$buttons.notSaved	Not run, as the changes are not saved: {}.
+$pageImages.notLoaded	Not loaded: {}
+$pageImages.notLoaded.help	Not loaded: the game has not loaded it.
+$pageImages.notLoaded.error	Not loaded: {}.
+$pageImages.flashControls	The mod's own controls go here. They are made in Flash, which this menu does not run: use them in MCM's menu.
+$choices.files.one	{} file
+$choices.files.other	{} files
+$quickLaunch.frik	FRIK Configuration
+$quickLaunch.frik.help	Opens FRIK's own configuration in the world: body height, arm length, and the weapon and Pip-Boy positions.
+
+; Adjust in world, on the wrist
+$adjustInWorld.title	Mods Config: {}
+$adjustInWorld.cancel	CANCEL
+$adjustInWorld.done	DONE
+$adjustInWorld.adjust	ADJUST:
+$adjustInWorld.rotation	ROTATION:
+$adjustInWorld.scale	SCALE:

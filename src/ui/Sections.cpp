@@ -1,4 +1,5 @@
 #include "Sections.h"
+#include "Plural.h"
 
 #include <algorithm>
 #include <cmath>
@@ -26,15 +27,17 @@ namespace
     {
         std::string what;
         if (hidden.invalid > 0) {
-            what = std::format("{} invalid value{}", hidden.invalid, hidden.invalid == 1 ? "" : "s");
+            what = pluralText("fullPanel.status.invalid", hidden.invalid, hidden.invalid);
         }
         if (hidden.unsaved > 0) {
-            what += std::format("{}{} unsaved change{}", what.empty() ? "" : ", ", hidden.unsaved, hidden.unsaved == 1 ? "" : "s");
+            const auto unsaved = pluralText("fullPanel.status.unsaved", hidden.unsaved, hidden.unsaved);
+            what = what.empty() ? unsaved : common::formatText("sections.folded.both", what, unsaved);
         }
         if (what.empty()) {
             return help;
         }
-        return std::format("{}{}Folded: {}.", help, help.empty() ? "" : " ", what);
+        const auto folded = common::formatText("sections.folded", what);
+        return help.empty() ? folded : std::format("{} {}", help, folded);
     }
 }
 
@@ -87,10 +90,10 @@ namespace mods_config::ui
 
         std::vector<controls::MarkedCount> counts;
         if (hidden.invalid > 0) {
-            counts.push_back({ .mark = controls::CountMark::Error, .text = std::format("{} invalid", hidden.invalid), .color = colors().error });
+            counts.push_back({ .mark = controls::CountMark::Error, .text = common::formatText("sections.count.invalid", hidden.invalid), .color = colors().error });
         }
         if (hidden.unsaved > 0) {
-            counts.push_back({ .mark = controls::CountMark::Dot, .text = std::format("{} unsaved", hidden.unsaved), .color = colors().warning });
+            counts.push_back({ .mark = controls::CountMark::Dot, .text = common::formatText("sections.count.unsaved", hidden.unsaved), .color = colors().warning });
         }
         const auto text = model::resolveClientText(group.text, store);
         controls::drawFoldingHeading(text, pos, width, folded, counts, controls::Mark::None, query ? model::matchRanges(*query, text) : std::vector<model::TextRange>());

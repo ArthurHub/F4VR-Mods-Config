@@ -1,4 +1,5 @@
 #include "ModPage.h"
+#include "Plural.h"
 
 #include <algorithm>
 #include <cmath>
@@ -113,19 +114,17 @@ namespace
         std::string names;
         for (std::size_t i = 0; i < hidden.by.size(); ++i) {
             const auto& by = hidden.by[i];
-            if (i > 0) {
-                names += i + 1 == hidden.by.size() ? " and " : ", ";
-            }
             const auto text = model::resolveClientText(by.setting->text, store);
-            names += std::format("\xE2\x80\x9C{}\xE2\x80\x9D", text.empty() ? by.setting->id : text);
+            auto name = common::formatText("modPage.hidden.name", text.empty() ? by.setting->id : text);
             if (by.page != shown) {
-                names += std::format(" ({})", by.page->name.empty() ? std::string("the mod's front page") : by.page->name);
+                name = common::formatText("modPage.hidden.onPage", name, by.page->name.empty() ? common::text("modPage.hidden.frontPage") : by.page->name);
             }
+            names = i == 0 ? name : common::formatText(i + 1 == hidden.by.size() ? "modPage.hidden.lastName" : "modPage.hidden.nextName", names, name);
         }
         if (hidden.whileOff) {
-            return std::format("Hidden while {} is off.", names);
+            return common::formatText("modPage.hidden.whileOff", names);
         }
-        return std::format("Hidden by the value{} of {}.", hidden.by.size() > 1 ? "s" : "", names);
+        return pluralText("modPage.hidden.byValues", hidden.by.size(), names);
     }
 
     /**
@@ -376,7 +375,7 @@ namespace
             }
             const bool typed = !placeholder.type.empty();
             if (drawRow(placeholder.text, placeholder.textRuns, typed ? std::string_view(placeholder.type) : "unknown", true, underlinedBy(item, page))) {
-                auto help = typed ? std::format("Not available: the menu has no {} control.", placeholder.type) : std::string("Not available: the row has no type of control.");
+                auto help = typed ? common::formatText("modPage.placeholder.typed", placeholder.type) : common::text("modPage.placeholder.untyped");
                 page.drawn.pointed = ui::PointedRow{ .text = placeholder.text, .help = std::move(help) };
                 page.drawn.pointedItem = &item;
             }

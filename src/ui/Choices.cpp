@@ -1,4 +1,5 @@
 #include "Choices.h"
+#include "Plural.h"
 
 #include <algorithm>
 #include <format>
@@ -180,11 +181,12 @@ namespace mods_config::ui
                 fileCount += isFileOption(options[i]) ? 1 : 0;
             }
             folder = model::folderText(*files);
-            count = std::format("{} file{}", fileCount, fileCount == 1 ? "" : "s");
+            count = pluralText("choices.files", fileCount, fileCount);
             extras = { .suffixes = extensions, .headerLeft = folder, .headerRight = count, .action = {} };
         }
+        const auto typedText = common::text(TYPED_OPTION_TEXT);
         if (setting.valueOptions.typedOption) {
-            extras.action = TYPED_OPTION_TEXT;
+            extras.action = typedText;
         }
         controls::OptionDecoration decorate;
         if (setting.type == model::SettingType::Haptic) {

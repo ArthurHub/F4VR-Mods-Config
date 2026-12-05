@@ -7,17 +7,19 @@
 #include <imgui_internal.h>
 
 #include "Drawing.h"
+#include "Plural.h"
 #include "Theme.h"
 
 namespace
 {
     using namespace mods_config;
 
-    // the dialog's title, which is its popup's name too
+    // the dialog's popup's name, the same in every language
     constexpr auto TITLE = "Unsaved changes";
 
-    // its title for changes that are made already, as an MCM mod's are
-    constexpr auto MADE_TITLE = "Keep changes?";
+    // the keys of its title, and of its title for changes that are made already, as an MCM mod's are
+    constexpr auto TITLE_TEXT = "unsavedDialog.title";
+    constexpr auto MADE_TITLE = "unsavedDialog.madeTitle";
 
     /**
      * What the dialog says: the mod that has the changes, how many, and what the player was about to do. With
@@ -25,16 +27,16 @@ namespace
      */
     std::string questionText(const ui::UnsavedChanges& changes)
     {
-        const bool one = changes.count == 1;
         if (changes.made) {
-            return std::format("{} has {} change{} made. Keep {} before you {}?", changes.mod, changes.count, one ? "" : "s", one ? "it" : "them", changes.next);
+            return pluralText("unsavedDialog.made", changes.count, changes.mod, changes.count, changes.next);
         }
-        const auto has = std::format("{} has {} unsaved change{}", changes.mod, changes.count, one ? "" : "s");
         if (changes.invalid == 0) {
-            return std::format("{}. Save {} before you {}?", has, one ? "it" : "them", changes.next);
+            return pluralText("unsavedDialog.unsaved", changes.count, changes.mod, changes.count, changes.next);
         }
-        const auto invalid = one ? std::string(", which is invalid") : std::format(", and {} of them {} invalid", changes.invalid, changes.invalid == 1 ? "is" : "are");
-        return std::format("{}{}. Discard {} before you {}?", has, invalid, one ? "it" : "them", changes.next);
+        if (changes.count == 1) {
+            return common::formatText("unsavedDialog.oneInvalid", changes.mod, changes.count, changes.next);
+        }
+        return pluralText("unsavedDialog.someInvalid", changes.invalid, changes.mod, changes.count, changes.next, changes.invalid);
     }
 }
 
@@ -54,18 +56,20 @@ namespace mods_config::ui
         }
 
         ImGui::PushFont(nullptr, look().titleFontSize);
-        ImGui::TextUnformatted(changes->made ? MADE_TITLE : TITLE);
+        const auto title = common::text(changes->made ? MADE_TITLE : TITLE_TEXT);
+        ImGui::TextUnformatted(title.c_str());
         ImGui::PopFont();
         const auto question = questionText(*changes);
         ImGui::PushTextWrapPos(0.0f);
         ImGui::TextUnformatted(question.data(), question.data() + question.size());
         ImGui::PopTextWrapPos();
 
-        const std::array<controls::DialogButton, 3> buttons{
-            controls::DialogButton{ .label = changes->made ? "Keep" : "Save", .look = controls::ButtonLook::Primary, .disabled = changes->invalid > 0 },
-            controls::DialogButton{ .label = changes->made ? "Revert" : "Discard", .look = controls::ButtonLook::Secondary },
-            controls::DialogButton{ .label = "Cancel", .look = controls::ButtonLook::Quiet }
-        };
+        const auto saveText = common::text(changes->made ? "footer.keep" : "footer.save");
+        const auto discardText = common::text(changes->made ? "footer.revert" : "footer.discard");
+        const auto cancelText = common::text("dialogButton.cancel");
+        const std::array<controls::DialogButton, 3> buttons{ controls::DialogButton{ .label = saveText, .look = controls::ButtonLook::Primary, .disabled = changes->invalid > 0 },
+            controls::DialogButton{ .label = discardText, .look = controls::ButtonLook::Secondary },
+            controls::DialogButton{ .label = cancelText, .look = controls::ButtonLook::Quiet } };
         constexpr std::array ANSWERS{ DialogAnswer::Save, DialogAnswer::Discard, DialogAnswer::Cancel };
         const int pressed = controls::dialogButtons(buttons);
         const auto answer = pressed >= 0 ? ANSWERS[pressed] : DialogAnswer::None;

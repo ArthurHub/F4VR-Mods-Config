@@ -1,4 +1,5 @@
 #include "ModTree.h"
+#include "Plural.h"
 
 #include <algorithm>
 #include <cmath>
@@ -30,7 +31,7 @@ namespace
     constexpr float HEADER_HEIGHT = 40.0f;
     // the tag of an MCM mod's row, and what the help line says of it, as its change is made at once
     constexpr auto MCM_TAG = "MCM";
-    constexpr auto MCM_HELP = "An MCM menu: a change is made in the game as you make it. Keep accepts it, and Revert sets it back.";
+    constexpr auto MCM_HELP = "modTree.mcm.help";
     // how many of the first mods of a category that a press opened are scrolled to
     constexpr std::size_t CATEGORY_SHOWN_MODS = 3;
     // how many of the first pages of a mod that a press selected are scrolled to
@@ -45,7 +46,8 @@ namespace
         if (unsaved == 0) {
             return help;
         }
-        return std::format("{}{}{} unsaved change{}.", help, help.empty() ? "" : " ", unsaved, unsaved == 1 ? "" : "s");
+        const auto count = pluralText("modTree.unsaved", unsaved, unsaved);
+        return help.empty() ? count : std::format("{} {}", help, count);
     }
 
     /**
@@ -75,7 +77,7 @@ namespace
         if (enabled) {
             return page.help;
         }
-        const auto disabled = page.notAvailable.empty() ? std::string("This page is disabled.") : std::format("Not available: {}.", page.notAvailable);
+        const auto disabled = page.notAvailable.empty() ? common::text("modTree.page.disabled") : common::formatText("modTree.notAvailable", page.notAvailable);
         return disabled + (page.help.empty() ? std::string() : " " + page.help);
     }
 }
@@ -221,7 +223,7 @@ namespace mods_config::ui
         ImGui::PushID(static_cast<int>(modIndex));
         if (!mod.notAvailable.empty()) {
             if (controls::treeRow({ .name = mod.displayName, .tag = tag, .level = level, .arrow = controls::TreeArrow::Closed, .disabled = true }, rowWidth).pointed) {
-                drawn.pointed = PointedRow{ .text = mod.displayName, .help = std::format("Not available: {}.", mod.notAvailable) };
+                drawn.pointed = PointedRow{ .text = mod.displayName, .help = common::formatText("modTree.notAvailable", mod.notAvailable) };
             }
             addTreeTarget(mod);
             ImGui::PopID();
@@ -255,7 +257,7 @@ namespace mods_config::ui
         addTreeTarget(mod);
         const float rowBottom = ImGui::GetItemRectMax().y;
         if (row.pointed && (mcm || !mod.help.empty() || unsaved > 0)) {
-            drawn.pointed = PointedRow{ .text = mod.displayName, .help = withUnsaved(mcm ? MCM_HELP : mod.help, unsaved) };
+            drawn.pointed = PointedRow{ .text = mod.displayName, .help = withUnsaved(mcm ? common::text(MCM_HELP) : mod.help, unsaved) };
         }
         if (open) {
             std::vector<std::size_t> path;
@@ -344,7 +346,7 @@ namespace mods_config::ui
             if (!mod.notAvailable.empty()) {
                 if (controls::treeRow({ .name = mod.displayName, .tag = tag, .arrow = controls::TreeArrow::Closed, .disabled = true, .found = ranges, .count = count }, rowWidth)
                         .pointed) {
-                    drawn.pointed = PointedRow{ .text = mod.displayName, .help = std::format("Not available: {}.", mod.notAvailable) };
+                    drawn.pointed = PointedRow{ .text = mod.displayName, .help = common::formatText("modTree.notAvailable", mod.notAvailable) };
                 }
                 addTreeTarget(mod);
                 ImGui::PopID();
@@ -363,7 +365,7 @@ namespace mods_config::ui
             }
             addTreeTarget(mod);
             if (row.pointed && (mcm || !mod.help.empty())) {
-                drawn.pointed = PointedRow{ .text = mod.displayName, .help = mcm ? MCM_HELP : mod.help };
+                drawn.pointed = PointedRow{ .text = mod.displayName, .help = mcm ? common::text(MCM_HELP) : mod.help };
             }
             if (open) {
                 std::vector<std::size_t> path;
@@ -374,7 +376,7 @@ namespace mods_config::ui
         if (!any) {
             const auto pos = ImGui::GetCursorScreenPos();
             ImGui::Dummy(ImVec2(rowWidth, look().controlHeight));
-            controls::drawText(pos.x + look().space2, pos.x + rowWidth, pos.y, look().controlHeight, colors().muted, "No mod matches");
+            controls::drawText(pos.x + look().space2, pos.x + rowWidth, pos.y, look().controlHeight, colors().muted, common::text("modTree.noMatch"));
         }
     }
 

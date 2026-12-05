@@ -187,27 +187,25 @@ namespace mods_config::ui
             pointed.help = readOnlyHelp({}, _input.notBindable.empty() ? hotkey.help : std::format("{} {}", _input.notBindable, hotkey.help));
         } else if (waiting) {
             pointed.invalid = !_refused.empty();
-            pointed.help = !_refused.empty()          ? _refused
-                           : hotkey.allowModifierKeys ? "Press the key to bind, with Shift, Ctrl or Alt held as you like. Esc cancels."
-                                                      : "Press the key to bind. Esc cancels.";
+            pointed.help = !_refused.empty() ? _refused : hotkey.allowModifierKeys ? common::text("hotkey.press.modifiers.help") : common::text("hotkey.press.help");
         } else if (onSlot) {
             const auto saved = store->savedHotkey(hotkey);
-            pointed.help = pending ? std::format("Discard the change, back to {}.", saved.value_or("None")) : std::string("Clear the key: the hotkey has none.");
+            pointed.help = pending ? common::formatText("hotkey.slot.undo.help", saved.value_or("None")) : common::text("hotkey.slot.clear.help");
         } else if (held) {
             // in the warning's color, as the row has the warning mark
             pointed.warning = std::move(stored.reason);
             pointed.help = hotkey.help;
             if (!pending && key && *key != "None") {
-                pointed.help += pointed.help.empty() ? std::string(CLEAR_KEY_HELP) : std::format(" {}", CLEAR_KEY_HELP);
+                pointed.help += pointed.help.empty() ? common::text(CLEAR_KEY_HELP) : std::format(" {}", common::text(CLEAR_KEY_HELP));
             }
         } else {
-            pointed.help = hotkey.help.empty() ? std::string("Press to pick its key.") : hotkey.help;
+            pointed.help = hotkey.help.empty() ? common::text("hotkey.pick.help") : hotkey.help;
             // a control of the game the key is too, in the warning's color, with no mark on the row
             if (!pending) {
                 pointed.warning = store->hotkeyGameKey(hotkey);
             }
             if (key && *key != "None") {
-                pointed.help += std::format(" {}", CLEAR_KEY_HELP);
+                pointed.help += std::format(" {}", common::text(CLEAR_KEY_HELP));
             }
         }
         return pointed;
@@ -223,7 +221,7 @@ namespace mods_config::ui
     {
         for (const auto& press : _input.presses) {
             if (press.keyCode == LEFT_MOUSE_BUTTON || press.keyCode == RIGHT_MOUSE_BUTTON) {
-                _refused = std::format("{} can't be a hotkey's key: MCM runs no hotkey on it. Press another.", model::keyName(press.keyCode));
+                _refused = common::formatText("hotkey.refused.mouse", model::keyName(press.keyCode));
                 continue;
             }
             if (!model::isBindableKey(press.keyCode)) {
@@ -231,7 +229,7 @@ namespace mods_config::ui
             }
             const model::HotkeyKey key{ .keyCode = press.keyCode, .modifiers = hotkey.allowModifierKeys ? press.modifiers : 0 };
             if (const auto* open = openKey(_input, { .modifiers = key.modifiers, .held = {}, .key = key.keyCode })) {
-                _refused = std::format("{} opens this menu, so it can't be a hotkey's key. Press another.", model::keyComboName(*open));
+                _refused = common::formatText("hotkey.refused.openKey", model::keyComboName(*open));
                 continue;
             }
             _waiting = nullptr;
@@ -324,15 +322,15 @@ namespace mods_config::ui
             }
             const bool pad = model::isGamepadButton(press.keyCode);
             if (_waitingTakes == KeyKinds::NotGamepad && pad) {
-                _refused = std::format("{} is a gamepad's button: press it in the gamepad's box.", model::keyName(press.keyCode));
+                _refused = common::formatText("keyBinding.refused.gamepad", model::keyName(press.keyCode));
                 continue;
             }
             if (_waitingTakes == KeyKinds::Gamepad && !pad) {
-                _refused = std::format("{} is not a gamepad's button: press one of the gamepad.", model::keyName(press.keyCode));
+                _refused = common::formatText("keyBinding.refused.notGamepad", model::keyName(press.keyCode));
                 continue;
             }
             if (!model::keyCodeOf(codes, press.keyCode)) {
-                _refused = std::format("{} has no scan code, so it can't be this key. Press another.", model::keyName(press.keyCode));
+                _refused = common::formatText("keyBinding.refused.noScanCode", model::keyName(press.keyCode));
                 continue;
             }
             if (keepsText && pad) {
@@ -368,7 +366,7 @@ namespace mods_config::ui
     {
         const bool own = isOwnKey(setting, store, combo);
         if (const auto* open = own ? nullptr : openKey(_input, combo)) {
-            _refused = std::format("{} opens this menu, so it can't be this key. Press another.", model::keyComboName(*open));
+            _refused = common::formatText("keyBinding.refused.openKey", model::keyComboName(*open));
             return false;
         }
         stopWaiting();
@@ -413,7 +411,7 @@ namespace mods_config::ui
             modifiers = (io.KeyShift ? model::MODIFIER_SHIFT : 0) | (io.KeyCtrl ? model::MODIFIER_CONTROL : 0) | (io.KeyAlt ? model::MODIFIER_ALT : 0);
         }
         auto name = model::keysHeldName(modifiers, chord);
-        return name.empty() ? std::string(WAITING_FOR_KEY) : name;
+        return name.empty() ? common::text(WAITING_FOR_KEY) : name;
     }
 
     /**
@@ -431,13 +429,12 @@ namespace mods_config::ui
         // one kept as a code keeps one key alone, so the modifiers held are said to be left out
         const bool text = setting.valueType == model::StoredType::String;
         if (_waitingTakes == KeyKinds::Gamepad) {
-            return text ? "Press the gamepad's button to bind, or its buttons together, bound as you let go. Esc cancels." : "Press the gamepad's button to bind. Esc cancels.";
+            return common::text(text ? "keyBinding.press.gamepadChord.help" : "keyBinding.press.gamepad.help");
         }
         if (_waitingTakes == KeyKinds::NotGamepad) {
-            return text ? "Press the key to bind, with Shift, Ctrl or Alt held as you like. Esc cancels." : "Press the key to bind. Shift, Ctrl and Alt are not kept. Esc cancels.";
+            return common::text(text ? "hotkey.press.modifiers.help" : "keyBinding.press.noModifiers.help");
         }
-        return text ? "Press the key to bind, with Shift, Ctrl or Alt held as you like, or a gamepad's buttons together, bound as you let go. Esc cancels."
-                    : "Press the key to bind. Shift, Ctrl and Alt are not kept. Esc cancels.";
+        return common::text(text ? "keyBinding.press.any.help" : "keyBinding.press.noModifiers.help");
     }
 
     /**
@@ -485,28 +482,30 @@ namespace mods_config::ui
         }
         const auto& holder = _asking->holder;
         if (holder.game) {
-            controls::dialogTitle("Key used by the game", controls::Tone::Error);
-            controls::dialogText(std::format("{} is the game's key for:", holder.keyName));
+            controls::dialogTitle(common::text("keyConflict.game"), controls::Tone::Error);
+            controls::dialogText(common::formatText("keyConflict.game.text", holder.keyName));
             controls::dialogHighlight(holder.name, controls::Tone::Warning);
-            controls::dialogText("Binding will result in both actions being performed.");
+            controls::dialogText(common::text("keyConflict.both"));
         } else if (holder.shared) {
-            controls::dialogTitle("Key used elsewhere", controls::Tone::Error);
-            controls::dialogText(std::format("{} is used by the mod:", holder.keyName));
+            controls::dialogTitle(common::text("keyConflict.shared"), controls::Tone::Error);
+            controls::dialogText(common::formatText("keyConflict.mod.text", holder.keyName));
             controls::dialogHighlight(holder.modName, controls::Tone::Warning);
-            controls::dialogText("for:");
+            controls::dialogText(common::text("keyConflict.for"));
             controls::dialogHighlight(holder.name, controls::Tone::Warning);
-            controls::dialogText("Binding will result in both actions being performed.");
+            controls::dialogText(common::text("keyConflict.both"));
         } else {
-            controls::dialogTitle("Key held by another hotkey", controls::Tone::Error);
-            controls::dialogText(std::format("{} is used by the mod:", holder.keyName));
+            controls::dialogTitle(common::text("keyConflict.hotkey"), controls::Tone::Error);
+            controls::dialogText(common::formatText("keyConflict.mod.text", holder.keyName));
             controls::dialogHighlight(holder.modName, controls::Tone::Warning);
-            controls::dialogText("for:");
+            controls::dialogText(common::text("keyConflict.for"));
             controls::dialogHighlight(holder.name, controls::Tone::Warning);
-            controls::dialogText("Replacing will unbind the other hotkey.");
+            controls::dialogText(common::text("keyConflict.replace.text"));
         }
 
-        const std::array buttons{ controls::DialogButton{ .label = holder.game || holder.shared ? "Bind anyway" : "Replace", .look = controls::ButtonLook::Danger },
-            controls::DialogButton{ .label = "Cancel", .look = controls::ButtonLook::Quiet } };
+        const auto confirm = common::text(holder.game || holder.shared ? "keyConflict.bindAnyway" : "keyConflict.replace");
+        const auto cancel = common::text("dialogButton.cancel");
+        const std::array buttons{ controls::DialogButton{ .label = confirm, .look = controls::ButtonLook::Danger },
+            controls::DialogButton{ .label = cancel, .look = controls::ButtonLook::Quiet } };
         const int pressed = controls::dialogButtons(buttons);
         if (pressed < 0) {
             ImGui::EndPopup();

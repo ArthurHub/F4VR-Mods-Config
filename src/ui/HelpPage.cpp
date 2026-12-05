@@ -153,58 +153,47 @@ namespace
     }
 
     /**
-     * A section of the page: its heading and its lines.
+     * A section of the page: its heading and its lines, whose names and texts are keys of the panel's texts.
      */
     void drawSection(const std::string_view heading, const auto& lines)
     {
         drawHeading(heading);
         for (const auto& line : lines) {
-            drawLine(line);
+            const auto name = common::text(line.name);
+            const auto text = common::text(line.text);
+            drawLine({ .name = name, .text = text, .mark = line.mark, .nameColor = line.nameColor });
         }
     }
 
     const std::array CHANGES{
-        PageLine{ .name = "Save",
-            .text = "Changes wait until you select Save, which writes them, or Discard, which drops them. An MCM mod applies a change at once instead: see MCM below. "
-                    "Each mod's changes are separate, and you're asked first when leaving a mod or closing the menu with unsaved changes." },
-        PageLine{ .name = "Undo one change",
-            .text = "A changed value turns amber. Select the undo arrow after it to undo just that change. Discard, in the footer, undoes all of them.",
-            .mark = LineMark::Discard },
-        PageLine{ .name = "Reset", .text = "Sets the mod's default value, like any other change. The help line shows the default.", .mark = LineMark::Reset },
-        PageLine{ .name = "Buttons", .text = "A button that runs a mod's script asks you to save first, since the script reads the saved values. An MCM mod's buttons don't ask." },
-        PageLine{ .name = "When a change takes effect", .text = "A mod can show it with a mark after the setting's name:" },
-        PageLine{ .name = "Live",
-            .text = "The mod applies the change as you make it, so you see it in the game before saving. It is still unsaved: Save keeps it, and Discard, or "
-                    "leaving without saving, restores the old value in the game too.",
-            .mark = LineMark::Live },
-        PageLine{ .name = "Save", .text = "The mod applies the change when you save.", .mark = LineMark::Save },
-        PageLine{ .name = "Restart", .text = "The change applies after restarting the game. The front page reminds you until then.", .mark = LineMark::Restart },
-        PageLine{ .name = "No mark", .text = "The mod doesn't say. MCM mods never do.", .mark = LineMark::NoMark },
+        PageLine{ .name = "helpPage.changes.save", .text = "helpPage.changes.save.text" },
+        PageLine{ .name = "helpPage.changes.undo", .text = "helpPage.changes.undo.text", .mark = LineMark::Discard },
+        PageLine{ .name = "helpPage.changes.reset", .text = "helpPage.changes.reset.text", .mark = LineMark::Reset },
+        PageLine{ .name = "helpPage.changes.buttons", .text = "helpPage.changes.buttons.text" },
+        PageLine{ .name = "helpPage.changes.applies", .text = "helpPage.changes.applies.text" },
+        PageLine{ .name = "helpPage.changes.live", .text = "helpPage.changes.live.text", .mark = LineMark::Live },
+        PageLine{ .name = "helpPage.changes.onSave", .text = "helpPage.changes.onSave.text", .mark = LineMark::Save },
+        PageLine{ .name = "helpPage.changes.restart", .text = "helpPage.changes.restart.text", .mark = LineMark::Restart },
+        PageLine{ .name = "helpPage.changes.noMark", .text = "helpPage.changes.noMark.text", .mark = LineMark::NoMark },
     };
 
     const std::array SEARCH{
-        PageLine{ .name = "Search",
-            .text = "Type in the field above the list of mods to find a setting by its name in every mod: the start of each word, in any order. "
-                    "The list shows the mods and pages that match, with how many." },
-        PageLine{ .name = "Filtered page",
-            .text = "A page you open while searching shows only its settings that match, with the match underlined, and (filtered) after its name in "
-                    "the title bar. Back shows the whole page." },
-        PageLine{ .name = "Clear", .text = "Select the cross in the field, or Back while pointing at the field, to empty the search and show every mod again." },
+        PageLine{ .name = "helpPage.search.search", .text = "helpPage.search.search.text" },
+        PageLine{ .name = "helpPage.search.filtered", .text = "helpPage.search.filtered.text" },
+        PageLine{ .name = "helpPage.search.clear", .text = "helpPage.search.clear.text" },
     };
 
     const std::array MARKS{
-        PageLine{ .name = "Amber value", .text = "Changed, but not saved or kept yet.", .nameColor = NameColor::Warning },
-        PageLine{ .name = "Red value", .text = "Invalid. The help line explains why.", .mark = LineMark::Invalid, .nameColor = NameColor::Error },
-        PageLine{ .name = "Warning", .text = "Something to know about the current value. The help line explains it.", .mark = LineMark::Warning },
-        PageLine{ .name = "Result", .text = "A button returned a result. Point at its row to read it.", .mark = LineMark::Info },
-        PageLine{ .name = "Greyed row", .text = "Can't be changed. Point at it and the help line explains why.", .nameColor = NameColor::Disabled },
+        PageLine{ .name = "helpPage.marks.amber", .text = "helpPage.marks.amber.text", .nameColor = NameColor::Warning },
+        PageLine{ .name = "helpPage.marks.red", .text = "helpPage.marks.red.text", .mark = LineMark::Invalid, .nameColor = NameColor::Error },
+        PageLine{ .name = "helpPage.marks.warning", .text = "helpPage.marks.warning.text", .mark = LineMark::Warning },
+        PageLine{ .name = "helpPage.marks.result", .text = "helpPage.marks.result.text", .mark = LineMark::Info },
+        PageLine{ .name = "helpPage.marks.greyed", .text = "helpPage.marks.greyed.text", .nameColor = NameColor::Disabled },
     };
 
     const std::array MCM{
-        PageLine{ .name = "MCM tag", .text = "Shown after a mod's name in the list when its menu comes from MCM. Its changes work as described below." },
-        PageLine{ .name = "Keep and Revert",
-            .text = "Changes apply as you make them, as in MCM's own menu, so you see them in the game and a button's script reads them. Keep accepts a change, and "
-                    "some mods only apply it then. Revert undoes it and runs the mod's script for it again." },
+        PageLine{ .name = "helpPage.mcm.tag", .text = "helpPage.mcm.tag.text" },
+        PageLine{ .name = "helpPage.mcm.keepRevert", .text = "helpPage.mcm.keepRevert.text" },
     };
 }
 
@@ -219,16 +208,14 @@ namespace mods_config::ui
     {
         F4CF_PERF_FUNCTION();
         ImGui::SetCursorPosY(ImGui::GetCursorPosY() + look().space1);
-        drawPageText(
-            "The menu doesn't pause the game, so you can see changes in the world "
-            "as you make them. The controls below reflect your current button configuration.");
-        drawHeading("Navigation");
+        drawPageText(common::text("helpPage.intro"));
+        drawHeading(common::text("helpPage.navigation"));
         for (const auto& control : controls) {
             drawLine({ .name = control.name, .text = control.text });
         }
-        drawSection("Search", SEARCH);
-        drawSection("Changes", CHANGES);
-        drawSection("Marks", MARKS);
-        drawSection("MCM", MCM);
+        drawSection(common::text("helpPage.search"), SEARCH);
+        drawSection(common::text("helpPage.changes"), CHANGES);
+        drawSection(common::text("helpPage.marks"), MARKS);
+        drawSection(common::text("helpPage.mcm"), MCM);
     }
 }

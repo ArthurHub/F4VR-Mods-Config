@@ -896,8 +896,8 @@ namespace mods_config::menu
         if (frikAddedEntry) {
             return std::nullopt;
         }
-        return ui::FullPanel::QuickLaunchEntry{ .name = "FRIK Configuration",
-            .help = "Opens FRIK's own configuration in the world: body height, arm length, and the weapon and Pip-Boy positions.",
+        return ui::FullPanel::QuickLaunchEntry{ .name = common::text("quickLaunch.frik"),
+            .help = common::text("quickLaunch.frik.help"),
             .open =
                 [this] {
                     _openFrikRequested = true;

@@ -35,5 +35,5 @@ namespace mods_config::ui
     void drawValueBox(const ImRect& box, std::string_view text, const BoxTyped& typed);
 
     // the help line's sentence while the ray is on the box of a slider's value
-    constexpr std::string_view TYPE_VALUE_HELP = "Press the value to type one.";
+    constexpr std::string_view TYPE_VALUE_HELP = "sliders.typeValue.help";
 }

@@ -7,6 +7,28 @@
 #include "core/common/CommonUtils.h"
 #include "core/imgui/controls/Footers.h"
 
+namespace
+{
+    /**
+     * The tag of when a change takes effect as the help line shows it, in the language loaded: `appliesTag` is its
+     * name in every language, as devbench reads it.
+     */
+    std::string appliesTagText(const mods_config::model::Applies applies)
+    {
+        using mods_config::model::Applies;
+        switch (applies) {
+        case Applies::Live:
+            return common::text("appliesTag.live");
+        case Applies::Save:
+            return common::text("appliesTag.save");
+        case Applies::Restart:
+            return common::text("appliesTag.restart");
+        default:
+            return {};
+        }
+    }
+}
+
 namespace mods_config::ui
 {
     /**
@@ -101,8 +123,9 @@ namespace mods_config::ui
         auto pos = at;
         float width = lineWidth;
         if (const auto tag = this->tag(); !tag.empty()) {
-            drawAppliesTag(pos.x, middle, *_applies, tag);
-            const float tagRoom = appliesTagWidth(tag) + look().space3;
+            const auto shown = appliesTagText(*_applies);
+            drawAppliesTag(pos.x, middle, *_applies, shown);
+            const float tagRoom = appliesTagWidth(shown) + look().space3;
             pos.x += tagRoom;
             width -= tagRoom;
         }

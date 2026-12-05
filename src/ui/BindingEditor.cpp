@@ -15,6 +15,7 @@
 #include "Sliders.h"
 #include "Theme.h"
 #include "core/common/CommonUtils.h"
+#include "core/common/Texts.h"
 #include "model/InputBindings.h"
 #include "model/TextStates.h"
 
@@ -63,7 +64,7 @@ namespace
     constexpr float SLIDER_STEP = 0.05f;
 
     /**
-     * A choice of a part of a binding: what it sets, its text, and what the help line says of it.
+     * A choice of a part of a binding: what it sets, and the keys of its text and of what the help line says of it.
      */
     template <typename T>
     struct Choice
@@ -74,44 +75,75 @@ namespace
     };
 
     constexpr std::array HANDS{
-        Choice<input::Hand>{ input::Hand::Primary, "Primary hand", "The hand you hold your weapon in: the right one, or the left one when you play left-handed." },
-        Choice<input::Hand>{ input::Hand::Offhand, "Off hand", "The other hand: the left one, or the right one when you play left-handed." },
-        Choice<input::Hand>{ input::Hand::Right, "Right hand", "The right controller, also when you play left-handed." },
-        Choice<input::Hand>{ input::Hand::Left, "Left hand", "The left controller, also when you play left-handed." },
-        Choice<input::Hand>{ input::Hand::Any, "Any hand", "Either controller: the binding fires on the hand that works it." },
+        Choice<input::Hand>{ input::Hand::Primary, "bindingEditor.hand.primary", "bindingEditor.hand.primary.help" },
+        Choice<input::Hand>{ input::Hand::Offhand, "bindingEditor.hand.offhand", "bindingEditor.hand.offhand.help" },
+        Choice<input::Hand>{ input::Hand::Right, "bindingEditor.hand.right", "bindingEditor.hand.right.help" },
+        Choice<input::Hand>{ input::Hand::Left, "bindingEditor.hand.left", "bindingEditor.hand.left.help" },
+        Choice<input::Hand>{ input::Hand::Any, "bindingEditor.hand.any", "bindingEditor.hand.any.help" },
     };
 
     constexpr std::array TYPES{
-        Choice<input::ActivationType>{ input::ActivationType::Tap, "Tap", "Press the button and let go of it quickly, within 0.3 s." },
-        Choice<input::ActivationType>{ input::ActivationType::Press, "Press", "The moment the button goes down." },
-        Choice<input::ActivationType>{ input::ActivationType::Release,
-            "Release",
-            "The moment the button is let go, after a hold no longer than Duration, of any time unless it says." },
-        Choice<input::ActivationType>{ input::ActivationType::LongPress, "Long press", "Hold the button past a time, 0.6 s unless Duration says." },
-        Choice<input::ActivationType>{ input::ActivationType::DoublePress, "Double press", "Two presses within a time, 0.4 s unless Duration says." },
-        Choice<input::ActivationType>{ input::ActivationType::HoldDown, "Hold", "Every moment the button is held, from a time Duration says, or at once." },
-        Choice<input::ActivationType>{ input::ActivationType::Touch, "Touch", "A touch of the button, which need not be pressed." },
-        Choice<input::ActivationType>{ input::ActivationType::AxisDirection, "Push", "Push the thumbstick to a side, or pull the trigger or the grip, past Threshold." },
+        Choice<input::ActivationType>{ input::ActivationType::Tap, "bindingEditor.how.tap", "bindingEditor.how.tap.help" },
+        Choice<input::ActivationType>{ input::ActivationType::Press, "bindingEditor.how.press", "bindingEditor.how.press.help" },
+        Choice<input::ActivationType>{ input::ActivationType::Release, "bindingEditor.how.release", "bindingEditor.how.release.help" },
+        Choice<input::ActivationType>{ input::ActivationType::LongPress, "bindingEditor.how.longPress", "bindingEditor.how.longPress.help" },
+        Choice<input::ActivationType>{ input::ActivationType::DoublePress, "bindingEditor.how.doublePress", "bindingEditor.how.doublePress.help" },
+        Choice<input::ActivationType>{ input::ActivationType::HoldDown, "bindingEditor.how.hold", "bindingEditor.how.hold.help" },
+        Choice<input::ActivationType>{ input::ActivationType::Touch, "bindingEditor.how.touch", "bindingEditor.how.touch.help" },
+        Choice<input::ActivationType>{ input::ActivationType::AxisDirection, "bindingEditor.how.push", "bindingEditor.how.push.help" },
     };
 
     /**
-     * A button of a binding, with what the right controller and the left one print on it.
+     * A button of a binding, with the keys of what the right controller and the left one print on it, of the button in
+     * a sentence on each, and of its help.
      */
     struct ButtonChoice
     {
         vr::EVRButtonId button;
         std::string_view right;
         std::string_view left;
+        std::string_view rightWords;
+        std::string_view leftWords;
         std::string_view help;
     };
 
     constexpr std::array BUTTONS{
-        ButtonChoice{ vr::k_EButton_SteamVR_Trigger, "Trigger", "Trigger", "The trigger, under the index finger." },
-        ButtonChoice{ vr::k_EButton_Grip, "Grip", "Grip", "The grip, under the middle finger." },
-        ButtonChoice{ vr::k_EButton_A, "A", "X", "The lower face button: A on the right controller, and X on the left one." },
-        ButtonChoice{ vr::k_EButton_ApplicationMenu, "B", "Y", "The upper face button: B on the right controller, and Y on the left one." },
-        ButtonChoice{ vr::k_EButton_SteamVR_Touchpad, "Thumbstick", "Thumbstick", "The thumbstick, pressed in." },
-        ButtonChoice{ vr::k_EButton_System, "System", "System", "The system button, which SteamVR also uses." },
+        ButtonChoice{ vr::k_EButton_SteamVR_Trigger,
+            "bindingEditor.button.trigger",
+            "bindingEditor.button.trigger",
+            "bindingEditor.button.trigger.words",
+            "bindingEditor.button.trigger.words",
+            "bindingEditor.button.trigger.help" },
+        ButtonChoice{ vr::k_EButton_Grip,
+            "bindingEditor.button.grip",
+            "bindingEditor.button.grip",
+            "bindingEditor.button.grip.words",
+            "bindingEditor.button.grip.words",
+            "bindingEditor.button.grip.help" },
+        ButtonChoice{ vr::k_EButton_A,
+            "bindingEditor.button.a",
+            "bindingEditor.button.x",
+            "bindingEditor.button.a.words",
+            "bindingEditor.button.x.words",
+            "bindingEditor.button.a.help" },
+        ButtonChoice{ vr::k_EButton_ApplicationMenu,
+            "bindingEditor.button.b",
+            "bindingEditor.button.y",
+            "bindingEditor.button.b.words",
+            "bindingEditor.button.y.words",
+            "bindingEditor.button.b.help" },
+        ButtonChoice{ vr::k_EButton_SteamVR_Touchpad,
+            "bindingEditor.button.thumbstick",
+            "bindingEditor.button.thumbstick",
+            "bindingEditor.button.thumbstick.words",
+            "bindingEditor.button.thumbstick.words",
+            "bindingEditor.button.thumbstick.help" },
+        ButtonChoice{ vr::k_EButton_System,
+            "bindingEditor.button.system",
+            "bindingEditor.button.system",
+            "bindingEditor.button.system.words",
+            "bindingEditor.button.system.words",
+            "bindingEditor.button.system.help" },
     };
 
     // the buttons that can be held while a binding is pressed: all but the system button, which SteamVR takes
@@ -162,17 +194,17 @@ namespace
     }
 
     constexpr std::array DIRECTIONS{
-        Choice<input::Direction>{ input::Direction::Up, "Up", "" },
-        Choice<input::Direction>{ input::Direction::Down, "Down", "" },
-        Choice<input::Direction>{ input::Direction::Left, "Left", "" },
-        Choice<input::Direction>{ input::Direction::Right, "Right", "" },
+        Choice<input::Direction>{ input::Direction::Up, "bindingEditor.direction.up", "" },
+        Choice<input::Direction>{ input::Direction::Down, "bindingEditor.direction.down", "" },
+        Choice<input::Direction>{ input::Direction::Left, "bindingEditor.direction.left", "" },
+        Choice<input::Direction>{ input::Direction::Right, "bindingEditor.direction.right", "" },
     };
 
     // the stick moved rather than pushed to a side, which a mod that reads the stick itself binds: shown, not stepped to
     constexpr std::array MOVED_DIRECTIONS{
-        Choice<input::Direction>{ input::Direction::Any, "Any", "" },
-        Choice<input::Direction>{ input::Direction::UpDown, "Up/Down", "" },
-        Choice<input::Direction>{ input::Direction::RightLeft, "Left/Right", "" },
+        Choice<input::Direction>{ input::Direction::Any, "bindingEditor.direction.any", "" },
+        Choice<input::Direction>{ input::Direction::UpDown, "bindingEditor.direction.upDown", "" },
+        Choice<input::Direction>{ input::Direction::RightLeft, "bindingEditor.direction.leftRight", "" },
     };
 
     /**
@@ -193,8 +225,8 @@ namespace
     {
         std::pair<std::vector<std::string>, std::vector<std::string>> list;
         for (const auto& choice : choices) {
-            list.first.emplace_back(choice.text);
-            list.second.emplace_back(choice.help);
+            list.first.push_back(common::text(choice.text));
+            list.second.push_back(common::text(choice.help));
         }
         return list;
     }
@@ -228,19 +260,19 @@ namespace
     /**
      * What the help line says of the time of a type.
      */
-    std::string_view durationHelp(const input::ActivationType type)
+    std::string durationHelp(const input::ActivationType type)
     {
         switch (type) {
         case input::ActivationType::LongPress:
-            return "How long the button is held before the binding fires.";
+            return common::text("bindingEditor.duration.longPress.help");
         case input::ActivationType::DoublePress:
-            return "The most time between the two presses.";
+            return common::text("bindingEditor.duration.doublePress.help");
         case input::ActivationType::HoldDown:
-            return "How long the button is held before the binding fires, and then every moment while it is held.";
+            return common::text("bindingEditor.duration.hold.help");
         case input::ActivationType::Release:
-            return "The longest the button can be held for its release to count.";
+            return common::text("bindingEditor.duration.release.help");
         default:
-            return "A tap, a press and a touch have no time.";
+            return common::text("bindingEditor.duration.none.help");
         }
     }
 
@@ -282,7 +314,7 @@ namespace
         if (push) {
             return std::format("{:.2f}", value);
         }
-        return type == input::ActivationType::Release && value <= 0.0f ? std::string("Any") : std::format("{:.2f} s", value);
+        return type == input::ActivationType::Release && value <= 0.0f ? common::text("bindingEditor.duration.any") : common::formatText("bindingEditor.duration.seconds", value);
     }
 
     /**
@@ -290,13 +322,8 @@ namespace
      */
     std::string timeHelp(const input::ActivationType type, const bool off, const bool push, const bool isDefault)
     {
-        std::string help = off    ? std::string("A binding that is off has no time.")
-                           : push ? std::string("How far it is pushed or pulled before the binding fires, to 1.00 all the way.")
-                                  : std::string(durationHelp(type));
-        if (isDefault) {
-            help += " Default.";
-        }
-        return help;
+        const auto help = off ? common::text("bindingEditor.duration.off.help") : push ? common::text("bindingEditor.threshold.help") : durationHelp(type);
+        return isDefault ? common::formatText("bindingEditor.duration.default", help) : help;
     }
 
     /**
@@ -319,21 +346,21 @@ namespace
     }
 
     /**
-     * A hand as the config names it, in a sentence: `the off hand`.
+     * A hand as the config names it, in a sentence: `off hand`, as in `the off hand`.
      */
-    std::string_view handWords(const input::Hand hand)
+    std::string handWords(const input::Hand hand)
     {
         switch (hand) {
         case input::Hand::Offhand:
-            return "off hand";
+            return common::text("bindingEditor.handWords.offhand");
         case input::Hand::Right:
-            return "right hand";
+            return common::text("bindingEditor.handWords.right");
         case input::Hand::Left:
-            return "left hand";
+            return common::text("bindingEditor.handWords.left");
         case input::Hand::Any:
-            return "any hand";
+            return common::text("bindingEditor.handWords.any");
         default:
-            return "primary hand";
+            return common::text("bindingEditor.handWords.primary");
         }
     }
 
@@ -361,13 +388,13 @@ namespace
      * A button as the controller of a hand prints it, as a choice of a list has it: `X` for the A button of a left
      * controller.
      */
-    std::string_view buttonText(const vr::EVRButtonId button, const input::Hand hand, const bool leftHanded)
+    std::string buttonText(const vr::EVRButtonId button, const input::Hand hand, const bool leftHanded)
     {
         const auto found = std::ranges::find(BUTTONS, button, &ButtonChoice::button);
         if (found == BUTTONS.end()) {
-            return "Button";
+            return common::text("bindingEditor.button");
         }
-        return ui::onRightController(hand, leftHanded) ? found->right : found->left;
+        return common::text(ui::onRightController(hand, leftHanded) ? found->right : found->left);
     }
 
     /**
@@ -375,11 +402,11 @@ namespace
      */
     std::string buttonWords(const vr::EVRButtonId button, const input::Hand hand, const bool leftHanded)
     {
-        const auto text = buttonText(button, hand, leftHanded);
-        if (button == vr::k_EButton_A || button == vr::k_EButton_ApplicationMenu || button == vr::k_EButton_System) {
-            return std::format("the {} button", button == vr::k_EButton_System ? std::string("system") : std::string(text));
+        const auto found = std::ranges::find(BUTTONS, button, &ButtonChoice::button);
+        if (found == BUTTONS.end()) {
+            return common::text("bindingEditor.button.words");
         }
-        return "the " + common::str_tolower(std::string(text));
+        return common::text(ui::onRightController(hand, leftHanded) ? found->rightWords : found->leftWords);
     }
 
     /**
@@ -399,16 +426,19 @@ namespace
      */
     std::vector<Holding> holdingsOf(const input::InputBinding& binding, const bool leftHanded)
     {
-        std::vector<Holding> holdings{ { .modifier = std::nullopt, .text = "Nothing", .help = "No button needs to be held." } };
+        std::vector<Holding> holdings{
+            { .modifier = std::nullopt, .text = common::text("bindingEditor.holding.nothing"), .help = common::text("bindingEditor.holding.nothing.help") }
+        };
         const auto other = otherHand(binding.hand);
         for (const bool same : { true, false }) {
             const auto hand = same ? binding.hand : other;
             for (std::size_t place = 0; place < HOLDING_BUTTONS; ++place) {
                 const auto button = BUTTONS[place].button;
                 const auto text = buttonText(button, hand, leftHanded);
+                const auto handText = same ? common::text("bindingEditor.handWords.same") : handWords(other);
                 holdings.push_back({ .modifier = input::InputModifier{ .button = button, .hand = same ? std::nullopt : std::optional(other) },
-                    .text = std::format("{}, {}", text, same ? "same hand" : handWords(other)),
-                    .help = std::format("{} is held on the {} while the binding is pressed.", text, same ? "same hand" : handWords(other)) });
+                    .text = common::formatText("bindingEditor.holding.choice", text, handText),
+                    .help = common::formatText("bindingEditor.holding.choice.help", text, handText) });
             }
         }
         return holdings;
@@ -779,8 +809,8 @@ namespace mods_config::ui
     {
         const auto& taken = frame.setting.valueOptions;
         std::vector<input::Hand> hands;
-        std::vector<std::string> texts{ "None" };
-        std::vector<std::string> helps{ "The binding is off." };
+        std::vector<std::string> texts{ common::text("bindingEditor.hand.none") };
+        std::vector<std::string> helps{ common::text("bindingEditor.hand.none.help") };
         std::optional<std::size_t> chosen = frame.off ? std::optional<std::size_t>(0) : std::nullopt;
         for (const auto& hand : HANDS) {
             if (!model::takesHand(taken, hand.value)) {
@@ -790,13 +820,13 @@ namespace mods_config::ui
                 chosen = texts.size();
             }
             hands.push_back(hand.value);
-            texts.emplace_back(hand.text);
-            helps.emplace_back(hand.help);
+            texts.push_back(common::text(hand.text));
+            helps.push_back(common::text(hand.help));
         }
         const auto own = placeOf(HANDS, _binding.hand);
-        const auto text = chosen ? std::string_view(texts[*chosen]) : own ? HANDS[*own].text : std::string_view();
-        const auto help = std::string("The hand the binding is pressed on, or None for a binding that is off.");
-        if (const auto picked = dropdown(frame, Part::Hand, "Hand", frame.partAt(false, 0), text, true, texts, helps, chosen, help)) {
+        const auto text = chosen ? texts[*chosen] : own ? common::text(HANDS[*own].text) : std::string();
+        const auto help = common::text("bindingEditor.hand.help");
+        if (const auto picked = dropdown(frame, Part::Hand, common::text("bindingEditor.hand"), frame.partAt(false, 0), text, true, texts, helps, chosen, help)) {
             const auto bound = model::boundButton(_binding);
             if (*picked == 0) {
                 if (!frame.off) {
@@ -836,11 +866,11 @@ namespace mods_config::ui
             }
             buttons.push_back(choice.button);
             texts.emplace_back(buttonText(choice.button, _binding.hand, frame.leftHanded));
-            helps.emplace_back(choice.help);
+            helps.push_back(common::text(choice.help));
         }
-        const auto help = frame.off ? std::string("A binding that is off has no button.") : std::string("The button that is pressed, as the controller of its hand prints it.");
-        const auto text = chosen ? std::string_view(texts[*chosen]) : buttonText(bound, _binding.hand, frame.leftHanded);
-        if (const auto picked = dropdown(frame, Part::Button, "Button", frame.partAt(false, 1), text, !frame.off, texts, helps, chosen, help)) {
+        const auto help = frame.off ? common::text("bindingEditor.button.off.help") : common::text("bindingEditor.button.help");
+        const auto text = chosen ? texts[*chosen] : buttonText(bound, _binding.hand, frame.leftHanded);
+        if (const auto picked = dropdown(frame, Part::Button, common::text("bindingEditor.button"), frame.partAt(false, 1), text, !frame.off, texts, helps, chosen, help)) {
             const auto next = buttons[*picked];
             _binding = withButton(_binding, next, fits(next, _binding.type, taken) || frame.off ? _binding.type : fittingType(next, taken));
             frame.changed = true;
@@ -868,13 +898,13 @@ namespace mods_config::ui
             }
             types.push_back(type.value);
             const bool pull = pulled && type.value == input::ActivationType::AxisDirection;
-            texts.emplace_back(pull ? "Pull" : type.text);
-            helps.emplace_back(pull ? "Pull it past Threshold, as an axis, and not as a press of the button." : type.help);
+            texts.push_back(common::text(pull ? "bindingEditor.how.pull" : type.text));
+            helps.push_back(common::text(pull ? "bindingEditor.how.pull.help" : type.help));
         }
         const auto own = placeOf(TYPES, _binding.type);
-        const auto text = chosen ? std::string_view(texts[*chosen]) : own && !frame.off ? TYPES[*own].text : std::string_view();
-        const auto help = frame.off ? std::string("A binding that is off is not worked.") : std::string("How the button is worked: the ways it has.");
-        if (const auto picked = dropdown(frame, Part::How, "How", frame.partAt(false, 2), text, !frame.off, texts, helps, chosen, help)) {
+        const auto text = chosen ? texts[*chosen] : own && !frame.off ? common::text(TYPES[*own].text) : std::string();
+        const auto help = frame.off ? common::text("bindingEditor.how.off.help") : common::text("bindingEditor.how.help");
+        if (const auto picked = dropdown(frame, Part::How, common::text("bindingEditor.how"), frame.partAt(false, 2), text, !frame.off, texts, helps, chosen, help)) {
             _binding = withButton(_binding, bound, types[*picked]);
             frame.changed = true;
         }
@@ -894,20 +924,20 @@ namespace mods_config::ui
         const auto place = placeOf(DIRECTIONS, _binding.direction);
         const auto moved = placeOf(MOVED_DIRECTIONS, _binding.direction);
         ImGui::PushID("direction");
-        drawLabel("Direction", at);
+        drawLabel(common::text("bindingEditor.direction"), at);
         if (stepButton("previous", previous, controls::Arrow::Left, place && *place > 0)) {
             _binding.direction = DIRECTIONS[*place - 1].value;
             frame.changed = true;
         }
         controls::drawFrame(side);
-        controls::drawTextIn(side, moved ? MOVED_DIRECTIONS[*moved].text : DIRECTIONS[place.value_or(0)].text, colors().accent, 0.5f);
+        controls::drawTextIn(side, common::text(moved ? MOVED_DIRECTIONS[*moved].text : DIRECTIONS[place.value_or(0)].text), colors().accent, 0.5f);
         if (stepButton("next", next, controls::Arrow::Right, place && *place + 1 < DIRECTIONS.size())) {
             _binding.direction = DIRECTIONS[*place + 1].value;
             frame.changed = true;
         }
         ImGui::PopID();
         if (frame.pointedAt(at)) {
-            frame.point("Direction", moved ? "The thumbstick is moved, not pushed to a side: the mod reads how far itself." : "The side the thumbstick is pushed to.");
+            frame.point(common::text("bindingEditor.direction"), common::text(moved ? "bindingEditor.direction.moved.help" : "bindingEditor.direction.help"));
         }
     }
 
@@ -925,7 +955,7 @@ namespace mods_config::ui
         const auto valueBox = controls::controlBox(track.Max.x + look().space2, at.y, PART_WIDTH - SLIDER_TRACK_WIDTH - look().space2);
         const float grabLeast = track.Min.x + look().frameBorderSize + look().grabWidth * 0.5f;
         const float grabMost = track.Max.x - look().frameBorderSize - look().grabWidth * 0.5f;
-        const auto name = push ? std::string_view("Threshold") : std::string_view("Duration");
+        const auto name = common::text(push ? "bindingEditor.threshold" : "bindingEditor.duration");
 
         ImGui::PushID("slider");
         ImGui::BeginDisabled(!enabled);
@@ -972,7 +1002,7 @@ namespace mods_config::ui
         ImGui::PopID();
         if (frame.pointedAt(at)) {
             const auto help = timeHelp(_binding.type, frame.off, push, enabled && common::fEqual(shownValue, typeValue));
-            frame.point(name, typed.pointed ? std::format("{} {}", help, TYPE_VALUE_HELP) : help);
+            frame.point(name, typed.pointed ? std::format("{} {}", help, common::text(TYPE_VALUE_HELP)) : help);
         }
     }
 
@@ -1005,19 +1035,21 @@ namespace mods_config::ui
         if (chosen) {
             text = texts[*chosen];
         } else {
-            text = std::format("{}, {}", buttonText(_binding.modifier->button, *_binding.modifier->hand, frame.leftHanded), handWords(*_binding.modifier->hand));
+            text = common::formatText("bindingEditor.holding.choice",
+                buttonText(_binding.modifier->button, *_binding.modifier->hand, frame.leftHanded),
+                handWords(*_binding.modifier->hand));
         }
-        std::string help = "A binding that is off has no button to hold.";
-        if (!frame.off) {
-            help = "A button held down while the binding is pressed, on the same hand or the other. Now ";
-            if (_binding.modifier) {
-                const auto hand = _binding.modifier->hand.value_or(_binding.hand);
-                help += std::format("{} of the {}.", buttonWords(_binding.modifier->button, hand, frame.leftHanded), _binding.modifier->hand ? handWords(hand) : "same hand");
-            } else {
-                help += "nothing.";
-            }
+        std::string help = common::text("bindingEditor.holding.off.help");
+        if (!frame.off && _binding.modifier) {
+            const auto hand = _binding.modifier->hand.value_or(_binding.hand);
+            help = common::formatText("bindingEditor.holding.button.help",
+                buttonWords(_binding.modifier->button, hand, frame.leftHanded),
+                _binding.modifier->hand ? handWords(hand) : common::text("bindingEditor.handWords.same"));
+        } else if (!frame.off) {
+            help = common::text("bindingEditor.holding.none.help");
         }
-        if (const auto picked = dropdown(frame, Part::Holding, "While holding", frame.partAt(true, 1), text, !frame.off, texts, helps, chosen, std::move(help))) {
+        if (const auto picked =
+                dropdown(frame, Part::Holding, common::text("bindingEditor.holding"), frame.partAt(true, 1), text, !frame.off, texts, helps, chosen, std::move(help))) {
             _binding.modifier = holdings[*picked].modifier;
             frame.changed = true;
         }
@@ -1031,7 +1063,7 @@ namespace mods_config::ui
         const auto at = frame.partAt(true, 2);
         ImGui::PushID("suppress");
         ImGui::BeginDisabled(frame.off);
-        drawLabel("Suppress from the game", at);
+        drawLabel(common::text("bindingEditor.suppress"), at);
         const float toggleLeft = at.x + LABEL_WIDTH + look().space2;
         const float toggleRight = toggleLeft + controls::SWITCHER_CELL_WIDTH * 2.0f;
         controls::drawSwitcher(toggleRight, at.y, _binding.suppress, controls::Tone::Normal);
@@ -1047,8 +1079,7 @@ namespace mods_config::ui
         ImGui::EndDisabled();
         ImGui::PopID();
         if (frame.pointedAt(at)) {
-            frame.point("Suppress from the game",
-                frame.off ? "A binding that is off has nothing to hide." : "Hides the button from the game while the binding is in use, as in its activation sphere's zone.");
+            frame.point(common::text("bindingEditor.suppress"), common::text(frame.off ? "bindingEditor.suppress.off.help" : "bindingEditor.suppress.help"));
         }
     }
 
@@ -1091,22 +1122,22 @@ namespace mods_config::ui
         const float footerTop = ruleY + look().frameBorderSize + look().space3;
         const auto done = controls::controlBox(frame.contentRight - DONE_WIDTH, footerTop, DONE_WIDTH);
         const auto cancelBox = controls::controlBox(done.Min.x - look().space3 - CANCEL_WIDTH, footerTop, CANCEL_WIDTH);
-        if (controls::button("Cancel", cancelBox, controls::ButtonLook::Quiet)) {
+        if (controls::button(common::text("editor.cancel").c_str(), cancelBox, controls::ButtonLook::Quiet)) {
             frame.store.set(frame.setting, _before);
             ImGui::CloseCurrentPopup();
             _open = nullptr;
             frame.edited.pulse = true;
         }
         if (frame.hovered && cancelBox.Contains(frame.mouse)) {
-            frame.point("Cancel", "Give back the binding it had as the editor opened.");
+            frame.point(common::text("editor.cancel"), common::text("bindingEditor.cancel.help"));
         }
-        if (controls::button("Done", done, controls::ButtonLook::Primary)) {
+        if (controls::button(common::text("editor.done").c_str(), done, controls::ButtonLook::Primary)) {
             ImGui::CloseCurrentPopup();
             _open = nullptr;
             frame.edited.pulse = true;
         }
         if (frame.hovered && done.Contains(frame.mouse)) {
-            frame.point("Done", "Keep the binding.");
+            frame.point(common::text("editor.done"), common::text("bindingEditor.done.help"));
         }
     }
 

@@ -1,4 +1,5 @@
 #include "FrontPage.h"
+#include "Plural.h"
 
 #include <algorithm>
 #include <format>
@@ -21,10 +22,10 @@ namespace
     constexpr float BUTTON_WIDTH = 160.0f;
 
     // the headings of the sections, and their help
-    constexpr auto QUICK_LAUNCH = "Quick launch";
-    constexpr auto QUICK_LAUNCH_HELP = "Mods with a configuration of their own, which opens from here.";
-    constexpr auto NOTICES = "Notices";
-    constexpr auto NOTICES_HELP = "What needs your attention: a restart of the game, or a mod that is not available.";
+    constexpr auto QUICK_LAUNCH = "frontPage.quickLaunch";
+    constexpr auto QUICK_LAUNCH_HELP = "frontPage.quickLaunch.help";
+    constexpr auto NOTICES = "frontPage.notices";
+    constexpr auto NOTICES_HELP = "frontPage.notices.help";
 
     /**
      * A heading that folds at the cursor, as wide as the page: a press folds or opens it. Tells its text and
@@ -80,7 +81,7 @@ namespace
         const float buttonRight = pos.x + width - look().controlHeight - look().space2;
         const float buttonLeft = buttonRight - BUTTON_WIDTH;
         controls::drawOutline(ImVec2(buttonLeft, pos.y), ImVec2(buttonRight, pos.y + look().controlHeight), colors().frameBorder);
-        const std::string_view label = entry.buttonText.empty() ? std::string_view("Open") : std::string_view(entry.buttonText);
+        const auto label = entry.buttonText.empty() ? common::text("frontPage.open") : entry.buttonText;
         controls::drawTextIn(ImRect(buttonLeft, pos.y, buttonRight, pos.y + look().controlHeight), label, colors().accent, 0.5f, look().space3);
 
         controls::drawText(pos.x + look().space3, buttonLeft - look().space3, pos.y, look().controlHeight, colors().accent, entry.name);
@@ -111,11 +112,11 @@ namespace mods_config::ui
     {
         F4CF_PERF_FUNCTION();
         ImGui::SetCursorPosY(ImGui::GetCursorPosY() + look().space1);
-        drawPageText(std::format("Settings for the mods you have installed. Pick a mod on the left to see its settings.\nVersion {}", Version::NAME));
+        drawPageText(std::format("{}\n{}", common::text("frontPage.intro"), common::formatText("frontPage.version", Version::NAME)));
 
         FrontPageDrawn drawn;
         if (!_quickLaunch.empty()) {
-            foldingHeading(QUICK_LAUNCH, QUICK_LAUNCH_HELP, _quickLaunchFolded, drawn);
+            foldingHeading(common::text(QUICK_LAUNCH).c_str(), common::text(QUICK_LAUNCH_HELP).c_str(), _quickLaunchFolded, drawn);
         }
         if (!_quickLaunchFolded) {
             for (const auto& entry : _quickLaunch) {
@@ -146,19 +147,19 @@ namespace mods_config::ui
         if (!hasNotices) {
             return drawn;
         }
-        foldingHeading(NOTICES, NOTICES_HELP, _noticesFolded, drawn);
+        foldingHeading(common::text(NOTICES).c_str(), common::text(NOTICES_HELP).c_str(), _noticesFolded, drawn);
         if (_noticesFolded) {
             return drawn;
         }
         for (const auto& mod : mods) {
             const auto restarts = mod.savedRestartCount;
             if (restarts > 0) {
-                restartNotice(std::format("Restart the game: {} has {} saved change{} effect then.", mod.displayName, restarts, restarts == 1 ? " that takes" : "s that take"));
+                restartNotice(pluralText("frontPage.restart", restarts, mod.displayName, restarts));
             }
         }
         for (const auto& mod : mods) {
             if (!mod.notAvailable.empty()) {
-                drawPageText(std::format("{} is not available: {}.", mod.displayName, mod.notAvailable));
+                drawPageText(common::formatText("frontPage.notAvailable", mod.displayName, mod.notAvailable));
             }
         }
         return drawn;

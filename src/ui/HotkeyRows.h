@@ -41,11 +41,11 @@ namespace mods_config::ui
         bool gamepadConnected = false;
     };
 
-    // what the box of a key says while it waits for one
-    constexpr std::string_view WAITING_FOR_KEY = "Press a key...";
+    // the key of what the box of a key says while it waits for one
+    constexpr std::string_view WAITING_FOR_KEY = "hotkey.waiting";
 
-    // what the help line of a key with a key says: a right click or Del on its row clears it
-    constexpr std::string_view CLEAR_KEY_HELP = "Right click or Del clears the key.";
+    // the key of what the help line of a key with a key says: a right click or Del on its row clears it
+    constexpr std::string_view CLEAR_KEY_HELP = "hotkey.clearKey.help";
 
     /**
      * How the box of a key is drawn: whether it can be pressed, the pointer on it and held on it, whether it waits for a

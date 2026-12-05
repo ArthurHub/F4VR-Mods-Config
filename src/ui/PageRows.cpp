@@ -16,9 +16,9 @@
 namespace
 {
     // what the help line says of every row that is only shown, before its own help: it cannot be changed in the menu
-    constexpr std::string_view READ_ONLY = "(Read-only)";
-    constexpr std::string_view VR_ONLY = "(VR only)";
-    constexpr std::string_view FLAT_ONLY = "(flat only)";
+    constexpr std::string_view READ_ONLY = "pageRows.readOnly";
+    constexpr std::string_view VR_ONLY = "pageRows.vrOnly";
+    constexpr std::string_view FLAT_ONLY = "pageRows.flatOnly";
 
 }
 
@@ -96,7 +96,8 @@ namespace mods_config::ui
         if (!reason.empty()) {
             return reason;
         }
-        return help.empty() ? std::string(READ_ONLY) : std::format("{} {}", READ_ONLY, help);
+        const auto tag = common::text(READ_ONLY);
+        return help.empty() ? tag : std::format("{} {}", tag, help);
     }
 
     /**
@@ -105,8 +106,8 @@ namespace mods_config::ui
      */
     std::string onlyInHelp(const model::OnlyIn game, const std::string& help)
     {
-        const auto tag = game == model::OnlyIn::Vr ? VR_ONLY : FLAT_ONLY;
-        return help.empty() ? std::string(tag) : std::format("{} {}", tag, help);
+        const auto tag = common::text(game == model::OnlyIn::Vr ? VR_ONLY : FLAT_ONLY);
+        return help.empty() ? tag : std::format("{} {}", tag, help);
     }
 
 }

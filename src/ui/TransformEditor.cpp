@@ -22,28 +22,28 @@ namespace
     constexpr float EDITOR_WIDTH = 560.0f;
     constexpr float LABEL_WIDTH = 96.0f;
 
-    // the button of the footer that tunes the transform in the world, and its help
-    constexpr std::string_view ADJUST_TEXT = "Adjust in world";
-    constexpr std::string_view ADJUST_HELP = "Tune it with the controllers while you look at it, from your wrist.";
+    // the keys of the button of the footer that tunes the transform in the world, and of its help
+    constexpr std::string_view ADJUST_TEXT = "transformEditor.adjust";
+    constexpr std::string_view ADJUST_HELP = "transformEditor.adjust.help";
 
     /**
-     * An axis of the editor: its name, and what it does to the transform, around the name of what the transform places.
+     * An axis of the editor: the keys of its name, and of what it does to the transform, with the name of what the
+     * transform places, the range and the step put in.
      */
     struct Axis
     {
         std::string_view name;
-        std::string_view verb;
-        std::string_view how;
+        std::string_view help;
     };
 
     constexpr std::array<Axis, model::TRANSFORM_AXES> AXES{
-        Axis{ "X", "Moves", " along X" },
-        Axis{ "Y", "Moves", " along Y" },
-        Axis{ "Z", "Moves", " along Z" },
-        Axis{ "Heading", "Turns", " by its heading" },
-        Axis{ "Roll", "Turns", " by its roll" },
-        Axis{ "Attitude", "Turns", " by its attitude" },
-        Axis{ "Scale", "Scales", "" },
+        Axis{ "transformEditor.axis.x", "transformEditor.axis.x.help" },
+        Axis{ "transformEditor.axis.y", "transformEditor.axis.y.help" },
+        Axis{ "transformEditor.axis.z", "transformEditor.axis.z.help" },
+        Axis{ "transformEditor.axis.heading", "transformEditor.axis.heading.help" },
+        Axis{ "transformEditor.axis.roll", "transformEditor.axis.roll.help" },
+        Axis{ "transformEditor.axis.attitude", "transformEditor.axis.attitude.help" },
+        Axis{ "transformEditor.axis.scale", "transformEditor.axis.scale.help" },
     };
 
     /**
@@ -96,18 +96,12 @@ namespace
         const auto& range = setting.valueOptions.transformAxes[axis];
         const auto unit = axisUnit(axis);
         const auto table = defaultTable(setting);
-        const auto defaultText = table ? std::format(" Default {}{}.", model::axisValue(*table, axis), unit) : std::string();
-        return std::format("{} the {}{}, {}{} to {}{}, by {}{} a step.{}",
-            AXES[axis].verb,
+        const auto help = common::formatText(AXES[axis].help,
             sentenceName(model::resolveClientText(setting.text, &store)),
-            AXES[axis].how,
-            range.min,
-            unit,
-            range.max,
-            unit,
-            range.step,
-            unit,
-            defaultText);
+            std::format("{}{}", range.min, unit),
+            std::format("{}{}", range.max, unit),
+            std::format("{}{}", range.step, unit));
+        return table ? common::formatText("transformEditor.axis.default", help, std::format("{}{}", model::axisValue(*table, axis), unit)) : help;
     }
 
     /**
@@ -125,7 +119,7 @@ namespace
         }
         const float iconLeft = box.Min.x + look().space4;
         controls::drawIcon(controls::Icon::Hand, ImVec2(iconLeft + ui::BUTTON_ICON_SIZE * 0.5f, box.GetCenter().y), colors().important, ui::BUTTON_ICON_SIZE);
-        controls::drawText(iconLeft + ui::BUTTON_ICON_SIZE + look().space2, box.Max.x, box.Min.y, box.GetHeight(), colors().important, ADJUST_TEXT);
+        controls::drawText(iconLeft + ui::BUTTON_ICON_SIZE + look().space2, box.Max.x, box.Min.y, box.GetHeight(), colors().important, common::text(ADJUST_TEXT));
         ImGui::EndDisabled();
         return pressed;
     }
@@ -290,13 +284,13 @@ namespace mods_config::ui
             ImGui::GetWindowDrawList()->AddRectFilled(line.Min, line.Max, ImGui::GetColorU32(colors().hover), look().frameRounding);
             controls::drawOutline(line.Min, line.Max, colors().frameBorder);
             const auto help = axisHelp(frame.setting, axis, frame.store);
-            frame.point(AXES[axis].name, slid.valuePointed ? std::format("{} {}", help, TYPE_VALUE_HELP) : help);
+            frame.point(common::text(AXES[axis].name), slid.valuePointed ? std::format("{} {}", help, common::text(TYPE_VALUE_HELP)) : help);
         }
         const float shownValue = model::axisValue(_table, axis);
         const bool differs = frame.store.isDirty(frame.setting) && (!saved || common::fNotEqual(model::axisValue(*saved, axis), shownValue));
         _axes[axis].display.decimals = (std::max)(stepDecimals(frame.setting.valueOptions.transformAxes[axis].step), stepDecimals(shownValue));
         const float labelLeft = frame.contentLeft + look().space2;
-        controls::drawText(labelLeft, labelLeft + LABEL_WIDTH, lineTop, look().controlHeight, colors().accent, AXES[axis].name);
+        controls::drawText(labelLeft, labelLeft + LABEL_WIDTH, lineTop, look().controlHeight, colors().accent, common::text(AXES[axis].name));
         controls::drawSlider(sliderId(_axes[axis]),
             right,
             lineTop,
@@ -318,35 +312,38 @@ namespace mods_config::ui
 #ifdef ENABLE_FALLOUT_VR
         // flat Fallout 4 has no controllers to tune it with in the world
         const auto notPreviewed = frame.store.notPreviewed(frame.setting);
-        const auto adjustBox = controls::controlBox(frame.contentLeft, frame.footerTop, controls::textWidth(ADJUST_TEXT) + BUTTON_ICON_SIZE + look().space2 + look().space4 * 2.0f);
+        const auto adjustBox =
+            controls::controlBox(frame.contentLeft, frame.footerTop, controls::textWidth(common::text(ADJUST_TEXT)) + BUTTON_ICON_SIZE + look().space2 + look().space4 * 2.0f);
         if (drawAdjustButton(adjustBox, notPreviewed.empty())) {
             frame.edited.adjust = true;
             frame.edited.pulse = true;
         }
         if (frame.hovered && adjustBox.Contains(frame.mouse)) {
-            frame.point(ADJUST_TEXT, notPreviewed.empty() ? std::string(ADJUST_HELP) : notPreviewed);
+            frame.point(common::text(ADJUST_TEXT), notPreviewed.empty() ? common::text(ADJUST_HELP) : notPreviewed);
         }
 #endif
-        const float doneWidth = controls::textWidth("Done") + look().space4 * 2.0f;
-        const float cancelWidth = controls::textWidth("Cancel") + look().space4 * 2.0f;
+        const auto doneText = common::text("editor.done");
+        const auto cancelText = common::text("editor.cancel");
+        const float doneWidth = controls::textWidth(doneText) + look().space4 * 2.0f;
+        const float cancelWidth = controls::textWidth(cancelText) + look().space4 * 2.0f;
         const auto done = controls::controlBox(frame.contentRight - doneWidth, frame.footerTop, doneWidth);
         const auto cancelBox = controls::controlBox(done.Min.x - look().space2 - cancelWidth, frame.footerTop, cancelWidth);
-        if (controls::button("Cancel", cancelBox, controls::ButtonLook::Quiet)) {
+        if (controls::button(cancelText.c_str(), cancelBox, controls::ButtonLook::Quiet)) {
             frame.store.set(frame.setting, _before);
             ImGui::CloseCurrentPopup();
             _open = nullptr;
             frame.edited.pulse = true;
         }
         if (frame.hovered && cancelBox.Contains(frame.mouse)) {
-            frame.point("Cancel", "Give back the value it had as the editor opened.");
+            frame.point(cancelText, common::text("transformEditor.cancel.help"));
         }
-        if (controls::button("Done", done, controls::ButtonLook::Primary)) {
+        if (controls::button(doneText.c_str(), done, controls::ButtonLook::Primary)) {
             ImGui::CloseCurrentPopup();
             _open = nullptr;
             frame.edited.pulse = true;
         }
         if (frame.hovered && done.Contains(frame.mouse)) {
-            frame.point("Done", "Keep the value.");
+            frame.point(doneText, common::text("transformEditor.done.help"));
         }
     }
 

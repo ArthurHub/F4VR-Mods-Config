@@ -25,6 +25,9 @@ file(COPY "${ROOT_DIR}/data/mod/" DESTINATION "${PACKAGE_STAGE_DIR}")
 file(COPY "${ROOT_DIR}/data/${GAME_DATA_DIR}/" DESTINATION "${PACKAGE_STAGE_DIR}")
 file(COPY "${TARGET_FILE}" DESTINATION "${PACKAGE_STAGE_PLUGINS_DIR}")
 file(COPY "${TARGET_PDB_FILE}" DESTINATION "${PACKAGE_STAGE_PLUGINS_DIR}")
+# The English of the panel and of the framework in one file, the template a translation is made from
+include("${FRAMEWORK_DIR}/cmake/strings.cmake")
+f4cf_write_strings_template("${ROOT_DIR}/data/strings/ModsConfigFO4_en.txt" "${PACKAGE_STAGE_DIR}/Interface/Translations/ModsConfigFO4_en.txt")
 
 # Drop any archive from an earlier build of the same version+date so a failed pack can't leave the
 # previous .7z sitting there looking like the new one, then fail the build if packing didn't work.

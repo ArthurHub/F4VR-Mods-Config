@@ -1,5 +1,7 @@
 #include "ModsConfigFO4.h"
 
+#include "Resources.h"
+#include "core/common/Texts.h"
 #include "core/game/GameTranslations.h"
 #include "core/game/GameUtils.h"
 #include "core/game/PlayerNodes.h"
@@ -115,6 +117,8 @@ namespace mods_config
      */
     void ModsConfigFO4::onGameLoaded()
     {
+        loadTexts();
+
 #ifdef ENABLE_FALLOUT_VR
         takeOpenGestureFromFRIK();
 #endif
@@ -140,6 +144,18 @@ namespace mods_config
             }
         });
 #endif
+    }
+
+    /**
+     * Loads the panel's texts in the game's language: its translation file on disk, over the English it embeds.
+     */
+    void ModsConfigFO4::loadTexts()
+    {
+        const auto english = common::getEmbeddedResourceAsStringIfExists(IDR_STRINGS);
+        if (!english) {
+            logger::error("The embedded texts are not found: the panel shows their keys");
+        }
+        common::Texts::get().load(TEXTS_NAME, english.value_or(std::string()), game::gameLanguage());
     }
 
     /**

@@ -4,6 +4,7 @@
 #include <string_view>
 
 #include "core/common/CommonUtils.h"
+#include "core/common/Texts.h"
 #include "core/input/InputBindingParser.h"
 
 namespace
@@ -32,20 +33,20 @@ namespace
     /**
      * A hand as the config names it.
      */
-    std::string_view handWords(const input::Hand hand)
+    std::string handWords(const input::Hand hand)
     {
         switch (hand) {
         case input::Hand::Offhand:
-            return "the off hand";
+            return common::text("bindingSentence.hand.offhand");
         case input::Hand::Right:
-            return "the right hand";
+            return common::text("bindingSentence.hand.right");
         case input::Hand::Left:
-            return "the left hand";
+            return common::text("bindingSentence.hand.left");
         case input::Hand::Any:
-            return "either hand";
+            return common::text("bindingSentence.hand.any");
         case input::Hand::Primary:
         default:
-            return "the primary hand";
+            return common::text("bindingSentence.hand.primary");
         }
     }
 
@@ -56,13 +57,19 @@ namespace
     {
         switch (button) {
         case vr::k_EButton_A:
-            return rightController ? "the A button" : "the X button";
+            return common::text(rightController ? "bindingSentence.button.a" : "bindingSentence.button.x");
         case vr::k_EButton_ApplicationMenu:
-            return rightController ? "the B button" : "the Y button";
+            return common::text(rightController ? "bindingSentence.button.b" : "bindingSentence.button.y");
         case vr::k_EButton_System:
-            return "the system button";
+            return common::text("bindingSentence.button.system");
+        case vr::k_EButton_SteamVR_Trigger:
+            return common::text("bindingSentence.button.trigger");
+        case vr::k_EButton_Grip:
+            return common::text("bindingSentence.button.grip");
+        case vr::k_EButton_SteamVR_Touchpad:
+            return common::text("bindingSentence.button.thumbstick");
         default:
-            return "the " + input::buttonName(button);
+            return common::formatText("bindingSentence.button.other", input::buttonName(button));
         }
     }
 
@@ -77,47 +84,47 @@ namespace
     /**
      * The verb of a sentence: how the button is worked.
      */
-    std::string_view verbOf(const input::ActivationType type)
+    std::string verbOf(const input::ActivationType type)
     {
         switch (type) {
         case input::ActivationType::Touch:
-            return "Touch";
+            return common::text("bindingSentence.verb.touch");
         case input::ActivationType::HoldDown:
-            return "Hold";
+            return common::text("bindingSentence.verb.hold");
         case input::ActivationType::Release:
-            return "Release";
+            return common::text("bindingSentence.verb.release");
         case input::ActivationType::Tap:
-            return "Tap";
+            return common::text("bindingSentence.verb.tap");
         case input::ActivationType::LongPress:
-            return "Long press";
+            return common::text("bindingSentence.verb.longPress");
         case input::ActivationType::DoublePress:
-            return "Double press";
+            return common::text("bindingSentence.verb.doublePress");
         case input::ActivationType::Press:
         default:
-            return "Press";
+            return common::text("bindingSentence.verb.press");
         }
     }
 
     /**
-     * What a binding's duration says after the button, for the types that have one: none for a duration of 0,
-     * which is the type's own.
+     * A sentence with a binding's duration after the button, for the types that have one: as it is for a duration of
+     * 0, which is the type's own.
      */
-    std::string durationWords(const input::InputBinding& binding)
+    std::string withDuration(std::string sentence, const input::InputBinding& binding)
     {
         if (binding.duration <= 0.0f) {
-            return {};
+            return sentence;
         }
         switch (binding.type) {
         case input::ActivationType::LongPress:
-            return std::format(" for {:g} s", binding.duration);
+            return common::formatText("bindingSentence.duration.longPress", sentence, binding.duration);
         case input::ActivationType::HoldDown:
-            return std::format(", from {:g} s", binding.duration);
+            return common::formatText("bindingSentence.duration.hold", sentence, binding.duration);
         case input::ActivationType::DoublePress:
-            return std::format(", presses within {:g} s", binding.duration);
+            return common::formatText("bindingSentence.duration.doublePress", sentence, binding.duration);
         case input::ActivationType::Release:
-            return std::format(", held no longer than {:g} s", binding.duration);
+            return common::formatText("bindingSentence.duration.release", sentence, binding.duration);
         default:
-            return {};
+            return sentence;
         }
     }
 
@@ -139,13 +146,19 @@ namespace
     {
         switch (direction) {
         case input::Direction::Any:
-            return "Move the thumbstick";
+            return common::text("bindingSentence.thumbstick.move");
         case input::Direction::UpDown:
-            return "Move the thumbstick up or down";
+            return common::text("bindingSentence.thumbstick.moveUpDown");
         case input::Direction::RightLeft:
-            return "Move the thumbstick left or right";
+            return common::text("bindingSentence.thumbstick.moveLeftRight");
+        case input::Direction::Up:
+            return common::text("bindingSentence.thumbstick.pushUp");
+        case input::Direction::Down:
+            return common::text("bindingSentence.thumbstick.pushDown");
+        case input::Direction::Left:
+            return common::text("bindingSentence.thumbstick.pushLeft");
         default:
-            return std::format("Push the thumbstick {}", input::directionName(direction));
+            return common::text("bindingSentence.thumbstick.pushRight");
         }
     }
 
@@ -156,14 +169,28 @@ namespace
     {
         switch (button) {
         case vr::k_EButton_A:
-            return "the A and X buttons";
+            return common::text("bindingSentence.both.a");
         case vr::k_EButton_ApplicationMenu:
-            return "the B and Y buttons";
+            return common::text("bindingSentence.both.b");
         case vr::k_EButton_System:
-            return "both system buttons";
+            return common::text("bindingSentence.both.system");
+        case vr::k_EButton_SteamVR_Trigger:
+            return common::text("bindingSentence.both.trigger");
+        case vr::k_EButton_Grip:
+            return common::text("bindingSentence.both.grip");
+        case vr::k_EButton_SteamVR_Touchpad:
+            return common::text("bindingSentence.both.thumbstick");
         default:
-            return "both " + input::buttonName(button) + "s";
+            return common::formatText("bindingSentence.both.other", input::buttonName(button));
         }
+    }
+
+    /**
+     * The axis a pull moves, in a sentence: the trigger's or the grip's.
+     */
+    std::string axisWords(const input::Axis axis)
+    {
+        return common::text(axis == input::Axis::Grip ? "bindingSentence.axis.grip" : "bindingSentence.axis.trigger");
     }
 
     /**
@@ -175,32 +202,30 @@ namespace
     std::string sentenceOf(const input::InputBinding& binding, const bool leftHanded, const bool withTimes)
     {
         if (!binding.isEnabled()) {
-            return "None";
+            return common::text("bindingSentence.none");
         }
         if (!withTimes && binding.type != input::ActivationType::AxisDirection && isBothHandsChord(binding, leftHanded)) {
-            return std::format("{} {}", verbOf(binding.type), bothHandsButtonWords(binding.button));
+            return common::formatText("bindingSentence.bothHands", verbOf(binding.type), bothHandsButtonWords(binding.button));
         }
         std::string sentence;
         if (binding.type == input::ActivationType::AxisDirection) {
             // the trigger and the grip are pulled, which has no side
-            sentence = binding.axis == input::Axis::Thumbstick ? std::format("{} on {}", thumbstickWords(binding.direction), handWords(binding.hand))
-                                                               : std::format("Pull the {} on {}", input::axisName(binding.axis), handWords(binding.hand));
+            sentence = binding.axis == input::Axis::Thumbstick ? common::formatText("bindingSentence.thumbstick", thumbstickWords(binding.direction), handWords(binding.hand))
+                                                               : common::formatText("bindingSentence.pull", axisWords(binding.axis), handWords(binding.hand));
             if (withTimes && !common::fEqual(binding.threshold, DEFAULT_THRESHOLD)) {
-                sentence += std::format(", past {:.2f}", binding.threshold);
+                sentence = common::formatText("bindingSentence.threshold", sentence, binding.threshold);
             }
         } else {
-            sentence = std::format("{} {} on {}{}",
-                verbOf(binding.type),
-                buttonOnHand(binding.button, binding.hand, leftHanded),
-                handWords(binding.hand),
-                withTimes ? durationWords(binding) : std::string());
+            sentence = common::formatText("bindingSentence.button", verbOf(binding.type), buttonOnHand(binding.button, binding.hand, leftHanded), handWords(binding.hand));
+            if (withTimes) {
+                sentence = withDuration(std::move(sentence), binding);
+            }
         }
         if (binding.modifier) {
             const auto hand = binding.modifier->hand.value_or(binding.hand);
-            sentence += ", holding " + buttonOnHand(binding.modifier->button, hand, leftHanded);
-            if (binding.modifier->hand) {
-                sentence += std::format(" on {}", handWords(*binding.modifier->hand));
-            }
+            const auto held = buttonOnHand(binding.modifier->button, hand, leftHanded);
+            sentence = binding.modifier->hand ? common::formatText("bindingSentence.holdingOnHand", sentence, held, handWords(*binding.modifier->hand))
+                                              : common::formatText("bindingSentence.holding", sentence, held);
         }
         return sentence;
     }
@@ -218,42 +243,29 @@ namespace mods_config::ui
         std::vector<ControlHelp> controls;
 
         if (buttons.openMenu.isEnabled()) {
-            controls.push_back({ .name = "Open / Close",
-                .text = shortBindingSentence(buttons.openMenu, buttons.leftHanded) + " to open or close the menu. This also restores a minimized menu." });
+            controls.push_back({ .name = common::text("helpControls.openClose"),
+                .text = common::formatText("helpControls.openClose.text", shortBindingSentence(buttons.openMenu, buttons.leftHanded)) });
         }
 
-        controls.push_back({ .name = "Point and select",
-            .text = "Only one hand controls the menu at a time, indicated by the mark at the end of its ray. "
-                    "Use that hand's trigger to select and thumbstick to scroll. These inputs are blocked from the game "
-                    "while pointing at the menu. Point away to use the trigger in-game without accidentally selecting anything." });
+        controls.push_back({ .name = common::text("helpControls.point"), .text = common::text("helpControls.point.text") });
 
         if (buttons.back.isEnabled()) {
-            controls.push_back({ .name = "Back",
-                .text = shortBindingSentence(buttons.back, buttons.leftHanded) + " while pointing at the menu to close a popup, cancel an edit, or go back one page. "
-                                                                                 "From Help, it returns to your previous page. From the front page, it closes the menu." });
+            controls.push_back(
+                { .name = common::text("helpControls.back"), .text = common::formatText("helpControls.back.text", shortBindingSentence(buttons.back, buttons.leftHanded)) });
         }
 
         if (buttons.move.isEnabled()) {
-            controls.push_back({ .name = "Move the menu",
-                .text = shortBindingSentence(buttons.move, buttons.leftHanded) + " while pointing at the menu to grab it. Move your hand to reposition it, then release." });
+            controls.push_back(
+                { .name = common::text("helpControls.move"), .text = common::formatText("helpControls.move.text", shortBindingSentence(buttons.move, buttons.leftHanded)) });
         }
 
         if (buttons.recenter.isEnabled()) {
-            controls.push_back({ .name = "Recenter",
-                .text =
-                    shortBindingSentence(buttons.recenter, buttons.leftHanded) + " to bring the menu in front of you. It also returns automatically if you move too far away." });
+            controls.push_back({ .name = common::text("helpControls.recenter"),
+                .text = common::formatText("helpControls.recenter.text", shortBindingSentence(buttons.recenter, buttons.leftHanded)) });
         }
 
-        controls.push_back({ .name = "Navigate pages",
-            .text = "The breadcrumbs in the title bar show your current location. "
-                    "Select any earlier page to jump back, or MODS CONFIG FO4 to return to the front page." });
-
-        controls.push_back({ .name = "Minimize",
-            .text = "Select \xE2\x80\x93 in the title bar to hide the menu while inspecting changes in-game. "
-                    "Your current page and unsaved edits are preserved. "
-                    "Use Restore on your offhand wrist to bring it back and refresh its values, "
-                    "or Exit to close the menu (with a warning if you have unsaved changes)." });
-
+        controls.push_back({ .name = common::text("helpControls.navigate"), .text = common::text("helpControls.navigate.text") });
+        controls.push_back({ .name = common::text("helpControls.minimize"), .text = common::text("helpControls.minimize.text") });
         return controls;
     }
 
@@ -263,25 +275,15 @@ namespace mods_config::ui
      */
     std::vector<ControlHelp> flatMenuControls(const std::string_view openKey)
     {
-        const auto press = openKey.empty() ? std::string("Select MODS CONFIG FO4 in the pause menu's Settings") : std::format("Press {}", openKey);
+        const auto press = openKey.empty() ? common::text("flatHelpControls.pauseMenu") : common::formatText("flatHelpControls.pressKey", openKey);
         return {
-            { .name = "Open / Close",
-                .text = openKey.empty() ? std::format("{} to open the menu. This also restores a minimized menu. Set a key to open or close it on the Panel page.", press)
-                                        : std::format("{} to open or close the menu. This also restores a minimized menu.", press) },
-            { .name = "Point and select",
-                .text = "Use the mouse to select and the wheel to scroll. While the menu is open, the game does not get the mouse buttons or the keys, "
-                        "and it keeps running." },
-            { .name = "Back",
-                .text = "Press Esc to close a popup, cancel an edit, or go back one page. "
-                        "From Help, it returns to your previous page. From the front page, it closes the menu." },
-            { .name = "Type", .text = "Select a text field and type with the keyboard." },
-            { .name = "Navigate pages",
-                .text = "The breadcrumbs in the title bar show your current location. "
-                        "Select any earlier page to jump back, or MODS CONFIG FO4 to return to the front page." },
-            { .name = "Minimize",
-                .text = std::format("Select \xE2\x80\x93 in the title bar to hide the menu while inspecting changes in-game. "
-                                    "Your current page and unsaved edits are preserved. {} to bring it back and refresh its values.",
-                    press) },
+            { .name = common::text("helpControls.openClose"),
+                .text = openKey.empty() ? common::formatText("flatHelpControls.open.text", press) : common::formatText("flatHelpControls.openClose.text", press) },
+            { .name = common::text("helpControls.point"), .text = common::text("flatHelpControls.point.text") },
+            { .name = common::text("helpControls.back"), .text = common::text("flatHelpControls.back.text") },
+            { .name = common::text("flatHelpControls.type"), .text = common::text("flatHelpControls.type.text") },
+            { .name = common::text("helpControls.navigate"), .text = common::text("helpControls.navigate.text") },
+            { .name = common::text("helpControls.minimize"), .text = common::formatText("flatHelpControls.minimize.text", press) },
         };
     }
 
@@ -294,7 +296,7 @@ namespace mods_config::ui
         std::string name;
         for (const auto& key : keys) {
             if (key.key != 0) {
-                name += name.empty() ? model::keyComboName(key) : std::format(" or {}", model::keyComboName(key));
+                name = name.empty() ? model::keyComboName(key) : common::formatText("helpControls.keyOrKey", name, model::keyComboName(key));
             }
         }
         return name;
@@ -327,9 +329,9 @@ namespace mods_config::ui
     {
         switch (button) {
         case vr::k_EButton_A:
-            return "the A or X button";
+            return common::text("bindingSentence.either.a");
         case vr::k_EButton_ApplicationMenu:
-            return "the B or Y button";
+            return common::text("bindingSentence.either.b");
         default:
             return buttonWords(button, true);
         }

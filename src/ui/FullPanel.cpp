@@ -14,6 +14,7 @@
 
 #include "Drawing.h"
 #include "HelpPage.h"
+#include "Plural.h"
 #include "Theme.h"
 #include "core/common/CommonUtils.h"
 #include "core/imgui/controls/Footers.h"
@@ -25,19 +26,19 @@ namespace
 {
     using namespace mods_config;
 
-    // what the help line says of a mod while no change waits for a Save and the ray is on no row
-    constexpr auto NO_UNSAVED = "No unsaved changes";
+    // the key of what the help line says of a mod while no change waits for a Save and the ray is on no row
+    constexpr auto NO_UNSAVED = "fullPanel.status.noUnsaved";
 
-    // what the help line says with the ray on no row while the page has only its rows that match, in place of a
-    // status that tells nothing to do
-    constexpr auto FILTERED_STATUS = "Only the settings that match are shown. Back shows the whole page.";
+    // the key of what the help line says with the ray on no row while the page has only its rows that match, in place
+    // of a status that tells nothing to do
+    constexpr auto FILTERED_STATUS = "fullPanel.status.filtered";
 
     // and after a Save that wrote no change that takes effect after a restart, until the next change
-    constexpr auto SAVED = "Saved";
+    constexpr auto SAVED = "fullPanel.status.saved";
 
     // the same of an MCM mod, whose change is in the game as it is made: there is nothing to save, so it is kept
-    constexpr auto NONE_MADE = "No changes made";
-    constexpr auto KEPT = "Kept";
+    constexpr auto NONE_MADE = "fullPanel.status.noneMade";
+    constexpr auto KEPT = "fullPanel.status.kept";
 
     // The least widths of the tree and of the page beside it, in the panel's pixels, 4 and 9 units of 48: a narrower
     // tree cuts most names short, and the page keeps room for its controls.
@@ -262,24 +263,23 @@ namespace mods_config::ui
             return {};
         }
         if (const auto invalid = store->invalidCount(); invalid > 0) {
-            return { std::format("{} invalid value{}", invalid, invalid == 1 ? "" : "s"), StatusLook::Invalid };
+            return { pluralText("fullPanel.status.invalid", invalid, invalid), StatusLook::Invalid };
         }
         if (const auto failure = store->saveFailure(); !failure.empty()) {
-            return { std::format("Not saved: {}.", failure), StatusLook::Invalid };
+            return { common::formatText("fullPanel.status.notSaved", failure), StatusLook::Invalid };
         }
         if (const auto dirty = store->dirtyCount(); dirty > 0) {
-            const auto* plural = dirty == 1 ? "" : "s";
-            auto status = made ? std::format("{} change{} made", dirty, plural) : std::format("{} unsaved change{}", dirty, plural);
+            auto status = made ? pluralText("fullPanel.status.made", dirty, dirty) : pluralText("fullPanel.status.unsaved", dirty, dirty);
             if (const auto restarts = store->dirtyRestartCount(); restarts > 0) {
-                status += std::format(", {} take{} effect after a restart", restarts, restarts == 1 ? "s" : "");
+                status = pluralText("fullPanel.status.restarts", restarts, status, restarts);
             }
             return { std::move(status), StatusLook::Pending };
         }
         const auto saved = store->lastSave();
         if (saved && *saved > 0) {
-            return { std::format("Saved. {} change{} effect after the game is restarted.", *saved, *saved == 1 ? " takes" : "s take"), StatusLook::Restart };
+            return { pluralText("fullPanel.status.savedRestart", *saved, *saved), StatusLook::Restart };
         }
-        return { saved ? (made ? KEPT : SAVED) : (made ? NONE_MADE : NO_UNSAVED) };
+        return { common::text(saved ? (made ? KEPT : SAVED) : (made ? NONE_MADE : NO_UNSAVED)) };
     }
 
     /**
@@ -291,7 +291,7 @@ namespace mods_config::ui
     {
         auto status = sessionStatus();
         if (_selection.mod && isFiltered() && status.look == StatusLook::Plain) {
-            status.text = FILTERED_STATUS;
+            status.text = common::text(FILTERED_STATUS);
         }
         _helpLine.setStatus(status.text, status.look);
     }
@@ -873,17 +873,13 @@ namespace mods_config::ui
         const auto& text = _search.text();
         const auto matches = _search.matches();
         if (hiddenByConditions) {
-            drawPageText(std::format("What matches \xE2\x80\x9C{}\xE2\x80\x9D on this page is hidden by the values of other settings. Back shows the whole page.", text));
+            drawPageText(common::formatText("fullPanel.search.hidden", text));
             return;
         }
         if (matches == 0) {
-            drawPageText(std::format("Nothing matches \xE2\x80\x9C{}\xE2\x80\x9D. Search finds the names of mods, pages, sections and settings.", text));
+            drawPageText(common::formatText("fullPanel.search.none", text));
         } else {
-            drawPageText(std::format("{} setting{} \xE2\x80\x9C{}\xE2\x80\x9D. Pick a page in the tree to change {}.",
-                matches,
-                matches == 1 ? " matches" : "s match",
-                text,
-                matches == 1 ? "it" : "them"));
+            drawPageText(pluralText("fullPanel.search.matches", matches, matches, text));
         }
     }
 
@@ -1149,8 +1145,10 @@ namespace mods_config::ui
         auto* const store = _selection.mod ? storeOf(mods()[*_selection.mod]) : nullptr;
         const bool made = store && store->writesChangesAtOnce();
         const bool unchanged = !store || store->dirtyCount() == 0;
-        const std::array buttons{ controls::FooterButton{ .label = made ? "Revert" : "Discard", .disabled = unchanged },
-            controls::FooterButton{ .label = made ? "Keep" : "Save", .look = controls::ButtonLook::Primary, .disabled = unchanged || store->invalidCount() > 0 } };
+        const auto undoText = common::text(made ? "footer.revert" : "footer.discard");
+        const auto saveText = common::text(made ? "footer.keep" : "footer.save");
+        const std::array buttons{ controls::FooterButton{ .label = undoText.c_str(), .disabled = unchanged },
+            controls::FooterButton{ .label = saveText.c_str(), .look = controls::ButtonLook::Primary, .disabled = unchanged || store->invalidCount() > 0 } };
         const auto footer = controls::footer(pos, buttons, theme::FOOTER_HEIGHT);
         if (footer.pressed == 0) {
             this->discard();
@@ -1180,10 +1178,10 @@ namespace mods_config::ui
             changes = UnsavedChanges{ .mod = mods()[*_selection.mod].displayName,
                 .count = store->dirtyCount(),
                 .invalid = store->invalidCount(),
-                .next = _leaving->closeMenu ? std::string("close the menu")
-                        : _leaving->report  ? std::format("open the report of {}", mods()[*_leaving->report].displayName)
-                        : _leaving->to.mod  ? std::format("open {}", mods()[*_leaving->to.mod].displayName)
-                                            : std::string("go to the menu's front page"),
+                .next = _leaving->closeMenu ? common::text("unsavedDialog.next.closeMenu")
+                        : _leaving->report  ? common::formatText("unsavedDialog.next.report", mods()[*_leaving->report].displayName)
+                        : _leaving->to.mod  ? common::formatText("unsavedDialog.next.mod", mods()[*_leaving->to.mod].displayName)
+                                            : common::text("unsavedDialog.next.frontPage"),
                 .made = store->writesChangesAtOnce() };
         }
         const auto answer = drawUnsavedDialog(changes ? &*changes : nullptr);

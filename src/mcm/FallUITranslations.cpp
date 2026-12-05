@@ -6,6 +6,8 @@
 #include <optional>
 #include <sstream>
 
+#include "core/common/Strings.h"
+
 using namespace mods_config;
 
 namespace
@@ -34,32 +36,6 @@ namespace
         LanguageOfText{ "装上", "cn" },
         LanguageOfText{ "裝上", "cn" },
     };
-
-    /**
-     * A language file's text as UTF-8, read as Flash reads a text file: UTF-16 by its byte order mark, little or
-     * big endian, and else UTF-8, without its byte order mark. A UTF-16 file that cannot be read is empty.
-     */
-    std::string toUtf8(const std::string_view file)
-    {
-        const auto hasMark = [file](const std::string_view mark) {
-            return file.starts_with(mark);
-        };
-        if (hasMark("\xEF\xBB\xBF")) {
-            return std::string(file.substr(3));
-        }
-        const bool littleEndian = hasMark("\xFF\xFE");
-        if (!littleEndian && !hasMark("\xFE\xFF")) {
-            return std::string(file);
-        }
-        std::wstring wide;
-        wide.reserve(file.size() / 2);
-        for (std::size_t at = 2; at + 1 < file.size(); at += 2) {
-            const auto low = static_cast<unsigned char>(file[littleEndian ? at : at + 1]);
-            const auto high = static_cast<unsigned char>(file[littleEndian ? at + 1 : at]);
-            wide.push_back(static_cast<wchar_t>(low | (high << 8)));
-        }
-        return F4SE::stl::utf16_to_utf8(wide).value_or(std::string());
-    }
 
     bool isSpace(const char c)
     {
@@ -208,7 +184,8 @@ namespace mods_config::mcm
      */
     void FallUITranslations::addFile(const std::string_view file)
     {
-        const auto decoded = toUtf8(file);
+        // read as Flash reads a text file: UTF-16 by its byte order mark, little or big endian, else UTF-8
+        const auto decoded = common::decodeTextFile(file);
         std::string_view text = decoded;
         while (!text.empty()) {
             const auto line = text.substr(0, text.find_first_of("\r\n"));

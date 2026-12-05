@@ -65,6 +65,7 @@ add_executable(${PROJECT_NAME}_linked_tests
   linked/ui/ModListTests.cpp
   linked/ui/PanelTargetsTests.cpp
   linked/ui/NumbersTests.cpp
+  linked/ui/PanelTextsTests.cpp
   linked/ui/RowViewTests.cpp
   linked/ui/SearchSessionTests.cpp
   linked/ui/StoreSessionTests.cpp
@@ -87,6 +88,7 @@ add_executable(${PROJECT_NAME}_linked_tests
   linked/TestProperties.h
   linked/TestRender.h
   linked/TestStore.h
+  linked/TestTexts.cpp
   linked/TestSwf.h
   # the mod's sources under test. Not GameActions.cpp, GameGlobals.cpp, GameIniSettings.cpp, GameProperties.cpp,
   # mcm/McmEvents.cpp and mcm/McmKeybindCalls.cpp, which call the game: linked/TestActions.cpp, linked/TestEvents.cpp,
@@ -197,6 +199,9 @@ target_compile_definitions(${PROJECT_NAME}_linked_tests PRIVATE _UNICODE
   MODS_CONFIG_CATEGORY_TABLE="${ROOT_DIR}/data/mod/ModsConfigFO4/Categories.json"
   # the config spec showcase, which is an optional file of the mod
   MODS_CONFIG_SPEC_SHOWCASE_DIR="${ROOT_DIR}/data/showcase/ModsConfigFO4/Config"
+  # the panel's English, which the DLL embeds, and the sources whose keys the texts test checks against it
+  MODS_CONFIG_STRINGS_EN="${ROOT_DIR}/data/strings/ModsConfigFO4_en.txt"
+  MODS_CONFIG_SOURCE_DIR="${SOURCE_DIR}"
 )
 # linked/ for the helpers the tests share ("TestPanel.h")
 target_include_directories(${PROJECT_NAME}_linked_tests PRIVATE ${BUILD_DIR}/include ${SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR}/linked)

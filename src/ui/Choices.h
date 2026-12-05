@@ -14,8 +14,8 @@
 namespace mods_config::ui
 {
     // the entry that a dropdown with a typed entry ends with, and what the help line says of it
-    constexpr auto TYPED_OPTION_TEXT = "Type your own";
-    constexpr auto TYPED_OPTION_HELP = "Opens the keyboard to type a value that is not in the list.";
+    constexpr auto TYPED_OPTION_TEXT = "choices.typed";
+    constexpr auto TYPED_OPTION_HELP = "choices.typed.help";
 
     std::optional<std::size_t> chosenOption(const std::vector<model::Option>& options, const model::StoredValue& stored);
 

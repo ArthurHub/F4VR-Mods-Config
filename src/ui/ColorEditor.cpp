@@ -54,6 +54,9 @@ namespace
      */
     struct Channel
     {
+        // its devbench target, the same in every language
+        std::string_view id;
+        // the keys of its name and its help
         std::string_view name;
         std::string_view help;
     };
@@ -68,18 +71,18 @@ namespace
     };
 
     constexpr std::array BASICS{
-        Basic{ { 255, 255, 255 }, "White" },
-        Basic{ { 0, 0, 0 }, "Black" },
-        Basic{ { 255, 0, 0 }, "Red" },
-        Basic{ { 0, 255, 0 }, "Green" },
-        Basic{ { 0, 0, 255 }, "Blue" },
+        Basic{ { 255, 255, 255 }, "colorEditor.basic.white" },
+        Basic{ { 0, 0, 0 }, "colorEditor.basic.black" },
+        Basic{ { 255, 0, 0 }, "colorEditor.basic.red" },
+        Basic{ { 0, 255, 0 }, "colorEditor.basic.green" },
+        Basic{ { 0, 0, 255 }, "colorEditor.basic.blue" },
     };
 
     constexpr std::array CHANNELS{
-        Channel{ "Red", "The red of the color, 0 to 255. The thumbstick steps it by 1." },
-        Channel{ "Green", "The green of the color, 0 to 255. The thumbstick steps it by 1." },
-        Channel{ "Blue", "The blue of the color, 0 to 255. The thumbstick steps it by 1." },
-        Channel{ "Alpha", "The opacity of the color, from clear at 0 to solid at 255. The thumbstick steps it by 1." },
+        Channel{ "Red", "colorEditor.channel.red", "colorEditor.channel.red.help" },
+        Channel{ "Green", "colorEditor.channel.green", "colorEditor.channel.green.help" },
+        Channel{ "Blue", "colorEditor.channel.blue", "colorEditor.channel.blue.help" },
+        Channel{ "Alpha", "colorEditor.channel.alpha", "colorEditor.channel.alpha.help" },
     };
 
     /**
@@ -306,9 +309,11 @@ namespace mods_config::ui
         const float swatchTop = frame.headerTop + (look().controlHeight - BIG_SWATCH_HEIGHT) * 0.5f;
         const ImRect now(nowLeft, swatchTop, frame.contentRight, swatchTop + BIG_SWATCH_HEIGHT);
         ImGui::PushFont(nullptr, look().detailFontSize);
-        const float nowLabelLeft = nowLeft - look().space2 - controls::textWidth("Now");
+        const auto nowText = common::text("colorEditor.now");
+        const auto beforeText = common::text("colorEditor.before");
+        const float nowLabelLeft = nowLeft - look().space2 - controls::textWidth(nowText);
         const float beforeRight = nowLabelLeft - look().space4;
-        const float beforeLabelLeft = beforeRight - BIG_SWATCH_WIDTH - look().space2 - controls::textWidth("Before");
+        const float beforeLabelLeft = beforeRight - BIG_SWATCH_WIDTH - look().space2 - controls::textWidth(beforeText);
         ImGui::PopFont();
         const ImRect before(beforeRight - BIG_SWATCH_WIDTH, swatchTop, beforeRight, swatchTop + BIG_SWATCH_HEIGHT);
         controls::drawText(frame.contentLeft,
@@ -317,8 +322,8 @@ namespace mods_config::ui
             look().controlHeight,
             colors().accent,
             model::resolveClientText(frame.setting.text, &frame.store));
-        drawDetail("Before", beforeLabelLeft, before.Min.x, frame.headerTop, look().controlHeight, colors().muted);
-        drawDetail("Now", nowLabelLeft, now.Min.x, frame.headerTop, look().controlHeight, colors().muted);
+        drawDetail(beforeText, beforeLabelLeft, before.Min.x, frame.headerTop, look().controlHeight, colors().muted);
+        drawDetail(nowText, nowLabelLeft, now.Min.x, frame.headerTop, look().controlHeight, colors().muted);
         const auto beforeColor = model::colorOf(frame.setting, _before).value_or(model::colorBase(frame.setting));
         ImGui::SetCursorScreenPos(before.Min);
         if (ImGui::InvisibleButton("before", before.GetSize())) {
@@ -329,7 +334,7 @@ namespace mods_config::ui
         drawSwatch(before, beforeColor, frame.alpha);
         if (ImGui::IsItemHovered()) {
             controls::drawOutline(before.Min, before.Max, colors().accent);
-            frame.point("Before", "The color when the editor opened. Press it to go back to it.");
+            frame.point(beforeText, common::text("colorEditor.before.help"));
         }
         return now;
     }
@@ -356,7 +361,7 @@ namespace mods_config::ui
             apply(frame.setting, frame.store, true, false);
         }
         if (frame.hovered && ImRect(frame.contentLeft, frame.bodyTop, frame.contentLeft + PICKER_WIDTH, frame.bodyTop + PICKER_HEIGHT).Contains(frame.mouse)) {
-            frame.point("Color", "Drag in the square for how strong and how bright the color is, and in the bar for its hue.");
+            frame.point(common::text("colorEditor.picker"), common::text("colorEditor.picker.help"));
         }
     }
 
@@ -389,7 +394,7 @@ namespace mods_config::ui
         ImGui::PushID(static_cast<int>(channel));
         ImGui::SetCursorScreenPos(track.Min);
         ImGui::InvisibleButton("track", track.GetSize());
-        controls::targets().add(target::COLOR_CHANNEL, CHANNELS[channel].name, track);
+        controls::targets().add(target::COLOR_CHANNEL, CHANNELS[channel].id, track);
         // the window is not hovered while the track is held, and the ray stays on its line then
         const bool pointed = line.Contains(frame.mouse) && (frame.hovered || ImGui::IsItemActive());
         if (ImGui::IsItemActivated()) {
@@ -431,10 +436,10 @@ namespace mods_config::ui
         }
         frame.edited.pulse = frame.edited.pulse || typed.pulse;
         if (pointed) {
-            const auto help = std::string(CHANNELS[channel].help);
-            frame.point(CHANNELS[channel].name, typed.pointed ? std::format("{} {}", help, TYPE_VALUE_HELP) : help);
+            const auto help = common::text(CHANNELS[channel].help);
+            frame.point(common::text(CHANNELS[channel].name), typed.pointed ? std::format("{} {}", help, common::text(TYPE_VALUE_HELP)) : help);
         }
-        drawDetail(CHANNELS[channel].name, channelsLeft, trackLeft, lineTop, look().controlHeight, colors().accent);
+        drawDetail(common::text(CHANNELS[channel].name), channelsLeft, trackLeft, lineTop, look().controlHeight, colors().accent);
         const int byte = _color.bytes()[channel];
         drawTrack(track, _color, channel, _dragged == channel);
         drawGrab(track, byte, _dragged == channel);
@@ -464,7 +469,7 @@ namespace mods_config::ui
         ImGui::GetWindowDrawList()->AddLine(ImVec2(frame.contentLeft, ruleY), ImVec2(frame.contentRight, ruleY), ImGui::GetColorU32(colors().rule), look().frameBorderSize);
         ImGui::PushID("basics");
         for (std::size_t i = 0; i < BASICS.size(); ++i) {
-            editSwatch(frame, static_cast<int>(i), swatchBox(frame.contentLeft, frame.footerTop, i), BASICS[i].rgb, std::nullopt, BASICS[i].name);
+            editSwatch(frame, static_cast<int>(i), swatchBox(frame.contentLeft, frame.footerTop, i), BASICS[i].rgb, std::nullopt, common::text(BASICS[i].name));
         }
         ImGui::PopID();
     }
@@ -489,7 +494,7 @@ namespace mods_config::ui
         drawSwatch(box, color, hasAlpha);
         if (over) {
             controls::drawOutline(box.Min, box.Max, colors().accent);
-            frame.point(name.empty() ? "Preset" : name, std::format("{}. Press it to set the color.", model::colorNumbers(color, hasAlpha)));
+            frame.point(name.empty() ? common::text("colorEditor.preset") : std::string(name), common::formatText("colorEditor.swatch.help", model::colorNumbers(color, hasAlpha)));
         }
     }
 
@@ -501,22 +506,22 @@ namespace mods_config::ui
     {
         const auto done = controls::controlBox(frame.contentRight - FOOTER_BUTTON_WIDTH, frame.footerTop, FOOTER_BUTTON_WIDTH);
         const auto cancelBox = controls::controlBox(done.Min.x - look().space2 - FOOTER_BUTTON_WIDTH, frame.footerTop, FOOTER_BUTTON_WIDTH);
-        if (controls::button("Cancel", cancelBox, controls::ButtonLook::Quiet)) {
+        if (controls::button(common::text("editor.cancel").c_str(), cancelBox, controls::ButtonLook::Quiet)) {
             frame.store.set(frame.setting, _before);
             ImGui::CloseCurrentPopup();
             _open = nullptr;
             frame.edited.pulse = true;
         }
         if (frame.hovered && cancelBox.Contains(frame.mouse)) {
-            frame.point("Cancel", "Give back the color it had as the editor opened.");
+            frame.point(common::text("editor.cancel"), common::text("colorEditor.cancel.help"));
         }
-        if (controls::button("Done", done, controls::ButtonLook::Primary)) {
+        if (controls::button(common::text("editor.done").c_str(), done, controls::ButtonLook::Primary)) {
             ImGui::CloseCurrentPopup();
             _open = nullptr;
             frame.edited.pulse = true;
         }
         if (frame.hovered && done.Contains(frame.mouse)) {
-            frame.point("Done", "Keep the color.");
+            frame.point(common::text("editor.done"), common::text("colorEditor.done.help"));
         }
     }
 
