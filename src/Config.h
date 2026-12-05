@@ -36,6 +36,9 @@ namespace mods_config
         // Help in the menu's title bar stands out, until the player first opens the Help page
         bool highlightHelp = false;
 
+        // The language of the panel's own texts, as its translation files name it (`de`), or empty for the game's
+        std::string language;
+
         // The menu's panel, from the framework's [Panel] keys over the menu's defaults: the room for its rows, in the
         // panel's own units, which the scale makes larger, so a larger panel shows more of a page with its text at the
         // same size; where it is put in front of the player, how it curves and how it is moved and put in front of them

@@ -10,6 +10,7 @@
 #include "Config.h"
 #include "core/imgui/ImGuiCanvas.h"
 #include "core/perf/Perf.h"
+#include "model/Languages.h"
 #include "spec/ConfigSpecLoader.h"
 #include "ui/MenuControls.h"
 #include "ui/MinimizedBadge.h"
@@ -114,6 +115,15 @@ namespace mods_config::menu
                 if (mod.source == model::Source::ConfigSpec) {
                     options.push_back({ .value = mod.name, .text = mod.displayName });
                 }
+            }
+            return options;
+        });
+        // the languages of the panel's translation files, as the mod is selected, so a file added while the game runs
+        // is listed: none first, the game's
+        api::ModsConfigFO4Client::get().addOptions(model::PANEL_LANGUAGE_SETTING_ID, [this] {
+            std::vector<api::Option> options{ { .value = std::string(), .text = common::text("language.game") } };
+            for (auto& language : model::panelLanguages(_setup.data / "Interface" / "Translations")) {
+                options.push_back({ .value = std::move(language.code), .text = std::move(language.name) });
             }
             return options;
         });
@@ -399,6 +409,9 @@ namespace mods_config::menu
         // a read replaces the mod that is tuned
         if (!isAdjusting()) {
             readChangedLiveCopies();
+            if (std::exchange(_readConfigSpecsRequested, false)) {
+                readConfigSpecsAgain();
+            }
         }
         doClientRequests();
         doAdjust();
@@ -809,6 +822,38 @@ namespace mods_config::menu
             logger::warn("Config spec '{}': its installed spec.json is newer than its live copy", folder);
         }
         _fullPanel.modList().setLiveCopyStale(folder, stale);
+    }
+
+    /**
+     * Has the frame update read every config spec again, as the panel's language changed: their texts are looked up
+     * as they are read. Not while a transform is tuned, whose mod a read replaces.
+     */
+    void MenuController::requestReadConfigSpecsAgain()
+    {
+        _readConfigSpecsRequested = true;
+    }
+
+    /**
+     * Reads every config spec again, each from its live copy where that is on and else from its installed spec.json, as
+     * a Reload of a live copy does. The language changes on a Save of the menu's own config spec, which leaves it
+     * no unsaved changes to drop, and the other mods have none while it is selected.
+     */
+    void MenuController::readConfigSpecsAgain()
+    {
+        std::vector<std::string> folders;
+        for (const auto& mod : mods()) {
+            if (mod.source == model::Source::ConfigSpec && !mod.folder.empty()) {
+                folders.push_back(mod.folder);
+            }
+        }
+        logger::info("The panel's language is '{}': its {} config specs are read again", common::Texts::get().language(), folders.size());
+        for (const auto& folder : folders) {
+            if (_liveCopies.isOn(folder)) {
+                readLiveCopy(folder);
+            } else {
+                readInstalled(folder);
+            }
+        }
     }
 
     /**

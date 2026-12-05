@@ -1,0 +1,29 @@
+#pragma once
+
+#include <filesystem>
+#include <string>
+#include <string_view>
+#include <vector>
+
+// The languages the panel's own texts can be shown in, which the menu's own config spec picks from.
+
+namespace mods_config::model
+{
+    // the name of the panel's translation files, `ModsConfigFO4_<language>.txt`, in both games' builds
+    constexpr std::string_view PANEL_TEXTS_NAME = "ModsConfigFO4";
+
+    // the setting of the menu's own config spec that picks the language, whose options its client gives
+    constexpr auto PANEL_LANGUAGE_SETTING_ID = "panelLanguage";
+
+    /**
+     * A language the panel has texts in: its code, as its file is named (`de`), and its name in itself (`Deutsch`).
+     */
+    struct PanelLanguage
+    {
+        std::string code;
+        std::string name;
+    };
+
+    std::vector<PanelLanguage> panelLanguages(const std::filesystem::path& folder, std::string_view name = PANEL_TEXTS_NAME);
+    std::string panelLanguage(std::string_view chosen, std::string_view gameLanguage);
+}

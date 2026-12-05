@@ -82,6 +82,7 @@ namespace mods_config
         backBinding = getInputBindingValue(config, DEFAULT_SECTION, "kBackBinding", BACK_BINDING);
 
         highlightHelp = config[DEFAULT_SECTION]["bHighlightHelp"].value_or(true);
+        language = config[DEFAULT_SECTION]["sLanguage"].value_or(""s);
 
         openMenuKey = keyComboValue(config[DEFAULT_SECTION], "sOpenMenuKey", { .modifiers = 0, .held = {}, .key = OPEN_MENU_KEY });
         openMenuPad = keyComboValue(config[DEFAULT_SECTION], "sOpenMenuPad", { .modifiers = 0, .held = { PAD_LS }, .key = PAD_A });

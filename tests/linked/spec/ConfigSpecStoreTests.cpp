@@ -2054,13 +2054,18 @@ TEST_CASE("ConfigSpecStore: every setting of the mod's own config spec is availa
     const auto folder = myGames.path / "Mods_Config" / "ModsConfigFO4VR";
     std::filesystem::create_directories(folder);
     std::filesystem::copy_file(MODS_CONFIG_SHIPPED_CONFIG, folder / "ModsConfigFO4VR.toml");
-    // the menu gives the options of its Config spec setting: none, and the config specs it lists
+    // the menu gives the options of its Config spec setting, none and the config specs it lists, and of its Language
+    // setting, the game's and the languages it has files of
     ConfigSpecStore store({}, myGames.path);
     store.clientCalls().addClient("ModsConfigFO4VR",
         test_clients::TestClient{ .options = { { "developerConfigSpec",
-                                      [](const model::Setting&) {
-                                          return std::vector<model::Option>{ { .value = std::string(), .text = "None" }, { .value = "MyMod"s, .text = "My Mod" } };
-                                      } } } }
+                                                   [](const model::Setting&) {
+                                                       return std::vector<model::Option>{ { .value = std::string(), .text = "None" }, { .value = "MyMod"s, .text = "My Mod" } };
+                                                   } },
+                                      { "panelLanguage",
+                                          [](const model::Setting&) {
+                                              return std::vector<model::Option>{ { .value = std::string(), .text = "Game's language" }, { .value = "en"s, .text = "English" } };
+                                          } } } }
             .calls());
     store.open(mods[0]);
 

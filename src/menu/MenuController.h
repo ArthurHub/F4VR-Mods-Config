@@ -60,6 +60,7 @@ namespace mods_config::menu
         void requestRestore();
         void requestClose(bool discardChanges);
         void requestReadAgain(std::string_view modName);
+        void requestReadConfigSpecsAgain();
 
         void setMods(std::vector<model::Mod> mods, model::Translations translations, model::CategoryTable categories);
         void readCategoryChoices();
@@ -92,6 +93,7 @@ namespace mods_config::menu
         void readLiveCopy(const std::string& folder);
         void readInstalled(const std::string& folder);
         void readChangedLiveCopies();
+        void readConfigSpecsAgain();
         void doClientRequests();
         void readSelectedAgain();
         void windowChanged(const FlatPanelShares& shares);
@@ -173,6 +175,9 @@ namespace mods_config::menu
 
         // a Save of the mod's own config spec, which can write the player's categories the frame update reads again
         bool _categoriesSaved = false;
+
+        // the panel's language changed, so the config specs, whose texts are looked up as they are read, are read again
+        bool _readConfigSpecsRequested = false;
 
         // this controller put its handlers on the mod's own client, which keeps them for the whole run: only it adds the
         // options of the Categories rows there too, so a controller that lives shorter leaves nothing that points at it

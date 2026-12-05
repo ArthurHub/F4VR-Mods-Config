@@ -655,3 +655,7 @@ $categories.page.mods	Mods
 
 ; A value a text shows
 $textStates.unknown	Unknown ({})
+
+; The panel's language: language.name is the file's language in itself, as the menu's Language list names it
+$language.name	English
+$language.game	Game's language

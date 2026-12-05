@@ -9,6 +9,7 @@
 #include "devbench/MCDevBench.h"
 #include "mcm/McmLoader.h"
 #include "model/Categories.h"
+#include "model/Languages.h"
 #include "spec/ConfigSpecLoader.h"
 
 #ifdef ENABLE_FALLOUT_VR
@@ -118,6 +119,9 @@ namespace mods_config
     void ModsConfigFO4::onGameLoaded()
     {
         loadTexts();
+        g_config.subscribeForConfigChangedEvent("panelLanguage", { { "Main", "sLanguage" } }, [this](const auto&) {
+            languageChanged();
+        });
 
 #ifdef ENABLE_FALLOUT_VR
         takeOpenGestureFromFRIK();
@@ -147,7 +151,8 @@ namespace mods_config
     }
 
     /**
-     * Loads the panel's texts in the game's language: its translation file on disk, over the English it embeds.
+     * Loads the panel's texts in its language, the config's or else the game's: its translation file on disk, over the
+     * English it embeds.
      */
     void ModsConfigFO4::loadTexts()
     {
@@ -155,7 +160,23 @@ namespace mods_config
         if (!english) {
             logger::error("The embedded texts are not found: the panel shows their keys");
         }
-        common::Texts::get().load(TEXTS_NAME, english.value_or(std::string()), game::gameLanguage());
+        common::Texts::get().load(model::PANEL_TEXTS_NAME, english.value_or(std::string()), model::panelLanguage(g_config.language, game::gameLanguage()));
+    }
+
+    /**
+     * Shows the panel's texts in the language the config picks now, at once: a Save of the menu's own config spec, or a
+     * change of the file. The config specs are read again, as their texts are looked up as they are read; the MCM
+     * mods' texts are the game's, in its language.
+     */
+    void ModsConfigFO4::languageChanged()
+    {
+        if (model::panelLanguage(g_config.language, game::gameLanguage()) == common::Texts::get().language()) {
+            return;
+        }
+        loadTexts();
+        if (_modsLoaded) {
+            _menu.requestReadConfigSpecsAgain();
+        }
     }
 
     /**
