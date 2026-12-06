@@ -60,7 +60,7 @@ namespace
     {
         const auto content = nlohmann::json::parse(panel.modList().categoryPageContent());
         std::vector<std::pair<std::string, std::string>> rows;
-        for (const auto& row : content.at(1).at("content")) {
+        for (const auto& row : content.at(2).at("content")) {
             rows.emplace_back(row.at("id").get<std::string>(), row.at("default").get<std::string>());
         }
         return rows;

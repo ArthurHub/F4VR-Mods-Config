@@ -649,7 +649,9 @@ $categories.none.help	Le mod n'est dans aucune catégorie, en dernier dans la li
 $categories.reset.mod	Réinitialiser donne {}, la catégorie propre au mod.
 $categories.reset.table	Réinitialiser donne {}, d'après la table des mods connus.
 $categories.reset.none	Réinitialiser donne {} : le mod n'a pas de catégorie propre.
-$categories.page.text	Donnez une autre catégorie à un mod. La liste des mods est groupée par catégorie quand elle est longue : voir Mods min. pour grouper par catégorie sur la page Panneau.
+$categories.page.text	La liste des mods est groupée par catégorie quand elle est longue. Donnez une autre catégorie à un mod dans sa ligne, plus bas.
+$categories.minMods	Mods min. pour grouper par catégorie
+$categories.minMods.help	La liste des mods est groupée par catégorie quand elle a au moins ce nombre de mods. Une liste plus courte est une seule liste par nom. 0 la groupe toujours.
 $categories.page.mods	Mods
 $categories.name.gameplay	Gameplay
 $categories.name.survival	Survie
@@ -770,8 +772,6 @@ $ownSpec.panel.panelHeight	Hauteur
 $ownSpec.panel.panelHeight.help	La place qu'a le menu pour ses lignes, en hauteur. Un menu plus haut montre davantage d'une page.
 $ownSpec.panel.treeWidth	Largeur de la liste des mods
 $ownSpec.panel.treeWidth.help	La largeur de la liste des mods à gauche. Élargissez-la si les noms de vos mods sont coupés.
-$ownSpec.panel.categoriesMinMods	Mods min. pour grouper par catégorie
-$ownSpec.panel.categoriesMinMods.help	La liste des mods est groupée par catégorie quand elle a au moins ce nombre de mods. Une liste plus courte est une seule liste par nom. 0 la groupe toujours.
 $ownSpec.section.placement	Placement
 $ownSpec.section.placement.help	La forme du menu, et comment il vous suit, vous et votre main.
 $ownSpec.panel.tilt	Inclinaison

@@ -1062,10 +1062,14 @@ TEST_CASE("ConfigSpecLoader: the content of the Categories page is read against 
     const auto content = spec::readPageContent(*own.pageContent, model::CATEGORIES_PAGE_ID, model::categoryPageContent(listed, *table), {}, {}, {});
     REQUIRE(content);
     CHECK(content->problems.empty());
-    // the line of what the page does, and the section of the rows
-    REQUIRE(content->items.size() == 2);
+    // the line of what the page does, the grouping's slider, and the section of the rows
+    REQUIRE(content->items.size() == 3);
     CHECK(std::holds_alternative<model::Text>(content->items[0]));
-    const auto& section = std::get<model::Group>(content->items[1]);
+    const auto& minMods = std::get<model::Setting>(content->items[1]);
+    CHECK(minMods.id == model::CATEGORIES_MIN_MODS_ID);
+    CHECK(minMods.storage == model::Storage(model::FileStorage{ .file = "config", .path = { "Panel", "iCategoriesMinMods" } }));
+    CHECK(minMods.applies == model::Applies::Live);
+    const auto& section = std::get<model::Group>(content->items[2]);
     CHECK(section.id == model::CATEGORY_ROWS_ID);
     REQUIRE(section.items.size() == 2);
 

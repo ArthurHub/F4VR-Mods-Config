@@ -53,9 +53,9 @@ The list's header is a search field: type a name and the list shows the mods and
 
 ## Mod Categories
 
-With 20 mods or more, the list is grouped by category: Gameplay, Interface, Settlements and so on, with **No category** last. A press on a category opens or closes it. A mod is in the category its author gave it, or the one the menu knows for it.
+With 15 mods or more, the list is grouped by category: Gameplay, Interface, Settlements and so on, with **No category** last. A press on a category opens or closes it. A mod is in the category its author gave it, or the one the menu knows for it.
 
-To move a mod, pick **Mods Config FO4 VR**, then the **Categories** page: each mod has a dropdown of the categories. **Type your own**, last in the list, makes a category of your own. Save keeps your choices, and **Reset** puts a mod back in its own category. Change from how many mods the list is grouped with **Min mods to group by category** on the **Panel** page: 0 always groups it.
+To move a mod, pick **Mods Config FO4 VR**, then the **Categories** page: each mod has a dropdown of the categories. **Type your own**, last in the list, makes a category of your own. Save keeps your choices, and **Reset** puts a mod back in its own category. Change from how many mods the list is grouped with **Min mods to group by category**, at the top of the **Categories** page: 0 always groups it.
 
 ![The Categories page](assets/categories-page.jpg)
 
@@ -66,8 +66,8 @@ The menu is in its own list: pick **Mods Config FO4 VR**. Its changes apply as y
 | Page | What's there |
 | --- | --- |
 | Front page | **Language**. See [Language](#language). |
-| **Panel** | How big the menu is and where it stands: its scale, its distance and how high it is, the background's opacity, its width and height, the mod list's width, the scroll speed, its tilt and curve, how far you walk before it comes back in front of you, how smoothly it follows your hand as you move it, and from how many mods the list is grouped by category. Its **Bindings** open the menu, go back, move it and bring it in front of you, each changed with its editor. Its **Pointer** section, folded at first, has the haptic a press gives, the ray's color, width, length and fade, the mark where it meets the menu, and where the ray starts on your hand. |
-| **Categories** | The category of each mod, with a dropdown per mod. See [Mod Categories](#mod-categories). |
+| **Panel** | How big the menu is and where it stands: its scale, its distance and how high it is, the background's opacity, its width and height, the mod list's width, the scroll speed, its tilt and curve, how far you walk before it comes back in front of you, and how smoothly it follows your hand as you move it. Its **Bindings** open the menu, go back, move it and bring it in front of you, each changed with its editor. Its **Pointer** section, folded at first, has the haptic a press gives, the ray's color, width, length and fade, the mark where it meets the menu, and where the ray starts on your hand. |
+| **Categories** | From how many mods the list is grouped by category, and the category of each mod, with a dropdown per mod. See [Mod Categories](#mod-categories). |
 | **Developer** | For a config spec's author: **Developer tools**, which lists each config spec's problems on the menu's front page, and the log's level. |
 
 ![The bindings on the Panel page](assets/mods-config-controls-bindings.jpg)

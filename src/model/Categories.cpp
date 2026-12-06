@@ -312,7 +312,8 @@ namespace mods_config::model
 
     /**
      * The content of the Categories page of the mod's own config spec, which its client gives as the page is shown:
-     * a line of what the page does, then a section of a row for each mod, in the order of their display names. A row
+     * a line of what the page does, the slider of from how many mods the list is grouped, then a section of a row for
+     * each mod, in the order of their display names. A row
      * is a dropdown of the names, kept in the page's file under the mod's `modName`, which takes a typed name. Its
      * default is the category the mod has without the player's choice, which its help names, so Reset gives it, and a
      * Save keeps no value that is it. Its options are the client's, by its id, as the names in use change. A search
@@ -344,8 +345,20 @@ namespace mods_config::model
                 { "omitDefault", true },
                 { "searchable", false } });
         }
+        // the page keeps the mods' categories in its own file, applied on Save; this row is in the mod's config file and
+        // applies at once, as the Panel page's rows do
+        const Json minMods = { { "type", "slider" },
+            { "valueType", "int" },
+            { "id", CATEGORIES_MIN_MODS_ID },
+            { "text", common::text("categories.minMods") },
+            { "help", common::text("categories.minMods.help") },
+            { "default", CATEGORIES_MIN_MODS_DEFAULT },
+            { "valueOptions", { { "min", 0 }, { "max", 100 }, { "step", 1 } } },
+            { "storage", { { "file", "config" }, { "path", Json::array({ "Panel", "iCategoriesMinMods" }) } } },
+            { "applies", "live" } };
         const auto content = Json::array({
             { { "type", "text" }, { "text", common::text("categories.page.text") } },
+            minMods,
             { { "type", "section" }, { "id", CATEGORY_ROWS_ID }, { "text", common::text("categories.page.mods") }, { "content", std::move(rows) } },
         });
         return content.dump();

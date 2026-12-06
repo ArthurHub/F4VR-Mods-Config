@@ -29,6 +29,11 @@ namespace mods_config::model
     // the section of that page the rows of the mods are in
     constexpr auto CATEGORY_ROWS_ID = "categoryMods";
 
+    // the row of that page that sets from how many mods the list is grouped, kept in the mod's own config file, and the
+    // number when the file has none
+    constexpr auto CATEGORIES_MIN_MODS_ID = "categoriesMinMods";
+    constexpr int CATEGORIES_MIN_MODS_DEFAULT = 15;
+
     // the most characters of a name the player types, which a row of the tree has room for
     constexpr int CATEGORY_NAME_MAX_LENGTH = 24;
 

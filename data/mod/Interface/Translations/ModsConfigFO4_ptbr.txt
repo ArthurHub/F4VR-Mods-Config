@@ -649,7 +649,9 @@ $categories.none.help	O mod não está em nenhuma categoria, por último na list
 $categories.reset.mod	Redefinir dá {}, a categoria própria do mod.
 $categories.reset.table	Redefinir dá {}, da tabela de mods conhecidos.
 $categories.reset.none	Redefinir dá {}: o mod não tem categoria própria.
-$categories.page.text	Dê outra categoria a um mod. A lista de mods é agrupada por categoria quando é longa: veja Mín. de mods para agrupar por categoria na página Painel.
+$categories.page.text	A lista de mods é agrupada por categoria quando é longa. Dê outra categoria a um mod na linha dele, mais abaixo.
+$categories.minMods	Mín. de mods para agrupar por categoria
+$categories.minMods.help	A lista de mods é agrupada por categoria quando tem pelo menos esta quantidade de mods. Uma lista mais curta é uma lista só, por nome. 0 sempre a agrupa.
 $categories.page.mods	Mods
 $categories.name.gameplay	Jogabilidade
 $categories.name.survival	Sobrevivência
@@ -770,8 +772,6 @@ $ownSpec.panel.panelHeight	Altura
 $ownSpec.panel.panelHeight.help	O espaço que o menu tem para as linhas, na vertical. Um menu mais alto mostra mais de uma página.
 $ownSpec.panel.treeWidth	Largura da lista de mods
 $ownSpec.panel.treeWidth.help	A largura da lista de mods à esquerda. Alargue-a se os nomes dos seus mods estiverem cortados.
-$ownSpec.panel.categoriesMinMods	Mín. de mods para agrupar por categoria
-$ownSpec.panel.categoriesMinMods.help	A lista de mods é agrupada por categoria quando tem pelo menos esta quantidade de mods. Uma lista mais curta é uma lista só, por nome. 0 sempre a agrupa.
 $ownSpec.section.placement	Posicionamento
 $ownSpec.section.placement.help	O formato do menu, e como ele segue você e a sua mão.
 $ownSpec.panel.tilt	Inclinação

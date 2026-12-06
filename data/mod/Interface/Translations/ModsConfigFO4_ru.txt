@@ -650,7 +650,9 @@ $categories.none.help	Мод не входит ни в одну категори
 $categories.reset.mod	Сброс дает {}, собственную категорию мода.
 $categories.reset.table	Сброс дает {}, из таблицы известных модов.
 $categories.reset.none	Сброс дает {}: у мода нет собственной категории.
-$categories.page.text	Дайте моду другую категорию. Длинный список модов группируется по категориям: см. Мин. модов для групп на странице Панель.
+$categories.page.text	Длинный список модов группируется по категориям. Дайте моду другую категорию в его строке ниже.
+$categories.minMods	Мин. модов для групп
+$categories.minMods.help	Список модов группируется по категориям, когда в нем не меньше этого числа модов. Более короткий список — один список по названиям. 0 — группировать всегда.
 $categories.page.mods	Моды
 $categories.name.gameplay	Геймплей
 $categories.name.survival	Выживание
@@ -771,8 +773,6 @@ $ownSpec.panel.panelHeight	Высота
 $ownSpec.panel.panelHeight.help	Место для строк меню по высоте. Более высокое меню показывает больше страницы.
 $ownSpec.panel.treeWidth	Ширина списка модов
 $ownSpec.panel.treeWidth.help	Насколько широк список модов слева. Расширьте его, если названия модов обрезаются.
-$ownSpec.panel.categoriesMinMods	Мин. модов для групп
-$ownSpec.panel.categoriesMinMods.help	Список модов группируется по категориям, когда в нем не меньше этого числа модов. Более короткий список — один список по названиям. 0 — группировать всегда.
 $ownSpec.section.placement	Расположение
 $ownSpec.section.placement.help	Форма меню и то, как оно следует за вами и вашей рукой.
 $ownSpec.panel.tilt	Наклон

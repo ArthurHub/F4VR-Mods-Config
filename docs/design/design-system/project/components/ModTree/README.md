@@ -46,7 +46,7 @@ Only the selected mod can have unsaved changes: leaving it asks first. The Save 
 
 ## Categories
 
-From `iCategoriesMinMods` mods (20 as shipped; 0 groups any list) the categories are the top level of the tree and each mod is under its category.
+From `iCategoriesMinMods` mods (15 as shipped; 0 groups any list) the categories are the top level of the tree and each mod is under its category.
 
 - A category row is `control-height` tall, in `green-muted`: a drawn arrow, the name, a `rule` line to the count, and the count in `t-detail`. The rule and the muted text set it apart from a mod, which is `green` with no rule.
 - Pressing it opens or closes it, and several can be open. It is never selected: it has no page. Hover is `hover` with a `frame-border` outline; the text stays `green-muted`, as a heading's does.

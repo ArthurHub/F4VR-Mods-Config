@@ -650,7 +650,9 @@ $categories.none.help	Mod nie ma kategorii i jest ostatni na liście.
 $categories.reset.mod	Reset daje {}, własną kategorię moda.
 $categories.reset.table	Reset daje {}, z tabeli znanych modów.
 $categories.reset.none	Reset daje {}: mod nie ma własnej kategorii.
-$categories.page.text	Nadaj modowi inną kategorię. Lista modów jest grupowana według kategorii, gdy jest długa: patrz Min. modów do grupowania na stronie Panel.
+$categories.page.text	Lista modów jest grupowana według kategorii, gdy jest długa. Nadaj modowi inną kategorię w jego wierszu poniżej.
+$categories.minMods	Min. modów do grupowania
+$categories.minMods.help	Lista modów jest grupowana według kategorii, gdy ma co najmniej tyle modów. Krótsza lista to jedna lista według nazw. 0 grupuje ją zawsze.
 $categories.page.mods	Mody
 $categories.name.gameplay	Rozgrywka
 $categories.name.survival	Przetrwanie
@@ -771,8 +773,6 @@ $ownSpec.panel.panelHeight	Wysokość
 $ownSpec.panel.panelHeight.help	Miejsce, jakie menu ma na wiersze, w pionie. Wyższe menu pokazuje więcej ze strony.
 $ownSpec.panel.treeWidth	Szerokość listy modów
 $ownSpec.panel.treeWidth.help	Jak szeroka jest lista modów po lewej. Poszerz ją, jeśli nazwy modów są ucięte.
-$ownSpec.panel.categoriesMinMods	Min. modów do grupowania
-$ownSpec.panel.categoriesMinMods.help	Lista modów jest grupowana według kategorii, gdy ma co najmniej tyle modów. Krótsza lista to jedna lista według nazw. 0 grupuje ją zawsze.
 $ownSpec.section.placement	Umiejscowienie
 $ownSpec.section.placement.help	Kształt menu i to, jak podąża za tobą i twoją ręką.
 $ownSpec.panel.tilt	Nachylenie

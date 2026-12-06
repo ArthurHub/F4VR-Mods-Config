@@ -197,7 +197,7 @@ TEST_CASE("Categories: in another language the groups and the options are in the
     CHECK(model::typedOptionValue("kampf", options) == model::Value(std::string("Combat")));
 
     const auto content = nlohmann::json::parse(model::categoryPageContent({ mods[1] }, known));
-    const auto& row = content[1]["content"][0];
+    const auto& row = content[2]["content"][0];
     CHECK(row["default"] == "Combat");
     CHECK(row["help"].get<std::string>().find("Kampf") != std::string::npos);
 }
@@ -298,9 +298,17 @@ TEST_CASE("Categories: the Categories page's content is a line and a row for eac
     alpha.displayName = "alpha";
 
     const auto content = nlohmann::json::parse(model::categoryPageContent({ ss2, own, alpha }, known));
-    REQUIRE(content.size() == 2);
+    REQUIRE(content.size() == 3);
     CHECK(content[0]["type"] == "text");
-    const auto& section = content[1];
+    // the grouping's slider, in the mod's config file and live, as the Panel page's rows
+    const auto& minMods = content[1];
+    CHECK(minMods["id"] == model::CATEGORIES_MIN_MODS_ID);
+    CHECK(minMods["type"] == "slider");
+    CHECK(minMods["valueType"] == "int");
+    CHECK(minMods["default"] == model::CATEGORIES_MIN_MODS_DEFAULT);
+    CHECK(minMods["storage"] == nlohmann::json{ { "file", "config" }, { "path", { "Panel", "iCategoriesMinMods" } } });
+    CHECK(minMods["applies"] == "live");
+    const auto& section = content[2];
     CHECK(section["type"] == "section");
     CHECK(section["id"] == model::CATEGORY_ROWS_ID);
     CHECK(section["text"] == "Mods");

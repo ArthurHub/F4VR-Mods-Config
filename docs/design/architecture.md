@@ -163,8 +163,8 @@ The tree's header is a search field that finds a setting by the names the player
 
 ### Mod categories
 
-- At `iCategoriesMinMods` mods or more (20 as shipped, 0 always) the tree's top level is categories; below it the list is flat. A mod's category is the first it has of: the player's choice, its own [`category`](schema.md#category), the shipped table of known mods; otherwise `No category`, the last row. Categories don't nest, aren't in the crumbs, and which are open is kept until the game closes ([ModTree](design-system/project/components/ModTree/README.md)).
-- The player's choices are made on the `Categories` page of the menu's own entry, a [dynamic page](schema.md#dynamic-pages) of a dropdown per mod, ordinary settings that Save keeps ([FullPanelCategories](design-system/project/components/FullPanelCategories/README.md)). A typed name is trimmed and at most 24 characters; one already in the list, in any case, is that one.
+- At `iCategoriesMinMods` mods or more (15 as shipped, 0 always) the tree's top level is categories; below it the list is flat. A mod's category is the first it has of: the player's choice, its own [`category`](schema.md#category), the shipped table of known mods; otherwise `No category`, the last row. Categories don't nest, aren't in the crumbs, and which are open is kept until the game closes ([ModTree](design-system/project/components/ModTree/README.md)).
+- The player's choices are made on the `Categories` page of the menu's own entry, a [dynamic page](schema.md#dynamic-pages) of a dropdown per mod, ordinary settings that Save keeps, under the `iCategoriesMinMods` slider, which is in the menu's config file and applies at once ([FullPanelCategories](design-system/project/components/FullPanelCategories/README.md)). A typed name is trimmed and at most 24 characters; one already in the list, in any case, is that one.
 - They are kept in `Categories.toml` beside `ModsConfigFO4VR.toml`, one key per `modName`, empty text for `No category`. Only a choice that differs from the mod's own category is kept, so an unmoved mod follows its own category and the table as they change.
 
 ## Native API

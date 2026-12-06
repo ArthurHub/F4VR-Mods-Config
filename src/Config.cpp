@@ -1,6 +1,7 @@
 #include "Config.h"
 
 #include "core/input/InputBindingParser.h"
+#include "model/Categories.h"
 
 using namespace common;
 
@@ -76,7 +77,7 @@ namespace mods_config
         // a tree narrower than this cuts most names short; the panel shows a wider one narrower where the page beside it
         // would have less room than its controls take
         treeWidth = (std::max)(panelSection["fTreeWidth"].value_or(TREE_WIDTH_DEFAULT), 4.0f);
-        categoriesMinMods = (std::max)(panelSection["iCategoriesMinMods"].value_or(20), 0);
+        categoriesMinMods = (std::max)(panelSection["iCategoriesMinMods"].value_or(model::CATEGORIES_MIN_MODS_DEFAULT), 0);
         panelBackgroundOpacity = static_cast<std::uint8_t>(std::clamp(panelSection["iBackgroundOpacity"].value_or(217), 0, 255));
 
         // a key that is missing keeps the framework's default look
