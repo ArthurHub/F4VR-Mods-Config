@@ -41,9 +41,7 @@ namespace
      */
     void wrappedText(const std::string_view text)
     {
-        ImGui::PushTextWrapPos(0.0f);
-        ImGui::TextUnformatted(text.data(), text.data() + text.size());
-        ImGui::PopTextWrapPos();
+        controls::paragraph(text);
     }
 }
 

@@ -60,9 +60,7 @@ namespace mods_config::ui
         ImGui::TextUnformatted(title.c_str());
         ImGui::PopFont();
         const auto question = questionText(*changes);
-        ImGui::PushTextWrapPos(0.0f);
-        ImGui::TextUnformatted(question.data(), question.data() + question.size());
-        ImGui::PopTextWrapPos();
+        controls::paragraph(question);
 
         const auto saveText = common::text(changes->made ? "footer.keep" : "footer.save");
         const auto discardText = common::text(changes->made ? "footer.revert" : "footer.discard");

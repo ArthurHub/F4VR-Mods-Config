@@ -60,9 +60,7 @@ namespace mods_config::ui
     {
         ImGui::SetCursorPosX(ImGui::GetCursorPosX() + controls::headingTextInset());
         ImGui::PushStyleColor(ImGuiCol_Text, colors().muted);
-        ImGui::PushTextWrapPos(ImGui::GetCursorPosX() + ImGui::GetContentRegionAvail().x - look().space2);
-        ImGui::TextUnformatted(text.data(), text.data() + text.size());
-        ImGui::PopTextWrapPos();
+        controls::paragraph(text, ImGui::GetContentRegionAvail().x - look().space2);
         ImGui::PopStyleColor();
     }
 

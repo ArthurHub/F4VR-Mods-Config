@@ -54,9 +54,7 @@ namespace
         ui::drawRestartMark(pos.x + controls::headingTextInset(), pos.y + ImGui::GetFontSize() * 0.5f);
         ImGui::SetCursorPosX(ImGui::GetCursorPosX() + controls::headingTextInset() + ui::restartMarkWidth() + look().space2);
         ImGui::PushStyleColor(ImGuiCol_Text, colors().accent);
-        ImGui::PushTextWrapPos(ImGui::GetCursorPosX() + ImGui::GetContentRegionAvail().x - look().space2);
-        ImGui::TextUnformatted(text.data(), text.data() + text.size());
-        ImGui::PopTextWrapPos();
+        controls::paragraph(text, ImGui::GetContentRegionAvail().x - look().space2);
         ImGui::PopStyleColor();
     }
 
