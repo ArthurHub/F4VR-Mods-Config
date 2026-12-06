@@ -188,6 +188,7 @@ $flatHelpControls.back.text	Drücke Esc, um ein Popup zu schließen, eine Bearbe
 $flatHelpControls.type	Tippen
 $flatHelpControls.type.text	Wähle ein Textfeld und tippe mit der Tastatur.
 $flatHelpControls.minimize.text	Wähle – in der Titelleiste, um das Menü auszublenden, während du Änderungen im Spiel ansiehst. Deine aktuelle Seite und ungespeicherte Änderungen bleiben erhalten. {}, um es zurückzuholen und seine Werte zu aktualisieren.
+$flatHelpControls.minimizeKey.text	Wähle – in der Titelleiste oder drücke {}, um das Menü auszublenden, während du Änderungen im Spiel ansiehst. Deine aktuelle Seite und ungespeicherte Änderungen bleiben erhalten. Drücke sie erneut, um es zurückzuholen und seine Werte zu aktualisieren.
 
 ; The Help page
 $helpPage.intro	Das Menü pausiert das Spiel nicht, sodass du Änderungen in der Welt siehst, während du sie vornimmst. Die Steuerung unten zeigt deine aktuelle Tastenbelegung.
@@ -790,6 +791,8 @@ $ownSpec.main.openMenuKey	Öffnen-Taste
 $ownSpec.main.openMenuKey.help	Die Taste, die das Menü öffnet und schließt und es wieder zeigt, wenn es minimiert ist, mit den gehaltenen Strg, Alt und Umschalt. Solange ein Gamepad verbunden ist, ist das zweite Feld seine Taste.
 $ownSpec.main.openMenuPad	Öffnen-Taste (Gamepad)
 $ownSpec.main.openMenuPad.help	Die Gamepad-Taste, die das Menü öffnet und schließt, oder eine Kombination: Halte Tasten, drücke die letzte und lass los. Ihre Tasten erreichen trotzdem auch das Spiel.
+$ownSpec.main.minimizeMenuKey	Minimieren-Taste
+$ownSpec.main.minimizeMenuKey.help	Die Taste, die das offene Menü minimiert und es wieder zeigt, wenn es minimiert ist, mit den gehaltenen Strg, Alt und Umschalt. Solange das Menü geschlossen ist, tut sie nichts.
 $ownSpec.section.sizeAndPlace.help	Das Fenster des Menüs, das auch Verschieben und Größenändern mit der Maus festlegt, und die Liste der Mods darin.
 $ownSpec.panel.screenWidth	Breite
 $ownSpec.panel.screenWidth.help	Wie viel der Bildschirmbreite das Fenster einnimmt. Ein breiteres Fenster hat mehr Platz für seine Zeilen.

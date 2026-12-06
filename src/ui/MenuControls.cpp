@@ -273,7 +273,7 @@ namespace mods_config::ui
      * The Navigation section of the Help page on flat Fallout 4: the open key, the mouse and the wheel, Esc for Back,
      * typing, the breadcrumbs and Minimize, which the open key restores. With no open key, the pause menu's entry does.
      */
-    std::vector<ControlHelp> flatMenuControls(const std::string_view openKey)
+    std::vector<ControlHelp> flatMenuControls(const std::string_view openKey, const std::string_view minimizeKey)
     {
         const auto press = openKey.empty() ? common::text("flatHelpControls.pauseMenu") : common::formatText("flatHelpControls.pressKey", openKey);
         return {
@@ -283,7 +283,8 @@ namespace mods_config::ui
             { .name = common::text("helpControls.back"), .text = common::text("flatHelpControls.back.text") },
             { .name = common::text("flatHelpControls.type"), .text = common::text("flatHelpControls.type.text") },
             { .name = common::text("helpControls.navigate"), .text = common::text("helpControls.navigate.text") },
-            { .name = common::text("helpControls.minimize"), .text = common::formatText("flatHelpControls.minimize.text", press) },
+            { .name = common::text("helpControls.minimize"),
+                .text = minimizeKey.empty() ? common::formatText("flatHelpControls.minimize.text", press) : common::formatText("flatHelpControls.minimizeKey.text", minimizeKey) },
         };
     }
 

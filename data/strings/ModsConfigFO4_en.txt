@@ -189,6 +189,7 @@ $flatHelpControls.back.text	Press Esc to close a popup, cancel an edit, or go ba
 $flatHelpControls.type	Type
 $flatHelpControls.type.text	Select a text field and type with the keyboard.
 $flatHelpControls.minimize.text	Select – in the title bar to hide the menu while inspecting changes in-game. Your current page and unsaved edits are preserved. {} to bring it back and refresh its values.
+$flatHelpControls.minimizeKey.text	Select – in the title bar or press {} to hide the menu while inspecting changes in-game. Your current page and unsaved edits are preserved. Press it again to bring it back and refresh its values.
 
 ; The Help page
 $helpPage.intro	The menu doesn't pause the game, so you can see changes in the world as you make them. The controls below reflect your current button configuration.
@@ -791,6 +792,8 @@ $ownSpec.main.openMenuKey	Open key
 $ownSpec.main.openMenuKey.help	The key that opens and closes the menu, and shows it again when it is minimized, with the Ctrl, Alt and Shift held. While a gamepad is connected, the second box is its button.
 $ownSpec.main.openMenuPad	Open key (gamepad)
 $ownSpec.main.openMenuPad.help	The gamepad's button that opens and closes the menu, or a chord: hold buttons, press the last, and let go. Its buttons still reach the game too.
+$ownSpec.main.minimizeMenuKey	Minimize key
+$ownSpec.main.minimizeMenuKey.help	The key that minimizes the open menu and shows it again when it is minimized, with the Ctrl, Alt and Shift held. It does nothing while the menu is closed.
 $ownSpec.section.sizeAndPlace.help	The menu's window, which moving and resizing it with the mouse sets too, and the list of mods in it.
 $ownSpec.panel.screenWidth	Width
 $ownSpec.panel.screenWidth.help	How much of the screen's width the window takes. A wider window has more room for its rows.

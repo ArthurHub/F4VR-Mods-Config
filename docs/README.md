@@ -93,7 +93,7 @@ Mods Config FO4 runs in Fallout 4 1.10.163, 1.10.984 and 1.11.240. The menu is a
 - **Gamepad:** the right stick moves the cursor, **A** or **RT** presses, **B** goes back, and the left stick scrolls, and steps a slider or a choice pushed to a side. The pause menu's **MODS CONFIG FO4** opens the menu.
 - **Type:** select a text field and type.
 - **Move and resize:** drag the window by its empty space to move it, and by its bottom corners to resize it. Drag the gap beside the mod list to widen the list.
-- **Minimize:** **–** in the title bar hides the menu and keeps your page and edits. A small badge at the top right says it is there, and the open key brings it back.
+- **Minimize:** **–** in the title bar hides the menu and keeps your page and edits. **Shift** + **Home** does it too. A small badge at the top right says it is there, and the open key or **Shift** + **Home** brings it back. The **Panel** page sets another minimize key.
 - **MCM hotkeys:** in a loaded game, press a hotkey's key in its row, then press the new key, and Save. MCM binds it, as its own menu does.
 
 The menu's own settings are under **Mods Config FO4**. Its **Panel** page has the text size, the background's opacity, the keys that open the menu, the window's size and place, with **Reset size and place**, and how fast the gamepad's sticks move the cursor and scroll. There are no controller bindings, pointer or wrist buttons. A mod's settings that only work in VR, its controller bindings, haptics and activation spheres, are shown but not changed, marked "(VR only)", and a transform has no **Adjust in world**.

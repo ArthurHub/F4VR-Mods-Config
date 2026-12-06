@@ -188,6 +188,7 @@ $flatHelpControls.back.text	Pulsa Esc para cerrar una ventana, cancelar una edic
 $flatHelpControls.type	Escribir
 $flatHelpControls.type.text	Selecciona un campo de texto y escribe con el teclado.
 $flatHelpControls.minimize.text	Selecciona – en la barra de título para ocultar el menú mientras revisas los cambios en el juego. Tu página actual y los cambios sin guardar se conservan. {} para traerlo de vuelta y actualizar sus valores.
+$flatHelpControls.minimizeKey.text	Selecciona – en la barra de título o pulsa {} para ocultar el menú mientras revisas los cambios en el juego. Tu página actual y los cambios sin guardar se conservan. Púlsala de nuevo para traerlo de vuelta y actualizar sus valores.
 
 ; The Help page
 $helpPage.intro	El menú no pausa el juego, así que ves los cambios en el mundo a medida que los haces. Los controles de abajo reflejan tu configuración actual de botones.
@@ -790,6 +791,8 @@ $ownSpec.main.openMenuKey	Tecla de apertura
 $ownSpec.main.openMenuKey.help	La tecla que abre y cierra el menú, y lo vuelve a mostrar cuando está minimizado, con Ctrl, Alt y Mayús mantenidas. Mientras hay un mando conectado, la segunda casilla es su botón.
 $ownSpec.main.openMenuPad	Tecla de apertura (mando)
 $ownSpec.main.openMenuPad.help	El botón del mando que abre y cierra el menú, o un acorde: mantén botones, pulsa el último y suelta. Sus botones también llegan al juego.
+$ownSpec.main.minimizeMenuKey	Tecla de minimizar
+$ownSpec.main.minimizeMenuKey.help	La tecla que minimiza el menú abierto y lo vuelve a mostrar cuando está minimizado, con Ctrl, Alt y Mayús mantenidas. No hace nada mientras el menú está cerrado.
 $ownSpec.section.sizeAndPlace.help	La ventana del menú, que también se ajusta al moverla y redimensionarla con el ratón, y la lista de mods que contiene.
 $ownSpec.panel.screenWidth	Ancho
 $ownSpec.panel.screenWidth.help	Cuánto del ancho de la pantalla ocupa la ventana. Una ventana más ancha tiene más espacio para sus filas.

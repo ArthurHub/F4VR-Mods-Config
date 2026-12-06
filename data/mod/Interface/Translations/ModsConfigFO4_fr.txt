@@ -188,6 +188,7 @@ $flatHelpControls.back.text	Appuyez sur Échap pour fermer une fenêtre, annuler
 $flatHelpControls.type	Saisir
 $flatHelpControls.type.text	Sélectionnez un champ de texte et tapez au clavier.
 $flatHelpControls.minimize.text	Sélectionnez – dans la barre de titre pour cacher le menu pendant que vous examinez les changements en jeu. Votre page actuelle et vos modifications non enregistrées sont conservées. {} pour le faire revenir et actualiser ses valeurs.
+$flatHelpControls.minimizeKey.text	Sélectionnez – dans la barre de titre ou appuyez sur {} pour cacher le menu pendant que vous examinez les changements en jeu. Votre page actuelle et vos modifications non enregistrées sont conservées. Appuyez de nouveau dessus pour le faire revenir et actualiser ses valeurs.
 
 ; The Help page
 $helpPage.intro	Le menu ne met pas le jeu en pause : vous voyez les changements dans le monde à mesure que vous les faites. Les commandes ci-dessous reflètent votre configuration actuelle des boutons.
@@ -790,6 +791,8 @@ $ownSpec.main.openMenuKey	Touche d'ouverture
 $ownSpec.main.openMenuKey.help	La touche qui ouvre et ferme le menu, et le réaffiche quand il est réduit, avec Ctrl, Alt et Maj maintenues. Quand une manette est connectée, la deuxième case est son bouton.
 $ownSpec.main.openMenuPad	Touche d'ouverture (manette)
 $ownSpec.main.openMenuPad.help	Le bouton de la manette qui ouvre et ferme le menu, ou un accord : maintenez des boutons, appuyez sur le dernier, et relâchez. Ses boutons arrivent aussi au jeu.
+$ownSpec.main.minimizeMenuKey	Touche de réduction
+$ownSpec.main.minimizeMenuKey.help	La touche qui réduit le menu ouvert et le réaffiche quand il est réduit, avec Ctrl, Alt et Maj maintenues. Elle ne fait rien quand le menu est fermé.
 $ownSpec.section.sizeAndPlace.help	La fenêtre du menu, que la déplacer et la redimensionner à la souris règle aussi, et la liste des mods qu'elle contient.
 $ownSpec.panel.screenWidth	Largeur
 $ownSpec.panel.screenWidth.help	La part de la largeur de l'écran que prend la fenêtre. Une fenêtre plus large a plus de place pour ses lignes.

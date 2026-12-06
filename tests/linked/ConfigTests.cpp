@@ -51,6 +51,7 @@ iVersion = 1
     CHECK(main["bHighlightHelp"].value<bool>() == false);
     // the flat keys keep the shipped defaults, and the old section is not written
     CHECK(main["sOpenMenuKey"].value<std::string>() == "36");
+    CHECK(main["sMinimizeMenuKey"].value<std::string>() == "Shift+36");
     CHECK_FALSE(latest.table().contains("ModsConfigFO4VR"));
 }
 

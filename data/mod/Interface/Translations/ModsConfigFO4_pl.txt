@@ -189,6 +189,7 @@ $flatHelpControls.back.text	Naciśnij Esc, aby zamknąć okienko, anulować edyc
 $flatHelpControls.type	Pisanie
 $flatHelpControls.type.text	Wybierz pole tekstowe i pisz na klawiaturze.
 $flatHelpControls.minimize.text	Wybierz – na pasku tytułu, aby ukryć menu i obejrzeć zmiany w grze. Bieżąca strona i niezapisane zmiany zostają zachowane. {}, aby je przywrócić i odświeżyć wartości.
+$flatHelpControls.minimizeKey.text	Wybierz – na pasku tytułu lub naciśnij {}, aby ukryć menu i obejrzeć zmiany w grze. Bieżąca strona i niezapisane zmiany zostają zachowane. Naciśnij go ponownie, aby je przywrócić i odświeżyć wartości.
 
 ; The Help page
 $helpPage.intro	Menu nie pauzuje gry, więc widzisz zmiany w świecie na bieżąco. Poniższe sterowanie odpowiada twojemu obecnemu układowi przycisków.
@@ -791,6 +792,8 @@ $ownSpec.main.openMenuKey	Klawisz otwierania
 $ownSpec.main.openMenuKey.help	Klawisz, który otwiera i zamyka menu oraz pokazuje je znowu po zminimalizowaniu, z przytrzymanymi Ctrl, Alt i Shift. Gdy pad jest podłączony, drugie pole to jego przycisk.
 $ownSpec.main.openMenuPad	Klawisz otwierania (pad)
 $ownSpec.main.openMenuPad.help	Przycisk pada, który otwiera i zamyka menu, albo akord: przytrzymaj przyciski, naciśnij ostatni i puść. Jego przyciski nadal docierają też do gry.
+$ownSpec.main.minimizeMenuKey	Klawisz minimalizacji
+$ownSpec.main.minimizeMenuKey.help	Klawisz, który minimalizuje otwarte menu i pokazuje je znowu po zminimalizowaniu, z przytrzymanymi Ctrl, Alt i Shift. Gdy menu jest zamknięte, nic nie robi.
 $ownSpec.section.sizeAndPlace.help	Okno menu, które ustawia się też, przesuwając je i zmieniając jego rozmiar myszą, oraz lista modów w nim.
 $ownSpec.panel.screenWidth	Szerokość
 $ownSpec.panel.screenWidth.help	Jaką część szerokości ekranu zajmuje okno. Szersze okno ma więcej miejsca na wiersze.

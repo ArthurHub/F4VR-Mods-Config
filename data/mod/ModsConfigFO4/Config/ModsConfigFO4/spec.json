@@ -446,6 +446,15 @@
           "default": "272+276",
           "storage": { "path": ["Main", "sOpenMenuPad"] }
         },
+        {
+          "type": "keyBinding",
+          "id": "minimizeKey",
+          "valueType": "string",
+          "text": "$ownSpec.main.minimizeMenuKey",
+          "help": "$ownSpec.main.minimizeMenuKey.help",
+          "default": "Shift+36",
+          "storage": { "path": ["Main", "sMinimizeMenuKey"] }
+        },
         { "type": "spacer" },
         {
           "type": "section",

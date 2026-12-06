@@ -715,7 +715,7 @@ namespace mods_config::menu
             .recenter = g_config.panel.recenterBinding,
             .leftHanded = leftHanded }));
 #else
-        _fullPanel.setControls(ui::flatMenuControls(ui::openKeysName({ g_config.openMenuKey, g_config.openMenuPad })));
+        _fullPanel.setControls(ui::flatMenuControls(ui::openKeysName({ g_config.openMenuKey, g_config.openMenuPad }), ui::openKeysName({ g_config.minimizeMenuKey })));
         // on flat the mouse drags the gap beside the tree, and the width it leaves is kept
         _fullPanel.setTreeResized([this](const float width) {
             _treeWidthToSave = width;

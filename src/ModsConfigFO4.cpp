@@ -241,6 +241,13 @@ namespace mods_config
             } else if (!_menu.isOpen() && !game::isGameMenuTakingInput()) {
                 _menu.open();
             }
+        } else if (!_menu.isTyping() && game::GameInput::get().wasPressed(g_config.minimizeMenuKey)) {
+            // the minimize key does what the title bar's - does, and restores as the open key does; nothing while closed
+            if (_menu.isMinimized()) {
+                _menu.requestRestore();
+            } else if (_menu.isOpen() && !_menu.isWaitingForKey()) {
+                _menu.requestMinimize();
+            }
         }
 #endif
 

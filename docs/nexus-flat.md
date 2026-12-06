@@ -20,7 +20,7 @@ A modern configuration menu for Fallout 4 mods. Access your existing MCM menus a
 [size=3][b]Useful controls:[/b][/size]
 [list]
 [*][size=3][b]Move and resize:[/b] Drag the window to move it, and its bottom corners to resize it. Drag the gap beside the mod list to widen the list.[/size][/*]
-[*][size=3][b]Minimize:[/b] Use the – button in the title bar. Press the open key, Home, to bring it back without losing your place or changes.[/size][/*]
+[*][size=3][b]Minimize:[/b] Use the – button in the title bar, or press Shift+Home. Press Home or Shift+Home to bring it back without losing your place or changes.[/size][/*]
 [*][size=3][b]Help:[/b] Select [color=#ffd966][b]? Help[/b][/color] in the title bar to see the controls and tips.[/size][/*]
 [/list]
 

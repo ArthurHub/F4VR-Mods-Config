@@ -69,6 +69,7 @@ namespace mods_config
 
         openMenuKey = getKeyComboValue(config, DEFAULT_SECTION, "sOpenMenuKey", { .modifiers = 0, .held = {}, .key = OPEN_MENU_KEY });
         openMenuPad = getKeyComboValue(config, DEFAULT_SECTION, "sOpenMenuPad", { .modifiers = 0, .held = { PAD_LS }, .key = PAD_A });
+        minimizeMenuKey = getKeyComboValue(config, DEFAULT_SECTION, "sMinimizeMenuKey", { .modifiers = input::MODIFIER_SHIFT, .held = {}, .key = OPEN_MENU_KEY });
 
         // a panel has a size and stands in front of the player, and its window is on the screen, whatever the file says
         panel = imgui::readPanelSettings(config, panelDefaults());

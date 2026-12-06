@@ -188,6 +188,7 @@ $flatHelpControls.back.text	Premi Esc per chiudere una finestra, annullare una m
 $flatHelpControls.type	Scrivi
 $flatHelpControls.type.text	Seleziona un campo di testo e scrivi con la tastiera.
 $flatHelpControls.minimize.text	Seleziona – nella barra del titolo per nascondere il menu mentre osservi le modifiche nel gioco. La pagina attuale e le modifiche non salvate vengono conservate. {} per farlo tornare e aggiornarne i valori.
+$flatHelpControls.minimizeKey.text	Seleziona – nella barra del titolo o premi {} per nascondere il menu mentre osservi le modifiche nel gioco. La pagina attuale e le modifiche non salvate vengono conservate. Premilo di nuovo per farlo tornare e aggiornarne i valori.
 
 ; The Help page
 $helpPage.intro	Il menu non mette in pausa il gioco, quindi vedi le modifiche nel mondo mentre le fai. I comandi qui sotto rispecchiano la tua configurazione attuale dei tasti.
@@ -790,6 +791,8 @@ $ownSpec.main.openMenuKey	Tasto di apertura
 $ownSpec.main.openMenuKey.help	Il tasto che apre e chiude il menu, e lo mostra di nuovo quando è ridotto a icona, con Ctrl, Alt e Maiusc tenuti premuti. Mentre un gamepad è collegato, la seconda casella è il suo pulsante.
 $ownSpec.main.openMenuPad	Tasto di apertura (gamepad)
 $ownSpec.main.openMenuPad.help	Il pulsante del gamepad che apre e chiude il menu, o un accordo: tieni premuti dei pulsanti, premi l'ultimo e rilascia. I suoi pulsanti arrivano comunque anche al gioco.
+$ownSpec.main.minimizeMenuKey	Tasto di riduzione
+$ownSpec.main.minimizeMenuKey.help	Il tasto che riduce a icona il menu aperto e lo mostra di nuovo quando è ridotto a icona, con Ctrl, Alt e Maiusc tenuti premuti. Non fa nulla mentre il menu è chiuso.
 $ownSpec.section.sizeAndPlace.help	La finestra del menu, che si imposta anche spostandola e ridimensionandola con il mouse, e l'elenco delle mod al suo interno.
 $ownSpec.panel.screenWidth	Larghezza
 $ownSpec.panel.screenWidth.help	Quanta larghezza dello schermo occupa la finestra. Una finestra più larga ha più spazio per le sue righe.

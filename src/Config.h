@@ -33,6 +33,9 @@ namespace mods_config
         model::KeyCombo openMenuKey;
         model::KeyCombo openMenuPad;
 
+        // Flat: the key that minimizes the open config menu and restores a minimized one, Shift-Home by default
+        model::KeyCombo minimizeMenuKey;
+
         // Help in the menu's title bar stands out, until the player first opens the Help page
         bool highlightHelp = false;
 

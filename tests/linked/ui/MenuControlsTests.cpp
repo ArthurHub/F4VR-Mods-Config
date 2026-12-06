@@ -132,7 +132,7 @@ TEST_CASE("MenuControls: the Help page's Navigation has the controls of the conf
 
 TEST_CASE("MenuControls: the Help page's Navigation on flat has the open key, the mouse, Esc and typing")
 {
-    const auto controls = ui::flatMenuControls("F10");
+    const auto controls = ui::flatMenuControls("F10", "");
     CHECK(namesOf(controls) == Names{ "Open / Close", "Point and select", "Back", "Type", "Navigate pages", "Minimize" });
     CHECK(controls[0].text == "Press F10 to open or close the menu. This also restores a minimized menu.");
     CHECK(controls[2].text ==
@@ -145,7 +145,7 @@ TEST_CASE("MenuControls: the Help page's Navigation on flat has the open key, th
 
 TEST_CASE("MenuControls: on flat with no open key, the Help page opens the menu from the pause menu")
 {
-    const auto controls = ui::flatMenuControls("");
+    const auto controls = ui::flatMenuControls("", "");
     CHECK(controls[0].text ==
           "Select MODS CONFIG FO4 in the pause menu's Settings to open the menu. This also restores a minimized menu. "
           "Set a key to open or close it on the Panel page.");
@@ -153,6 +153,14 @@ TEST_CASE("MenuControls: on flat with no open key, the Help page opens the menu 
           "Select \xE2\x80\x93 in the title bar to hide the menu while inspecting changes in-game. "
           "Your current page and unsaved edits are preserved. Select MODS CONFIG FO4 in the pause menu's Settings to bring it back and refresh its "
           "values.");
+}
+
+TEST_CASE("MenuControls: on flat with a minimize key, the Help page's Minimize has the key")
+{
+    const auto controls = ui::flatMenuControls("Home", "Shift-Home");
+    CHECK(controls[5].text ==
+          "Select \xE2\x80\x93 in the title bar or press Shift-Home to hide the menu while inspecting changes in-game. "
+          "Your current page and unsaved edits are preserved. Press it again to bring it back and refresh its values.");
 }
 
 TEST_CASE("MenuControls: the open keys are named as their rows show them, joined by or, and none is left out")
