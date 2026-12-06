@@ -1,6 +1,7 @@
 ## v1.2.0
 
-- **Translations:** the menu comes in German, French, Spanish, Italian, Polish, Brazilian Portuguese and Russian too. It follows your game's language where it has a translation, and **Language**, on the menu's own front page, picks another. [Translating the Menu](translating.md).
+- **Translations:** the menu comes in German, French, Spanish, Italian, Polish, Brazilian Portuguese, Russian, Japanese, Chinese (Traditional and Simplified) and Korean too. It follows your game's language where it has a translation, and **Language**, on the menu's own front page, picks another. [Translating the Menu](translating.md).
+- **Chinese, Japanese and Korean** show in the menu and on the VR wrist, in the menu's texts and any mod's, from Windows' own fonts in the shapes of your language, loaded only when such a letter is first shown. Their text wraps between characters, and a line never starts with `。` or `」`.
 - The VR keyboard's Shift, Caps, Backspace and Enter are symbols.
 - The menu's own Controls and Pointer pages are now on its Panel page: the bindings in their own section, and the pointer in a section folded at first. **Min mods to group by category** moved from the Panel page to the top of the Categories page, and the list is grouped from 15 mods, not 20.
 - For mod authors: a config spec's and a quick launch entry's `$` tokens are looked up in the mod's own `<modName>_<language>.txt` first, in the menu's language, also without a game plugin.

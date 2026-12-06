@@ -5,7 +5,7 @@ What is left to build, in order, and the design questions still open. The design
 ## How the work is done
 
 - One commit at a time, reviewed and tried in the game before it is committed. A milestone ends with its "done when", tried in the headset.
-- Numbering: mod commits `M`, framework `F`, devbench (its own repository) `D`. A new commit takes the next free number: M191, F105, D2.
+- Numbering: mod commits `M`, framework `F`, devbench (its own repository) `D`. A new commit takes the next free number: M195, F111, D2.
 - Game-free code is unit tested ([testing](../agents/testing.md)); the commit that draws a control adds its parsing and tests.
 - A commit that settles an open question updates the design docs.
 
@@ -39,7 +39,17 @@ What is left to build, in order, and the design questions still open. The design
 | M189 | mod       | The shipped translations give the wrist buttons' words                         |
 | F104 | framework | Overlay text draws its glyphs as it needs them, in any script the font has     |
 | M190 | mod       | The framework's overlay text in any script                                     |
-| F98  | framework | imgui: glyphs beyond Western European languages, if a translation needs them   |
+| F98  | framework | The CJK fonts of Windows, mapped on need, ordered by the text's language       |
+| F105 | framework | A line break rule for CJK text, with kinsoku                                   |
+| F106 | framework | Overlay text draws CJK from the CJK fonts                                      |
+| F107 | framework | ImGui canvases draw CJK from the CJK fonts                                     |
+| F108 | framework | Wrapped text breaks CJK by the rule; `controls::paragraph`                     |
+| M191 | mod       | The menu's wrapped texts on `controls::paragraph`                              |
+| F109 | framework | Wrapped text keeps its line breaks                                             |
+| M192 | mod       | Page texts keep their line breaks                                              |
+| M193 | mod       | The menu ships Japanese, Traditional and Simplified Chinese, Korean            |
+| M194 | mod       | docs: CJK                                                                      |
+| F110 | framework | Flat: typing CJK through the Windows IME                                       |
 
 How a mod's own texts are translated, the same in every mod on the framework (Cheat Tools moves to it in its own series):
 
@@ -64,7 +74,10 @@ How a mod's own texts are translated, the same in every mod on the framework (Ch
 - **M186**, **M188**: the mod ships `ModsConfigFO4_<language>.txt` in `data/mod/Interface/Translations`, UTF-8, translated by machine and open to fixes, for every language of the game whose letters Roboto has. A unit test checks each has every key of the English and the framework's, with its values (`{}`, `{1}`, their formats) and tags. Polish and Russian have more plural forms than `.one` and `.other`, so their `.other` puts the number where any form reads right (`Niezapisane zmiany: 5`). Japanese and Chinese wait for F98.
 - **F103**, **M189**: the words under a minimized panel's Restore and Exit wrist buttons are `f4cf.wrist.restore` and `f4cf.wrist.exit`, looked up as the buttons show. A long word draws smaller to fit, so German and Russian take shorter ones (`ANZEIGEN`, `ПОКАЗАТЬ`), which their help texts name.
 - **F104**, **M190**: the VR overlay's text (the wrist buttons, Adjust in world) baked only ASCII and Latin-1, so Russian and Polish drew as `?`. Its glyphs are now drawn on a worker as text needs them, into a 2048x2048 atlas on the GPU; a glyph comes from the first font in a list that has it, where F98 adds a CJK font.
-- **F98**: the canvas font is the embedded Roboto (Latin, Greek, Cyrillic, Vietnamese). Chinese, Japanese, Korean or Arabic text needs a fallback font merged into it.
+- **F98**, **F106**, **F107**: a CJK character the main font lacks comes from Windows' Yu Gothic Medium, Microsoft YaHei, Microsoft JhengHei Bold or Malgun Gothic (and their bolds for the bold face), mapped read-only on Windows' thread pool the first time one is drawn, or as a renderer starts where the text's language is CJK, and drawn as a one-em blank until then. The language's font comes first (`ja` Yu Gothic, `cn` JhengHei, `zhhans` and any other YaHei, `ko` Malgun), scaled to the main font's em; a new language reorders them. Arabic and other scripts that need shaping are not drawn.
+- **F105**, **F108**, **M191**: wrapped text breaks between Chinese and Japanese characters, with kinsoku (no line starts with `。` or `」`); Korean breaks at its spaces, and a CJK word too long for a line is cut between its letters. The menu's wrapped texts go through `controls::paragraph`, as ImGui's own wrap knows none of it; **F109**, **M192** keep their line breaks.
+- **M193**: the menu ships `ja`, `cn` (Traditional), `zhhans` (Simplified) and `ko`, translated by machine; a `[.render]` test draws each language's pages.
+- **F110**: in flat Fallout 4, CJK is typed through the player's Windows IME, in borderless only. The VR keyboard types no CJK.
 
 ### 15. Advanced features
 
