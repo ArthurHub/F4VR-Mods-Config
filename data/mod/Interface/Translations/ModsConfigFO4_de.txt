@@ -750,7 +750,7 @@ $ownSpec.button.wiki.help.flat	Öffnet das Wiki von Mods Config FO4 in deinem Br
 $ownSpec.button.open	Öffnen
 $ownSpec.front.helpText	Siehe ? / Hilfe in der Titelleiste, wie das Menü funktioniert.
 $ownSpec.page.panel	Panel
-$ownSpec.page.panel.help	Wie groß das Menü ist und wo es steht.
+$ownSpec.page.panel.help	Wie groß das Menü ist und wo es steht, die Tasten, die es bedienen, und sein Zeiger.
 $ownSpec.section.sizeAndPlace	Größe und Ort
 $ownSpec.panel.scale	Skalierung
 $ownSpec.panel.scale.help	Wie groß das Menü ist, mit seinem Text und seinen Zeilen. Um es besser zu lesen, mache es größer oder hole es näher.
@@ -810,8 +810,6 @@ $ownSpec.gamepad.cursorSpeed	Cursorgeschwindigkeit
 $ownSpec.gamepad.cursorSpeed.help	Wie schnell der rechte Stick den Cursor bewegt, wenn er ganz durchgedrückt ist, in Bildschirmhöhen pro Sekunde. Ein kleinerer Ausschlag bewegt ihn langsamer.
 $ownSpec.gamepad.scrollSpeed	Scrollgeschwindigkeit
 $ownSpec.gamepad.scrollSpeed.help	Wie schnell der linke Stick scrollt, wenn er ganz durchgedrückt ist, in Textzeilen pro Sekunde.
-$ownSpec.page.controls	Steuerung
-$ownSpec.page.controls.help	Die Tasten, die das Menü öffnen, bewegen und bedienen.
 $ownSpec.section.bindings	Belegungen
 $ownSpec.main.openMenuBinding	Menü öffnen
 $ownSpec.main.openMenuBinding.help	Öffnet und schließt dieses Menü. Mit installiertem FRIK öffnet sich FRIKs eigene Konfiguration nicht mehr damit.
@@ -821,11 +819,10 @@ $ownSpec.panel.moveBinding	Menü bewegen
 $ownSpec.panel.moveBinding.help	Zeige auf das Menü und halte dies an dieser Hand: Das Menü folgt der Hand, bis du loslässt. Mache es länger als das Tippen für Zurück auf derselben Taste.
 $ownSpec.panel.recenterBinding	Menü zentrieren
 $ownSpec.panel.recenterBinding.help	Holt das Menü vor dich zurück, wohin du jetzt schaust, auch nachdem du es bewegt hast.
-$ownSpec.section.feedback	Rückmeldung
 $ownSpec.pointer.pressHaptic	Druck-Haptik
 $ownSpec.pointer.pressHaptic.help	Der Impuls, den die zeigende Hand bekommt, wenn ihr Druck etwas bewirkt, etwa die Seite einer Mod zeigt.
-$ownSpec.page.pointer	Zeiger
-$ownSpec.page.pointer.help	Der Strahl aus deiner Hand und die Markierung, wo er auf das Menü trifft.
+$ownSpec.section.pointer	Zeiger
+$ownSpec.section.pointer.help	Der Strahl aus deiner Hand und die Markierung, wo er auf das Menü trifft.
 $ownSpec.section.ray	Strahl
 $ownSpec.pointer.rayColor	Farbe
 $ownSpec.pointer.rayColor.help	Die Farbe des Strahls und wie deckend er ist.

@@ -750,7 +750,7 @@ $ownSpec.button.wiki.help.flat	Apre la wiki di Mods Config FO4 nel browser.
 $ownSpec.button.open	Apri
 $ownSpec.front.helpText	Vedi ? / Aiuto, nella barra del titolo, per come funziona il menu.
 $ownSpec.page.panel	Pannello
-$ownSpec.page.panel.help	Quanto è grande il menu, e dove si trova.
+$ownSpec.page.panel.help	Quanto è grande il menu e dove si trova, i tasti che lo fanno funzionare e il suo puntatore.
 $ownSpec.section.sizeAndPlace	Dimensione e posizione
 $ownSpec.panel.scale	Scala
 $ownSpec.panel.scale.help	Quanto è grande il menu, con il suo testo e le sue righe. Per leggerlo meglio, ingrandiscilo o avvicinalo.
@@ -810,8 +810,6 @@ $ownSpec.gamepad.cursorSpeed	Velocità del cursore
 $ownSpec.gamepad.cursorSpeed.help	Quanto velocemente la levetta destra muove il cursore spinta a fondo, in altezze dello schermo al secondo. Una spinta minore lo muove più lentamente.
 $ownSpec.gamepad.scrollSpeed	Velocità di scorrimento
 $ownSpec.gamepad.scrollSpeed.help	Quanto velocemente scorre la levetta sinistra spinta a fondo, in righe di testo al secondo.
-$ownSpec.page.controls	Comandi
-$ownSpec.page.controls.help	I tasti che aprono, spostano e fanno funzionare il menu.
 $ownSpec.section.bindings	Associazioni
 $ownSpec.main.openMenuBinding	Apri il menu
 $ownSpec.main.openMenuBinding.help	Apre e chiude questo menu. Con FRIK installato, la configurazione propria di FRIK non si apre più con esso.
@@ -821,11 +819,10 @@ $ownSpec.panel.moveBinding	Sposta il menu
 $ownSpec.panel.moveBinding.help	Punta il menu e tieni premuto questo su quella mano: il menu segue la mano finché non rilasci. Rendilo più lungo del tocco di Indietro sullo stesso tasto.
 $ownSpec.panel.recenterBinding	Ricentra il menu
 $ownSpec.panel.recenterBinding.help	Riporta il menu davanti a te, dove guardi ora, anche dopo averlo spostato.
-$ownSpec.section.feedback	Feedback
 $ownSpec.pointer.pressHaptic	Aptica alla pressione
 $ownSpec.pointer.pressHaptic.help	L'impulso che riceve la mano che punta quando la sua pressione fa qualcosa, come mostrare la pagina di una mod.
-$ownSpec.page.pointer	Puntatore
-$ownSpec.page.pointer.help	Il raggio dalla tua mano, e il segno dove incontra il menu.
+$ownSpec.section.pointer	Puntatore
+$ownSpec.section.pointer.help	Il raggio dalla tua mano, e il segno dove incontra il menu.
 $ownSpec.section.ray	Raggio
 $ownSpec.pointer.rayColor	Colore
 $ownSpec.pointer.rayColor.help	Il colore del raggio, e quanto è opaco.

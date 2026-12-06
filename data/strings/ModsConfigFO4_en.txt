@@ -751,7 +751,7 @@ $ownSpec.button.wiki.help.flat	Opens the Mods Config FO4 wiki in your browser.
 $ownSpec.button.open	Open
 $ownSpec.front.helpText	See ? / Help, in the title bar, for how the menu works.
 $ownSpec.page.panel	Panel
-$ownSpec.page.panel.help	How big the menu is, and where it stands.
+$ownSpec.page.panel.help	How big the menu is and where it stands, the buttons that work it, and its pointer.
 $ownSpec.section.sizeAndPlace	Size and place
 $ownSpec.panel.scale	Scale
 $ownSpec.panel.scale.help	How large the menu is, with its text and its rows. To read it better, make it larger or bring it nearer.
@@ -811,8 +811,6 @@ $ownSpec.gamepad.cursorSpeed	Cursor speed
 $ownSpec.gamepad.cursorSpeed.help	How fast the right stick moves the cursor pushed all the way, in the screen's heights a second. A smaller push moves it slower.
 $ownSpec.gamepad.scrollSpeed	Scroll speed
 $ownSpec.gamepad.scrollSpeed.help	How fast the left stick scrolls pushed all the way, in lines of text a second.
-$ownSpec.page.controls	Controls
-$ownSpec.page.controls.help	The buttons that open, move and work the menu.
 $ownSpec.section.bindings	Bindings
 $ownSpec.main.openMenuBinding	Open the menu
 $ownSpec.main.openMenuBinding.help	Opens and closes this menu. With FRIK installed, FRIK's own config no longer opens with it.
@@ -822,11 +820,10 @@ $ownSpec.panel.moveBinding	Move the menu
 $ownSpec.panel.moveBinding.help	Point at the menu and hold this on that hand: the menu follows the hand until you let go. Make it longer than Back's tap on the same button.
 $ownSpec.panel.recenterBinding	Recenter the menu
 $ownSpec.panel.recenterBinding.help	Brings the menu back in front of you, where you look now, also after you moved it.
-$ownSpec.section.feedback	Feedback
 $ownSpec.pointer.pressHaptic	Press haptic
 $ownSpec.pointer.pressHaptic.help	The pulse the hand that points gets when its press does something, as showing a mod's page.
-$ownSpec.page.pointer	Pointer
-$ownSpec.page.pointer.help	The ray from your hand, and the mark where it meets the menu.
+$ownSpec.section.pointer	Pointer
+$ownSpec.section.pointer.help	The ray from your hand, and the mark where it meets the menu.
 $ownSpec.section.ray	Ray
 $ownSpec.pointer.rayColor	Color
 $ownSpec.pointer.rayColor.help	The ray's color, and how opaque it is.

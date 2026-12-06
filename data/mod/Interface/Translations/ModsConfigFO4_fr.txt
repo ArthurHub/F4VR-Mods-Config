@@ -750,7 +750,7 @@ $ownSpec.button.wiki.help.flat	Ouvre le wiki de Mods Config FO4 dans votre navig
 $ownSpec.button.open	Ouvrir
 $ownSpec.front.helpText	Voir ? / Aide, dans la barre de titre, pour savoir comment fonctionne le menu.
 $ownSpec.page.panel	Panneau
-$ownSpec.page.panel.help	La taille du menu, et où il se tient.
+$ownSpec.page.panel.help	La taille du menu et où il se tient, les boutons qui le font fonctionner, et son pointeur.
 $ownSpec.section.sizeAndPlace	Taille et place
 $ownSpec.panel.scale	Échelle
 $ownSpec.panel.scale.help	La taille du menu, avec son texte et ses lignes. Pour mieux le lire, agrandissez-le ou rapprochez-le.
@@ -810,8 +810,6 @@ $ownSpec.gamepad.cursorSpeed	Vitesse du curseur
 $ownSpec.gamepad.cursorSpeed.help	La vitesse à laquelle le stick droit déplace le curseur poussé à fond, en hauteurs d'écran par seconde. Une poussée plus faible le déplace plus lentement.
 $ownSpec.gamepad.scrollSpeed	Vitesse de défilement
 $ownSpec.gamepad.scrollSpeed.help	La vitesse à laquelle le stick gauche fait défiler poussé à fond, en lignes de texte par seconde.
-$ownSpec.page.controls	Commandes
-$ownSpec.page.controls.help	Les boutons qui ouvrent, déplacent et font fonctionner le menu.
 $ownSpec.section.bindings	Associations
 $ownSpec.main.openMenuBinding	Ouvrir le menu
 $ownSpec.main.openMenuBinding.help	Ouvre et ferme ce menu. Avec FRIK installé, la configuration propre à FRIK ne s'ouvre plus avec.
@@ -821,11 +819,10 @@ $ownSpec.panel.moveBinding	Déplacer le menu
 $ownSpec.panel.moveBinding.help	Pointez le menu et maintenez ceci sur cette main : le menu suit la main jusqu'à ce que vous relâchiez. Rendez-le plus long que l'appui bref de Retour sur le même bouton.
 $ownSpec.panel.recenterBinding	Recentrer le menu
 $ownSpec.panel.recenterBinding.help	Ramène le menu devant vous, là où vous regardez, même après l'avoir déplacé.
-$ownSpec.section.feedback	Retour haptique
 $ownSpec.pointer.pressHaptic	Haptique d'appui
 $ownSpec.pointer.pressHaptic.help	La vibration que reçoit la main qui pointe quand son appui fait quelque chose, comme afficher la page d'un mod.
-$ownSpec.page.pointer	Pointeur
-$ownSpec.page.pointer.help	Le rayon issu de votre main, et la marque là où il touche le menu.
+$ownSpec.section.pointer	Pointeur
+$ownSpec.section.pointer.help	Le rayon issu de votre main, et la marque là où il touche le menu.
 $ownSpec.section.ray	Rayon
 $ownSpec.pointer.rayColor	Couleur
 $ownSpec.pointer.rayColor.help	La couleur du rayon, et son opacité.

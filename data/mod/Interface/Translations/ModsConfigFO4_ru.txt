@@ -751,7 +751,7 @@ $ownSpec.button.wiki.help.flat	Открывает вики Mods Config FO4 в б
 $ownSpec.button.open	Открыть
 $ownSpec.front.helpText	Как работает меню, см. ? / Справка в строке заголовка.
 $ownSpec.page.panel	Панель
-$ownSpec.page.panel.help	Насколько велико меню и где оно стоит.
+$ownSpec.page.panel.help	Насколько велико меню и где оно стоит, кнопки, которые им управляют, и его указатель.
 $ownSpec.section.sizeAndPlace	Размер и место
 $ownSpec.panel.scale	Масштаб
 $ownSpec.panel.scale.help	Насколько велико меню, с его текстом и строками. Чтобы читать лучше, увеличьте его или приблизьте.
@@ -811,8 +811,6 @@ $ownSpec.gamepad.cursorSpeed	Скорость курсора
 $ownSpec.gamepad.cursorSpeed.help	Как быстро правый стик двигает курсор при отклонении до упора, в высотах экрана в секунду. Меньшее отклонение двигает его медленнее.
 $ownSpec.gamepad.scrollSpeed	Скорость прокрутки
 $ownSpec.gamepad.scrollSpeed.help	Как быстро прокручивает левый стик при отклонении до упора, в строках текста в секунду.
-$ownSpec.page.controls	Управление
-$ownSpec.page.controls.help	Кнопки, которые открывают, перемещают меню и управляют им.
 $ownSpec.section.bindings	Привязки
 $ownSpec.main.openMenuBinding	Открыть меню
 $ownSpec.main.openMenuBinding.help	Открывает и закрывает это меню. Если установлен FRIK, его собственная настройка этим больше не открывается.
@@ -822,11 +820,10 @@ $ownSpec.panel.moveBinding	Переместить меню
 $ownSpec.panel.moveBinding.help	Наведитесь на меню и удерживайте это на той же руке: меню следует за рукой, пока вы не отпустите. Сделайте это дольше, чем касание-нажатие Назад на той же кнопке.
 $ownSpec.panel.recenterBinding	Центрировать меню
 $ownSpec.panel.recenterBinding.help	Возвращает меню перед вами, туда, куда вы сейчас смотрите, даже после того, как вы его переместили.
-$ownSpec.section.feedback	Отклик
 $ownSpec.pointer.pressHaptic	Отклик нажатия
 $ownSpec.pointer.pressHaptic.help	Импульс, который получает наводящаяся рука, когда ее нажатие что-то делает, например показывает страницу мода.
-$ownSpec.page.pointer	Указатель
-$ownSpec.page.pointer.help	Луч из вашей руки и метка там, где он встречает меню.
+$ownSpec.section.pointer	Указатель
+$ownSpec.section.pointer.help	Луч из вашей руки и метка там, где он встречает меню.
 $ownSpec.section.ray	Луч
 $ownSpec.pointer.rayColor	Цвет
 $ownSpec.pointer.rayColor.help	Цвет луча и его непрозрачность.

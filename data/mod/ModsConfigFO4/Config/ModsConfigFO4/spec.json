@@ -192,6 +192,64 @@
         { "type": "spacer" },
         {
           "type": "section",
+          "text": "$ownSpec.section.bindings",
+          "content": [
+            {
+              "type": "cf.inputBinding",
+              "text": "$ownSpec.main.openMenuBinding",
+              "help": "$ownSpec.main.openMenuBinding.help",
+              "default": {
+                "hand": "primary",
+                "type": "longpress",
+                "button": "thumbstick",
+                "duration": 1.0,
+                "modifier": { "hand": "offhand", "button": "thumbstick" }
+              },
+              "storage": { "path": ["Main", "kOpenMenuBinding"] }
+            },
+            {
+              "type": "cf.inputBinding",
+              "text": "$ownSpec.main.backBinding",
+              "help": "$ownSpec.main.backBinding.help",
+              "default": { "hand": "any", "type": "tap", "button": "grip" },
+              "valueOptions": {
+                "types": ["tap", "press", "release", "longpress", "double"],
+                "buttons": ["grip", "a", "b", "thumbstick"]
+              },
+              "storage": { "path": ["Main", "kBackBinding"] }
+            },
+            {
+              "type": "cf.inputBinding",
+              "text": "$ownSpec.panel.moveBinding",
+              "help": "$ownSpec.panel.moveBinding.help",
+              "default": {
+                "hand": "any",
+                "type": "hold",
+                "button": "grip",
+                "duration": 0.3
+              },
+              "valueOptions": {
+                "types": ["press", "longpress", "hold"],
+                "buttons": ["grip", "a", "b", "thumbstick"]
+              },
+              "storage": { "path": ["Panel", "kMoveBinding"] }
+            },
+            {
+              "type": "cf.inputBinding",
+              "text": "$ownSpec.panel.recenterBinding",
+              "help": "$ownSpec.panel.recenterBinding.help",
+              "default": {
+                "hand": "offhand",
+                "type": "longpress",
+                "button": "thumbstick"
+              },
+              "storage": { "path": ["Panel", "kRecenterBinding"] }
+            }
+          ]
+        },
+        { "type": "spacer" },
+        {
+          "type": "section",
           "text": "$ownSpec.section.placement",
           "help": "$ownSpec.section.placement.help",
           "isCollapsible": true,
@@ -232,6 +290,123 @@
               "default": 0.05,
               "valueOptions": { "min": 0.0, "max": 0.5, "step": 0.01 },
               "storage": { "path": ["Panel", "fMoveSmoothing"] }
+            }
+          ]
+        },
+        { "type": "spacer" },
+        {
+          "type": "section",
+          "text": "$ownSpec.section.pointer",
+          "help": "$ownSpec.section.pointer.help",
+          "isCollapsible": true,
+          "collapsed": true,
+          "content": [
+            {
+              "type": "cf.haptic",
+              "text": "$ownSpec.pointer.pressHaptic",
+              "help": "$ownSpec.pointer.pressHaptic.help",
+              "default": "Tick",
+              "storage": { "path": ["Pointer", "sPressHaptic"] }
+            },
+            { "type": "spacer" },
+            {
+              "type": "section",
+              "text": "$ownSpec.section.ray",
+              "content": [
+                {
+                  "type": "cf.color",
+                  "text": "$ownSpec.pointer.rayColor",
+                  "help": "$ownSpec.pointer.rayColor.help",
+                  "default": { "rgb": [190, 255, 190], "alpha": 200 },
+                  "valueOptions": { "sharedPresets": "pointer" },
+                  "storage": { "path": ["Pointer", "cRayColor"] }
+                },
+                {
+                  "type": "slider",
+                  "valueType": "float",
+                  "text": "$ownSpec.pointer.rayWidth",
+                  "help": "$ownSpec.pointer.rayWidth.help",
+                  "default": 0.2,
+                  "valueOptions": { "min": 0.05, "max": 1.0, "step": 0.05 },
+                  "storage": { "path": ["Pointer", "fRayWidth"] }
+                },
+                {
+                  "type": "slider",
+                  "valueType": "float",
+                  "text": "$ownSpec.pointer.rayMaxLength",
+                  "help": "$ownSpec.pointer.rayMaxLength.help",
+                  "default": 25.0,
+                  "valueOptions": { "min": 5.0, "max": 100.0, "step": 1.0 },
+                  "storage": { "path": ["Pointer", "fRayMaxLength"] }
+                },
+                {
+                  "type": "slider",
+                  "valueType": "float",
+                  "text": "$ownSpec.pointer.rayFade",
+                  "help": "$ownSpec.pointer.rayFade.help",
+                  "default": 4.0,
+                  "valueOptions": { "min": 0.0, "max": 20.0, "step": 0.5 },
+                  "storage": { "path": ["Pointer", "fRayFade"] }
+                }
+              ]
+            },
+            { "type": "spacer" },
+            {
+              "type": "section",
+              "text": "$ownSpec.section.mark",
+              "content": [
+                {
+                  "type": "cf.color",
+                  "text": "$ownSpec.pointer.markColor",
+                  "help": "$ownSpec.pointer.markColor.help",
+                  "default": { "rgb": [215, 255, 215], "alpha": 180 },
+                  "valueOptions": { "sharedPresets": "pointer" },
+                  "storage": { "path": ["Pointer", "cMarkColor"] }
+                },
+                {
+                  "type": "slider",
+                  "valueType": "float",
+                  "text": "$ownSpec.pointer.markSize",
+                  "help": "$ownSpec.pointer.markSize.help",
+                  "default": 0.45,
+                  "valueOptions": { "min": 0.1, "max": 2.0, "step": 0.05 },
+                  "storage": { "path": ["Pointer", "fMarkSize"] }
+                },
+                {
+                  "type": "cf.color",
+                  "text": "$ownSpec.pointer.markBorderColor",
+                  "help": "$ownSpec.pointer.markBorderColor.help",
+                  "default": { "rgb": [215, 255, 215], "alpha": 100 },
+                  "valueOptions": { "sharedPresets": "pointer" },
+                  "storage": { "path": ["Pointer", "cMarkBorderColor"] }
+                },
+                {
+                  "type": "slider",
+                  "valueType": "float",
+                  "text": "$ownSpec.pointer.markBorderWidth",
+                  "help": "$ownSpec.pointer.markBorderWidth.help",
+                  "default": 0.08,
+                  "valueOptions": { "min": 0.0, "max": 0.5, "step": 0.01 },
+                  "storage": { "path": ["Pointer", "fMarkBorderWidth"] }
+                }
+              ]
+            },
+            { "type": "spacer" },
+            {
+              "type": "section",
+              "text": "$ownSpec.section.position",
+              "isCollapsible": true,
+              "collapsed": true,
+              "content": [
+                {
+                  "type": "cf.transform",
+                  "text": "$ownSpec.pointer.rayOffset",
+                  "help": "$ownSpec.pointer.rayOffset.help",
+                  "default": { "pos": [-2.0, 3.0, -1.0], "rot": [-18.0, 0.0, -5.0] },
+                  "valueOptions": { "position": { "min": -10, "max": 10, "step": 0.1 }, "scale": false },
+                  "storage": { "path": ["Pointer", "tRayOffset"] }
+                }
+              ]
             }
           ]
         }
@@ -374,190 +549,6 @@
               "default": 50.0,
               "valueOptions": { "min": 0.0, "max": 100.0, "step": 1.0 },
               "storage": { "path": ["Gamepad", "fScrollSpeed"] }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "pageDisplayName": "$ownSpec.page.controls",
-      "help": "$ownSpec.page.controls.help",
-      "visibleWhen": { "game": "vr" },
-      "content": [
-        {
-          "type": "section",
-          "text": "$ownSpec.section.bindings",
-          "content": [
-            {
-              "type": "cf.inputBinding",
-              "text": "$ownSpec.main.openMenuBinding",
-              "help": "$ownSpec.main.openMenuBinding.help",
-              "default": {
-                "hand": "primary",
-                "type": "longpress",
-                "button": "thumbstick",
-                "duration": 1.0,
-                "modifier": { "hand": "offhand", "button": "thumbstick" }
-              },
-              "storage": { "path": ["Main", "kOpenMenuBinding"] }
-            },
-            {
-              "type": "cf.inputBinding",
-              "text": "$ownSpec.main.backBinding",
-              "help": "$ownSpec.main.backBinding.help",
-              "default": { "hand": "any", "type": "tap", "button": "grip" },
-              "valueOptions": {
-                "types": ["tap", "press", "release", "longpress", "double"],
-                "buttons": ["grip", "a", "b", "thumbstick"]
-              },
-              "storage": { "path": ["Main", "kBackBinding"] }
-            },
-            {
-              "type": "cf.inputBinding",
-              "text": "$ownSpec.panel.moveBinding",
-              "help": "$ownSpec.panel.moveBinding.help",
-              "default": {
-                "hand": "any",
-                "type": "hold",
-                "button": "grip",
-                "duration": 0.3
-              },
-              "valueOptions": {
-                "types": ["press", "longpress", "hold"],
-                "buttons": ["grip", "a", "b", "thumbstick"]
-              },
-              "storage": { "path": ["Panel", "kMoveBinding"] }
-            },
-            {
-              "type": "cf.inputBinding",
-              "text": "$ownSpec.panel.recenterBinding",
-              "help": "$ownSpec.panel.recenterBinding.help",
-              "default": {
-                "hand": "offhand",
-                "type": "longpress",
-                "button": "thumbstick"
-              },
-              "storage": { "path": ["Panel", "kRecenterBinding"] }
-            }
-          ]
-        },
-        { "type": "spacer" },
-        {
-          "type": "section",
-          "text": "$ownSpec.section.feedback",
-          "content": [
-            {
-              "type": "cf.haptic",
-              "text": "$ownSpec.pointer.pressHaptic",
-              "help": "$ownSpec.pointer.pressHaptic.help",
-              "default": "Tick",
-              "storage": { "path": ["Pointer", "sPressHaptic"] }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "pageDisplayName": "$ownSpec.page.pointer",
-      "help": "$ownSpec.page.pointer.help",
-      "visibleWhen": { "game": "vr" },
-      "content": [
-        {
-          "type": "section",
-          "text": "$ownSpec.section.ray",
-          "content": [
-            {
-              "type": "cf.color",
-              "text": "$ownSpec.pointer.rayColor",
-              "help": "$ownSpec.pointer.rayColor.help",
-              "default": { "rgb": [190, 255, 190], "alpha": 200 },
-              "valueOptions": { "sharedPresets": "pointer" },
-              "storage": { "path": ["Pointer", "cRayColor"] }
-            },
-            {
-              "type": "slider",
-              "valueType": "float",
-              "text": "$ownSpec.pointer.rayWidth",
-              "help": "$ownSpec.pointer.rayWidth.help",
-              "default": 0.2,
-              "valueOptions": { "min": 0.05, "max": 1.0, "step": 0.05 },
-              "storage": { "path": ["Pointer", "fRayWidth"] }
-            },
-            {
-              "type": "slider",
-              "valueType": "float",
-              "text": "$ownSpec.pointer.rayMaxLength",
-              "help": "$ownSpec.pointer.rayMaxLength.help",
-              "default": 25.0,
-              "valueOptions": { "min": 5.0, "max": 100.0, "step": 1.0 },
-              "storage": { "path": ["Pointer", "fRayMaxLength"] }
-            },
-            {
-              "type": "slider",
-              "valueType": "float",
-              "text": "$ownSpec.pointer.rayFade",
-              "help": "$ownSpec.pointer.rayFade.help",
-              "default": 4.0,
-              "valueOptions": { "min": 0.0, "max": 20.0, "step": 0.5 },
-              "storage": { "path": ["Pointer", "fRayFade"] }
-            }
-          ]
-        },
-        { "type": "spacer" },
-        {
-          "type": "section",
-          "text": "$ownSpec.section.mark",
-          "content": [
-            {
-              "type": "cf.color",
-              "text": "$ownSpec.pointer.markColor",
-              "help": "$ownSpec.pointer.markColor.help",
-              "default": { "rgb": [215, 255, 215], "alpha": 180 },
-              "valueOptions": { "sharedPresets": "pointer" },
-              "storage": { "path": ["Pointer", "cMarkColor"] }
-            },
-            {
-              "type": "slider",
-              "valueType": "float",
-              "text": "$ownSpec.pointer.markSize",
-              "help": "$ownSpec.pointer.markSize.help",
-              "default": 0.45,
-              "valueOptions": { "min": 0.1, "max": 2.0, "step": 0.05 },
-              "storage": { "path": ["Pointer", "fMarkSize"] }
-            },
-            {
-              "type": "cf.color",
-              "text": "$ownSpec.pointer.markBorderColor",
-              "help": "$ownSpec.pointer.markBorderColor.help",
-              "default": { "rgb": [215, 255, 215], "alpha": 100 },
-              "valueOptions": { "sharedPresets": "pointer" },
-              "storage": { "path": ["Pointer", "cMarkBorderColor"] }
-            },
-            {
-              "type": "slider",
-              "valueType": "float",
-              "text": "$ownSpec.pointer.markBorderWidth",
-              "help": "$ownSpec.pointer.markBorderWidth.help",
-              "default": 0.08,
-              "valueOptions": { "min": 0.0, "max": 0.5, "step": 0.01 },
-              "storage": { "path": ["Pointer", "fMarkBorderWidth"] }
-            }
-          ]
-        },
-        { "type": "spacer" },
-        {
-          "type": "section",
-          "text": "$ownSpec.section.position",
-          "isCollapsible": true,
-          "collapsed": true,
-          "content": [
-            {
-              "type": "cf.transform",
-              "text": "$ownSpec.pointer.rayOffset",
-              "help": "$ownSpec.pointer.rayOffset.help",
-              "default": { "pos": [-2.0, 3.0, -1.0], "rot": [-18.0, 0.0, -5.0] },
-              "valueOptions": { "position": { "min": -10, "max": 10, "step": 0.1 }, "scale": false },
-              "storage": { "path": ["Pointer", "tRayOffset"] }
             }
           ]
         }

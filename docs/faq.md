@@ -214,7 +214,7 @@ The menu has its own keyboard, under the panel, on every runtime, OpenComposite 
   <summary>Back closes the menu when I didn't mean to</summary>
 &#10240;
 
-Back is a tap of the grip while pointing at the menu. It closes the current popup or cancels an edit first, then goes up one level through the pages on each further tap. From Help, it returns to your page. On the menu's front page it closes the menu. A longer hold of the grip moves the menu instead. Both are bindings on the **Controls** page of the menu's own settings, as is the opening gesture.
+Back is a tap of the grip while pointing at the menu. It closes the current popup or cancels an edit first, then goes up one level through the pages on each further tap. From Help, it returns to your page. On the menu's front page it closes the menu. A longer hold of the grip moves the menu instead. Both are bindings on the **Panel** page of the menu's own settings, as is the opening gesture.
 
 </details>
 

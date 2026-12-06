@@ -751,7 +751,7 @@ $ownSpec.button.wiki.help.flat	Otwiera wiki Mods Config FO4 w przeglądarce.
 $ownSpec.button.open	Otwórz
 $ownSpec.front.helpText	Zobacz ? / Pomoc na pasku tytułu, aby dowiedzieć się, jak działa menu.
 $ownSpec.page.panel	Panel
-$ownSpec.page.panel.help	Jak duże jest menu i gdzie stoi.
+$ownSpec.page.panel.help	Jak duże jest menu i gdzie stoi, przyciski, które je obsługują, i jego wskaźnik.
 $ownSpec.section.sizeAndPlace	Rozmiar i położenie
 $ownSpec.panel.scale	Skala
 $ownSpec.panel.scale.help	Jak duże jest menu, z tekstem i wierszami. Aby lepiej je czytać, powiększ je lub przybliż.
@@ -811,8 +811,6 @@ $ownSpec.gamepad.cursorSpeed	Szybkość kursora
 $ownSpec.gamepad.cursorSpeed.help	Jak szybko prawa gałka porusza kursorem pchnięta do oporu, w wysokościach ekranu na sekundę. Słabsze pchnięcie porusza go wolniej.
 $ownSpec.gamepad.scrollSpeed	Szybkość przewijania
 $ownSpec.gamepad.scrollSpeed.help	Jak szybko lewa gałka przewija pchnięta do oporu, w wierszach tekstu na sekundę.
-$ownSpec.page.controls	Sterowanie
-$ownSpec.page.controls.help	Przyciski, które otwierają, przesuwają i obsługują menu.
 $ownSpec.section.bindings	Przypisania
 $ownSpec.main.openMenuBinding	Otwórz menu
 $ownSpec.main.openMenuBinding.help	Otwiera i zamyka to menu. Gdy FRIK jest zainstalowany, jego własna konfiguracja przestaje się tym otwierać.
@@ -822,11 +820,10 @@ $ownSpec.panel.moveBinding	Przesuń menu
 $ownSpec.panel.moveBinding.help	Wskaż menu i przytrzymaj to na tej ręce: menu podąża za ręką, aż puścisz. Ustaw dłuższe niż stuknięcie Wstecz na tym samym przycisku.
 $ownSpec.panel.recenterBinding	Wyśrodkuj menu
 $ownSpec.panel.recenterBinding.help	Przywołuje menu przed ciebie, tam gdzie teraz patrzysz, także po jego przesunięciu.
-$ownSpec.section.feedback	Sygnały zwrotne
 $ownSpec.pointer.pressHaptic	Haptyka naciśnięcia
 $ownSpec.pointer.pressHaptic.help	Impuls, który dostaje ręka wskazująca, gdy jej naciśnięcie coś robi, na przykład pokazuje stronę moda.
-$ownSpec.page.pointer	Wskaźnik
-$ownSpec.page.pointer.help	Promień z twojej ręki i znacznik tam, gdzie trafia w menu.
+$ownSpec.section.pointer	Wskaźnik
+$ownSpec.section.pointer.help	Promień z twojej ręki i znacznik tam, gdzie trafia w menu.
 $ownSpec.section.ray	Promień
 $ownSpec.pointer.rayColor	Kolor
 $ownSpec.pointer.rayColor.help	Kolor promienia i jego krycie.

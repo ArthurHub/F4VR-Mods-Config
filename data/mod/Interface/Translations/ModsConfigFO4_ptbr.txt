@@ -750,7 +750,7 @@ $ownSpec.button.wiki.help.flat	Abre a wiki do Mods Config FO4 no seu navegador.
 $ownSpec.button.open	Abrir
 $ownSpec.front.helpText	Veja ? / Ajuda, na barra de título, para saber como o menu funciona.
 $ownSpec.page.panel	Painel
-$ownSpec.page.panel.help	O tamanho do menu, e onde ele fica.
+$ownSpec.page.panel.help	O tamanho do menu e onde ele fica, os botões que o operam e o seu ponteiro.
 $ownSpec.section.sizeAndPlace	Tamanho e posição
 $ownSpec.panel.scale	Escala
 $ownSpec.panel.scale.help	O tamanho do menu, com o texto e as linhas. Para ler melhor, aumente-o ou traga-o para mais perto.
@@ -810,8 +810,6 @@ $ownSpec.gamepad.cursorSpeed	Velocidade do cursor
 $ownSpec.gamepad.cursorSpeed.help	A velocidade com que o analógico direito move o cursor empurrado até o fim, em alturas de tela por segundo. Um empurrão menor o move mais devagar.
 $ownSpec.gamepad.scrollSpeed	Velocidade de rolagem
 $ownSpec.gamepad.scrollSpeed.help	A velocidade com que o analógico esquerdo rola empurrado até o fim, em linhas de texto por segundo.
-$ownSpec.page.controls	Controles
-$ownSpec.page.controls.help	Os botões que abrem, movem e operam o menu.
 $ownSpec.section.bindings	Atalhos
 $ownSpec.main.openMenuBinding	Abrir o menu
 $ownSpec.main.openMenuBinding.help	Abre e fecha este menu. Com o FRIK instalado, a configuração própria do FRIK não abre mais com ele.
@@ -821,11 +819,10 @@ $ownSpec.panel.moveBinding	Mover o menu
 $ownSpec.panel.moveBinding.help	Aponte para o menu e segure isto nessa mão: o menu segue a mão até você soltar. Deixe-o mais longo que o toque de Voltar no mesmo botão.
 $ownSpec.panel.recenterBinding	Recentralizar o menu
 $ownSpec.panel.recenterBinding.help	Traz o menu de volta para a sua frente, para onde você olha agora, também depois de tê-lo movido.
-$ownSpec.section.feedback	Resposta
 $ownSpec.pointer.pressHaptic	Háptico ao pressionar
 $ownSpec.pointer.pressHaptic.help	O pulso que a mão que aponta recebe quando a pressão dela faz algo, como mostrar a página de um mod.
-$ownSpec.page.pointer	Ponteiro
-$ownSpec.page.pointer.help	O raio da sua mão, e a marca onde ele encontra o menu.
+$ownSpec.section.pointer	Ponteiro
+$ownSpec.section.pointer.help	O raio da sua mão, e a marca onde ele encontra o menu.
 $ownSpec.section.ray	Raio
 $ownSpec.pointer.rayColor	Cor
 $ownSpec.pointer.rayColor.help	A cor do raio, e o quanto ele é opaco.
