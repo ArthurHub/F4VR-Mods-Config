@@ -130,7 +130,7 @@
               "valueType": "int",
               "text": "$ownSpec.panel.backgroundOpacity",
               "help": "$ownSpec.panel.backgroundOpacity.help",
-              "default": 217,
+              "default": 225,
               "valueOptions": { "min": 0, "max": 255, "step": 1 },
               "storage": { "path": ["Panel", "iBackgroundOpacity"] }
             }
@@ -423,7 +423,7 @@
           "id": "flatBackgroundOpacity",
           "text": "$ownSpec.panel.backgroundOpacity",
           "help": "$ownSpec.panel.backgroundOpacity.help",
-          "default": 217,
+          "default": 225,
           "valueOptions": { "min": 0, "max": 255, "step": 1 },
           "storage": { "path": ["Panel", "iBackgroundOpacity"] }
         },
@@ -475,7 +475,7 @@
               "valueType": "float",
               "text": "$ownSpec.panel.screenHeight",
               "help": "$ownSpec.panel.screenHeight.help",
-              "default": 0.667,
+              "default": 0.75,
               "valueOptions": { "min": 0.2, "max": 1.0, "step": 0.01 },
               "storage": { "path": ["Panel", "fScreenHeight"] }
             },

@@ -73,7 +73,7 @@ iCategoriesMinMods = 15
 
 # How much the menu's background hides the game behind it, 0 to 255: 0 is a clear menu, and 255 one you
 # do not see through. In VR, raise it if the text is hard to read against a bright sky.
-iBackgroundOpacity = 217
+iBackgroundOpacity = 225
 
 # VR only. How large the menu is, with its text and its rows. Higher is larger: 7 is a sixth larger than 6.
 # To read the menu better make it larger, or bring it nearer with fDistance.
@@ -120,7 +120,7 @@ fRecenterDistance = 350.0
 # writes them. A larger window has more room for its rows, with the text at the same size. It is always kept
 # on the screen.
 fScreenWidth = 0.7
-fScreenHeight = 0.667
+fScreenHeight = 0.75
 fScreenX = 0.5
 fScreenY = 0.5
 

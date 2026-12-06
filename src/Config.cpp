@@ -79,7 +79,7 @@ namespace mods_config
         // would have less room than its controls take
         treeWidth = (std::max)(panelSection["fTreeWidth"].value_or(TREE_WIDTH_DEFAULT), 4.0f);
         categoriesMinMods = (std::max)(panelSection["iCategoriesMinMods"].value_or(model::CATEGORIES_MIN_MODS_DEFAULT), 0);
-        panelBackgroundOpacity = static_cast<std::uint8_t>(std::clamp(panelSection["iBackgroundOpacity"].value_or(217), 0, 255));
+        panelBackgroundOpacity = static_cast<std::uint8_t>(std::clamp(panelSection["iBackgroundOpacity"].value_or(225), 0, 255));
 
         // a key that is missing keeps the framework's default look
         const imgui::PointerStyle defaults;
