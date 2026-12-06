@@ -1,0 +1,886 @@
+; Mods Config FO4's Simplified Chinese texts (简体中文), translated by machine from its English: a better wording is welcome, on
+; GitHub (https://github.com/ArthurHub/F4VR-Mods-Config/issues) or Nexus.
+; Each line is a $ token, a tab and the text. Keep each {} and tag; {1} {0} puts the values in another order.
+
+; The binding editor
+$bindingEditor.hand.primary	主手
+$bindingEditor.hand.primary.help	你握持武器的手：通常是右手，以左手模式游玩时为左手。
+$bindingEditor.hand.offhand	副手
+$bindingEditor.hand.offhand.help	另一只手：通常是左手，以左手模式游玩时为右手。
+$bindingEditor.hand.right	右手
+$bindingEditor.hand.right.help	右控制器，以左手模式游玩时也是如此。
+$bindingEditor.hand.left	左手
+$bindingEditor.hand.left.help	左控制器，以左手模式游玩时也是如此。
+$bindingEditor.hand.any	任一只手
+$bindingEditor.hand.any.help	任一控制器：绑定在操作它的那只手上触发。
+$bindingEditor.how.tap	轻按
+$bindingEditor.how.tap.help	按下按键并在 0.3 秒内快速松开。
+$bindingEditor.how.press	按下
+$bindingEditor.how.press.help	按键被按下的那一刻。
+$bindingEditor.how.release	松开
+$bindingEditor.how.release.help	按键被松开的那一刻，按住时间不超过“时长”；未设定时长则不限时间。
+$bindingEditor.how.longPress	长按
+$bindingEditor.how.longPress.help	按住按键超过一段时间，除非“时长”另有设定，否则为 0.6 秒。
+$bindingEditor.how.doublePress	双按
+$bindingEditor.how.doublePress.help	在一段时间内按两次，除非“时长”另有设定，否则为 0.4 秒。
+$bindingEditor.how.hold	按住
+$bindingEditor.how.hold.help	按键被按住的每一刻，从“时长”设定的时间起，或立即开始。
+$bindingEditor.how.touch	触摸
+$bindingEditor.how.touch.help	触摸按键，无需按下。
+$bindingEditor.how.push	推动
+$bindingEditor.how.push.help	将摇杆推向一侧，或扣动扳机或握把，超过“阈值”。
+$bindingEditor.button.trigger	扳机
+$bindingEditor.button.trigger.words	扳机
+$bindingEditor.button.trigger.help	扳机，位于食指下方。
+$bindingEditor.button.grip	握把
+$bindingEditor.button.grip.words	握把
+$bindingEditor.button.grip.help	握把，位于中指下方。
+$bindingEditor.button.a	A
+$bindingEditor.button.a.words	A 键
+$bindingEditor.button.a.help	下方的正面按键：右控制器上为 A，左控制器上为 X。
+$bindingEditor.button.x	X
+$bindingEditor.button.x.words	X 键
+$bindingEditor.button.b	B
+$bindingEditor.button.b.words	B 键
+$bindingEditor.button.b.help	上方的正面按键：右控制器上为 B，左控制器上为 Y。
+$bindingEditor.button.y	Y
+$bindingEditor.button.y.words	Y 键
+$bindingEditor.button.thumbstick	摇杆
+$bindingEditor.button.thumbstick.words	摇杆
+$bindingEditor.button.thumbstick.help	摇杆，向下按压。
+$bindingEditor.button.system	系统
+$bindingEditor.button.system.words	系统键
+$bindingEditor.button.system.help	系统键，SteamVR 也会使用它。
+$bindingEditor.direction.up	上
+$bindingEditor.direction.down	下
+$bindingEditor.direction.left	左
+$bindingEditor.direction.right	右
+$bindingEditor.direction.any	任意
+$bindingEditor.direction.upDown	上/下
+$bindingEditor.direction.leftRight	左/右
+$bindingEditor.duration	时长
+$bindingEditor.duration.longPress.help	按住按键多久后触发绑定。
+$bindingEditor.duration.doublePress.help	两次按下之间的最长间隔。
+$bindingEditor.duration.hold.help	按住按键多久后触发绑定，之后在按住期间的每一刻持续触发。
+$bindingEditor.duration.release.help	按键最多可按住多久，松开才会被计入。
+$bindingEditor.duration.none.help	轻按、按下和触摸没有时间。
+$bindingEditor.duration.any	任意
+$bindingEditor.duration.seconds	{:.2f} 秒
+$bindingEditor.duration.off.help	已关闭的绑定没有时间。
+$bindingEditor.duration.default	{}这是默认值。
+$bindingEditor.threshold	阈值
+$bindingEditor.threshold.help	推动或扣动到多大程度时触发绑定，1.00 为推到底。
+$bindingEditor.handWords.primary	主手
+$bindingEditor.handWords.offhand	副手
+$bindingEditor.handWords.right	右手
+$bindingEditor.handWords.left	左手
+$bindingEditor.handWords.any	任一只手
+$bindingEditor.handWords.same	同一只手
+$bindingEditor.button	按键
+$bindingEditor.button.words	按键
+$bindingEditor.button.help	被按下的按键，以其所在手的控制器上的标示为准。
+$bindingEditor.button.off.help	已关闭的绑定没有按键。
+$bindingEditor.holding	同时按住
+$bindingEditor.holding.nothing	无
+$bindingEditor.holding.nothing.help	无需按住任何按键。
+$bindingEditor.holding.choice	{}，{}
+$bindingEditor.holding.choice.help	按下绑定时，用{1}按住{0}。
+$bindingEditor.holding.off.help	已关闭的绑定没有可按住的按键。
+$bindingEditor.holding.button.help	按下绑定时按住的按键，可以在同一只手或另一只手上。当前：{1}的{0}。
+$bindingEditor.holding.none.help	按下绑定时按住的按键，可以在同一只手或另一只手上。当前：无。
+$bindingEditor.hand	手
+$bindingEditor.hand.help	按下绑定的手；选择“无”则关闭绑定。
+$bindingEditor.hand.none	无
+$bindingEditor.hand.none.help	绑定已关闭。
+$bindingEditor.how	方式
+$bindingEditor.how.help	按键的操作方式：它支持的各种方式。
+$bindingEditor.how.off.help	已关闭的绑定不会被操作。
+$bindingEditor.how.pull	扣动
+$bindingEditor.how.pull.help	将其扣动超过“阈值”，作为轴向输入，而非按键按下。
+$bindingEditor.direction	方向
+$bindingEditor.direction.help	摇杆被推向的方向。
+$bindingEditor.direction.moved.help	摇杆被移动，而非推向某一侧：由模组自行读取移动幅度。
+$bindingEditor.suppress	对游戏屏蔽
+$bindingEditor.suppress.help	在绑定使用期间（例如手位于其激活球体的区域内时），对游戏隐藏该按键。
+$bindingEditor.suppress.off.help	已关闭的绑定无需屏蔽。
+$bindingEditor.cancel.help	改回打开编辑器时的绑定。
+$bindingEditor.done.help	保留此绑定。
+
+; An editor's footer
+$editor.cancel	取消
+$editor.done	完成
+
+; A binding in a sentence
+$bindingSentence.none	无
+$bindingSentence.button	用{2}{0}{1}
+$bindingSentence.bothHands	{}{}
+$bindingSentence.thumbstick	用{1}{0}
+$bindingSentence.pull	用{1}扣动{0}
+$bindingSentence.threshold	{}，超过 {:.2f}
+$bindingSentence.holding	{}，同时按住{}
+$bindingSentence.holdingOnHand	{0}，同时用{2}按住{1}
+$bindingSentence.duration.longPress	{}，持续 {:g} 秒
+$bindingSentence.duration.hold	{}，从 {:g} 秒起
+$bindingSentence.duration.doublePress	{}，两次间隔不超过 {:g} 秒
+$bindingSentence.duration.release	{}，按住不超过 {:g} 秒
+$bindingSentence.verb.press	按下
+$bindingSentence.verb.touch	触摸
+$bindingSentence.verb.hold	按住
+$bindingSentence.verb.release	松开
+$bindingSentence.verb.tap	轻按
+$bindingSentence.verb.longPress	长按
+$bindingSentence.verb.doublePress	双按
+$bindingSentence.hand.primary	主手
+$bindingSentence.hand.offhand	副手
+$bindingSentence.hand.right	右手
+$bindingSentence.hand.left	左手
+$bindingSentence.hand.any	任一只手
+$bindingSentence.button.a	A 键
+$bindingSentence.button.x	X 键
+$bindingSentence.button.b	B 键
+$bindingSentence.button.y	Y 键
+$bindingSentence.button.system	系统键
+$bindingSentence.button.trigger	扳机
+$bindingSentence.button.grip	握把
+$bindingSentence.button.thumbstick	摇杆
+$bindingSentence.button.other	{}
+$bindingSentence.either.a	A 键或 X 键
+$bindingSentence.either.b	B 键或 Y 键
+$bindingSentence.both.a	A 键和 X 键
+$bindingSentence.both.b	B 键和 Y 键
+$bindingSentence.both.system	两个系统键
+$bindingSentence.both.trigger	两个扳机
+$bindingSentence.both.grip	两个握把
+$bindingSentence.both.thumbstick	两个摇杆
+$bindingSentence.both.other	两个{}
+$bindingSentence.axis.trigger	扳机
+$bindingSentence.axis.grip	握把
+$bindingSentence.thumbstick.move	移动摇杆
+$bindingSentence.thumbstick.moveUpDown	上下移动摇杆
+$bindingSentence.thumbstick.moveLeftRight	左右移动摇杆
+$bindingSentence.thumbstick.pushUp	向上推摇杆
+$bindingSentence.thumbstick.pushDown	向下推摇杆
+$bindingSentence.thumbstick.pushLeft	向左推摇杆
+$bindingSentence.thumbstick.pushRight	向右推摇杆
+
+; The Help page's controls
+$helpControls.openClose	打开/关闭
+$helpControls.openClose.text	{}，即可打开或关闭菜单。这也会恢复已最小化的菜单。
+$helpControls.point	指向和选择
+$helpControls.point.text	同一时间只有一只手控制菜单，由其射线末端的标记指示。用这只手的扳机进行选择，用摇杆滚动。指向菜单时，这些输入不会传给游戏。将手移开不再指向菜单，即可在游戏中使用扳机而不会误选任何内容。
+$helpControls.back	返回
+$helpControls.back.text	指向菜单时{}，即可关闭弹窗、取消编辑或返回上一页。在帮助页中，它会回到你之前的页面。在首页上，它会关闭菜单。
+$helpControls.move	移动菜单
+$helpControls.move.text	指向菜单时{}，即可抓住菜单。移动手来调整其位置，然后松开。
+$helpControls.recenter	重新居中
+$helpControls.recenter.text	{}，即可将菜单移到你面前。如果你离得太远，它也会自动回来。
+$helpControls.navigate	页面导航
+$helpControls.navigate.text	标题栏中的路径显示你当前所在的位置。选择任一之前的页面即可跳回，选择 MODS CONFIG FO4 则返回首页。
+$helpControls.minimize	最小化
+$helpControls.minimize.text	选择标题栏中的 – 可隐藏菜单，方便在游戏中查看更改效果。你当前的页面和未保存的编辑都会保留。使用副手手腕上的“恢复”可将其调回并刷新数值，使用“退出”则关闭菜单（如有未保存的更改会发出警告）。
+$helpControls.keyOrKey	{} 或 {}
+$flatHelpControls.pauseMenu	在暂停菜单的“设置”中选择 MODS CONFIG FO4
+$flatHelpControls.pressKey	按 {}
+$flatHelpControls.open.text	{}，即可打开菜单。这也会恢复已最小化的菜单。可在“面板”页面上设置用于打开或关闭菜单的按键。
+$flatHelpControls.openClose.text	{}，即可打开或关闭菜单。这也会恢复已最小化的菜单。
+$flatHelpControls.point.text	用鼠标进行选择，用滚轮滚动。菜单打开期间，游戏不会接收鼠标按键和键盘按键，并且会继续运行。
+$flatHelpControls.back.text	按 Esc 可关闭弹窗、取消编辑或返回上一页。在帮助页中，它会回到你之前的页面。在首页上，它会关闭菜单。
+$flatHelpControls.type	输入
+$flatHelpControls.type.text	选择一个文本框，然后用键盘输入。
+$flatHelpControls.minimize.text	选择标题栏中的 – 可隐藏菜单，方便在游戏中查看更改效果。你当前的页面和未保存的编辑都会保留。{}，即可将其调回并刷新数值。
+$flatHelpControls.minimizeKey.text	选择标题栏中的 – 或按 {} 可隐藏菜单，方便在游戏中查看更改效果。你当前的页面和未保存的编辑都会保留。再按一次即可将其调回并刷新数值。
+
+; The Help page
+$helpPage.intro	菜单不会暂停游戏，因此你可以在更改的同时在游戏世界中看到效果。下方的操作说明反映了你当前的按键配置。
+$helpPage.navigation	导航
+$helpPage.search	搜索
+$helpPage.changes	更改
+$helpPage.marks	标记
+$helpPage.mcm	MCM
+$helpPage.changes.save	保存
+$helpPage.changes.save.text	更改会一直等待，直到你选择“保存”将其写入，或选择“放弃”将其丢弃。MCM 模组则会立即应用更改：见下方的 MCM。每个模组的更改相互独立，当你带着未保存的更改离开某个模组或关闭菜单时，会先询问你。
+$helpPage.changes.undo	撤销单项更改
+$helpPage.changes.undo.text	被更改的值会变为琥珀色。选择其后的撤销箭头即可只撤销该项更改。页脚中的“放弃”会撤销全部更改。
+$helpPage.changes.reset	重置
+$helpPage.changes.reset.text	设为模组的默认值，与其他更改一样。帮助行会显示默认值。
+$helpPage.changes.buttons	按钮
+$helpPage.changes.buttons.text	运行模组脚本的按钮会先请你保存，因为脚本读取的是已保存的值。MCM 模组的按钮不会询问。
+$helpPage.changes.applies	更改何时生效
+$helpPage.changes.applies.text	模组可以在设置名称后用标记来表明：
+$helpPage.changes.live	实时
+$helpPage.changes.live.text	模组会在你更改的同时应用更改，因此保存前就能在游戏中看到效果。但更改仍未保存：“保存”会保留它，而“放弃”或不保存就离开，也会在游戏中改回旧值。
+$helpPage.changes.onSave	保存后
+$helpPage.changes.onSave.text	模组在你保存时应用更改。
+$helpPage.changes.restart	重启后
+$helpPage.changes.restart.text	更改在重启游戏后生效。在此之前，首页会一直提醒你。
+$helpPage.changes.noMark	无标记
+$helpPage.changes.noMark.text	模组未说明。MCM 模组从不说明。
+$helpPage.search.search	搜索
+$helpPage.search.search.text	在模组列表上方的输入框中输入，即可按名称在所有模组中查找设置：匹配每个词的开头，顺序不限。列表会显示匹配的模组和页面，以及匹配数量。
+$helpPage.search.filtered	已筛选页面
+$helpPage.search.filtered.text	搜索时打开的页面只显示其匹配的设置，匹配部分带下划线，标题栏中页面名称后会显示（已筛选）。“返回”会显示整个页面。
+$helpPage.search.clear	清除
+$helpPage.search.clear.text	选择输入框中的叉号，或在指向输入框时使用“返回”，即可清空搜索并重新显示所有模组。
+$helpPage.marks.amber	琥珀色的值
+$helpPage.marks.amber.text	已更改，但尚未保存或保留。
+$helpPage.marks.red	红色的值
+$helpPage.marks.red.text	无效。帮助行会说明原因。
+$helpPage.marks.warning	警告
+$helpPage.marks.warning.text	关于当前值需要了解的信息。帮助行会加以说明。
+$helpPage.marks.result	结果
+$helpPage.marks.result.text	按钮返回了一个结果。指向其所在行即可查看。
+$helpPage.marks.greyed	灰色行
+$helpPage.marks.greyed.text	无法更改。指向它，帮助行会说明原因。
+$helpPage.mcm.tag	MCM 标签
+$helpPage.mcm.tag.text	当模组的菜单来自 MCM 时，列表中模组名称后会显示此标签。其更改方式如下所述。
+$helpPage.mcm.keepRevert	保留与还原
+$helpPage.mcm.keepRevert.text	更改会在你操作时立即生效，与 MCM 自己的菜单相同，因此你能在游戏中看到效果，按钮的脚本也会读取它们。“保留”确认一项更改，有些模组只在此时才应用它。“还原”会撤销更改，并再次为其运行模组的脚本。
+
+; Hotkeys and key bindings
+$hotkey.waiting	请按下按键……
+$hotkey.clearKey.help	右键单击或按 Del 可清除按键。
+$hotkey.pick.help	按下以选择其按键。
+$hotkey.press.help	按下要绑定的按键。按 Esc 取消。
+$hotkey.press.modifiers.help	按下要绑定的按键，可按需同时按住 Shift、Ctrl 或 Alt。按 Esc 取消。
+$hotkey.slot.undo.help	放弃此更改，改回 {}。
+$hotkey.slot.clear.help	清除按键：该快捷键将没有按键。
+$hotkey.refused.mouse	{} 不能作为快捷键的按键：MCM 不会在其上运行快捷键。请按其他键。
+$hotkey.refused.openKey	{} 用于打开此菜单，因此不能作为快捷键的按键。请按其他键。
+$keyBinding.press.gamepad.help	按下要绑定的手柄按键。按 Esc 取消。
+$keyBinding.press.gamepadChord.help	按下要绑定的手柄按键，或同时按下多个手柄按键，松开时完成绑定。按 Esc 取消。
+$keyBinding.press.noModifiers.help	按下要绑定的按键。不会保留 Shift、Ctrl 和 Alt。按 Esc 取消。
+$keyBinding.press.any.help	按下要绑定的按键，可按需同时按住 Shift、Ctrl 或 Alt；也可同时按下多个手柄按键，松开时完成绑定。按 Esc 取消。
+$keyBinding.refused.gamepad	{} 是手柄按键：请在手柄的输入框中按下它。
+$keyBinding.refused.notGamepad	{} 不是手柄按键：请按手柄上的按键。
+$keyBinding.refused.noScanCode	{} 没有扫描码，因此不能作为此按键。请按其他键。
+$keyBinding.refused.openKey	{} 用于打开此菜单，因此不能作为此按键。请按其他键。
+$keyConflict.game	按键已被游戏使用
+$keyConflict.game.text	{} 是游戏中以下操作的按键：
+$keyConflict.shared	按键已在别处使用
+$keyConflict.hotkey	按键已被其他快捷键占用
+$keyConflict.mod.text	{} 已被以下模组使用：
+$keyConflict.for	用于：
+$keyConflict.both	绑定后将同时执行两个操作。
+$keyConflict.replace.text	替换将解除另一个快捷键的绑定。
+$keyConflict.bindAnyway	仍然绑定
+$keyConflict.replace	替换
+
+; A dialog
+$dialogButton.cancel	取消
+
+; The color editor
+$colorEditor.basic.white	白色
+$colorEditor.basic.black	黑色
+$colorEditor.basic.red	红色
+$colorEditor.basic.green	绿色
+$colorEditor.basic.blue	蓝色
+$colorEditor.channel.red	红
+$colorEditor.channel.red.help	颜色的红色分量，0 到 255。摇杆每次调整 1。
+$colorEditor.channel.green	绿
+$colorEditor.channel.green.help	颜色的绿色分量，0 到 255。摇杆每次调整 1。
+$colorEditor.channel.blue	蓝
+$colorEditor.channel.blue.help	颜色的蓝色分量，0 到 255。摇杆每次调整 1。
+$colorEditor.channel.alpha	Alpha
+$colorEditor.channel.alpha.help	颜色的不透明度，从 0 的完全透明到 255 的完全不透明。摇杆每次调整 1。
+$colorEditor.now	当前
+$colorEditor.before	之前
+$colorEditor.before.help	打开编辑器时的颜色。按下它即可改回该颜色。
+$colorEditor.picker	颜色
+$colorEditor.picker.help	在方块中拖动以调整颜色的饱和度和亮度，在色条中拖动以调整色相。
+$colorEditor.preset	预设
+$colorEditor.swatch.help	{}。按下即可设为该颜色。
+$colorEditor.cancel.help	改回打开编辑器时的颜色。
+$colorEditor.done.help	保留此颜色。
+
+; A slider
+$sliders.typeValue.help	按下数值即可输入。
+
+; The transform editor
+$transformEditor.adjust	在世界中调整
+$transformEditor.adjust.help	从手腕上用控制器进行调整，同时观察效果。
+$transformEditor.axis.x	X
+$transformEditor.axis.x.help	沿 X 轴移动“{}”，范围 {} 到 {}，每步 {}。
+$transformEditor.axis.y	Y
+$transformEditor.axis.y.help	沿 Y 轴移动“{}”，范围 {} 到 {}，每步 {}。
+$transformEditor.axis.z	Z
+$transformEditor.axis.z.help	沿 Z 轴移动“{}”，范围 {} 到 {}，每步 {}。
+$transformEditor.axis.heading	航向
+$transformEditor.axis.heading.help	按航向旋转“{}”，范围 {} 到 {}，每步 {}。
+$transformEditor.axis.roll	翻滚
+$transformEditor.axis.roll.help	按翻滚旋转“{}”，范围 {} 到 {}，每步 {}。
+$transformEditor.axis.attitude	俯仰
+$transformEditor.axis.attitude.help	按俯仰旋转“{}”，范围 {} 到 {}，每步 {}。
+$transformEditor.axis.scale	缩放
+$transformEditor.axis.scale.help	缩放“{}”，范围 {} 到 {}，每步 {}。
+$transformEditor.axis.default	{}默认值：{}。
+$transformEditor.cancel.help	改回打开编辑器时的值。
+$transformEditor.done.help	保留此值。
+
+; The panel
+$fullPanel.status.noUnsaved	没有未保存的更改
+$fullPanel.status.filtered	仅显示匹配的设置。“返回”会显示整个页面。
+$fullPanel.status.saved	已保存
+$fullPanel.status.noneMade	未做任何更改
+$fullPanel.status.kept	已保留
+$fullPanel.status.invalid.one	{} 个无效值
+$fullPanel.status.invalid.other	{} 个无效值
+$fullPanel.status.notSaved	未保存：{}。
+$fullPanel.status.made.one	已做出 {} 处更改
+$fullPanel.status.made.other	已做出 {} 处更改
+$fullPanel.status.unsaved.one	{} 处未保存的更改
+$fullPanel.status.unsaved.other	{} 处未保存的更改
+$fullPanel.status.restarts.one	{}，其中 {} 处在重启后生效
+$fullPanel.status.restarts.other	{}，其中 {} 处在重启后生效
+$fullPanel.status.savedRestart.one	已保存。{} 处更改将在游戏重启后生效。
+$fullPanel.status.savedRestart.other	已保存。{} 处更改将在游戏重启后生效。
+$fullPanel.search.hidden	此页面上与“{}”匹配的内容已被其他设置的值隐藏。“返回”会显示整个页面。
+$fullPanel.search.none	没有与“{}”匹配的内容。搜索会查找模组、页面、分节和设置的名称。
+$fullPanel.search.matches.one	{} 项设置与“{}”匹配。在列表中选择一个页面即可进行更改。
+$fullPanel.search.matches.other	{} 项设置与“{}”匹配。在列表中选择一个页面即可进行更改。
+$footer.discard	放弃
+$footer.save	保存
+$footer.revert	还原
+$footer.keep	保留
+$unsavedDialog.next.closeMenu	关闭菜单
+$unsavedDialog.next.report	打开 {} 的报告
+$unsavedDialog.next.mod	打开 {}
+$unsavedDialog.next.frontPage	前往菜单首页
+
+; The unsaved changes dialog
+$unsavedDialog.title	未保存的更改
+$unsavedDialog.madeTitle	保留更改？
+$unsavedDialog.made.one	{0} 已做出 {1} 处更改。要在{2}之前保留吗？
+$unsavedDialog.made.other	{0} 已做出 {1} 处更改。要在{2}之前保留吗？
+$unsavedDialog.unsaved.one	{0} 有 {1} 处未保存的更改。要在{2}之前保存吗？
+$unsavedDialog.unsaved.other	{0} 有 {1} 处未保存的更改。要在{2}之前保存吗？
+$unsavedDialog.oneInvalid	{0} 有 {1} 处未保存的更改，且该更改无效。要在{2}之前放弃吗？
+$unsavedDialog.someInvalid.one	{0} 有 {1} 处未保存的更改，其中 {3} 处无效。要在{2}之前放弃吗？
+$unsavedDialog.someInvalid.other	{0} 有 {1} 处未保存的更改，其中 {3} 处无效。要在{2}之前放弃吗？
+
+; A button's confirmation
+$confirmDialog.unsavedTitle	未保存的更改
+$confirmDialog.saveFirst.one	你有 {} 处未保存的更改，而该按钮的脚本读取的是已保存的值。要在运行前保存吗？
+$confirmDialog.saveFirst.other	你有 {} 处未保存的更改，而该按钮的脚本读取的是已保存的值。要在运行前保存吗？
+$confirmDialog.oneInvalid	你有 {} 处未保存的更改，且该更改无效。该按钮的脚本读取的是已保存的值：请修正或放弃该更改，才能在运行前保存。
+$confirmDialog.someInvalid.one	你有 {0} 处未保存的更改，其中 {1} 处无效。该按钮的脚本读取的是已保存的值：请修正或放弃这些更改，才能在运行前保存。
+$confirmDialog.someInvalid.other	你有 {0} 处未保存的更改，其中 {1} 处无效。该按钮的脚本读取的是已保存的值：请修正或放弃这些更改，才能在运行前保存。
+$confirmDialog.saveAndRun	保存并运行
+$confirmDialog.run	运行
+$confirmDialog.runWithoutSaving	不保存直接运行
+
+; A setting's row
+$settingRow.overridden	已被 {} 覆盖。
+$settingRow.overridden.inEffect	已被 {} 覆盖，当前生效值：{}。
+$settingRow.overridden.one	{}更改会被保存，并在 {} 不再设置它后生效。
+$settingRow.overridden.many	{}它同时也被 {} 设置。更改会被保存，并在它们都不再设置它后生效。
+$settingRow.overridden.owners	{}、{}
+$settingRow.value.on	开
+$settingRow.value.off	关
+$settingRow.keyAndPad	{} 和 {}
+$settingRow.file.help	位于 {}。
+$settingRow.slot.discard	放弃此更改。
+$settingRow.slot.discardTo	放弃此更改，改回 {}。
+$settingRow.slot.revert	还原此更改。
+$settingRow.slot.revertTo	还原此更改，改回 {}。
+$settingRow.slot.reset	重置为 {}
+$settingRow.haptic.playing	在指向的手上播放“{}”。
+$settingRow.invalid.binding	{}请更改绑定。
+$settingRow.invalid.binding.reset	{}请更改绑定，或将其重置为 {}。
+$settingRow.invalid.haptic	{}请选择一项。
+$settingRow.invalid.haptic.reset	{}请选择一项，或将其重置为 {}。
+$settingRow.invalid.color	{}请选择一种颜色。
+$settingRow.invalid.color.reset	{}请选择一种颜色，或将其重置为 {}。
+$settingRow.invalid.transform	{}请更改变换。
+$settingRow.invalid.transform.reset	{}请更改变换，或将其重置为 {}。
+$settingRow.gamepad	手柄：{}
+$settingRow.default	（默认：{}）
+$settingRow.noFiles	没有文件
+
+; The title bar
+$titleBar.help	帮助
+$titleBar.help.help	菜单的用法，以及你的配置中的按键。
+$titleBar.filtered	（已筛选）
+$titleBar.minimize	最小化
+$titleBar.minimize.help	隐藏菜单，并保持你离开时的状态。副手手腕上的“恢复”会再次显示它。
+$titleBar.minimize.help.flat	隐藏菜单，并保持你离开时的状态。打开菜单的按键会再次显示它。
+$titleBar.close	关闭
+$titleBar.close.help	关闭菜单。
+
+; The tree of mods and pages
+$modTree.mcm.help	MCM 菜单：更改会在你操作时立即在游戏中生效。“保留”确认更改，“还原”将其改回。
+$modTree.unsaved.one	{} 处未保存的更改。
+$modTree.unsaved.other	{} 处未保存的更改。
+$modTree.page.disabled	此页面已禁用。
+$modTree.noMatch	没有匹配的模组
+$modTree.notAvailable	不可用：{}。
+
+; The front page
+$frontPage.intro	你已安装的模组的设置。在左侧选择一个模组即可查看其设置。
+$frontPage.version	版本 {}
+$frontPage.quickLaunch	快速启动
+$frontPage.quickLaunch.help	拥有自己配置界面的模组，可从这里打开。
+$frontPage.notices	通知
+$frontPage.notices.help	需要你注意的事项：需要重启游戏，或有模组不可用。
+$frontPage.open	打开
+$frontPage.restart.one	请重启游戏：{} 有 {} 处已保存的更改将在重启后生效。
+$frontPage.restart.other	请重启游戏：{} 有 {} 处已保存的更改将在重启后生效。
+$frontPage.notAvailable	{} 不可用：{}。
+
+; A mod's page
+$modPage.hidden.name	“{}”
+$modPage.hidden.onPage	{}（{}）
+$modPage.hidden.frontPage	模组首页
+$modPage.hidden.nextName	{}、{}
+$modPage.hidden.lastName	{}和{}
+$modPage.hidden.whileOff	{}关闭时隐藏。
+$modPage.hidden.byValues.one	因{}的值而隐藏。
+$modPage.hidden.byValues.other	因{}的值而隐藏。
+$modPage.placeholder.typed	不可用：菜单没有 {} 控件。
+$modPage.placeholder.untyped	不可用：该行没有控件类型。
+$sections.folded	已折叠：{}。
+$sections.folded.both	{}，{}
+$sections.count.invalid	{} 项无效
+$sections.count.unsaved	{} 项未保存
+$choices.typed	自行输入
+$choices.typed.help	打开键盘，输入不在列表中的值。
+
+; The search field
+$searchField.placeholder.one	搜索 {} 个模组
+$searchField.placeholder.other	搜索 {} 个模组
+$searchField.search	搜索
+$searchField.help	按名称在所有模组中查找设置：匹配每个词的开头，顺序不限。
+$searchField.clear	清除
+$searchField.clear.help	清空搜索，并重新显示所有模组。
+
+; When a change takes effect
+$appliesTag.live	实时
+$appliesTag.save	保存后
+$appliesTag.restart	重启后
+
+; Rows, buttons and images
+$badge.restore.pauseMenu	从暂停菜单恢复
+$badge.restore.key	按 {} 恢复
+$pageRows.readOnly	（只读）
+$pageRows.vrOnly	（仅 VR 版）
+$pageRows.flatOnly	（仅非 VR 版）
+$buttons.failed	执行失败。
+$buttons.saveFirst.help	按下时会先询问是否保存未保存的更改。
+$buttons.notSaved	未运行，因为更改未保存：{}。
+$pageImages.notLoaded	未加载：{}
+$pageImages.notLoaded.help	未加载：游戏未加载它。
+$pageImages.notLoaded.error	未加载：{}。
+$pageImages.flashControls	此处是模组自己的控件。它们由 Flash 制作，而本菜单无法运行 Flash：请在 MCM 的菜单中使用它们。
+$choices.files.one	{} 个文件
+$choices.files.other	{} 个文件
+$quickLaunch.frik	FRIK 配置
+$quickLaunch.frik.help	在游戏世界中打开 FRIK 自己的配置：身高、手臂长度，以及武器和 Pip-Boy 的位置。
+
+; Adjust in world, on the wrist
+$adjustInWorld.title	Mods Config：{}
+$adjustInWorld.cancel	取消
+$adjustInWorld.done	完成
+$adjustInWorld.adjust	调整：
+$adjustInWorld.rotation	旋转：
+$adjustInWorld.scale	缩放：
+
+; Keys
+$keys.none	无
+$keys.code	按键 {}
+
+; Haptics
+$haptic.none	无
+$haptic.none.help	无震动。
+$haptic.tick	嘀嗒
+$haptic.tick.help	最轻的单次轻触。用于切换选择。
+$haptic.click	点击
+$haptic.click.help	清脆的单次轻触。用于按下。
+$haptic.doubleClick	双击
+$haptic.doubleClick.help	两次快速轻触。用于开启某项功能或切换模式。
+$haptic.tripleClick	三击
+$haptic.tripleClick.help	三次快速轻触。用于少见的操作。
+$haptic.success	成功
+$haptic.success.help	一次轻触，接着一次重触。用于成功的事情。
+$haptic.warning	警告
+$haptic.warning.help	一次重触，接着一次轻触。用于需要注意的事情。
+$haptic.error	错误
+$haptic.error.help	两次短震动，接着一次长而强的震动。用于失败的事情。
+$haptic.notification	通知
+$haptic.notification.help	一次长震动，接着两次轻触。用于在别处发生的事情。
+$haptic.start	开始
+$haptic.start.help	渐强后保持。用于开始的事情。
+$haptic.stop	停止
+$haptic.stop.help	保持后渐弱。用于结束的事情。
+$haptic.rampUp	渐强
+$haptic.rampUp.help	从无到满的平滑增强。用于充能或填充。
+$haptic.rampDown	渐弱
+$haptic.rampDown.help	从满到无的平滑减弱。用于耗尽或关闭。
+$haptic.heartbeat1	心跳 1
+$haptic.heartbeat1.help	一次心跳。
+$haptic.heartbeat2	心跳 2
+$haptic.heartbeat2.help	两次心跳。
+$haptic.heartbeat3	心跳 3
+$haptic.heartbeat3.help	三次心跳。
+$haptic.buzz	嗡鸣
+$haptic.buzz.help	一次短而均匀的震动。
+$haptic.midBuzz	中嗡鸣
+$haptic.midBuzz.help	一次均匀的震动。
+$haptic.longBuzz	长嗡鸣
+$haptic.longBuzz.help	一次较长、较强的震动。
+$haptic.length	{}时长 {:.2f} 秒。
+
+; A value that is not one of its setting's
+$settingValues.notHaptic	{} 不是震动模式，因此不会播放
+$settingValues.notWhole	不是整数
+$settingValues.notNumber	不是数字
+$settingValues.notInRange	不在 {} 到 {} 之间
+$settingValues.notInFolder	不在 {} 中
+$settingValues.notOption	不是可选项之一
+$settingValues.tooShort.one	有 {} 个字符，至少需要 {} 个
+$settingValues.tooShort.other	有 {} 个字符，至少需要 {} 个
+$settingValues.tooLong	有 {} 个字符，最多只能有 {} 个
+$storeReason.invalid	无效：{}。
+$storeReason.invalidValue	无效：{}，{}。
+$storeReason.invalidInFile	无效：{2} 中的 {0} 为 {1}，{3}。
+$storeReason.theText	该文本
+
+; An activation sphere's rows
+$sphere.kPrimaryBinding	激活
+$sphere.kPrimaryBinding.help	手位于区域内时用于触发它的绑定。
+$sphere.sEntryHaptic	进入震动
+$sphere.sEntryHaptic.help	手进入区域时播放一次。
+$sphere.visibility.never	从不
+$sphere.visibility.never.help	不绘制。
+$sphere.visibility.always	始终
+$sphere.visibility.always.help	始终绘制，以显示区域的位置。
+$sphere.visibility.wheninside	在内部时
+$sphere.visibility.wheninside.help	当操作该手势的手位于区域内时绘制。
+$sphere.visibility.whenavailable	可用时
+$sphere.visibility.whenavailable.help	当手势可以使用时绘制，例如需要拔出武器的手势在武器已拔出时。
+$sphere.sShowIcon	显示图标
+$sphere.sShowIcon.help	何时绘制区域中央的图标。
+$sphere.tZone	区域
+$sphere.tZone.help	区域在其节点上的位置及大小：其缩放值即区域的直径。旋转对球体无效。
+$sphere.tZonePA	动力装甲中的区域
+$sphere.tZonePA.help	穿着动力装甲时区域的位置及大小：其缩放值即区域的直径。
+$sphere.sPrimaryHaptic	主要震动
+$sphere.sPrimaryHaptic.help	在其绑定触发时播放。
+$sphere.kSecondaryBinding	次要激活
+$sphere.kSecondaryBinding.help	触发它的第二种方式，选择“无”表示没有第二种方式。
+$sphere.sSecondaryHaptic	次要震动
+$sphere.sSecondaryHaptic.help	在第二个绑定触发时播放。
+$sphere.sIcon	图标
+$sphere.sIcon.help	绘制在区域中央的图像。
+$sphere.cIconColor	图标颜色
+$sphere.cIconColor.help	图标的色调及其不透明度。
+$sphere.fIconSize	图标大小
+$sphere.fIconSize.help	图标较长的一边，以游戏单位计。
+$sphere.sShowBindingIcon	显示绑定图标
+$sphere.sShowBindingIcon.help	何时绘制触发它的按键图标，排成一行并朝向你。
+$sphere.sBindingIcons.inside	区域内的手
+$sphere.sBindingIcons.inside.help	位于区域内的手的绑定。
+$sphere.sBindingIcons.all	全部
+$sphere.sBindingIcons.all.help	两个绑定。
+$sphere.sBindingIcons.primary	主要
+$sphere.sBindingIcons.primary.help	仅主要绑定。
+$sphere.sBindingIcons.secondary	次要
+$sphere.sBindingIcons.secondary.help	仅次要绑定。
+$sphere.sBindingIcons	绑定图标
+$sphere.sBindingIcons.help	哪些绑定有图标。手势当前无法使用的绑定没有图标。
+$sphere.tBindingIcon	绑定图标位置和大小
+$sphere.tBindingIcon.help	图标行相对于区域中心的位置：x 向右，y 向上，z 朝向你的眼睛。x 为正时图标行从该处开始，x 为负时图标行在该处结束。其缩放值即每个图标较长的一边，以游戏单位计。
+$sphere.cBindingIconColor	绑定图标颜色
+$sphere.cBindingIconColor.help	绑定图标的色调及其不透明度。
+$sphere.sShowSphere	显示球体
+$sphere.sShowSphere.help	何时绘制标示区域的球体。
+$sphere.sSphereStyle	球体样式
+$sphere.sSphereStyle.help	球体的外观。
+$sphere.fSphereScale	球体大小
+$sphere.fSphereScale.help	相对于区域的绘制大小。区域本身保持不变。
+$sphere.sSphereOrientation.body	身体
+$sphere.sSphereOrientation.hmd	头部
+$sphere.sSphereOrientation.world	世界
+$sphere.sSphereOrientation	球体朝向
+$sphere.sSphereOrientation.help	球体朝向的方向，只有带图案的外观才能看出。
+$sphere.cSphereColor	球体颜色
+$sphere.cSphereColor.help	叠加在样式颜色之上的球体颜色，及其不透明度。
+$sphere.fSphereGlow	球体发光
+$sphere.fSphereGlow.help	球体的亮度。
+$sphere.sSphereNif	球体网格
+$sphere.sSphereNif.help	用于绘制球体的网格。
+$sphere.sSphereNif.none	样式的网格
+$sphere.sSphereTexture	球体纹理
+$sphere.sSphereTexture.help	球体网格上的纹理。
+$sphere.sSphereTexture.none	样式的纹理
+$sphere.aSphereFalloff	球体衰减
+$sphere.section.zone	位置和大小
+$sphere.section.activation	激活
+$sphere.section.visuals	外观
+$sphere.color.white	白色
+$sphere.color.gray	灰色
+$sphere.color.cyan	青色
+$sphere.color.green	绿色
+$sphere.color.purple	紫色
+$sphere.color.red	红色
+$sphere.color.amber	琥珀色
+$sphere.color.gold	金色
+$sphere.strength.full	完全
+$sphere.strength.medium	中等
+$sphere.strength.subtle	柔和
+$sphere.strength.low	微弱
+$sphere.style	{}，{}
+$sphere.style.debug	调试
+$sphere.icons	图标
+$sphere.icons.help	区域处显示哪些图标：其图标、其绑定的图标，或两者都显示。“外观”决定每种图标何时显示及其样子。
+$sphere.icons.always	始终
+$sphere.icons.whenAvailable	在可以使用时
+$sphere.icons.whenInside	在有手位于区域内时
+$sphere.icons.none	无
+$sphere.icons.none.help	不显示图标。
+$sphere.icons.icon	图标
+$sphere.icons.icon.help	其图标{}显示。
+$sphere.icons.binding	绑定
+$sphere.icons.binding.help	其绑定的图标{}显示在图标的位置。
+$sphere.icons.both	图标和绑定
+$sphere.icons.both.help	其图标{}显示，其绑定的图标显示在旁边。
+$sphere.icons.both.helpApart	其图标{}显示，其绑定的图标{}显示在旁边。
+
+; The Categories page
+$categories.none	无分类
+$categories.none.help	该模组不属于任何分类，排在列表最后。
+$categories.reset.mod	重置为 {}，即模组自身的分类。
+$categories.reset.table	重置为 {}，来自已知模组表。
+$categories.reset.none	重置为 {}：该模组没有自己的分类。
+$categories.page.text	模组列表较长时会按分类分组。可在下方模组所在的行中为其指定其他分类。
+$categories.minMods	按分类分组的最少模组数
+$categories.minMods.help	当模组列表中的模组数量至少达到此值时，按分类分组。较短的列表则按名称排成单一列表。0 表示始终分组。
+$categories.page.mods	模组
+$categories.name.gameplay	玩法
+$categories.name.survival	生存
+$categories.name.combat	战斗
+$categories.name.weaponsAndArmor	武器和护甲
+$categories.name.settlements	聚落
+$categories.name.characters	角色
+$categories.name.interface	界面
+$categories.name.visuals	视觉
+$categories.name.audio	音频
+$categories.name.performance	性能
+$categories.name.vr	VR
+$categories.name.utilities	工具
+
+; A value a text shows
+$textStates.unknown	未知（{}）
+
+; The Developer section of the front page, a config spec's report, and its live copy
+$developer.heading	开发者
+$developer.heading.help	每个配置规范的问题，供其作者参考：菜单略过了其中的哪些内容，以及读取到的哪些内容很可能并非本意。
+$developer.heading.folded	已折叠：{}。
+$developer.heading.foldedBoth	已折叠：{}、{}。
+$developer.filter	显示
+$developer.filter.help	本部分列出哪些配置规范：需要注意的（有错误或警告，或未加载）、全部，或仅 Mods Config FO4 VR 设置中“配置规范”所选的那一个。
+$developer.filter.help.flat	本部分列出哪些配置规范：需要注意的（有错误或警告，或未加载）、全部，或仅 Mods Config FO4 设置中“配置规范”所选的那一个。
+$developer.filter.count	{} / {}
+$developer.liveCopy	实时副本
+$developer.notLoaded	未加载
+$developer.notAvailable	不可用
+$developer.noProblems	没有问题
+$developer.errors.one	{} 个错误
+$developer.errors.other	{} 个错误
+$developer.warnings.one	{} 个警告
+$developer.warnings.other	{} 个警告
+$developer.row.live	读取自其实时副本。
+$developer.row.notAvailable	不可用：{}。
+$developer.row.errors	{}：其中部分内容被略过。
+$developer.row.warnings	{}：已读取，但很可能并非本意。
+$developer.row.noProblems	没有问题。
+$developer.row.opens	打开其报告。
+$report.goesToRow	跳转到该行。
+$report.liveCopy	实时副本
+$report.readLiveCopy	读取实时副本
+$report.readLiveCopy.help	从此配置规范的 spec.json 在 My Games 中的副本读取它；若副本不存在则会创建，并在每次保存副本时重新读取。设为“关”则重新读取其已安装的 spec.json，并保留副本。读取会放弃该模组未保存的更改。
+$report.liveSpec	实时 spec.json
+$report.liveSpec.help	重新加载、覆盖、编辑和定位实时副本。
+$report.reload	重新加载
+$report.reload.help	立即重新读取实时副本。
+$report.overwrite	重新复制已安装的 spec.json
+$report.overwrite.button	覆盖
+$report.overwrite.help	将已安装的 spec.json 复制到实时副本上（副本中的编辑将丢失），然后读取它。
+$report.stale	已安装的 spec.json 比实时副本更新。
+$report.stale.folded	已安装的版本更新
+$report.open	打开
+$report.edit	在桌面上编辑
+$report.edit.help	在桌面上用 .json 文件的编辑器打开实时副本。
+$report.folder	在文件资源管理器中显示
+$report.folder.help	在桌面上打开实时副本所在的文件夹，并选中该文件。
+$report.needsLiveCopy	请先读取实时副本。
+$report.noProblems	没有问题。
+$report.readFrom	读取自 {}。
+$report.readFrom.liveCopy	读取自实时副本 {}。每次保存它时都会重新读取。
+$report.readFrom.itsSpec	其 spec.json
+$report.errors	错误
+$report.errors.help	菜单略过了配置规范中的哪些内容：全部或部分。
+$report.warnings	警告
+$report.warnings.help	菜单读取到的、很可能并非本意的内容。
+$liveCopy.notRead	于 {} 读取：无法读取实时副本。菜单显示的是上次读取的副本。
+$liveCopy.reloaded	已于 {} 重新加载。
+$liveCopy.reloadedDropped.one	已于 {} 重新加载：{} 处未保存的更改已被放弃。
+$liveCopy.reloadedDropped.other	已于 {} 重新加载：{} 处未保存的更改已被放弃。
+
+; The panel's language: language.name is the file's language in itself, as the menu's Language list names it
+$language.name	简体中文
+$language.game	游戏语言
+
+; The menu's own config spec
+$ownSpec.help	此菜单：它所在的面板、操作它的按键，以及你用来操作它的指针。
+$ownSpec.help.flat	此菜单：其模组列表的分类，以及供配置规范作者使用的工具。
+$ownSpec.preset.softGreen	柔和绿
+$ownSpec.preset.pipBoyGreen	Pip-Boy 绿
+$ownSpec.preset.white	白色
+$ownSpec.preset.amber	琥珀色
+$ownSpec.preset.blue	蓝色
+$ownSpec.preset.cyan	青色
+$ownSpec.front.version	<font color='#AAAAAA' size=13>版本：{clientState:modVersion}</font>
+$ownSpec.section.about	关于
+$ownSpec.front.about	一款现代化、专为 VR 打造的 Fallout 4 VR 模组配置菜单：所有模组的设置集中在一处，戴着头显用双手即可更改。菜单立在你身旁的游戏世界中，从不暂停游戏，因此在菜单打开时你就能看到并感受到更改的效果，无需在每次尝试之间关闭再打开菜单。支持它的模组会在你更改时实时显示每项更改。它可以读取模组的配置规范，或模组已有的 MCM 菜单。
+$ownSpec.front.about.flat	一款现代化的 Fallout 4 模组配置菜单：所有模组的设置集中在一处。支持它的模组会在你更改时实时显示每项更改。它可以读取模组的配置规范，或模组已有的 MCM 菜单。
+$ownSpec.section.language	语言
+$ownSpec.main.language	语言
+$ownSpec.main.language.help	菜单文本的语言：游戏的语言，或已安装其翻译文件的语言。配置规范自带的翻译文件以及基于 CommonFramework 的模组都会跟随此设置；MCM 菜单保持游戏的语言。
+$ownSpec.section.help	帮助
+$ownSpec.button.wiki	Mods Config FO4 VR Wiki
+$ownSpec.button.wiki.flat	Mods Config FO4 Wiki
+$ownSpec.button.wiki.help	在浏览器中打开 Mods Config FO4 VR Wiki。摘下头显即可在显示器上阅读。
+$ownSpec.button.wiki.help.flat	在浏览器中打开 Mods Config FO4 Wiki。
+$ownSpec.button.open	打开
+$ownSpec.front.helpText	菜单的用法请见标题栏中的 ?（帮助）。
+$ownSpec.page.panel	面板
+$ownSpec.page.panel.help	菜单的大小和位置、操作它的按键，以及它的指针。
+$ownSpec.section.sizeAndPlace	大小和位置
+$ownSpec.panel.scale	缩放
+$ownSpec.panel.scale.help	菜单的大小，包括其文字和行。若想看得更清楚，可将其调大或拉近。
+$ownSpec.panel.distance	距离
+$ownSpec.panel.distance.help	菜单与你眼睛的距离，以游戏单位计，1 单位约 1.4 厘米。
+$ownSpec.panel.height	抬高
+$ownSpec.panel.height.help	菜单高出你眼睛的距离，以游戏单位计。小于零表示低于眼睛。
+$ownSpec.panel.backgroundOpacity	背景不透明度
+$ownSpec.panel.backgroundOpacity.help	背景对菜单后方世界的遮挡程度：0 为完全透明，255 为完全不透明。如果在明亮的天空下文字难以看清，请调高此值。
+$ownSpec.section.layoutAndScrolling	布局和滚动
+$ownSpec.section.layoutAndScrolling.help	在文字大小不变的情况下菜单能显示多少内容，以及滚动的速度。
+$ownSpec.pointer.scrollSpeed	滚动速度
+$ownSpec.pointer.scrollSpeed.help	指向的手推动摇杆滚动菜单的速度，以推到底时每秒滚动的行数计。0 表示不滚动。
+$ownSpec.panel.panelWidth	宽度
+$ownSpec.panel.panelWidth.help	菜单横向可容纳行的空间。菜单越宽，一行显示的内容越多。
+$ownSpec.panel.panelHeight	高度
+$ownSpec.panel.panelHeight.help	菜单纵向可容纳行的空间。菜单越高，一页显示的内容越多。
+$ownSpec.panel.treeWidth	模组列表宽度
+$ownSpec.panel.treeWidth.help	左侧模组列表的宽度。如果模组名称被截断，请加宽它。
+$ownSpec.section.placement	放置
+$ownSpec.section.placement.help	菜单的形状，以及它如何跟随你和你的手。
+$ownSpec.panel.tilt	倾斜
+$ownSpec.panel.tilt.help	菜单顶部向后倾斜的角度，以度计。
+$ownSpec.panel.curve	弯曲
+$ownSpec.panel.curve.help	菜单环绕你弯曲的程度：为 1 时其两侧与你眼睛的距离与中间相同，数值越大越平，0 为完全平直。
+$ownSpec.panel.recenterDistance	重新居中距离
+$ownSpec.panel.recenterDistance.help	当你与菜单的距离超过此值时，菜单会回到你面前，以游戏单位计。0 表示保持原位。在下次打开菜单时生效。
+$ownSpec.panel.moveSmoothing	移动平滑
+$ownSpec.panel.moveSmoothing.help	菜单跟上移动它的手所需的时间，以秒计。数值越大越平稳。0 表示不平滑。
+$ownSpec.page.panel.help.flat	菜单的文字、窗口、打开菜单的按键，以及手柄的速度。
+$ownSpec.panel.textSize	文字大小
+$ownSpec.panel.textSize.help	菜单文字的大小。文字越大，窗口中能显示的行越少。
+$ownSpec.panel.backgroundOpacity.help.flat	背景对菜单后方游戏画面的遮挡程度：0 为完全透明，255 为完全不透明。
+$ownSpec.main.openMenuKey	打开按键
+$ownSpec.main.openMenuKey.help	打开和关闭菜单的按键，菜单最小化时也会用它重新显示，需同时按住所设的 Ctrl、Alt 和 Shift。连接手柄时，第二个框为手柄按键。
+$ownSpec.main.openMenuPad	打开按键（手柄）
+$ownSpec.main.openMenuPad.help	打开和关闭菜单的手柄按键，或组合键：按住几个按键，按下最后一个，然后松开。这些按键仍会同时传给游戏。
+$ownSpec.main.minimizeMenuKey	最小化按键
+$ownSpec.main.minimizeMenuKey.help	将打开的菜单最小化、并在最小化时重新显示它的按键，需同时按住所设的 Ctrl、Alt 和 Shift。菜单关闭时它不起作用。
+$ownSpec.section.sizeAndPlace.help	菜单的窗口（用鼠标移动和调整窗口大小也会设置它），以及其中的模组列表。
+$ownSpec.panel.screenWidth	宽度
+$ownSpec.panel.screenWidth.help	窗口占屏幕宽度的比例。窗口越宽，容纳行的空间越大。
+$ownSpec.panel.screenHeight	高度
+$ownSpec.panel.screenHeight.help	窗口占屏幕高度的比例。窗口越高，容纳行的空间越大。
+$ownSpec.panel.screenX	水平位置
+$ownSpec.panel.screenX.help	窗口中心的位置，从屏幕左边缘（0）到右边缘（1）。窗口始终保持在屏幕内。
+$ownSpec.panel.screenY	垂直位置
+$ownSpec.panel.screenY.help	窗口中心的位置，从屏幕上边缘（0）到下边缘（1）。窗口始终保持在屏幕内。
+$ownSpec.panel.treeWidth.flat	列表宽度
+$ownSpec.panel.treeWidth.help.flat	左侧模组列表的宽度。如果模组名称被截断，请加宽它。用鼠标拖动其旁边的间隙也可设置它。
+$ownSpec.button.resetWindow	重置大小和位置
+$ownSpec.button.resetWindow.help	将窗口以初始大小放回屏幕中央，并将模组列表改回初始宽度。“保存”会保留此更改。
+$ownSpec.button.reset	重置
+$ownSpec.section.gamepad	手柄
+$ownSpec.section.gamepad.help	使用手柄时，右摇杆移动光标，A 或 RT 用于按下，B 用于返回；左摇杆用于滚动，向一侧推动时可逐步调整滑块。
+$ownSpec.gamepad.cursorSpeed	光标速度
+$ownSpec.gamepad.cursorSpeed.help	右摇杆推到底时移动光标的速度，以每秒移动的屏幕高度计。推得越轻，移动越慢。
+$ownSpec.gamepad.scrollSpeed	滚动速度
+$ownSpec.gamepad.scrollSpeed.help	左摇杆推到底时的滚动速度，以每秒滚动的文字行数计。
+$ownSpec.section.bindings	绑定
+$ownSpec.main.openMenuBinding	打开菜单
+$ownSpec.main.openMenuBinding.help	打开和关闭此菜单。安装 FRIK 后，FRIK 自己的配置将不再通过它打开。
+$ownSpec.main.backBinding	返回
+$ownSpec.main.backBinding.help	在指向菜单的手上后退一步。在菜单首页时，它会关闭菜单。
+$ownSpec.panel.moveBinding	移动菜单
+$ownSpec.panel.moveBinding.help	指向菜单并在那只手上按住此绑定：菜单会跟随手移动，直到你松开。请将其设置得比同一按键上“返回”的轻按更长。
+$ownSpec.panel.recenterBinding	菜单重新居中
+$ownSpec.panel.recenterBinding.help	将菜单带回你面前、你当前注视的方向，即使你移动过它也是如此。
+$ownSpec.pointer.pressHaptic	按下震动
+$ownSpec.pointer.pressHaptic.help	指向的手在按下产生效果时（例如显示某个模组的页面）获得的震动。
+$ownSpec.section.pointer	指针
+$ownSpec.section.pointer.help	从你手中发出的射线，以及它与菜单相交处的标记。
+$ownSpec.section.ray	射线
+$ownSpec.pointer.rayColor	颜色
+$ownSpec.pointer.rayColor.help	射线的颜色及其不透明度。
+$ownSpec.pointer.rayWidth	宽度
+$ownSpec.pointer.rayWidth.help	射线的宽度，以游戏单位计。
+$ownSpec.pointer.rayMaxLength	长度
+$ownSpec.pointer.rayMaxLength.help	射线的最大长度，以游戏单位计。菜单更近时，射线在标记处结束。
+$ownSpec.pointer.rayFade	淡化
+$ownSpec.pointer.rayFade.help	射线两端淡入淡出的长度，以游戏单位计。
+$ownSpec.section.mark	标记
+$ownSpec.pointer.markColor	颜色
+$ownSpec.pointer.markColor.help	标记的颜色及其不透明度。
+$ownSpec.pointer.markSize	大小
+$ownSpec.pointer.markSize.help	标记的半径。无论距离远近，它在菜单上的大小都保持不变。
+$ownSpec.pointer.markBorderColor	边框颜色
+$ownSpec.pointer.markBorderColor.help	标记边框的颜色及其不透明度。
+$ownSpec.pointer.markBorderWidth	边框宽度
+$ownSpec.pointer.markBorderWidth.help	边框的宽度，位于标记外侧。0 表示无边框。
+$ownSpec.section.position	位置
+$ownSpec.pointer.rayOffset	手上的射线
+$ownSpec.pointer.rayOffset.help	射线在手上的起点及其指向。按右手设置，左手镜像应用。
+$ownSpec.page.categories	分类
+$ownSpec.page.categories.help	模组列表分组时，每个模组所属的分类。
+$ownSpec.page.developer	开发者
+$ownSpec.page.developer.help	供配置规范作者使用：菜单首页上每个配置规范的问题、日志，以及 VR UI 开发布局。
+$ownSpec.page.developer.help.flat	供配置规范作者使用：菜单首页上每个配置规范的问题，以及日志。
+$ownSpec.developer.developerTools	开发者工具
+$ownSpec.developer.developerTools.help	在菜单首页显示“开发者”部分，列出每个配置规范的错误和警告。无论是否显示，日志中都会记录它们。
+$ownSpec.developer.showConfigSpecs	显示配置规范
+$ownSpec.developer.showConfigSpecs.help	首页列出哪些配置规范：需要注意的（有错误、警告或未加载）、全部，或仅下方的配置规范。
+$ownSpec.developer.showConfigSpecs.needingAttention	需要注意的
+$ownSpec.developer.showConfigSpecs.all	全部
+$ownSpec.developer.showConfigSpecs.onlyOne	仅一个
+$ownSpec.developer.configSpec	配置规范
+$ownSpec.developer.configSpec.help	当“显示配置规范”设为“仅一个”时，首页单独列出的配置规范：即你正在处理的那个，无论有无问题。
+$ownSpec.section.log	日志
+$ownSpec.debug.logLevel	日志级别
+$ownSpec.debug.logLevel.help	模组向其日志写入多少内容。
+$ownSpec.debug.logLevel.info	信息
+$ownSpec.debug.logLevel.info.help	基本日志。
+$ownSpec.debug.logLevel.debug	调试
+$ownSpec.debug.logLevel.debug.help	更多日志，用于查找问题。
+$ownSpec.debug.logLevel.trace	跟踪
+$ownSpec.debug.logLevel.trace.help	大量日志，每帧都会记录。会拖慢游戏。
+$ownSpec.section.vrUI	VR UI
+$ownSpec.debug.vruiDevLayout	VR UI 开发布局
+$ownSpec.debug.vruiDevLayout.help	在游戏运行时，通过开发布局文件调整面板及其手腕按钮的位置。
+$ownSpec.button.openDevLayoutFile	开发布局文件
+$ownSpec.button.openDevLayoutFile.help	在桌面上打开开发布局文件。摘下头显即可编辑；保存的编辑会立即在游戏中显示。
+
+; The framework's own texts
+$f4cf.switcher.off	关
+$f4cf.switcher.on	开
+$f4cf.keyboard.space	空格
+$f4cf.keyboard.clear	清除
+$f4cf.keyboard.done	完成
+$f4cf.wrist.restore	恢复
+$f4cf.wrist.exit	退出

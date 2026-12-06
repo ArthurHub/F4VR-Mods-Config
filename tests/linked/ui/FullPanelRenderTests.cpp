@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <array>
+#include <chrono>
 #include <cmath>
 #include <cstdint>
 #include <filesystem>
@@ -12,8 +13,10 @@
 #include <map>
 #include <memory>
 #include <optional>
+#include <sstream>
 #include <string>
 #include <string_view>
+#include <thread>
 #include <tuple>
 #include <vector>
 
@@ -31,6 +34,7 @@
 #include "TestRender.h"
 #include "Theme.h"
 #include "core/common/CommonUtils.h"
+#include "core/render/CjkFonts.h"
 #include "mcm/McmLoader.h"
 #include "mcm/McmStore.h"
 #include "model/TextMarkup.h"
@@ -2705,4 +2709,52 @@ TEST_CASE("FullPanel render: Type your own in the list of a row of the Categorie
         };
         WARN("Saved " << renderToFile(panel, name, typed ? POINTER_AWAY : entry, false, act));
     }
+}
+
+TEST_CASE("FullPanel render: the menu in Japanese, Traditional and Simplified Chinese and Korean", "[.render]")
+{
+    std::ostringstream english;
+    english << std::ifstream(MODS_CONFIG_STRINGS_EN, std::ios::binary).rdbuf();
+    auto& cjk = f4cf::render::internal::CjkFonts::get();
+    for (const auto language : { "ja", "cn", "zhhans", "ko" }) {
+        common::Texts::get().load("ModsConfigFO4", english.str(), language, MODS_CONFIG_TRANSLATIONS_DIR);
+        // the CJK fonts in before the first frame, as a CJK language preloads them
+        cjk.requestLoad();
+        while (!cjk.ready()) {
+            std::this_thread::sleep_for(std::chrono::milliseconds(5));
+        }
+
+        {
+            auto panel = testSetPanel();
+            WARN("Saved " << renderToFile(panel, std::format("cjk-{}-front-page", language), POINTER_AWAY));
+        }
+        {
+            auto panel = testSetPanel();
+            select(panel, "Sim Settlements 2", { "Gameplay" });
+            // Help, the third button from the right of the title bar
+            const ImVec2 help(test_panel::PANEL_WIDTH - test_panel::CONTENT_START - theme::SPACE_2 * 3.0f - theme::CONTROL_HEIGHT * 2.5f,
+                test_panel::CONTENT_START + theme::TITLEBAR_HEIGHT * 0.5f);
+            WARN("Saved " << renderToFile(panel, std::format("cjk-{}-help-page", language), POINTER_AWAY, false, [&panel, help] {
+                for (const bool pressed : { false, false, true, false }) {
+                    test_panel::drawFrame(panel, help, pressed);
+                }
+            }));
+        }
+
+        // the menu's own pages, whose texts are the language's
+        const auto mods = test_own_config_spec::ownConfigSpecs();
+        const test_files::TempFolder myGames;
+        const auto configFolder = myGames.path / "Mods_Config" / "ModsConfigFO4VR";
+        std::filesystem::create_directories(configFolder);
+        std::filesystem::copy_file(MODS_CONFIG_SHIPPED_CONFIG, configFolder / "ModsConfigFO4VR.toml");
+        spec::ConfigSpecStore store({}, myGames.path);
+        for (std::size_t page = 0; page <= mods[0].pages.size(); ++page) {
+            FullPanel panel;
+            panel.setStore(model::Source::ConfigSpec, &store);
+            panel.setMods(mods);
+            panel.select({ .mod = 0, .page = page == 0 ? std::vector<std::size_t>{} : std::vector<std::size_t>{ page - 1 } });
+            WARN("Saved " << renderToFile(panel, std::format("cjk-{}-config-spec-page-{}", language, page), POINTER_AWAY));
+        }
+    }
+    common::Texts::get().load("ModsConfigFO4", english.str(), "en", std::filesystem::path(MODS_CONFIG_TEST_OUTPUT_DIR) / "no-translations");
 }
