@@ -77,7 +77,7 @@ How a mod's own texts are translated, the same in every mod on the framework (Ch
 - **F98**, **F106**, **F107**: a CJK character the main font lacks comes from Windows' Yu Gothic Medium, Microsoft YaHei, Microsoft JhengHei Bold or Malgun Gothic (and their bolds for the bold face), mapped read-only on Windows' thread pool the first time one is drawn, or as a renderer starts where the text's language is CJK, and drawn as a one-em blank until then. The language's font comes first (`ja` Yu Gothic, `cn` JhengHei, `zhhans` and any other YaHei, `ko` Malgun), scaled to the main font's em; a new language reorders them. Arabic and other scripts that need shaping are not drawn.
 - **F105**, **F108**, **M191**: wrapped text breaks between Chinese and Japanese characters, with kinsoku (no line starts with `。` or `」`); Korean breaks at its spaces, and a CJK word too long for a line is cut between its letters. The menu's wrapped texts go through `controls::paragraph`, as ImGui's own wrap knows none of it; **F109**, **M192** keep their line breaks.
 - **M193**: the menu ships `ja`, `cn` (Traditional), `zhhans` (Simplified) and `ko`, translated by machine; a `[.render]` test draws each language's pages.
-- **F110**: in flat Fallout 4, CJK is typed through the player's Windows IME, in borderless only. The VR keyboard types no CJK.
+- **F110**: an IME composition's text is read from the IME in UTF-16 as it ends, past the game's code-page message loop, and kept from the game; on flat the IME's windows are put at the field. Built, untested in the game: no CJK IME was installed. A plain keyboard layout outside the code page types `?` (a known limitation). The VR keyboard types no CJK.
 
 ### 15. Advanced features
 
