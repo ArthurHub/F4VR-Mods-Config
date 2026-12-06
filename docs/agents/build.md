@@ -14,9 +14,11 @@
 
 `flat` configures the flat Fallout 4 build (`F4CF_RUNTIME=FLAT`): `ModsConfigFO4.dll` in `build-flat/`, with build presets `flat-release`, `flat-debug`, `flat-tracy`. It leaves out the VR-only files (`GameMenu`, `AdjustInWorld`, FRIK's API) and has `FlatGameMenu` in their place; a shared file guards its VR lines with `#ifdef ENABLE_FALLOUT_VR`. Both builds run the same unit tests.
 
-## Copying the DLL to the game
+## Copying the DLL and data to the game
 
 Copy `CMakeUserPresets.json.template` to `CMakeUserPresets.json` (git-ignored). Its `custom` preset (and `custom-flat` for the flat build) sets `POST_BUILD_COPY_PLUGIN` and `COPY_PLUGIN_BASE_PATH` (`;`-separated) to copy the DLL and PDB to `<path>/F4SE/Plugins/` on each build; `COPY_PLUGIN_CONFIGURATIONS` limits it (`all`, or e.g. `Release;Debug`). A running game locks the DLL.
+
+The same build copies `data/mod/` and the game's `data/mod-vr/` or `data/mod-flat/` into `<path>/`, the framework's `f4cf_copy_to_game`: on every build, even when the DLL is up to date, and only the files that changed, so an edited config spec or translation reaches the game with any build. It overwrites a file edited in the MO2 folder, and leaves there a file deleted or renamed in `data/`. The panel's English (`data/strings/`) is in the DLL, so it needs the DLL rebuilt.
 
 ## The config spec checker
 
