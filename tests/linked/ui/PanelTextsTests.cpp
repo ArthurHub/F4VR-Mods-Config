@@ -13,7 +13,7 @@
 // The keys of the panel's English (data/strings/ModsConfigFO4_en.txt) against the keys the code shows. A key is written
 // whole in the code, as a string literal: `common::text("footer.save")`, a table's field, or a `$` token in a made row's
 // JSON or in the menu's own config spec. `pluralText("<key>"` uses `<key>.one` and `<key>.other`, and a `<key>.flat` is used where its key is.
-// The translations the mod ships, in data/mod/Interface/Translations, against the English and the framework's.
+// The translations the mod ships, in data/strings, against the English and the framework's.
 
 namespace
 {
@@ -183,8 +183,8 @@ TEST_CASE("PanelTexts: each translation the mod ships has every key of the Engli
     auto english = textsOf(MODS_CONFIG_STRINGS_EN);
     english.merge(textsOf(MODS_CONFIG_FRAMEWORK_STRINGS_EN));
     std::vector<std::filesystem::path> translations;
-    for (const auto& entry : std::filesystem::directory_iterator(MODS_CONFIG_TRANSLATIONS_DIR)) {
-        if (const auto name = entry.path().filename().string(); name.starts_with("ModsConfigFO4_") && name.ends_with(".txt")) {
+    for (const auto& entry : std::filesystem::directory_iterator(MODS_CONFIG_STRINGS_DIR)) {
+        if (const auto name = entry.path().filename().string(); name.starts_with("ModsConfigFO4_") && name.ends_with(".txt") && name != "ModsConfigFO4_en.txt") {
             translations.push_back(entry.path());
         }
     }

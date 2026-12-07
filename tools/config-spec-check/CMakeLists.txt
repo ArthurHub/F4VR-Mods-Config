@@ -1,15 +1,14 @@
 # ModsConfigSpecCheck: checks a mod's config spec as the menu reads it, against the files the mod ships. It is the
 # menu's own config spec code, game-free as in the unit tests, with NoGame.cpp in place of the functions that call the
-# game. The framework carries the built exe for every mod's pre-commit: `cmake --build build --config Release --target
-# update_framework_spec_check` copies it there.
+# game. The framework carries the built exe for every mod's pre-commit, with the panel's English beside it, which the
+# menu's reasons are written in: `cmake --build build --config Release --target update_framework_spec_check` copies
+# both there.
 
 add_executable(ModsConfigSpecCheck
   Main.cpp
   ConfigSpecCheck.cpp
   ConfigSpecCheck.h
   NoGame.cpp
-  # the panel's English, as the mod embeds it, which the menu's reasons are written in
-  ${BUILD_DIR}/resources.rc
   ${SOURCE_DIR}/model/ActivationSpheres.cpp
   ${SOURCE_DIR}/model/Categories.cpp
   ${SOURCE_DIR}/model/ChoiceOptions.cpp
@@ -57,11 +56,18 @@ target_link_libraries(ModsConfigSpecCheck PRIVATE F4CF::framework F4CF::test_no_
 # openvr_api.dll is in the game's folder: loaded on its first call, which the checker never makes
 target_link_options(ModsConfigSpecCheck PRIVATE /DELAYLOAD:openvr_api.dll /IGNORE:4199)
 
-# Copies the Release exe to the framework, which carries it for the mods' pre-commit; run by hand when the config spec
-# format changes, as a build's exe differs byte for byte from the last one's
+# the panel's English beside the exe, which Main.cpp loads from the exe's folder
+add_custom_command(TARGET ModsConfigSpecCheck POST_BUILD
+  COMMAND ${CMAKE_COMMAND} -E copy_if_different "${ROOT_DIR}/data/strings/ModsConfigFO4_en.txt" "$<TARGET_FILE_DIR:ModsConfigSpecCheck>/ModsConfigFO4_en.txt"
+  VERBATIM
+)
+
+# Copies the Release exe and the panel's English to the framework, which carries them for the mods' pre-commit; run by
+# hand when the config spec format changes, as a build's exe differs byte for byte from the last one's
 add_custom_target(update_framework_spec_check
   COMMAND ${CMAKE_COMMAND} -E copy_if_different $<TARGET_FILE:ModsConfigSpecCheck> "${ROOT_DIR}/external/F4VR-CommonFramework/tools/config-spec-check/ModsConfigSpecCheck.exe"
+  COMMAND ${CMAKE_COMMAND} -E copy_if_different "${ROOT_DIR}/data/strings/ModsConfigFO4_en.txt" "${ROOT_DIR}/external/F4VR-CommonFramework/tools/config-spec-check/ModsConfigFO4_en.txt"
   DEPENDS ModsConfigSpecCheck
-  COMMENT "Copying ModsConfigSpecCheck.exe to the framework's tools/config-spec-check/"
+  COMMENT "Copying ModsConfigSpecCheck.exe and ModsConfigFO4_en.txt to the framework's tools/config-spec-check/"
   VERBATIM
 )

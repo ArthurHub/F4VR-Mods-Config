@@ -2,9 +2,5 @@
 
 // Embed the default config file as RCDATA resource: one for both games' builds
 #define IDR_CONFIG 101
-#define IDR_STRINGS 102
 
 IDR_CONFIG RCDATA "@ROOT_DIR@/data/config/ModsConfigFO4.toml"
-
-// The panel's English texts, in the game's translation file format: one for both games' builds
-IDR_STRINGS RCDATA "@ROOT_DIR@/data/strings/ModsConfigFO4_en.txt"

@@ -48,7 +48,7 @@ TEST_CASE("Languages: the translation files of the folder, named as they name th
     // another mod's file whose name starts with the panel's
     folder.write("ModsConfigFO4_Showcase_en.txt", "$language.name\tShowcase\r\n");
 
-    const auto languages = model::panelLanguages(folder.path);
+    const auto languages = model::panelLanguages(folder.path, "ModsConfigFO4");
 
     REQUIRE(languages.size() == 3);
     CHECK(languages[0].code == "de");
@@ -65,7 +65,7 @@ TEST_CASE("Languages: an English file names English as it says")
     const TempFolder folder("ModsConfigLanguagesTestsEnglish");
     folder.write("ModsConfigFO4_en.txt", "$language.name\tEnglish (US)\r\n");
 
-    const auto languages = model::panelLanguages(folder.path);
+    const auto languages = model::panelLanguages(folder.path, "ModsConfigFO4");
 
     REQUIRE(languages.size() == 1);
     CHECK(languages[0].name == "English (US)");
@@ -73,7 +73,7 @@ TEST_CASE("Languages: an English file names English as it says")
 
 TEST_CASE("Languages: a folder that is not there has English")
 {
-    const auto languages = model::panelLanguages(std::filesystem::temp_directory_path() / "ModsConfigLanguagesTestsMissing");
+    const auto languages = model::panelLanguages(std::filesystem::temp_directory_path() / "ModsConfigLanguagesTestsMissing", "ModsConfigFO4");
 
     REQUIRE(languages.size() == 1);
     CHECK(languages[0].code == "en");

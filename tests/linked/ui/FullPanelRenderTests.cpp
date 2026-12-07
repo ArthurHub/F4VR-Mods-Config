@@ -2713,11 +2713,9 @@ TEST_CASE("FullPanel render: Type your own in the list of a row of the Categorie
 
 TEST_CASE("FullPanel render: the menu in Japanese, Traditional and Simplified Chinese and Korean", "[.render]")
 {
-    std::ostringstream english;
-    english << std::ifstream(MODS_CONFIG_STRINGS_EN, std::ios::binary).rdbuf();
     auto& cjk = f4cf::render::internal::CjkFonts::get();
     for (const auto language : { "ja", "cn", "zhhans", "ko" }) {
-        common::Texts::get().load("ModsConfigFO4", english.str(), language, MODS_CONFIG_TRANSLATIONS_DIR);
+        common::Texts::get().load("ModsConfigFO4", language, MODS_CONFIG_STRINGS_DIR);
         // the CJK fonts in before the first frame, as a CJK language preloads them
         cjk.requestLoad();
         while (!cjk.ready()) {
@@ -2756,5 +2754,5 @@ TEST_CASE("FullPanel render: the menu in Japanese, Traditional and Simplified Ch
             WARN("Saved " << renderToFile(panel, std::format("cjk-{}-config-spec-page-{}", language, page), POINTER_AWAY));
         }
     }
-    common::Texts::get().load("ModsConfigFO4", english.str(), "en", std::filesystem::path(MODS_CONFIG_TEST_OUTPUT_DIR) / "no-translations");
+    common::Texts::get().load("ModsConfigFO4", "en", MODS_CONFIG_STRINGS_DIR);
 }

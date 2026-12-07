@@ -1,12 +1,10 @@
 #include <filesystem>
-#include <fstream>
-#include <sstream>
 
 #include <catch2/reporters/catch_reporter_event_listener.hpp>
 #include <catch2/reporters/catch_reporter_registrars.hpp>
 
-// The panel's English, as the DLL embeds it, loaded once before the tests run: the tests check the texts the panel
-// shows in English, and a key the file misses shows as its token.
+// The panel's English, data/strings/ModsConfigFO4_en.txt, loaded once before the tests run: the tests check the texts
+// the panel shows in English, and a key the file misses shows as its token.
 namespace
 {
     class TextsListener : public Catch::EventListenerBase
@@ -15,13 +13,11 @@ namespace
         using EventListenerBase::EventListenerBase;
 
         /**
-         * Loads data/strings/ModsConfigFO4_en.txt as the mod's embedded English, with no translation file on disk.
+         * Loads the panel's English from data/strings/, as the game reads it from its Interface/Translations/.
          */
         void testRunStarting(const Catch::TestRunInfo&) override
         {
-            std::ostringstream english;
-            english << std::ifstream(MODS_CONFIG_STRINGS_EN, std::ios::binary).rdbuf();
-            common::Texts::get().load("ModsConfigFO4", english.str(), "en", std::filesystem::path(MODS_CONFIG_TEST_OUTPUT_DIR) / "no-translations");
+            common::Texts::get().load("ModsConfigFO4", "en", MODS_CONFIG_STRINGS_DIR);
         }
     };
 }

@@ -202,9 +202,10 @@ target_link_options(${PROJECT_NAME}
 string(REPLACE "/Ob2" "/Ob3" CMAKE_CXX_FLAGS_RELEASE "${CMAKE_CXX_FLAGS_RELEASE}")
 string(REPLACE "/Ob2" "/Ob3" CMAKE_CXX_FLAGS_TRACY "${CMAKE_CXX_FLAGS_TRACY}")
 
-# >>> Copy the DLL, data/mod and this game's data folder into the game on each build, as CMakeUserPresets.json sets it
-# (POST_BUILD_COPY_PLUGIN, COPY_PLUGIN_BASE_PATH), see external/F4VR-CommonFramework/cmake/copy-to-game.cmake
-f4cf_copy_to_game(${PROJECT_NAME} DATA_DIRS "${ROOT_DIR}/data/mod" "${ROOT_DIR}/data/${GAME_DATA_DIR}")
+# >>> Copy the DLL, data/mod, this game's data folder and the panel's texts (as <target>_<language>.txt) into the game
+# on each build, as CMakeUserPresets.json sets it (POST_BUILD_COPY_PLUGIN, COPY_PLUGIN_BASE_PATH), see
+# external/F4VR-CommonFramework/cmake/copy-to-game.cmake
+f4cf_copy_to_game(${PROJECT_NAME} DATA_DIRS "${ROOT_DIR}/data/mod" "${ROOT_DIR}/data/${GAME_DATA_DIR}" STRINGS "${ROOT_DIR}/data/strings/ModsConfigFO4_en.txt")
 
 # >>> Target to package the mod into a versioned .7z file in build/package/, see cmake/package.cmake
 # Not part of a normal build, build it explicitly: `cmake --build build --config Release --target package_mod`

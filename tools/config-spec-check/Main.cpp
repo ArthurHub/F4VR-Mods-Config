@@ -7,16 +7,30 @@
 // Prints each problem, one a line, and exits with 1 when there is one, 2 when the arguments are wrong, and 0 when none.
 
 #include <cstdio>
+#include <filesystem>
 #include <iostream>
 
 #include <Windows.h>
 
 #include "ConfigSpecCheck.h"
-#include "Resources.h"
-#include "core/common/CommonUtils.h"
+#include "core/common/Texts.h"
 
 namespace
 {
+    /**
+     * The folder of this exe, which the panel's English, ModsConfigFO4_en.txt, ships beside.
+     */
+    std::filesystem::path exeFolder()
+    {
+        std::wstring path(MAX_PATH, L'\0');
+        DWORD length;
+        while ((length = GetModuleFileNameW(nullptr, path.data(), static_cast<DWORD>(path.size()))) == path.size()) {
+            path.resize(path.size() * 2);
+        }
+        path.resize(length);
+        return std::filesystem::path(path).parent_path();
+    }
+
     /**
      * Say how the tool is called, and give the exit code of arguments it can't take.
      */
@@ -52,8 +66,8 @@ int wmain(const int argc, wchar_t* argv[])
     // the menu's own log lines are for the game's log, not for this output
     f4cf::logger::internal::_logger->set_level(spdlog::level::off);
     f4cf::logger::internal::_rawLogger->set_level(spdlog::level::off);
-    // the menu's texts in English, which it embeds as the mod does, and no translation file
-    f4cf::common::Texts::get().load("ModsConfigFO4", f4cf::common::getEmbeddedResourceAsStringIfExists(IDR_STRINGS).value_or(std::string()), "en", "<none>");
+    // the menu's texts in English, which its reasons are written in, from the file beside the exe
+    f4cf::common::Texts::get().load("ModsConfigFO4", "en", exeFolder());
 
     mods_config::spec_check::Request request;
     for (int i = 1; i < argc; ++i) {

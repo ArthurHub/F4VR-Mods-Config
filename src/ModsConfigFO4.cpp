@@ -1,6 +1,5 @@
 #include "ModsConfigFO4.h"
 
-#include "Resources.h"
 #include "core/common/Texts.h"
 #include "core/game/GameTranslations.h"
 #include "core/game/GameUtils.h"
@@ -132,21 +131,17 @@ namespace mods_config
     }
 
     /**
-     * Loads the panel's texts in its language, the config's or else the game's: its translation file on disk, over the
-     * English it embeds. It is the menu's language, which the native API gives and every client of version 3 is told,
-     * so a mod on the framework loads its own texts in it; this mod's own framework client is told too, and its texts
-     * are in it already.
+     * Loads the panel's texts in its language, the config's or else the game's: its translation file on disk, over its
+     * English file beside it. It is the menu's language, which the native API gives and every client of version 3 is
+     * told, so a mod on the framework loads its own texts in it; this mod's own framework client is told too, and its
+     * texts are in it already.
      */
     void ModsConfigFO4::loadTexts()
     {
-        const auto english = common::getEmbeddedResourceAsStringIfExists(IDR_STRINGS);
-        if (!english) {
-            logger::error("The embedded texts are not found: the panel shows their keys");
-        }
         const auto language = model::panelLanguage(g_config.language, game::gameLanguage());
         auto& texts = common::Texts::get();
         texts.setMenuLanguage(language);
-        texts.load(model::PANEL_TEXTS_NAME, english.value_or(std::string()), language);
+        texts.load(model::PANEL_TEXTS_NAME, language);
         _language = texts.language();
         _menu.tellLanguageChanged();
     }

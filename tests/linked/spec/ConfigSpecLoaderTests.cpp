@@ -839,9 +839,7 @@ namespace
 
         static void load(const std::string_view language)
         {
-            std::ostringstream english;
-            english << std::ifstream(MODS_CONFIG_STRINGS_EN, std::ios::binary).rdbuf();
-            common::Texts::get().load("ModsConfigFO4", english.str(), language, std::filesystem::path(MODS_CONFIG_TEST_OUTPUT_DIR) / "no-translations");
+            common::Texts::get().load("ModsConfigFO4", language, MODS_CONFIG_STRINGS_DIR);
         }
     };
 }

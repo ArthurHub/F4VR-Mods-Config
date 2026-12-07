@@ -2,8 +2,6 @@
 
 #include <algorithm>
 #include <filesystem>
-#include <fstream>
-#include <sstream>
 #include <string>
 #include <vector>
 
@@ -57,9 +55,7 @@ namespace
 
         static void load(const std::string_view language)
         {
-            std::ostringstream english;
-            english << std::ifstream(MODS_CONFIG_STRINGS_EN, std::ios::binary).rdbuf();
-            common::Texts::get().load("ModsConfigFO4", english.str(), language, MODS_CONFIG_TRANSLATIONS_DIR);
+            common::Texts::get().load("ModsConfigFO4", language, MODS_CONFIG_STRINGS_DIR);
         }
     };
 }
