@@ -18,13 +18,13 @@ $bindingEditor.how.tap.help	ボタンを押して、0.3秒以内にすばやく�
 $bindingEditor.how.press	押す
 $bindingEditor.how.press.help	ボタンが押された瞬間です。
 $bindingEditor.how.release	離す
-$bindingEditor.how.release.help	ボタンが離された瞬間です。押していた時間は「時間」以下で、指定がなければ何秒でもかまいません。
+$bindingEditor.how.release.help	ボタンを離すと発動します。「時間」を設定した場合は、その時間内にボタンを離してください。
 $bindingEditor.how.longPress	長押し
 $bindingEditor.how.longPress.help	ボタンを一定時間より長く押し続けます。「時間」の指定がなければ0.6秒です。
 $bindingEditor.how.doublePress	2回押し
 $bindingEditor.how.doublePress.help	一定時間内に2回押します。「時間」の指定がなければ0.4秒です。
 $bindingEditor.how.hold	押し続ける
-$bindingEditor.how.hold.help	ボタンを押している間ずっと発動します。「時間」の指定があればその時間の後から、なければすぐに発動します。
+$bindingEditor.how.hold.help	ボタンを押し続けている間、有効になります。「時間」を設定した場合は、その時間が経過してから有効になります。
 $bindingEditor.how.touch	タッチ
 $bindingEditor.how.touch.help	ボタンに触れることです。押し込む必要はありません。
 $bindingEditor.how.push	倒す

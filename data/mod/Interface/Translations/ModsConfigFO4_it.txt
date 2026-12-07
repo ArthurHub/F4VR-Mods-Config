@@ -13,19 +13,19 @@ $bindingEditor.hand.left	Mano sinistra
 $bindingEditor.hand.left.help	Il controller sinistro, anche se giochi da mancino.
 $bindingEditor.hand.any	Qualsiasi mano
 $bindingEditor.hand.any.help	Uno qualsiasi dei due controller: l'associazione scatta sulla mano che la aziona.
-$bindingEditor.how.tap	Tocco
+$bindingEditor.how.tap	Pressione breve
 $bindingEditor.how.tap.help	Premi il tasto e rilascialo subito, entro 0,3 s.
 $bindingEditor.how.press	Pressione
 $bindingEditor.how.press.help	L'istante in cui il tasto viene premuto.
 $bindingEditor.how.release	Rilascio
-$bindingEditor.how.release.help	L'istante in cui il tasto viene rilasciato, dopo una pressione non più lunga di Durata, di qualsiasi tempo se non indicata.
+$bindingEditor.how.release.help	Si attiva quando rilasci il tasto. Se Durata è impostata, rilascialo entro quel limite.
 $bindingEditor.how.longPress	Pressione lunga
 $bindingEditor.how.longPress.help	Tieni premuto il tasto oltre un tempo, 0,6 s salvo diversa Durata.
 $bindingEditor.how.doublePress	Doppia pressione
 $bindingEditor.how.doublePress.help	Due pressioni entro un tempo, 0,4 s salvo diversa Durata.
 $bindingEditor.how.hold	Tenuta
-$bindingEditor.how.hold.help	Ogni istante in cui il tasto è tenuto premuto, dal tempo indicato da Durata, o subito.
-$bindingEditor.how.touch	Tocca
+$bindingEditor.how.hold.help	Rimane attivo finché tieni premuto il tasto. Se Durata è impostata, si attiva una volta trascorso quel tempo.
+$bindingEditor.how.touch	Sfioramento
 $bindingEditor.how.touch.help	Un contatto con il tasto, senza bisogno di premerlo.
 $bindingEditor.how.push	Spingi
 $bindingEditor.how.push.help	Spingi la levetta verso un lato, o premi il grilletto o l'impugnatura, oltre Soglia.
@@ -127,7 +127,7 @@ $bindingSentence.verb.press	Premi
 $bindingSentence.verb.touch	Tocca
 $bindingSentence.verb.hold	Tieni premuto
 $bindingSentence.verb.release	Rilascia
-$bindingSentence.verb.tap	Tocca brevemente
+$bindingSentence.verb.tap	Premi brevemente
 $bindingSentence.verb.longPress	Premi a lungo
 $bindingSentence.verb.doublePress	Premi due volte
 $bindingSentence.hand.primary	la mano principale
@@ -462,7 +462,7 @@ $badge.restore.pauseMenu	Ripristina dal menu di pausa
 $badge.restore.key	{} per ripristinare
 $pageRows.readOnly	(Sola lettura)
 $pageRows.vrOnly	(solo VR)
-$pageRows.flatOnly	(solo schermo)
+$pageRows.flatOnly	(solo senza VR)
 $buttons.failed	Non è riuscito.
 $buttons.saveFirst.help	Premendolo, chiede prima di salvare le modifiche non salvate.
 $buttons.notSaved	Non eseguito, perché le modifiche non sono salvate: {}.

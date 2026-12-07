@@ -13,18 +13,18 @@ $bindingEditor.hand.left	Mano izquierda
 $bindingEditor.hand.left.help	El mando izquierdo, también si juegas como zurdo.
 $bindingEditor.hand.any	Cualquier mano
 $bindingEditor.hand.any.help	Cualquiera de los dos mandos: la asignación se activa en la mano que la acciona.
-$bindingEditor.how.tap	Toque
+$bindingEditor.how.tap	Pulsación breve
 $bindingEditor.how.tap.help	Pulsa el botón y suéltalo rápido, en menos de 0,3 s.
 $bindingEditor.how.press	Pulsar
 $bindingEditor.how.press.help	El momento en que el botón baja.
 $bindingEditor.how.release	Soltar
-$bindingEditor.how.release.help	El momento en que se suelta el botón, tras mantenerlo no más que Duración, o cualquier tiempo si no lo indica.
+$bindingEditor.how.release.help	Se activa al soltar el botón. Si Duración está definida, suéltalo dentro de ese plazo.
 $bindingEditor.how.longPress	Pulsación larga
 $bindingEditor.how.longPress.help	Mantén el botón más allá de un tiempo, 0,6 s salvo que Duración diga otro.
 $bindingEditor.how.doublePress	Doble pulsación
 $bindingEditor.how.doublePress.help	Dos pulsaciones dentro de un tiempo, 0,4 s salvo que Duración diga otro.
 $bindingEditor.how.hold	Mantener
-$bindingEditor.how.hold.help	Cada momento en que el botón se mantiene, desde el tiempo que diga Duración, o al instante.
+$bindingEditor.how.hold.help	Permanece activo mientras mantengas pulsado el botón. Si Duración está definida, se activa una vez transcurrido ese tiempo.
 $bindingEditor.how.touch	Tocar
 $bindingEditor.how.touch.help	Un toque del botón, sin necesidad de pulsarlo.
 $bindingEditor.how.push	Empujar
@@ -127,7 +127,7 @@ $bindingSentence.verb.press	Pulsa
 $bindingSentence.verb.touch	Toca
 $bindingSentence.verb.hold	Mantén
 $bindingSentence.verb.release	Suelta
-$bindingSentence.verb.tap	Toca brevemente
+$bindingSentence.verb.tap	Pulsa brevemente
 $bindingSentence.verb.longPress	Mantén pulsado
 $bindingSentence.verb.doublePress	Pulsa dos veces
 $bindingSentence.hand.primary	la mano principal
@@ -462,7 +462,7 @@ $badge.restore.pauseMenu	Restaurar desde el menú de pausa
 $badge.restore.key	{} para restaurar
 $pageRows.readOnly	(Solo lectura)
 $pageRows.vrOnly	(solo VR)
-$pageRows.flatOnly	(solo pantalla)
+$pageRows.flatOnly	(solo sin VR)
 $buttons.failed	Ha fallado.
 $buttons.saveFirst.help	Al pulsarlo, pide guardar primero los cambios sin guardar.
 $buttons.notSaved	No se ha ejecutado, porque los cambios no están guardados: {}.

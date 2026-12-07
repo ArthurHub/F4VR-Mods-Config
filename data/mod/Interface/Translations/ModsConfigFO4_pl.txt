@@ -19,13 +19,13 @@ $bindingEditor.how.tap.help	Naciśnij przycisk i szybko go puść, w ciągu 0,3 
 $bindingEditor.how.press	Naciśnięcie
 $bindingEditor.how.press.help	Chwila, w której przycisk zostaje wciśnięty.
 $bindingEditor.how.release	Puszczenie
-$bindingEditor.how.release.help	Chwila, w której przycisk zostaje puszczony, po przytrzymaniu nie dłuższym niż Czas, a bez niego dowolnie długim.
+$bindingEditor.how.release.help	Akcja uruchamia się po puszczeniu przycisku. Jeśli ustawisz Czas, puść przycisk przed jego upływem.
 $bindingEditor.how.longPress	Długie naciśnięcie
 $bindingEditor.how.longPress.help	Przytrzymaj przycisk dłużej niż przez pewien czas: 0,6 s, chyba że Czas mówi inaczej.
 $bindingEditor.how.doublePress	Podwójne naciśnięcie
 $bindingEditor.how.doublePress.help	Dwa naciśnięcia w pewnym czasie: 0,4 s, chyba że Czas mówi inaczej.
 $bindingEditor.how.hold	Przytrzymanie
-$bindingEditor.how.hold.help	Każda chwila, gdy przycisk jest przytrzymany, od czasu podanego w Czas albo od razu.
+$bindingEditor.how.hold.help	Akcja pozostaje aktywna, dopóki trzymasz przycisk. Jeśli ustawisz Czas, akcja rozpocznie się dopiero po jego upływie.
 $bindingEditor.how.touch	Dotyk
 $bindingEditor.how.touch.help	Dotknięcie przycisku, bez potrzeby naciskania.
 $bindingEditor.how.push	Pchnięcie
@@ -463,7 +463,7 @@ $badge.restore.pauseMenu	Przywróć z menu pauzy
 $badge.restore.key	{}, aby przywrócić
 $pageRows.readOnly	(Tylko do odczytu)
 $pageRows.vrOnly	(tylko VR)
-$pageRows.flatOnly	(tylko na ekranie)
+$pageRows.flatOnly	(tylko bez VR)
 $buttons.failed	Nie udało się.
 $buttons.saveFirst.help	Naciśnięcie najpierw prosi o zapisanie niezapisanych zmian.
 $buttons.notSaved	Nie uruchomiono, bo zmiany nie są zapisane: {}.

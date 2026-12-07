@@ -14,18 +14,18 @@ $bindingEditor.hand.left	Левая рука
 $bindingEditor.hand.left.help	Левый контроллер, даже если вы играете левшой.
 $bindingEditor.hand.any	Любая рука
 $bindingEditor.hand.any.help	Любой из двух контроллеров: привязка срабатывает на той руке, которая ее задействует.
-$bindingEditor.how.tap	Касание-нажатие
+$bindingEditor.how.tap	Короткое нажатие
 $bindingEditor.how.tap.help	Нажмите кнопку и быстро отпустите ее, в пределах 0,3 с.
 $bindingEditor.how.press	Нажатие
 $bindingEditor.how.press.help	Момент, когда кнопка нажимается.
 $bindingEditor.how.release	Отпускание
-$bindingEditor.how.release.help	Момент, когда кнопку отпускают после удержания не дольше, чем Длительность, а без нее — любого.
+$bindingEditor.how.release.help	Действие срабатывает, когда вы отпускаете кнопку. Если задана Длительность, отпустите кнопку в пределах этого времени.
 $bindingEditor.how.longPress	Долгое нажатие
 $bindingEditor.how.longPress.help	Удерживайте кнопку дольше заданного времени: 0,6 с, если Длительность не задает другое.
 $bindingEditor.how.doublePress	Двойное нажатие
 $bindingEditor.how.doublePress.help	Два нажатия за заданное время: 0,4 с, если Длительность не задает другое.
 $bindingEditor.how.hold	Удержание
-$bindingEditor.how.hold.help	Каждый момент, пока кнопка удерживается, начиная со времени из Длительности или сразу.
+$bindingEditor.how.hold.help	Действие остается активным, пока вы удерживаете кнопку. Если задана Длительность, действие начнется по истечении этого времени.
 $bindingEditor.how.touch	Касание
 $bindingEditor.how.touch.help	Касание кнопки, нажимать ее не нужно.
 $bindingEditor.how.push	Отклонение
@@ -463,7 +463,7 @@ $badge.restore.pauseMenu	Восстановить из меню паузы
 $badge.restore.key	{} — восстановить
 $pageRows.readOnly	(Только чтение)
 $pageRows.vrOnly	(только VR)
-$pageRows.flatOnly	(только на экране)
+$pageRows.flatOnly	(только без VR)
 $buttons.failed	Не удалось.
 $buttons.saveFirst.help	При нажатии сначала предлагает сохранить несохраненные изменения.
 $buttons.notSaved	Не запущено, так как изменения не сохранены: {}.

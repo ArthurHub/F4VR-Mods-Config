@@ -18,13 +18,13 @@ $bindingEditor.how.tap.help	Appuyez sur le bouton et relâchez-le vite, en moins
 $bindingEditor.how.press	Appui
 $bindingEditor.how.press.help	L'instant où le bouton s'enfonce.
 $bindingEditor.how.release	Relâchement
-$bindingEditor.how.release.help	L'instant où le bouton est relâché, après un maintien pas plus long que Durée, de n'importe quelle durée sinon.
+$bindingEditor.how.release.help	L'action se déclenche quand vous relâchez le bouton. Si Durée est définie, relâchez-le dans ce délai.
 $bindingEditor.how.longPress	Appui long
 $bindingEditor.how.longPress.help	Maintenez le bouton au-delà d'une durée, 0,6 s sauf indication de Durée.
 $bindingEditor.how.doublePress	Double appui
 $bindingEditor.how.doublePress.help	Deux appuis dans un délai, 0,4 s sauf indication de Durée.
 $bindingEditor.how.hold	Maintien
-$bindingEditor.how.hold.help	Chaque instant où le bouton est maintenu, à partir de la durée indiquée par Durée, ou tout de suite.
+$bindingEditor.how.hold.help	L'action reste active tant que vous maintenez le bouton enfoncé. Si Durée est définie, elle commence une fois ce délai écoulé.
 $bindingEditor.how.touch	Toucher
 $bindingEditor.how.touch.help	Un contact avec le bouton, sans avoir à l'enfoncer.
 $bindingEditor.how.push	Pousser
@@ -462,7 +462,7 @@ $badge.restore.pauseMenu	Restaurer depuis le menu pause
 $badge.restore.key	{} pour restaurer
 $pageRows.readOnly	(Lecture seule)
 $pageRows.vrOnly	(VR uniquement)
-$pageRows.flatOnly	(écran uniquement)
+$pageRows.flatOnly	(hors VR uniquement)
 $buttons.failed	Échec.
 $buttons.saveFirst.help	Un appui demande d'abord d'enregistrer les modifications non enregistrées.
 $buttons.notSaved	Non lancé, car les modifications ne sont pas enregistrées : {}.

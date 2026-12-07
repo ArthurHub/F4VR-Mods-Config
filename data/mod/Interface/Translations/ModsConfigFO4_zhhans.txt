@@ -18,13 +18,13 @@ $bindingEditor.how.tap.help	按下按键并在 0.3 秒内快速松开。
 $bindingEditor.how.press	按下
 $bindingEditor.how.press.help	按键被按下的那一刻。
 $bindingEditor.how.release	松开
-$bindingEditor.how.release.help	按键被松开的那一刻，按住时间不超过“时长”；未设定时长则不限时间。
+$bindingEditor.how.release.help	松开按键时触发。如果设置了时长，请在该时间内松开按键。
 $bindingEditor.how.longPress	长按
 $bindingEditor.how.longPress.help	按住按键超过一段时间，除非“时长”另有设定，否则为 0.6 秒。
 $bindingEditor.how.doublePress	双按
 $bindingEditor.how.doublePress.help	在一段时间内按两次，除非“时长”另有设定，否则为 0.4 秒。
 $bindingEditor.how.hold	按住
-$bindingEditor.how.hold.help	按键被按住的每一刻，从“时长”设定的时间起，或立即开始。
+$bindingEditor.how.hold.help	按住按键时，动作会持续生效。如果设置了时长，则在该时间过后开始生效。
 $bindingEditor.how.touch	触摸
 $bindingEditor.how.touch.help	触摸按键，无需按下。
 $bindingEditor.how.push	推动

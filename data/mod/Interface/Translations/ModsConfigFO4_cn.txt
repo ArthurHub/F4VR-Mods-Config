@@ -18,13 +18,13 @@ $bindingEditor.how.tap.help	按下按鈕並在0.3秒內迅速放開。
 $bindingEditor.how.press	按下
 $bindingEditor.how.press.help	按鈕被按下的瞬間。
 $bindingEditor.how.release	放開
-$bindingEditor.how.release.help	按鈕被放開的瞬間，前提是按住不超過「持續時間」；未指定時不限時間。
+$bindingEditor.how.release.help	放開按鈕時觸發。如果已設定持續時間，請在該時間內放開按鈕。
 $bindingEditor.how.longPress	長按
 $bindingEditor.how.longPress.help	按住按鈕超過一段時間，除非「持續時間」另有指定，否則為0.6秒。
 $bindingEditor.how.doublePress	連按兩下
 $bindingEditor.how.doublePress.help	在一段時間內按兩次，除非「持續時間」另有指定，否則為0.4秒。
 $bindingEditor.how.hold	按住
-$bindingEditor.how.hold.help	按鈕被按住的每一刻，自「持續時間」指定的時間起，或立即開始。
+$bindingEditor.how.hold.help	按住按鈕時，動作會持續生效。如果已設定持續時間，則在該時間過後開始生效。
 $bindingEditor.how.touch	觸碰
 $bindingEditor.how.touch.help	觸碰按鈕，不必按下。
 $bindingEditor.how.push	推動

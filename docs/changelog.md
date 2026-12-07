@@ -17,6 +17,7 @@
 - For mod authors: any text of a config spec can be a text per game, `{ "vr": "My Mod VR", "flat": "My Mod" }`, its `modName` and its files' paths too, so one config spec serves a VR and a flat build that differ in them. `ModsConfigSpecCheck.exe --game vr` or `--game flat` checks it as that game reads it.
 - For mod authors: `ModsConfigSpecCheck.exe` checks a config spec with no game, as the menu reads it, against the files your mod ships, for a pre-commit hook or CI ([Checking It Before a Commit](for-mod-authors/README.md#checking-it-before-a-commit)).
 - An MCM mod whose DLL adds its own translations to the game, as Uneducated Shooter does, is shown in the game's language. Its texts were left as their `$` tokens before.
+- A mod that adds its translations to the game's table under 8-bit keys, as Fallout 4 Cheat Menu does, is shown translated too.
 - An MCM text row with its `$` token inside its tags, as Simple FOV Slider's title, is translated. It showed the token before.
 - An MCM mod with nothing on its front page, as Adaptive NPC Aim, Commonwealth Ballistics and Modern Weapon Behavior, opens on its first page. It showed an empty page before.
 - An MCM mod whose own controls are made in Flash, as MCM Categorizer's category editor, MCM Settings Manager and FallUI HUD's layout, or a `customClipLoader` row, shows a frame in their place that says the menu doesn't run them and to use MCM's menu. It showed a row that said only "image", or "customClipLoader", before.

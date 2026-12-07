@@ -13,18 +13,18 @@ $bindingEditor.hand.left	Mão esquerda
 $bindingEditor.hand.left.help	O controle esquerdo, também quando você joga como canhoto.
 $bindingEditor.hand.any	Qualquer mão
 $bindingEditor.hand.any.help	Qualquer um dos controles: o atalho dispara na mão que o aciona.
-$bindingEditor.how.tap	Toque
+$bindingEditor.how.tap	Pressionar rápido
 $bindingEditor.how.tap.help	Pressione o botão e solte rápido, em até 0,3 s.
 $bindingEditor.how.press	Pressionar
 $bindingEditor.how.press.help	O momento em que o botão desce.
 $bindingEditor.how.release	Soltar
-$bindingEditor.how.release.help	O momento em que o botão é solto, depois de segurar não mais que Duração, ou por qualquer tempo se não indicar.
+$bindingEditor.how.release.help	Dispara ao soltar o botão. Se Duração estiver definida, solte o botão dentro desse prazo.
 $bindingEditor.how.longPress	Pressionar longo
 $bindingEditor.how.longPress.help	Segure o botão além de um tempo, 0,6 s a menos que Duração diga outro.
 $bindingEditor.how.doublePress	Pressionar duas vezes
 $bindingEditor.how.doublePress.help	Duas pressões dentro de um tempo, 0,4 s a menos que Duração diga outro.
 $bindingEditor.how.hold	Segurar
-$bindingEditor.how.hold.help	Cada momento em que o botão é segurado, a partir do tempo que Duração diz, ou de imediato.
+$bindingEditor.how.hold.help	A ação permanece ativa enquanto você mantém o botão pressionado. Se Duração estiver definida, a ação começa após esse intervalo.
 $bindingEditor.how.touch	Tocar
 $bindingEditor.how.touch.help	Um toque no botão, que não precisa ser pressionado.
 $bindingEditor.how.push	Empurrar
@@ -127,7 +127,7 @@ $bindingSentence.verb.press	Pressione
 $bindingSentence.verb.touch	Toque
 $bindingSentence.verb.hold	Segure
 $bindingSentence.verb.release	Solte
-$bindingSentence.verb.tap	Toque rapidamente
+$bindingSentence.verb.tap	Pressione brevemente
 $bindingSentence.verb.longPress	Pressione longamente
 $bindingSentence.verb.doublePress	Pressione duas vezes
 $bindingSentence.hand.primary	a mão principal
@@ -462,7 +462,7 @@ $badge.restore.pauseMenu	Restaure pelo menu de pausa
 $badge.restore.key	{} para restaurar
 $pageRows.readOnly	(Somente leitura)
 $pageRows.vrOnly	(só VR)
-$pageRows.flatOnly	(só tela)
+$pageRows.flatOnly	(só sem VR)
 $buttons.failed	Falhou.
 $buttons.saveFirst.help	Ao pressionar, pede para salvar antes as alterações não salvas.
 $buttons.notSaved	Não executado, pois as alterações não estão salvas: {}.

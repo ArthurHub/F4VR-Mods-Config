@@ -18,13 +18,13 @@ $bindingEditor.how.tap.help	Drücke die Taste und lass sie schnell wieder los, i
 $bindingEditor.how.press	Drücken
 $bindingEditor.how.press.help	Der Moment, in dem die Taste gedrückt wird.
 $bindingEditor.how.release	Loslassen
-$bindingEditor.how.release.help	Der Moment, in dem die Taste losgelassen wird, nach einem Halten nicht länger als Dauer, sonst beliebig lang.
+$bindingEditor.how.release.help	Wird beim Loslassen der Taste ausgelöst. Ist Dauer eingestellt, lass die Taste innerhalb dieser Zeit los.
 $bindingEditor.how.longPress	Lange drücken
 $bindingEditor.how.longPress.help	Halte die Taste länger als eine Zeit, 0,6 s, sofern Dauer nichts anderes sagt.
 $bindingEditor.how.doublePress	Doppelt drücken
 $bindingEditor.how.doublePress.help	Zwei Drücke innerhalb einer Zeit, 0,4 s, sofern Dauer nichts anderes sagt.
 $bindingEditor.how.hold	Halten
-$bindingEditor.how.hold.help	Jeder Moment, in dem die Taste gehalten wird, ab der Zeit, die Dauer angibt, oder sofort.
+$bindingEditor.how.hold.help	Bleibt aktiv, solange du die Taste gedrückt hältst. Ist Dauer eingestellt, beginnt die Aktion erst nach Ablauf dieser Zeit.
 $bindingEditor.how.touch	Berühren
 $bindingEditor.how.touch.help	Eine Berührung der Taste, die nicht gedrückt werden muss.
 $bindingEditor.how.push	Schieben
@@ -462,7 +462,7 @@ $badge.restore.pauseMenu	Über das Pausenmenü wiederherstellen
 $badge.restore.key	{} zum Wiederherstellen
 $pageRows.readOnly	(Nur lesen)
 $pageRows.vrOnly	(nur VR)
-$pageRows.flatOnly	(nur Flat)
+$pageRows.flatOnly	(nur ohne VR)
 $buttons.failed	Fehlgeschlagen.
 $buttons.saveFirst.help	Ein Druck fragt zuerst, ob die ungespeicherten Änderungen gespeichert werden sollen.
 $buttons.notSaved	Nicht ausgeführt, da die Änderungen nicht gespeichert sind: {}.

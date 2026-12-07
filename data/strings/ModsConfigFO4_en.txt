@@ -19,13 +19,13 @@ $bindingEditor.how.tap.help	Press the button and let go of it quickly, within 0.
 $bindingEditor.how.press	Press
 $bindingEditor.how.press.help	The moment the button goes down.
 $bindingEditor.how.release	Release
-$bindingEditor.how.release.help	The moment the button is let go, after a hold no longer than Duration, of any time unless it says.
+$bindingEditor.how.release.help	Activates when you release the button. If Duration is set, release it within that time.
 $bindingEditor.how.longPress	Long press
 $bindingEditor.how.longPress.help	Hold the button past a time, 0.6 s unless Duration says.
 $bindingEditor.how.doublePress	Double press
 $bindingEditor.how.doublePress.help	Two presses within a time, 0.4 s unless Duration says.
 $bindingEditor.how.hold	Hold
-$bindingEditor.how.hold.help	Every moment the button is held, from a time Duration says, or at once.
+$bindingEditor.how.hold.help	Stays active while you hold the button. If Duration is set, activation starts after that delay.
 $bindingEditor.how.touch	Touch
 $bindingEditor.how.touch.help	A touch of the button, which need not be pressed.
 $bindingEditor.how.push	Push
@@ -463,7 +463,7 @@ $badge.restore.pauseMenu	Restore from the pause menu
 $badge.restore.key	{} to restore
 $pageRows.readOnly	(Read-only)
 $pageRows.vrOnly	(VR only)
-$pageRows.flatOnly	(flat only)
+$pageRows.flatOnly	(non-VR only)
 $buttons.failed	It failed.
 $buttons.saveFirst.help	A press asks to save the unsaved changes first.
 $buttons.notSaved	Not run, as the changes are not saved: {}.
