@@ -11,7 +11,6 @@
 
 #include "Drawing.h"
 #include "PageRows.h"
-#include "Plural.h"
 #include "Theme.h"
 #include "core/perf/Perf.h"
 
@@ -253,7 +252,7 @@ namespace mods_config::ui
                 continue;
             }
             auto& folded = isError ? _errorsFolded : _warningsFolded;
-            const auto heading = pluralText(isError ? "developer.errors" : "developer.warnings", count, count);
+            const auto heading = common::pluralText(isError ? "developer.errors" : "developer.warnings", count, count);
             if (foldingHeading(isError ? "errors" : "warnings", heading, folded, drawn.pressActed, {}, isError ? controls::Mark::Error : controls::Mark::Warning)) {
                 drawn.pointed = PointedRow{ .text = common::text(isError ? "report.errors" : "report.warnings"),
                     .help = common::text(isError ? "report.errors.help" : "report.warnings.help"),

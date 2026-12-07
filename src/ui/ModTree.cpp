@@ -1,5 +1,4 @@
 #include "ModTree.h"
-#include "Plural.h"
 
 #include <algorithm>
 #include <cmath>
@@ -46,7 +45,7 @@ namespace
         if (unsaved == 0) {
             return help;
         }
-        const auto count = pluralText("modTree.unsaved", unsaved, unsaved);
+        const auto count = common::pluralText("modTree.unsaved", unsaved, unsaved);
         return help.empty() ? count : std::format("{} {}", help, count);
     }
 

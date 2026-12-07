@@ -5,7 +5,6 @@
 #include <functional>
 #include <numeric>
 
-#include "Plural.h"
 #include "core/common/CommonUtils.h"
 
 namespace
@@ -167,7 +166,7 @@ namespace mods_config::ui
 
         group();
         _liveCopyReads[folder] =
-            LiveCopyRead{ .result = dropped == 0 ? common::formatText("liveCopy.reloaded", time) : pluralText("liveCopy.reloadedDropped", dropped, time, dropped),
+            LiveCopyRead{ .result = dropped == 0 ? common::formatText("liveCopy.reloaded", time) : common::pluralText("liveCopy.reloadedDropped", dropped, time, dropped),
                 .failed = false };
         return placeOfOld;
     }

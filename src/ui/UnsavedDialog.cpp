@@ -7,7 +7,6 @@
 #include <imgui_internal.h>
 
 #include "Drawing.h"
-#include "Plural.h"
 #include "Theme.h"
 
 namespace
@@ -28,15 +27,15 @@ namespace
     std::string questionText(const ui::UnsavedChanges& changes)
     {
         if (changes.made) {
-            return pluralText("unsavedDialog.made", changes.count, changes.mod, changes.count, changes.next);
+            return common::pluralText("unsavedDialog.made", changes.count, changes.mod, changes.count, changes.next);
         }
         if (changes.invalid == 0) {
-            return pluralText("unsavedDialog.unsaved", changes.count, changes.mod, changes.count, changes.next);
+            return common::pluralText("unsavedDialog.unsaved", changes.count, changes.mod, changes.count, changes.next);
         }
         if (changes.count == 1) {
             return common::formatText("unsavedDialog.oneInvalid", changes.mod, changes.count, changes.next);
         }
-        return pluralText("unsavedDialog.someInvalid", changes.invalid, changes.mod, changes.count, changes.next, changes.invalid);
+        return common::pluralText("unsavedDialog.someInvalid", changes.invalid, changes.mod, changes.count, changes.next, changes.invalid);
     }
 }
 

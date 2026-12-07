@@ -1,5 +1,4 @@
 #include "ModPage.h"
-#include "Plural.h"
 
 #include <algorithm>
 #include <cmath>
@@ -124,7 +123,7 @@ namespace
         if (hidden.whileOff) {
             return common::formatText("modPage.hidden.whileOff", names);
         }
-        return pluralText("modPage.hidden.byValues", hidden.by.size(), names);
+        return common::pluralText("modPage.hidden.byValues", hidden.by.size(), names);
     }
 
     /**

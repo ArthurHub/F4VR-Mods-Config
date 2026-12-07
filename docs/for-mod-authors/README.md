@@ -8,6 +8,7 @@ Flat Fallout 4 has the same menu, Mods Config FO4, and reads the same config spe
 - [Your First Config Spec](#your-first-config-spec)
 - [A Layout That Works](#a-layout-that-works)
 - [Key Bindings](#key-bindings)
+- [Your Players' Language](#your-players-language)
 - [Testing It in the Game](#testing-it-in-the-game)
 - [Shipping It](#shipping-it)
 - More
@@ -116,6 +117,22 @@ A `keyBinding` is a key your DLL reads in flat Fallout 4, by F4SE's codes: a key
 
 Every rule is in [Key bindings](../design/schema.md#key-bindings) of the schema.
 
+## Your Players' Language
+
+Your page can be in the player's language: write its texts as `$` tokens and ship a translation file per language. The menu shows it in its own language, the game's or the one the player picks on its front page, with no code and with or without a game plugin.
+
+```json
+{ "text": { "token": "$mymod.height", "fallback": "Height" }, "help": "$mymod.height.help" }
+```
+
+- **The files** are the game's translation files, `Data\Interface\Translations\<modName>_<language>.txt`, with `<modName>_en.txt` for English: a line is a `$` token, a tab and the text. `<language>` is the game's code, as its own `Fallout4_<language>.txt` (`de`, `fr`, `ru`). A file is UTF-8, or UTF-16 LE with its byte order mark, which a mod with a game plugin of that name ships, as F4SE reads no other form.
+- **The lookup:** the menu's language, then English, then the game's translations, as an MCM menu's are. A token with a `fallback` shows the fallback where no file has it, so English needs no file; one without shows as written, and the menu and [the checker](#checking-it-before-a-commit) report it.
+- **Flat wording:** a token's text worded otherwise in flat Fallout 4 is `<token>.flat` in the same file.
+- **Name tokens after your mod** where it has a game plugin: F4SE loads that plugin's translation files into the game's one table for every mod, MCM and the game itself.
+- **A mod on [F4VR Common Framework](https://github.com/ArthurHub/F4VR-CommonFramework)** translates its own texts from the same files, and they follow the menu's language with no code: [making a mod translatable](https://github.com/ArthurHub/F4VR-CommonFramework/blob/dev/docs/translations.md). Immersive Flashlight VR's [`data/strings/`](https://github.com/ArthurHub/F4VR-ImmersiveFlashlight/tree/main/data/strings) is a worked example. A DLL of its own reads the menu's language through the native API: [The Menu's Language](native-api.md#the-menus-language).
+
+The showcase's [Translations](showcase.md#translations) shows a token of its file, a fallback and a token of the game's.
+
 ## Testing It in the Game
 
 Turn on **Developer tools**: in the menu, pick **Mods Config FO4 VR**, then the **Developer** page.
@@ -158,6 +175,7 @@ The config spec ships in your mod's archive, beside the rest of your files:
 Data\
   F4SE\Plugins\MyMod.dll
   ModsConfigFO4\Config\MyMod\spec.json
+  Interface\Translations\MyMod_en.txt
   Textures\MyMod\banner.dds
 ```
 

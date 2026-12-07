@@ -602,7 +602,7 @@ A text is plain, a `$` token of the game's translation files as in MCM, or a tok
 }
 ```
 
-The menu reads your config spec's own translation files, `Data\Interface\Translations\<modName>_<language>.txt`, in the menu's language and then in English; a token they don't have is looked up in the game's, as an MCM menu's is. The showcase ships `ModsConfigFO4_Showcase_en.txt`, which has the token of the row "A token of its translation file". A config spec whose fallbacks are English needs no English file. See [Localization](../design/schema.md#localization).
+The menu reads your config spec's own translation files, `Data\Interface\Translations\<modName>_<language>.txt`, in the menu's language and then in English; a token they don't have is looked up in the game's, as an MCM menu's is. The showcase ships `ModsConfigFO4_Showcase_en.txt`, which has the token of the row "A token of its translation file". A config spec whose fallbacks are English needs no English file. Pick another language under **Language**, on the menu's own front page, and the page follows it: the showcase ships no translation, so its file's texts stay English. A text worded otherwise in flat Fallout 4 is `<token>.flat` in the same file. See [Your Players' Language](README.md#your-players-language) and [Localization](../design/schema.md#localization).
 
 ![Translations](../assets/showcase/translations.png)
 

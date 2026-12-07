@@ -10,7 +10,7 @@
 
 // The panel's English (data/strings/ModsConfigFO4_en.txt) against the keys the code and the menu's own config spec show,
 // and the translations the mod ships beside it against the English and the framework's: the framework's checks
-// (F4CF::test_texts), with `pluralText`'s keys as plurals.
+// (F4CF::test_texts).
 
 namespace
 {
@@ -33,7 +33,7 @@ TEST_CASE("PanelTexts: every key the code shows is in the English file, and ever
     for (auto& spec : f4cf::test::filesUnder(MODS_CONFIG_SPECS_DIR, { "spec.json" })) {
         files.push_back(std::move(spec));
     }
-    for (const auto& problem : f4cf::test::codeKeyProblems(MODS_CONFIG_STRINGS_EN, files, { .pluralFunctions = { "pluralText" } })) {
+    for (const auto& problem : f4cf::test::codeKeyProblems(MODS_CONFIG_STRINGS_EN, files)) {
         FAIL_CHECK(problem);
     }
 }

@@ -18,7 +18,7 @@
 
 Copy `CMakeUserPresets.json.template` to `CMakeUserPresets.json` (git-ignored). Its `custom` preset (and `custom-flat` for the flat build) sets `POST_BUILD_COPY_PLUGIN` and `COPY_PLUGIN_BASE_PATH` (`;`-separated) to copy the DLL and PDB to `<path>/F4SE/Plugins/` on each build; `COPY_PLUGIN_CONFIGURATIONS` limits it (`all`, or e.g. `Release;Debug`). A running game locks the DLL.
 
-The same build copies `data/mod/` and the game's `data/mod-vr/` or `data/mod-flat/` into `<path>/`, the framework's `f4cf_copy_to_game`: on every build, even when the DLL is up to date, and only the files that changed, so an edited config spec or translation reaches the game with any build. It overwrites a file edited in the MO2 folder, and leaves there a file deleted or renamed in `data/`. The panel's English (`data/strings/`) is in the DLL, so it needs the DLL rebuilt.
+The same build copies `data/mod/` and the game's `data/mod-vr/` or `data/mod-flat/` into `<path>/`, the framework's `f4cf_copy_to_game`: on every build, even when the DLL is up to date, and only the files that changed, so an edited config spec or translation reaches the game with any build. It overwrites a file edited in the MO2 folder, and leaves there a file deleted or renamed in `data/`. It writes the panel's texts of `data/strings/` there too, with the framework's English after the panel's, under the build's name (`Interface\Translations\ModsConfigFO4VR_<language>.txt` in VR, `ModsConfigFO4_<language>.txt` on flat), so an edited text needs no DLL rebuilt either.
 
 ## The config spec checker
 
@@ -26,7 +26,7 @@ The same build copies `data/mod/` and the game's `data/mod-vr/` or `data/mod-fla
 
 ## Packaging
 
-`cmake --build --preset package` (target `package_mod`) runs `cmake/package.cmake`: a versioned `.7z` of the DLL, `data/mod/` and `data/mod-vr/` in `build/package/` (non-Release builds carry the configuration in the name), plus an optional Showcase `.7z` of `data/showcase/`. `cmake --build --preset flat-package` makes the flat package in `build-flat/package/`, named by its own title, with `data/mod-flat/` in place of `data/mod-vr/`. A release ships both.
+`cmake --build --preset package` (target `package_mod`) runs `cmake/package.cmake`: a versioned `.7z` of the DLL, `data/mod/`, `data/mod-vr/` and the panel's texts (`f4cf_write_strings`) in `build/package/` (non-Release builds carry the configuration in the name), plus an optional Showcase `.7z` of `data/showcase/`. `cmake --build --preset flat-package` makes the flat package in `build-flat/package/`, named by its own title, with `data/mod-flat/` in place of `data/mod-vr/`. A release ships both.
 
 ## CI
 

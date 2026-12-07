@@ -80,7 +80,7 @@ They are kept in a file the running game reloads as you save it, so you can edit
 
 ## Language
 
-The menu comes in English, German, French, Spanish, Italian, Polish, Brazilian Portuguese, Russian, Japanese, Chinese (Traditional and Simplified) and Korean. It follows your game's language where it has a translation, and is English otherwise. **Language**, on the front page of **Mods Config FO4 VR**, picks another, applied on Save. MCM menus stay in the game's language. Chinese, Japanese and Korean letters come from Windows' own fonts, in any mod's texts too; Arabic, Hebrew and Thai letters don't show yet. To make a translation: [Translating the Menu](translating.md).
+The menu comes in English, German, French, Spanish, Italian, Polish, Brazilian Portuguese, Russian, Japanese, Chinese (Traditional and Simplified) and Korean. It follows your game's language where it has a translation, and is English otherwise. **Language**, on the front page of **Mods Config FO4 VR**, picks another, applied on Save. A mod with a config spec shows its page in that language too, where it ships a translation for it, and a mod built on F4VR Common Framework its own texts as well, as Immersive Flashlight VR does. MCM menus stay in the game's language. Chinese, Japanese and Korean letters come from Windows' own fonts, in any mod's texts too; Arabic, Hebrew and Thai letters don't show yet. A translation is a file in `Data\Interface\Translations`, `ModsConfigFO4VR_<language>.txt`; to make one: [Translating the Menu](translating.md).
 
 ## Flat Fallout 4
 

@@ -1,5 +1,4 @@
 #include "Choices.h"
-#include "Plural.h"
 
 #include <algorithm>
 #include <format>
@@ -181,7 +180,7 @@ namespace mods_config::ui
                 fileCount += isFileOption(options[i]) ? 1 : 0;
             }
             folder = model::folderText(*files);
-            count = pluralText("choices.files", fileCount, fileCount);
+            count = common::pluralText("choices.files", fileCount, fileCount);
             extras = { .suffixes = extensions, .headerLeft = folder, .headerRight = count, .action = {} };
         }
         const auto typedText = common::text(TYPED_OPTION_TEXT);

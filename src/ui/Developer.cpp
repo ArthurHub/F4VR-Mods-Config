@@ -9,7 +9,6 @@
 
 #include "Drawing.h"
 #include "PageRows.h"
-#include "Plural.h"
 #include "Theme.h"
 #include "core/common/CommonUtils.h"
 #include "core/imgui/controls/Choices.h"
@@ -51,12 +50,12 @@ namespace
      */
     std::string errorsText(const std::size_t count)
     {
-        return pluralText("developer.errors", count, count);
+        return common::pluralText("developer.errors", count, count);
     }
 
     std::string warningsText(const std::size_t count)
     {
-        return pluralText("developer.warnings", count, count);
+        return common::pluralText("developer.warnings", count, count);
     }
 
     /**

@@ -1,5 +1,4 @@
 #include "FrontPage.h"
-#include "Plural.h"
 
 #include <algorithm>
 #include <format>
@@ -152,7 +151,7 @@ namespace mods_config::ui
         for (const auto& mod : mods) {
             const auto restarts = mod.savedRestartCount;
             if (restarts > 0) {
-                restartNotice(pluralText("frontPage.restart", restarts, mod.displayName, restarts));
+                restartNotice(common::pluralText("frontPage.restart", restarts, mod.displayName, restarts));
             }
         }
         for (const auto& mod : mods) {

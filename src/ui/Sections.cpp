@@ -1,5 +1,4 @@
 #include "Sections.h"
-#include "Plural.h"
 
 #include <algorithm>
 #include <cmath>
@@ -27,10 +26,10 @@ namespace
     {
         std::string what;
         if (hidden.invalid > 0) {
-            what = pluralText("fullPanel.status.invalid", hidden.invalid, hidden.invalid);
+            what = common::pluralText("fullPanel.status.invalid", hidden.invalid, hidden.invalid);
         }
         if (hidden.unsaved > 0) {
-            const auto unsaved = pluralText("fullPanel.status.unsaved", hidden.unsaved, hidden.unsaved);
+            const auto unsaved = common::pluralText("fullPanel.status.unsaved", hidden.unsaved, hidden.unsaved);
             what = what.empty() ? unsaved : common::formatText("sections.folded.both", what, unsaved);
         }
         if (what.empty()) {

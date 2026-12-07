@@ -180,7 +180,7 @@ To switch, point the other hand at the panel and move the first hand away. If bo
   <summary>The menu is in English, or some letters show as boxes</summary>
 &#10240;
 
-The menu is English where no translation for your language is installed, and a text a translation lacks is English too. **Language**, on the menu's own front page, lists the installed ones. Chinese, Japanese and Korean letters come from Windows' own fonts (Yu Gothic, Microsoft YaHei, Microsoft JhengHei and Malgun Gothic), so a Windows without them shows them as `?`. Arabic, Hebrew and Thai letters don't show yet. In flat Fallout 4, Chinese, Japanese and Korean are typed with a Windows IME (untested so far), in borderless or windowed mode, and Ctrl+V pastes any text; a keyboard layout outside your Windows' code page, as Hebrew or Cyrillic on a Western Windows, types `?`. See [Translating the Menu](translating.md).
+The menu is English where no translation for your language is installed, and a text a translation lacks is English too. **Language**, on the menu's own front page, lists the installed ones. Another mod's page, or its own texts, stay English where that mod ships no translation for the language. Chinese, Japanese and Korean letters come from Windows' own fonts (Yu Gothic, Microsoft YaHei, Microsoft JhengHei and Malgun Gothic), so a Windows without them shows them as `?`. Arabic, Hebrew and Thai letters don't show yet. In flat Fallout 4, Chinese, Japanese and Korean are typed with a Windows IME (untested so far), in borderless or windowed mode, and Ctrl+V pastes any text; a keyboard layout outside your Windows' code page, as Hebrew or Cyrillic on a Western Windows, types `?`. See [Translating the Menu](translating.md).
 
 </details>
 
@@ -241,6 +241,14 @@ With a config spec: a `spec.json` installed with your mod under `Data\ModsConfig
 &#10240;
 
 No: it's shown as it is. To give the players of this menu more, as Save and Discard, live preview and a richer page, ship a config spec beside it with the same `modName`. This menu shows the config spec, and MCM's own menu keeps your MCM config, so no player loses it. See [Config spec vs MCM](for-mod-authors/config-spec-vs-mcm.md).
+
+</details>
+
+<details>
+  <summary>How do I translate my mod's page?</summary>
+&#10240;
+
+Write its texts as `$` tokens, `"text": "$mymod.height"`, and ship `<modName>_<language>.txt` files in `Data\Interface\Translations`, with `<modName>_en.txt` for English: a token, a tab and the text on each line. The menu shows your page in its own language, the game's or the one the player picks, also without a game plugin. A mod built on F4VR Common Framework translates its own texts from the same files, and they follow the menu's language with no code. See [Localization](design/schema.md#localization).
 
 </details>
 

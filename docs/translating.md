@@ -3,8 +3,8 @@
 ## Make the File
 
 1. Copy `ModsConfigFO4VR_en.txt`, which the mod installs in `Data\Interface\Translations`, to `ModsConfigFO4VR_<language>.txt`, with your game's code for the language, as in its own `Fallout4_<language>.txt` there (`de`, `fr`, `ru`). In flat Fallout 4 the files are `ModsConfigFO4_en.txt` and `ModsConfigFO4_<language>.txt`; the texts are the same, so one translation serves both under the two names.
-2. Change the text after each tab, and keep the key before it. `language.name` is your language's name, as the **Language** row lists it.
-3. Keep `{}`, `{0}` and `{1}`: the menu puts values there. A `.one` key is the text for one, `.other` for any other number: where your language words 2 and 5 differently, put the number where any form reads right, as `Niezapisane zmiany: {}` in Polish. A `.flat` key is the text in flat Fallout 4 where it differs.
+2. Change the text after each tab, and keep the key before it. `language.name` is your language's name, as the **Language** row lists it. The `f4cf.` keys at the end are words the menu shares with other mods built on F4VR Common Framework, as the VR keyboard's Space and Done: translate them too.
+3. Keep `{}`, `{0}` and `{1}`: the menu puts values there, and `{1} {0}` puts them in another order. Keep any tag, as `<font color='...'>`, and `\n`, a line break. A `.one` key is the text for one, `.other` for any other number: where your language words 2 and 5 differently, put the number where any form reads right, as `Niezapisane zmiany: {}` in Polish. A `.flat` key is the text in flat Fallout 4 where it differs.
 4. Save it as UTF-8.
 
 ## Install and Test It

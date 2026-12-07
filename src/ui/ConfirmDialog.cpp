@@ -8,7 +8,6 @@
 #include <imgui.h>
 
 #include "Drawing.h"
-#include "Plural.h"
 #include "Theme.h"
 
 namespace
@@ -28,12 +27,12 @@ namespace
     std::string saveFirstText(const ui::SaveFirst& saveFirst)
     {
         if (saveFirst.invalid == 0) {
-            return pluralText("confirmDialog.saveFirst", saveFirst.count, saveFirst.count);
+            return common::pluralText("confirmDialog.saveFirst", saveFirst.count, saveFirst.count);
         }
         if (saveFirst.count == 1) {
             return common::formatText("confirmDialog.oneInvalid", saveFirst.count);
         }
-        return pluralText("confirmDialog.someInvalid", saveFirst.invalid, saveFirst.count, saveFirst.invalid);
+        return common::pluralText("confirmDialog.someInvalid", saveFirst.invalid, saveFirst.count, saveFirst.invalid);
     }
 
     /**

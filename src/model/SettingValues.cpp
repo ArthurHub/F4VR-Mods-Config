@@ -1,5 +1,4 @@
 #include "SettingValues.h"
-#include "Plural.h"
 
 #include <algorithm>
 #include <charconv>
@@ -280,7 +279,7 @@ namespace mods_config::model
         if (((type == SettingType::TextInput && !numberField) || typed) && text) {
             const int length = textLength(*text);
             if (length < valueOptions.minLength) {
-                return pluralText("settingValues.tooShort", static_cast<std::size_t>(length), length, valueOptions.minLength);
+                return common::pluralText("settingValues.tooShort", static_cast<std::size_t>(length), length, valueOptions.minLength);
             }
             if (valueOptions.maxLength > 0 && length > valueOptions.maxLength) {
                 return common::formatText("settingValues.tooLong", length, valueOptions.maxLength);

@@ -1,5 +1,4 @@
 #include "SearchField.h"
-#include "Plural.h"
 
 #include <format>
 
@@ -27,7 +26,7 @@ namespace mods_config::ui
     SearchDrawn SearchField::draw(const ImVec2& pos, const float width, const std::size_t mods, const std::optional<std::size_t> matches)
     {
         _queryId = ImGui::GetID(QUERY_ID);
-        const auto placeholder = pluralText("searchField.placeholder", mods, mods);
+        const auto placeholder = common::pluralText("searchField.placeholder", mods, mods);
         auto field = controls::searchField(QUERY_ID, pos, width, _query, { .placeholder = placeholder, .count = matches });
         if (field.write) {
             _query = std::move(*field.write);

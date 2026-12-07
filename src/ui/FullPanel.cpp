@@ -14,7 +14,6 @@
 
 #include "Drawing.h"
 #include "HelpPage.h"
-#include "Plural.h"
 #include "Theme.h"
 #include "core/common/CommonUtils.h"
 #include "core/imgui/controls/Footers.h"
@@ -267,21 +266,21 @@ namespace mods_config::ui
             return {};
         }
         if (const auto invalid = store->invalidCount(); invalid > 0) {
-            return { pluralText("fullPanel.status.invalid", invalid, invalid), StatusLook::Invalid };
+            return { common::pluralText("fullPanel.status.invalid", invalid, invalid), StatusLook::Invalid };
         }
         if (const auto failure = store->saveFailure(); !failure.empty()) {
             return { common::formatText("fullPanel.status.notSaved", failure), StatusLook::Invalid };
         }
         if (const auto dirty = store->dirtyCount(); dirty > 0) {
-            auto status = made ? pluralText("fullPanel.status.made", dirty, dirty) : pluralText("fullPanel.status.unsaved", dirty, dirty);
+            auto status = made ? common::pluralText("fullPanel.status.made", dirty, dirty) : common::pluralText("fullPanel.status.unsaved", dirty, dirty);
             if (const auto restarts = store->dirtyRestartCount(); restarts > 0) {
-                status = pluralText("fullPanel.status.restarts", restarts, status, restarts);
+                status = common::pluralText("fullPanel.status.restarts", restarts, status, restarts);
             }
             return { std::move(status), StatusLook::Pending };
         }
         const auto saved = store->lastSave();
         if (saved && *saved > 0) {
-            return { pluralText("fullPanel.status.savedRestart", *saved, *saved), StatusLook::Restart };
+            return { common::pluralText("fullPanel.status.savedRestart", *saved, *saved), StatusLook::Restart };
         }
         return { common::text(saved ? (made ? KEPT : SAVED) : (made ? NONE_MADE : NO_UNSAVED)) };
     }
@@ -883,7 +882,7 @@ namespace mods_config::ui
         if (matches == 0) {
             drawPageText(common::formatText("fullPanel.search.none", text));
         } else {
-            drawPageText(pluralText("fullPanel.search.matches", matches, matches, text));
+            drawPageText(common::pluralText("fullPanel.search.matches", matches, matches, text));
         }
     }
 
