@@ -248,6 +248,6 @@ No: it's shown as it is. To give the players of this menu more, as Save and Disc
   <summary>My config spec doesn't show, or shows wrong</summary>
 &#10240;
 
-Turn on **Developer tools** on the Developer page of the menu's own settings. The menu's front page then lists each config spec's errors and warnings, and a press shows where each is. **Read the live copy** reads a copy of your `spec.json` that reloads as you save it, so you fix it while the game runs. The log has every problem too.
+Turn on **Developer tools** on the Developer page of the menu's own settings. The menu's front page then lists each config spec's errors and warnings, and a press shows where each is. **Read the live copy** reads a copy of your `spec.json` that reloads as you save it, so you fix it while the game runs. The log lists every problem too while **Log level**, on the same page, is **Debug**.
 
 </details>

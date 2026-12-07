@@ -853,7 +853,7 @@ $ownSpec.page.developer	Développeur
 $ownSpec.page.developer.help	Pour l'auteur d'une config spec : les problèmes de chaque config spec sur la page d'accueil du menu, le journal, et la disposition de dev de l'UI VR.
 $ownSpec.page.developer.help.flat	Pour l'auteur d'une config spec : les problèmes de chaque config spec sur la page d'accueil du menu, et le journal.
 $ownSpec.developer.developerTools	Outils de développeur
-$ownSpec.developer.developerTools.help	Affiche la section Développeur sur la page d'accueil du menu, avec les erreurs et avertissements de chaque config spec. Le journal les contient de toute façon.
+$ownSpec.developer.developerTools.help	Affiche la section Développeur sur la page d'accueil du menu, avec les erreurs et avertissements de chaque config spec. Le journal les compte de toute façon, et les liste un par un au niveau du journal Débogage.
 $ownSpec.developer.showConfigSpecs	Afficher les config specs
 $ownSpec.developer.showConfigSpecs.help	Quelles config specs la page d'accueil liste : celles qui demandent de l'attention (erreurs, avertissements, ou non chargées), toutes, ou seulement la config spec ci-dessous.
 $ownSpec.developer.showConfigSpecs.needingAttention	À vérifier

@@ -854,7 +854,7 @@ $ownSpec.page.developer	Developer
 $ownSpec.page.developer.help	For a config spec's author: each config spec's problems on the menu's front page, the log, and the VR UI dev layout.
 $ownSpec.page.developer.help.flat	For a config spec's author: each config spec's problems on the menu's front page, and the log.
 $ownSpec.developer.developerTools	Developer tools
-$ownSpec.developer.developerTools.help	Shows the Developer section on the menu's front page, with each config spec's errors and warnings. The log has them either way.
+$ownSpec.developer.developerTools.help	Shows the Developer section on the menu's front page, with each config spec's errors and warnings. The log counts them either way, and lists each at the Debug log level.
 $ownSpec.developer.showConfigSpecs	Show config specs
 $ownSpec.developer.showConfigSpecs.help	Which config specs the front page lists: those that need attention (errors, warnings, or not loaded), all of them, or only the config spec below.
 $ownSpec.developer.showConfigSpecs.needingAttention	Needing attention

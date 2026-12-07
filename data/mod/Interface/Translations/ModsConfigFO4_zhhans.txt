@@ -853,7 +853,7 @@ $ownSpec.page.developer	开发者
 $ownSpec.page.developer.help	供配置规范作者使用：菜单首页上每个配置规范的问题、日志，以及 VR UI 开发布局。
 $ownSpec.page.developer.help.flat	供配置规范作者使用：菜单首页上每个配置规范的问题，以及日志。
 $ownSpec.developer.developerTools	开发者工具
-$ownSpec.developer.developerTools.help	在菜单首页显示“开发者”部分，列出每个配置规范的错误和警告。无论是否显示，日志中都会记录它们。
+$ownSpec.developer.developerTools.help	在菜单首页显示“开发者”部分，列出每个配置规范的错误和警告。无论是否显示，日志都会记录其数量；日志级别为“调试”时会逐条列出。
 $ownSpec.developer.showConfigSpecs	显示配置规范
 $ownSpec.developer.showConfigSpecs.help	首页列出哪些配置规范：需要注意的（有错误、警告或未加载）、全部，或仅下方的配置规范。
 $ownSpec.developer.showConfigSpecs.needingAttention	需要注意的

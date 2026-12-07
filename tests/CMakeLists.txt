@@ -31,6 +31,7 @@ add_executable(${PROJECT_NAME}_linked_tests
   linked/model/InputBindingsTests.cpp
   linked/model/KeysTests.cpp
   linked/model/LanguagesTests.cpp
+  linked/model/ModSummaryTests.cpp
   linked/model/OptionSetsTests.cpp
   linked/model/ParseCacheTests.cpp
   linked/model/SearchTests.cpp
@@ -116,6 +117,7 @@ add_executable(${PROJECT_NAME}_linked_tests
   ${SOURCE_DIR}/model/InputBindings.cpp
   ${SOURCE_DIR}/model/Keys.cpp
   ${SOURCE_DIR}/model/Languages.cpp
+  ${SOURCE_DIR}/model/ModSummary.cpp
   ${SOURCE_DIR}/model/OptionSets.cpp
   ${SOURCE_DIR}/model/Search.cpp
   ${SOURCE_DIR}/model/SettingValues.cpp

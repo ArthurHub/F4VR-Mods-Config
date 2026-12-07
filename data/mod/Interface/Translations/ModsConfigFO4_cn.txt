@@ -853,7 +853,7 @@ $ownSpec.page.developer	開發者
 $ownSpec.page.developer.help	供設定規格作者使用：選單首頁上每個設定規格的問題、日誌，以及VR UI開發版面。
 $ownSpec.page.developer.help.flat	供設定規格作者使用：選單首頁上每個設定規格的問題，以及日誌。
 $ownSpec.developer.developerTools	開發者工具
-$ownSpec.developer.developerTools.help	在選單首頁顯示「開發者」區段，列出每個設定規格的錯誤與警告。無論如何，日誌中都會記錄它們。
+$ownSpec.developer.developerTools.help	在選單首頁顯示「開發者」區段，列出每個設定規格的錯誤與警告。無論如何，日誌都會記錄其數量；日誌等級為「除錯」時會逐一列出。
 $ownSpec.developer.showConfigSpecs	顯示設定規格
 $ownSpec.developer.showConfigSpecs.help	首頁列出哪些設定規格：需要注意的（錯誤、警告或未載入）、全部，或僅下方的設定規格。
 $ownSpec.developer.showConfigSpecs.needingAttention	需要注意的

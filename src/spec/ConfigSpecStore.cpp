@@ -26,6 +26,7 @@
 #include "model/Haptics.h"
 #include "model/InputBindings.h"
 #include "model/Keys.h"
+#include "model/ModSummary.h"
 #include "model/OptionSets.h"
 #include "model/SessionEvents.h"
 #include "model/SettingValues.h"
@@ -1001,7 +1002,7 @@ namespace mods_config::spec
             page.items = std::move(content->items);
             page.contentNotGiven.clear();
             for (const auto& problem : content->problems) {
-                logger::warn("Config spec '{}': {} of {}: {} ({})",
+                logger::debug("Config spec '{}': {} of {}: {} ({})",
                     mod.displayName,
                     problem.severity == model::Severity::Error ? "error" : "warning",
                     problem.row,
@@ -1009,7 +1010,11 @@ namespace mods_config::spec
                     problem.path);
             }
             mod.problems.insert(mod.problems.end(), content->problems.begin(), content->problems.end());
-            logger::info("The page '{}' of '{}' has {} rows from its mod's client", page.id, _modName, page.items.size());
+            logger::info("The page '{}' of '{}' has {} rows from its mod's client{}",
+                page.id,
+                _modName,
+                page.items.size(),
+                content->problems.empty() ? "" : std::format(", with {}, each in the log at debug level", model::countOf(content->problems.size(), "problem")));
         } else {
             spec::forgetPageContent(*mod.pageContent, page.id);
             page.items.clear();

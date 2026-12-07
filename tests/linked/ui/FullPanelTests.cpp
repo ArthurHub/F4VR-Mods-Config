@@ -3793,8 +3793,8 @@ TEST_CASE("FullPanel: a key is picked in flat Fallout 4 as a hotkey's is, asked 
 
 #ifdef ENABLE_FALLOUT_VR
     // shown, and a press and a key do nothing
-    CHECK(helpOf(0) == "Open: (flat only) Opens it. (Default: F9)");
-    CHECK(helpOf(1) == "Scan: (flat only) (Default: F10)");
+    CHECK(helpOf(0) == "Open: (non-VR only) Opens it. (Default: F9)");
+    CHECK(helpOf(1) == "Scan: (non-VR only) (Default: F10)");
     CHECK_FALSE(pressActs(panel, pageRow(0)));
     CHECK_FALSE(panel.isWaitingForHotkey());
     pressKeys({ { .keyCode = 72, .modifiers = 0 } });

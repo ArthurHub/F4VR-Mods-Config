@@ -25,6 +25,7 @@
 #include "core/common/Texts.h"
 #include "core/config/ConfigBase.h"
 #include "model/Categories.h"
+#include "model/ModSummary.h"
 
 using namespace mods_config;
 
@@ -286,33 +287,6 @@ namespace
     }
 
     /**
-     * A count of a thing as the log says it: `1 error`, `2 errors`.
-     */
-    std::string countOf(const std::size_t count, const std::string_view thing)
-    {
-        return std::format("{} {}{}", count, thing, count == 1 ? "" : "s");
-    }
-
-    /**
-     * Logs each problem of a config spec, with the config spec's name first, where it is after it, and how many
-     * errors and warnings the config spec has.
-     */
-    void logProblems(const model::Mod& mod)
-    {
-        std::size_t errors = 0;
-        for (const auto& problem : mod.problems) {
-            const bool error = problem.severity == model::Severity::Error;
-            errors += error ? 1 : 0;
-            auto where = problem.where;
-            if (!problem.path.empty()) {
-                where += (where.empty() ? "" : ", ") + problem.path;
-            }
-            logger::warn("Config spec '{}': {} of {}: {}{}", mod.displayName, error ? "error" : "warning", problem.row, problem.message, where.empty() ? "" : " (" + where + ")");
-        }
-        logger::info("Config spec '{}' has {} and {}", mod.displayName, countOf(errors, "error"), countOf(mod.problems.size() - errors, "warning"));
-    }
-
-    /**
      * A mod that is not available, which has its names and the reason alone.
      */
     model::Mod notAvailableMod(std::string name, std::string displayName, std::string reason)
@@ -476,10 +450,6 @@ namespace mods_config::spec
     }
 
     /**
-     * Loads the `spec.json` of every folder in the config specs' folder, which is `Data\ModsConfigFO4\Config` in
-     * the game. A config spec that cannot be read is a mod that is not available, named by its folder, and so
-     * are two config specs with one `modName`: neither is picked. Both are a problem of the config spec. A mod that is
-     * not available has the reason in the log, and so has each problem of a config spec, with the config spec's name
      * Reads a config spec's `spec.json` from its file, as `loadConfigSpec` reads its text. The error says why it
      * cannot be read, also for a file that cannot be opened.
      */
@@ -508,15 +478,33 @@ namespace mods_config::spec
     }
 
     /**
-     * Logs why a config spec's mod is not available, each of its problems, with the config spec's name first, and
-     * how many errors and warnings it has.
+     * Logs a loaded config spec in one line: its pages, settings and files, or why its mod is not available, then how
+     * many errors and warnings it has, if any. Each problem is a line at debug level, as the Developer section lists
+     * them anyway. The line is a warning while the mod is not available or has an error, so it stands out in a log of
+     * the info level.
      */
     void logConfigSpec(const model::Mod& mod)
     {
-        if (!mod.notAvailable.empty()) {
-            logger::warn("Config spec '{}' is not available: {}", mod.name, mod.notAvailable);
+        std::size_t errors = 0;
+        for (const auto& problem : mod.problems) {
+            const bool error = problem.severity == model::Severity::Error;
+            errors += error ? 1 : 0;
+            auto where = problem.where;
+            if (!problem.path.empty()) {
+                where += (where.empty() ? "" : ", ") + problem.path;
+            }
+            logger::debug("Config spec '{}': {} of {}: {}{}", mod.displayName, error ? "error" : "warning", problem.row, problem.message, where.empty() ? "" : " (" + where + ")");
         }
-        logProblems(mod);
+        auto line = mod.notAvailable.empty() ? std::format("Config spec '{}': {}", mod.displayName, model::summaryOf(mod))
+                                             : std::format("Config spec '{}' is not available: {}", mod.displayName, mod.notAvailable);
+        if (!mod.problems.empty()) {
+            line += std::format("; {} and {}, each in the log at debug level", model::countOf(errors, "error"), model::countOf(mod.problems.size() - errors, "warning"));
+        }
+        if (errors > 0 || !mod.notAvailable.empty()) {
+            logger::warn("{}", line);
+        } else {
+            logger::info("{}", line);
+        }
     }
 
     /**

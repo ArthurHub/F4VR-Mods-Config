@@ -8,7 +8,7 @@ Developer tools, for a config spec's author: a switch and a filter in Mods Confi
 
 On Mods Config FO4 VR's own page, saved to `ModsConfigFO4VR.toml`:
 
-- **Developer tools**, a switch, off as shipped. While it is off nothing here is drawn, so a player never sees it. The log has every problem either way.
+- **Developer tools**, a switch, off as shipped. While it is off nothing here is drawn, so a player never sees it. The log counts each config spec's problems either way, and lists each at the Debug log level.
 - **Show config specs**, a stepper: `Needing attention` (as shipped), `All`, or `Only one`.
   - `Needing attention`: a config spec with an error or a warning, one read from its live copy, and one that is not loaded.
   - `All`: every config spec the menu found, those not available too.
@@ -44,4 +44,4 @@ A row of the report, as any other row: one line.
   - The message says what the menu did with it: "it is not read", "the row is left out", "the row is shown as if it had none".
 - While the ray is on it, the help line has all of it: the name of the row it is about, or `spec.json` for the file, then the message, then where it is: the page and the row (`Beam › Beam angle`) and the path in `spec.json` (`pages[0].content[4]`), or the line and column. Only a file that cannot be read has the help line in `red` with the invalid mark, as a validation error has it: any other problem is told as a row's help is.
 - A problem that names a row that is drawn has an arrow on the right: a press opens the mod at that page, with the row scrolled into view and focused. Back comes back to the report. One that names no row, or a row that was left out, has no arrow, and a press does nothing.
-- Each problem is a line in the log too, with the config spec's name first.
+- Each problem is a line in the log too at the Debug log level, with the config spec's name first. At Info the log has one line per config spec: its pages, settings and files, or why it is not available, and how many errors and warnings it has, a warning while it is not available or has an error.

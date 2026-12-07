@@ -19,7 +19,7 @@ namespace mods_config
         // preloadRendering: the buttons on the hand and Adjust in world draw vrui text, whose font is built in the
         // background at load, or the first minimize stalls a frame for ~0.1 s
         ModsConfigFO4()
-            : ModBase(Version::PROJECT, Version::NAME, &g_config, { .trampolineAllocationSize = 64, .setupMainGameLoop = true, .preloadRendering = true })
+            : ModBase(Version::PROJECT, Version::NAME, &g_config, { .trampolineAllocationSize = 64, .setupMainGameLoop = true })
         {}
 
         static menu::MenuSetup menuSetup();

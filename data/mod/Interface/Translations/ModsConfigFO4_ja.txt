@@ -853,7 +853,7 @@ $ownSpec.page.developer	開発者
 $ownSpec.page.developer.help	コンフィグスペック作者向け：メニューのトップページに表示する各コンフィグスペックの問題点、ログ、VR UI開発レイアウト。
 $ownSpec.page.developer.help.flat	コンフィグスペック作者向け：メニューのトップページに表示する各コンフィグスペックの問題点と、ログ。
 $ownSpec.developer.developerTools	開発者ツール
-$ownSpec.developer.developerTools.help	メニューのトップページに「開発者」セクションを表示し、各コンフィグスペックのエラーと警告を示します。ログにはどちらの場合も記録されます。
+$ownSpec.developer.developerTools.help	メニューのトップページに「開発者」セクションを表示し、各コンフィグスペックのエラーと警告を示します。ログにはどちらの場合も件数が記録され、ログレベルがDebugのときは一つずつ記録されます。
 $ownSpec.developer.showConfigSpecs	表示するコンフィグスペック
 $ownSpec.developer.showConfigSpecs.help	トップページに表示するコンフィグスペック：要対応のもの（エラー、警告、または未読み込み）、すべて、または下のコンフィグスペックのみ。
 $ownSpec.developer.showConfigSpecs.needingAttention	要対応

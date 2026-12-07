@@ -853,7 +853,7 @@ $ownSpec.page.developer	Entwickler
 $ownSpec.page.developer.help	Für Autoren von Config-Specs: die Probleme jeder Config-Spec auf der Startseite des Menüs, das Log und das VR-UI-Dev-Layout.
 $ownSpec.page.developer.help.flat	Für Autoren von Config-Specs: die Probleme jeder Config-Spec auf der Startseite des Menüs und das Log.
 $ownSpec.developer.developerTools	Entwicklerwerkzeuge
-$ownSpec.developer.developerTools.help	Zeigt den Abschnitt Entwickler auf der Startseite des Menüs, mit den Fehlern und Warnungen jeder Config-Spec. Das Log hat sie so oder so.
+$ownSpec.developer.developerTools.help	Zeigt den Abschnitt Entwickler auf der Startseite des Menüs, mit den Fehlern und Warnungen jeder Config-Spec. Das Log zählt sie so oder so und listet jede auf der Log-Stufe Debug.
 $ownSpec.developer.showConfigSpecs	Config-Specs zeigen
 $ownSpec.developer.showConfigSpecs.help	Welche Config-Specs die Startseite auflistet: die, die Aufmerksamkeit brauchen (Fehler, Warnungen oder nicht geladen), alle oder nur die Config-Spec unten.
 $ownSpec.developer.showConfigSpecs.needingAttention	Mit Handlungsbedarf

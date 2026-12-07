@@ -854,7 +854,7 @@ $ownSpec.page.developer	Deweloper
 $ownSpec.page.developer.help	Dla autora config spec: problemy każdego config spec na stronie głównej menu, log i układ deweloperski VR UI.
 $ownSpec.page.developer.help.flat	Dla autora config spec: problemy każdego config spec na stronie głównej menu i log.
 $ownSpec.developer.developerTools	Narzędzia deweloperskie
-$ownSpec.developer.developerTools.help	Pokazuje sekcję Deweloper na stronie głównej menu, z błędami i ostrzeżeniami każdego config spec. Log i tak je zawiera.
+$ownSpec.developer.developerTools.help	Pokazuje sekcję Deweloper na stronie głównej menu, z błędami i ostrzeżeniami każdego config spec. Log i tak podaje ich liczbę, a na poziomie logu Debug wypisuje każdy z nich.
 $ownSpec.developer.showConfigSpecs	Pokaż config spec
 $ownSpec.developer.showConfigSpecs.help	Które config spec wyświetla strona główna: wymagające uwagi (błędy, ostrzeżenia albo niewczytane), wszystkie albo tylko config spec poniżej.
 $ownSpec.developer.showConfigSpecs.needingAttention	Wymagające uwagi

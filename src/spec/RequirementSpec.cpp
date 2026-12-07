@@ -1,6 +1,8 @@
 #include "RequirementSpec.h"
 
 #include <format>
+#include <functional>
+#include <map>
 
 namespace mods_config::spec
 {
@@ -52,13 +54,25 @@ namespace mods_config::spec
      * Whether an F4SE plugin is loaded, by the name it registers with F4SE. F4SE VR has no call that asks it,
      * so the mod registers a listener of the plugin's messages, which F4SE refuses for a plugin that is not
      * loaded. The listener does nothing, and stays: F4SE keeps the first listener the mod registers for a
-     * plugin, so the mod cannot listen to the messages of a plugin it asked of.
+     * plugin, so the mod cannot listen to the messages of a plugin it asked of. F4SE's own call is made, as
+     * CommonLibF4's logs a refusal as a warning; each name is asked once, as F4SE loads no plugin after the game
+     * starts. Called on the game thread alone.
      */
     bool isF4sePluginLoaded(const std::string_view plugin)
     {
+        static std::map<std::string, bool, std::less<>> answers;
+        if (const auto found = answers.find(plugin); found != answers.end()) {
+            return found->second;
+        }
         const auto* messaging = F4SE::GetMessagingInterface();
         const std::string name(plugin);
-        return messaging && messaging->RegisterListener(ignoreMessage, name);
+        const auto* f4se = reinterpret_cast<const F4SE::detail::F4SEMessagingInterface*>(messaging);
+        const bool loaded = f4se && f4se->RegisterListener(F4SE::GetPluginHandle(), name.c_str(), reinterpret_cast<void*>(&ignoreMessage));
+        if (!loaded) {
+            logger::debug("The F4SE plugin '{}' is not loaded", name);
+        }
+        answers.emplace(name, loaded);
+        return loaded;
     }
 
     /**

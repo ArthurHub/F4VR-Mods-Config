@@ -854,7 +854,7 @@ $ownSpec.page.developer	Разработчик
 $ownSpec.page.developer.help	Для автора config spec: проблемы каждого config spec на главной странице меню, журнал и dev-раскладка VR UI.
 $ownSpec.page.developer.help.flat	Для автора config spec: проблемы каждого config spec на главной странице меню и журнал.
 $ownSpec.developer.developerTools	Инструменты разработчика
-$ownSpec.developer.developerTools.help	Показывает раздел Разработчик на главной странице меню с ошибками и предупреждениями каждого config spec. В журнале они есть в любом случае.
+$ownSpec.developer.developerTools.help	Показывает раздел Разработчик на главной странице меню с ошибками и предупреждениями каждого config spec. Журнал в любом случае указывает их количество, а на уровне журнала Debug перечисляет их все.
 $ownSpec.developer.showConfigSpecs	Показывать config spec
 $ownSpec.developer.showConfigSpecs.help	Какие config spec показывает главная страница: требующие внимания (ошибки, предупреждения или незагруженные), все или только config spec ниже.
 $ownSpec.developer.showConfigSpecs.needingAttention	Требующие внимания

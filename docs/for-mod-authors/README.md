@@ -122,7 +122,7 @@ Turn on **Developer tools**: in the menu, pick **Mods Config FO4 VR**, then the 
 
 - The menu's front page then has a **Developer** section, with each config spec's errors and warnings. Press your mod's row for its report: each problem, and where it is in `spec.json`. A press on a problem goes to its row.
 - **Read the live copy**, in the report, copies your `spec.json` to `Documents\My Games\Fallout4VR\Mods_Config\ModsConfigFO4VR\Dev\<your mod>\spec.json` and reads that copy instead. It reads it again each time you save it, so you edit it on the desktop while the game runs, and see the change in the headset. **Edit on desktop** opens it in your editor. When it's right, copy it back into your mod.
-- The log, `Documents\My Games\Fallout4VR\F4SE\ModsConfigFO4VR.log`, has every problem too.
+- The log, `Documents\My Games\Fallout4VR\F4SE\ModsConfigFO4VR.log`, has how many errors and warnings each config spec has. Set **Log level** to **Debug**, on the menu's **Developer** page, to have it list each problem too.
 
 In flat Fallout 4 it is the same, under **Mods Config FO4**: the live copy is in `Documents\My Games\Fallout4\Mods_Config\ModsConfigFO4\Dev\<your mod>\`, and the log is `Documents\My Games\Fallout4\F4SE\ModsConfigFO4.log`.
 

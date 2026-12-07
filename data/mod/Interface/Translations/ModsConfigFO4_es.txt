@@ -853,7 +853,7 @@ $ownSpec.page.developer	Desarrollador
 $ownSpec.page.developer.help	Para el autor de una config spec: los problemas de cada config spec en la página principal del menú, el registro y la disposición de desarrollo de la UI VR.
 $ownSpec.page.developer.help.flat	Para el autor de una config spec: los problemas de cada config spec en la página principal del menú, y el registro.
 $ownSpec.developer.developerTools	Herramientas de desarrollador
-$ownSpec.developer.developerTools.help	Muestra la sección Desarrollador en la página principal del menú, con los errores y avisos de cada config spec. El registro los tiene de todos modos.
+$ownSpec.developer.developerTools.help	Muestra la sección Desarrollador en la página principal del menú, con los errores y avisos de cada config spec. El registro los cuenta de todos modos, y los lista uno a uno con el nivel de registro Depuración.
 $ownSpec.developer.showConfigSpecs	Mostrar config specs
 $ownSpec.developer.showConfigSpecs.help	Qué config specs lista la página principal: las que necesitan atención (errores, avisos, o sin cargar), todas, o solo la config spec de abajo.
 $ownSpec.developer.showConfigSpecs.needingAttention	Que necesitan atención

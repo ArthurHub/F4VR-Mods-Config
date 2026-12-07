@@ -20,6 +20,7 @@ add_executable(ModsConfigSpecCheck
   ${SOURCE_DIR}/model/Haptics.cpp
   ${SOURCE_DIR}/model/InputBindings.cpp
   ${SOURCE_DIR}/model/Keys.cpp
+  ${SOURCE_DIR}/model/ModSummary.cpp
   ${SOURCE_DIR}/model/OptionSets.cpp
   ${SOURCE_DIR}/model/SettingValues.cpp
   ${SOURCE_DIR}/model/TextMarkup.cpp

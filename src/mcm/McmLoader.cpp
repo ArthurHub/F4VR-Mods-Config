@@ -17,6 +17,7 @@
 #include "core/common/CommonUtils.h"
 #include "model/Categories.h"
 #include "model/FileChoices.h"
+#include "model/ModSummary.h"
 #include "model/TextMarkup.h"
 
 using namespace mods_config;
@@ -1237,7 +1238,8 @@ namespace mods_config::mcm
     /**
      * Loads the `config.json` of every folder in MCM's config folder, which is `Data\MCM\Config` in the game.
      * A config that cannot be read is a mod that is not available, named by its folder as in MCM's menu. A mod
-     * that is not available has the reason in the log. No such folder is no mods.
+     * that is not available has the reason in the log, and any other a line of its pages and settings. No such folder
+     * is no mods.
      */
     std::vector<model::Mod> loadConfigs(const std::filesystem::path& configFolder, const model::Translations& translations, const std::filesystem::path& interfaceFolder,
         const PluginCheck& isPluginLoaded)
@@ -1261,6 +1263,8 @@ namespace mods_config::mcm
             }
             if (!mod->notAvailable.empty()) {
                 logger::warn("MCM mod '{}' is not available: {}", mod->name, mod->notAvailable);
+            } else {
+                logger::info("MCM mod '{}': {}", mod->displayName, model::summaryOf(*mod));
             }
             mods.push_back(std::move(*mod));
         }
