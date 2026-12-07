@@ -207,8 +207,6 @@ target_compile_definitions(${PROJECT_NAME}_linked_tests PRIVATE _UNICODE
   MODS_CONFIG_STRINGS_EN="${ROOT_DIR}/data/strings/ModsConfigFO4_en.txt"
   MODS_CONFIG_SOURCE_DIR="${SOURCE_DIR}"
   MODS_CONFIG_STRINGS_DIR="${ROOT_DIR}/data/strings"
-  # the framework's English, whose keys each translation has too
-  MODS_CONFIG_FRAMEWORK_STRINGS_EN="${F4VR_COMMON_FRAMEWORK_PATH_SELECTED}/data/strings/f4cf_en.txt"
 )
 # linked/ for the helpers the tests share ("TestPanel.h")
 target_include_directories(${PROJECT_NAME}_linked_tests PRIVATE ${BUILD_DIR}/include ${SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR}/linked)
@@ -216,7 +214,7 @@ target_precompile_headers(${PROJECT_NAME}_linked_tests PRIVATE ${SOURCE_DIR}/PCH
 # the API header's layout test includes the header itself, under a packing of its own, which the PCH would include first
 set_source_files_properties(linked/api/ApiLayoutTests.cpp PROPERTIES SKIP_PRECOMPILE_HEADERS ON)
 target_compile_options(${PROJECT_NAME}_linked_tests PRIVATE /utf-8 /permissive- /W4 /external:anglebrackets /external:W0)
-target_link_libraries(${PROJECT_NAME}_linked_tests PRIVATE F4CF::framework F4CF::test_main F4CF::test_no_game F4CF::test_imgui ZLIB::ZLIB delayimp)
+target_link_libraries(${PROJECT_NAME}_linked_tests PRIVATE F4CF::framework F4CF::test_main F4CF::test_no_game F4CF::test_imgui F4CF::test_texts ZLIB::ZLIB delayimp)
 
 # openvr_api.dll is in the game's folder and not here, and the executable would not start without it. So it is
 # loaded on its first call, which no test makes. Release drops the unused import whole, hence the ignored warning.
