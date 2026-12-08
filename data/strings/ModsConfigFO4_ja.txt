@@ -424,8 +424,6 @@ $modTree.noMatch	一致するModはありません
 $modTree.notAvailable	利用不可：{}。
 
 ; The front page
-$frontPage.intro	インストール済みのModの設定です。左のModを選ぶと設定が表示されます。
-$frontPage.version	バージョン{}
 $frontPage.quickLaunch	クイック起動
 $frontPage.quickLaunch.help	独自の設定画面を持つModです。ここから開けます。
 $frontPage.notices	お知らせ
@@ -434,6 +432,44 @@ $frontPage.open	開く
 $frontPage.restart.one	ゲームを再起動してください：{}には、再起動後に反映される保存済みの変更が{}件あります。
 $frontPage.restart.other	ゲームを再起動してください：{}には、再起動後に反映される保存済みの変更が{}件あります。
 $frontPage.notAvailable	{}は利用できません：{}。
+$frontPage.overview.mods.one	{}個のMod
+$frontPage.overview.mods.other	{}個のMod
+$frontPage.overview.mcm	MCM {}
+$frontPage.overview.configSpec	コンフィグスペック {}
+$frontPage.overview.kinds	{}：{}
+$frontPage.overview.list	{}、{}
+$frontPage.overview.allLoaded	すべて読み込み済み
+$frontPage.overview.notAvailable.one	利用不可 {}
+$frontPage.overview.notAvailable.other	利用不可 {}
+$frontPage.overview.restart.one	再起動待ち {}
+$frontPage.overview.restart.other	再起動待ち {}
+$frontPage.menuSettings	メニュー設定
+$frontPage.menuSettings.help	メニュー自体の設定：ボタン、パネル、ポインター。
+$frontPage.recent	最近
+$frontPage.recent.help	最近開いたModを、最後に見ていたページで開きます。
+$frontPage.recent.page	· {}
+$frontPage.recent.page.help	最後に見ていた{}ページを開きます。
+$frontPage.recent.frontPage.help	最後に見ていたトップページを開きます。
+$frontPage.recent.pageGone.help	トップページを開きます。最後に見ていたページはもうありません。
+$frontPage.tips	ヒント
+
+; The front page's tips, one picked each time the menu opens
+$tips.help	どのページでもタイトルバーの ? を選ぶと、ヘルプでメニューの操作と記号を確認できます。
+$tips.back	メニューをポイントしながら{}と、1ページ戻ります。トップページではメニューを閉じます。
+$tips.flat.back	Escを押すと1ページ戻ります。トップページではメニューを閉じます。
+$tips.move	メニューをポイントしながら{}と、メニューを動かせます。
+$tips.resize	トリガーでメニューの右下の角をドラッグすると、サイズを変えられます。
+$tips.recenter	{}と、メニューが目の前に来ます。
+$tips.minimize	「最小化」でメニューをそのまま隠し、手首の「表示」で再び表示します。
+$tips.search	検索では、すべてのModから名前で設定を探せます。
+$tips.amber	アンバー色の値はまだ保存されていません。フッターの「保存」で書き込まれます。
+$tips.undo	アンバー色の値の後ろにある矢印で、その変更だけを元に戻せます。
+$tips.greyed	グレーの設定をポイントすると、理由がヘルプ行に表示されます。
+$tips.mcm	MCMのModは変更がいつ反映されるかを示しません。すぐに適用するModもあれば、「確定」を選んで初めて適用するModもあります。
+$tips.favorites	メニュー設定の「カテゴリー」ページでModをお気に入りに入れると、リストの先頭に表示されます。
+$tips.flat.window	タイトルバーをドラッグするとメニューが動き、下の角をドラッグするとサイズが変わります。
+$tips.flat.search	Ctrl+F、またはゲームパッドのYでModを検索できます。
+$tips.flat.minimize	{}を押すとメニューをそのまま隠し、もう一度押すと戻ります。
 
 ; A mod's page
 $modPage.hidden.name	「{}」

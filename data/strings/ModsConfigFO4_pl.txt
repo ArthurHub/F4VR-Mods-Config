@@ -425,8 +425,6 @@ $modTree.noMatch	Żaden mod nie pasuje
 $modTree.notAvailable	Niedostępny: {}.
 
 ; The front page
-$frontPage.intro	Ustawienia zainstalowanych modów. Wybierz moda po lewej, aby zobaczyć jego ustawienia.
-$frontPage.version	Wersja {}
 $frontPage.quickLaunch	Szybkie uruchamianie
 $frontPage.quickLaunch.help	Mody z własną konfiguracją, która otwiera się stąd.
 $frontPage.notices	Powiadomienia
@@ -435,6 +433,44 @@ $frontPage.open	Otwórz
 $frontPage.restart.one	Uruchom grę ponownie: {} ma {} zapisaną zmianę, która wtedy zadziała.
 $frontPage.restart.other	Uruchom grę ponownie: {} ma zapisane zmiany ({}), które wtedy zadziałają.
 $frontPage.notAvailable	{} jest niedostępny: {}.
+$frontPage.overview.mods.one	{} mod
+$frontPage.overview.mods.other	Modów: {}
+$frontPage.overview.mcm	{} MCM
+$frontPage.overview.configSpec	{} config spec
+$frontPage.overview.kinds	{} ({})
+$frontPage.overview.list	{}, {}
+$frontPage.overview.allLoaded	Wszystko wczytane
+$frontPage.overview.notAvailable.one	Niedostępne: {}
+$frontPage.overview.notAvailable.other	Niedostępne: {}
+$frontPage.overview.restart.one	Restart: {}
+$frontPage.overview.restart.other	Restart: {}
+$frontPage.menuSettings	Ustawienia menu
+$frontPage.menuSettings.help	Ustawienia samego menu: jego przyciski, panel i wskaźnik.
+$frontPage.recent	Ostatnie
+$frontPage.recent.help	Ostatnio otwierane mody, na ostatnio oglądanej stronie.
+$frontPage.recent.page	· {}
+$frontPage.recent.page.help	Otwiera jego stronę {}, ostatnio oglądaną.
+$frontPage.recent.frontPage.help	Otwiera jego stronę główną, ostatnio oglądaną.
+$frontPage.recent.pageGone.help	Otwiera jego stronę główną: ostatnio oglądanej strony już nie ma.
+$frontPage.tips	Wskazówki
+
+; The front page's tips, one picked each time the menu opens
+$tips.help	Wybierz ? na pasku tytułu na dowolnej stronie, aby otworzyć pomoc: sterowanie i oznaczenia menu.
+$tips.back	{}, wskazując menu, aby cofnąć się o stronę lub zamknąć menu na stronie głównej.
+$tips.flat.back	Naciśnij Esc, aby cofnąć się o stronę lub zamknąć menu na stronie głównej.
+$tips.move	{}, wskazując menu, aby je przesunąć.
+$tips.resize	Przeciągnij prawy dolny róg menu spustem, aby zmienić jego rozmiar.
+$tips.recenter	{}, aby przywołać menu przed siebie.
+$tips.minimize	Minimalizuj ukrywa menu w obecnym stanie; Przywróć na nadgarstku pokazuje je ponownie.
+$tips.search	Wyszukiwanie znajduje ustawienie po nazwie w każdym modzie.
+$tips.amber	Bursztynowa wartość nie jest jeszcze zapisana: zapisuje ją Zapisz w stopce.
+$tips.undo	Strzałka cofania za bursztynową wartością cofa tylko tę zmianę.
+$tips.greyed	Wskaż wyszarzone ustawienie, a wiersz pomocy wyjaśni dlaczego.
+$tips.mcm	Mod MCM nie mówi, kiedy zmiana zaczyna działać: niektóre stosują ją od razu, inne dopiero po wybraniu Zachowaj.
+$tips.favorites	Dodaj moda do Ulubionych na stronie Kategorie w Ustawieniach menu, aby był na górze listy.
+$tips.flat.window	Przeciągnij pasek tytułu, aby przesunąć menu, a dolny róg, aby zmienić jego rozmiar.
+$tips.flat.search	Naciśnij Ctrl+F lub Y na padzie, aby przeszukać mody.
+$tips.flat.minimize	Naciśnij {}, aby ukryć menu w obecnym stanie, i ponownie, aby je przywrócić.
 
 ; A mod's page
 $modPage.hidden.name	„{}”

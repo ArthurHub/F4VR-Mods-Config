@@ -425,8 +425,6 @@ $modTree.noMatch	Нет подходящих модов
 $modTree.notAvailable	Недоступно: {}.
 
 ; The front page
-$frontPage.intro	Настройки установленных модов. Выберите мод слева, чтобы увидеть его настройки.
-$frontPage.version	Версия {}
 $frontPage.quickLaunch	Быстрый запуск
 $frontPage.quickLaunch.help	Моды с собственной настройкой, которая открывается отсюда.
 $frontPage.notices	Уведомления
@@ -435,6 +433,44 @@ $frontPage.open	Открыть
 $frontPage.restart.one	Перезапустите игру: у {} {} сохраненное изменение, которое тогда вступит в силу.
 $frontPage.restart.other	Перезапустите игру: у {} есть сохраненные изменения ({}), которые тогда вступят в силу.
 $frontPage.notAvailable	{} недоступен: {}.
+$frontPage.overview.mods.one	{} мод
+$frontPage.overview.mods.other	Модов: {}
+$frontPage.overview.mcm	{} MCM
+$frontPage.overview.configSpec	{} config spec
+$frontPage.overview.kinds	{} ({})
+$frontPage.overview.list	{}, {}
+$frontPage.overview.allLoaded	Все загружено
+$frontPage.overview.notAvailable.one	Недоступно: {}
+$frontPage.overview.notAvailable.other	Недоступно: {}
+$frontPage.overview.restart.one	Перезапуск: {}
+$frontPage.overview.restart.other	Перезапуск: {}
+$frontPage.menuSettings	Настройки меню
+$frontPage.menuSettings.help	Настройки самого меню: его кнопки, панель и указатель.
+$frontPage.recent	Недавние
+$frontPage.recent.help	Моды, которые вы открывали последними, на той странице, где вы были.
+$frontPage.recent.page	· {}
+$frontPage.recent.page.help	Открывает его страницу «{}», где вы были последний раз.
+$frontPage.recent.frontPage.help	Открывает его главную страницу, где вы были последний раз.
+$frontPage.recent.pageGone.help	Открывает его главную страницу: страницы, где вы были, больше нет.
+$frontPage.tips	Советы
+
+; The front page's tips, one picked each time the menu opens
+$tips.help	Выберите ? в строке заголовка на любой странице, чтобы открыть справку: управление и обозначения меню.
+$tips.back	{}, наведясь на меню, чтобы вернуться на страницу назад или закрыть меню с главной страницы.
+$tips.flat.back	Нажмите Esc, чтобы вернуться на страницу назад или закрыть меню с главной страницы.
+$tips.move	{}, наведясь на меню, чтобы переместить его.
+$tips.resize	Потяните правый нижний угол меню курком, чтобы изменить его размер.
+$tips.recenter	{}, чтобы вернуть меню перед собой.
+$tips.minimize	Свернуть скрывает меню как есть; Показать на запястье возвращает его.
+$tips.search	Поиск находит настройку по названию во всех модах.
+$tips.amber	Янтарное значение еще не сохранено: его записывает Сохранить в нижней панели.
+$tips.undo	Стрелка отмены после янтарного значения отменяет только это изменение.
+$tips.greyed	Наведитесь на серую настройку, и строка справки объяснит почему.
+$tips.mcm	Мод MCM не сообщает, когда изменение вступает в силу: одни применяют его сразу, другие только после выбора Оставить.
+$tips.favorites	Добавьте мод в Избранное на странице Категории в Настройках меню, чтобы он был вверху списка.
+$tips.flat.window	Потяните строку заголовка, чтобы переместить меню, а нижний угол, чтобы изменить его размер.
+$tips.flat.search	Нажмите Ctrl+F или Y на геймпаде, чтобы искать по модам.
+$tips.flat.minimize	Нажмите {}, чтобы скрыть меню как есть, и еще раз, чтобы вернуть его.
 
 ; A mod's page
 $modPage.hidden.name	«{}»

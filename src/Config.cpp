@@ -1,5 +1,7 @@
 #include "Config.h"
 
+#include <sstream>
+
 #include "core/input/InputBindingParser.h"
 #include "model/Categories.h"
 
@@ -72,6 +74,22 @@ namespace mods_config
         highlightHelp = config[DEFAULT_SECTION]["bHighlightHelp"].value_or(true);
         mcmHotkeysBoundOnly = config[DEFAULT_SECTION]["bMcmHotkeysBoundOnly"].value_or(false);
         language = config[DEFAULT_SECTION]["sLanguage"].value_or(""s);
+
+        // an entry that is not an array of names, the mod's first, is left out
+        recentMods.clear();
+        if (const auto* recent = config[DEFAULT_SECTION]["aRecentMods"].as_array()) {
+            for (const auto& entry : *recent) {
+                const auto* names = entry.as_array();
+                if (!names || names->empty() || !names->is_homogeneous(toml::node_type::string)) {
+                    continue;
+                }
+                model::RecentMod mod{ .modName = names->front().as_string()->get(), .pages = {} };
+                for (std::size_t at = 1; at < names->size(); ++at) {
+                    mod.pages.push_back(names->get(at)->as_string()->get());
+                }
+                recentMods.push_back(std::move(mod));
+            }
+        }
 
         openMenuKey = getKeyComboValue(config, DEFAULT_SECTION, "sOpenMenuKey", { .modifiers = 0, .held = {}, .key = OPEN_MENU_KEY });
         openMenuPad = getKeyComboValue(config, DEFAULT_SECTION, "sOpenMenuPad", { .modifiers = 0, .held = { PAD_LS }, .key = PAD_A });
@@ -225,5 +243,26 @@ namespace mods_config
     {
         mcmHotkeysBoundOnly = on;
         saveConfigValue(DEFAULT_SECTION, "bMcmHotkeysBoundOnly", on);
+    }
+
+    /**
+     * Keeps the mods the player opened last, as the panel remembers them, and writes them to the file at once, as an
+     * array of each mod's `modName` followed by the names of the pages to the page it was left on.
+     */
+    void Config::saveRecentMods(const std::vector<model::RecentMod>& recent)
+    {
+        recentMods = recent;
+        toml::array list;
+        for (const auto& mod : recent) {
+            toml::array names;
+            names.push_back(mod.modName);
+            for (const auto& page : mod.pages) {
+                names.push_back(page);
+            }
+            list.push_back(std::move(names));
+        }
+        std::ostringstream text;
+        text << toml::toml_formatter(list, toml::toml_formatter::default_flags & ~toml::format_flags::indentation);
+        saveConfigValue(DEFAULT_SECTION, "aRecentMods", text.str());
     }
 }

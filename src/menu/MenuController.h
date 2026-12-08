@@ -129,6 +129,10 @@ namespace mods_config::menu
 
         // the Developer tools as a press on the front page changed them, which the frame update writes to the config
         std::optional<ui::DeveloperView> _developerToSave;
+
+        // the mods opened last as a mod that was shown changed them, which the frame update writes to the config
+        std::optional<std::vector<model::RecentMod>> _recentModsToSave;
+
         // the tree's width a drag left, in the panel's pixels, written in the frame update
         std::optional<float> _treeWidthToSave;
 

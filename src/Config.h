@@ -9,6 +9,7 @@
 #include "core/imgui/PanelSurface.h"
 #include "core/input/HapticPatterns.h"
 #include "model/Keys.h"
+#include "model/RecentMods.h"
 #include "ui/Developer.h"
 #include "vr/imgui/ImGuiPointer.h"
 #include "vr/input/VRControllersManager.h"
@@ -47,6 +48,10 @@ namespace mods_config
 
         // The language of the panel's own texts, as its translation files name it (`de`), or empty for the game's
         std::string language;
+
+        // The mods the player opened last, newest first, each at the page it was left on, which the menu's front page
+        // lists under Recent: the menu writes them
+        std::vector<model::RecentMod> recentMods;
 
         // The menu's panel, from the framework's [Panel] keys over the menu's defaults: the room for its rows, in the
         // panel's own units, which the scale makes larger, so a larger panel shows more of a page with its text at the
@@ -91,6 +96,7 @@ namespace mods_config
         void saveTreeWidth(float units);
         void saveHelpOpened();
         void saveMcmHotkeysBoundOnly(bool on);
+        void saveRecentMods(const std::vector<model::RecentMod>& recent);
 
     protected:
         virtual void loadConfigInternal(const toml::table& config) override;

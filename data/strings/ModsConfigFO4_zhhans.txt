@@ -424,8 +424,6 @@ $modTree.noMatch	没有匹配的模组
 $modTree.notAvailable	不可用：{}。
 
 ; The front page
-$frontPage.intro	你已安装的模组的设置。在左侧选择一个模组即可查看其设置。
-$frontPage.version	版本 {}
 $frontPage.quickLaunch	快速启动
 $frontPage.quickLaunch.help	拥有自己配置界面的模组，可从这里打开。
 $frontPage.notices	通知
@@ -434,6 +432,44 @@ $frontPage.open	打开
 $frontPage.restart.one	请重启游戏：{} 有 {} 处已保存的更改将在重启后生效。
 $frontPage.restart.other	请重启游戏：{} 有 {} 处已保存的更改将在重启后生效。
 $frontPage.notAvailable	{} 不可用：{}。
+$frontPage.overview.mods.one	{} 个模组
+$frontPage.overview.mods.other	{} 个模组
+$frontPage.overview.mcm	{} 个 MCM
+$frontPage.overview.configSpec	{} 个配置规范
+$frontPage.overview.kinds	{}：{}
+$frontPage.overview.list	{}、{}
+$frontPage.overview.allLoaded	全部已加载
+$frontPage.overview.notAvailable.one	{} 个不可用
+$frontPage.overview.notAvailable.other	{} 个不可用
+$frontPage.overview.restart.one	{} 个需重启
+$frontPage.overview.restart.other	{} 个需重启
+$frontPage.menuSettings	菜单设置
+$frontPage.menuSettings.help	菜单本身的设置：按钮、面板和指针。
+$frontPage.recent	最近
+$frontPage.recent.help	你最近打开的模组，位于你上次所在的页面。
+$frontPage.recent.page	· {}
+$frontPage.recent.page.help	打开它的“{}”页面，你上次在那里。
+$frontPage.recent.frontPage.help	打开它的首页，你上次在那里。
+$frontPage.recent.pageGone.help	打开它的首页：你上次所在的页面已不存在。
+$frontPage.tips	提示
+
+; The front page's tips, one picked each time the menu opens
+$tips.help	在任何页面选择标题栏中的 ?，即可打开帮助：菜单的操作和标记。
+$tips.back	指向菜单时{}，即可返回上一页；在首页时则会关闭菜单。
+$tips.flat.back	按 Esc 可返回上一页；在首页时则会关闭菜单。
+$tips.move	指向菜单时{}，即可移动菜单。
+$tips.resize	用扳机拖动菜单的右下角即可调整大小。
+$tips.recenter	{}，即可将菜单移到你面前。
+$tips.minimize	“最小化”会原样隐藏菜单；手腕上的“恢复”会再次显示它。
+$tips.search	搜索可按名称在所有模组中找到设置。
+$tips.amber	琥珀色的值尚未保存：页脚中的“保存”会写入它。
+$tips.undo	琥珀色值后的撤销箭头只撤销该项更改。
+$tips.greyed	指向灰色的设置，帮助行会说明原因。
+$tips.mcm	MCM 模组不会说明更改何时生效：有些会立即应用，有些则要等你选择“保留”才会应用。
+$tips.favorites	在菜单设置的“分类”页面把模组加入“收藏”，即可让它保持在列表顶部。
+$tips.flat.window	拖动标题栏可移动菜单，拖动下方的角可调整大小。
+$tips.flat.search	按 Ctrl+F，或手柄上的 Y，即可搜索模组。
+$tips.flat.minimize	按 {} 可原样隐藏菜单，再按一次即可调回。
 
 ; A mod's page
 $modPage.hidden.name	“{}”

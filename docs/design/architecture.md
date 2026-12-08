@@ -146,9 +146,11 @@ The left of the footer, with Discard and Save fixed to its right; only its text 
 
 ### The front page
 
-What the Full panel shows with no mod selected: no tree row, the `MODS CONFIG FO4` crumb is its entry. A text with the version, then quick launch, notices and Developer; nothing is edited there ([FullPanelHome](design-system/project/components/FullPanelHome/README.md)).
+What the Full panel shows with no mod selected: no tree row, the `MODS CONFIG FO4` crumb is its entry. Its first line is the overview, how many mods of each kind and All loaded or what needs attention, with **Menu settings**, which opens the menu's own mod; then quick launch, Recent, notices and Developer, and Tips last. Nothing is edited there ([FullPanelHome](design-system/project/components/FullPanelHome/README.md)).
 
 - **Quick launch:** an entry per UI a mod's client registered ([Functions and quick launch](#functions-and-quick-launch)), the whole row pressed. For a FRIK without the native API, the menu adds an entry while FRIK is installed. A mod's own UI is never drawn inside the panel ([The mod's own UI](#the-mods-own-ui)).
+- **Recent:** the last four mods shown, newest first, each opening at the page it was left on, or at its front page where that page is gone. The config keeps ten (`aRecentMods`, each mod's `modName` and the names of the pages to its page), so a mod that is not installed or not available leaves its place to an older one.
+- **Tips:** under a heading that does not fold, two different tips of the controls the config has, picked each time the menu opens.
 - MCM's `MCM Settings` isn't listed, nor its `Hotkey manager`: hotkeys are on each mod's pages, and on flat the tree's **MCM Hotkeys** entry has every MCM mod's hotkeys ([MCM hotkeys](flat-fallout4.md#mcm-hotkeys)).
 
 ### Notices

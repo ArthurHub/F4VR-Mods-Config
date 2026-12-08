@@ -36,6 +36,8 @@ namespace mods_config::ui
 
     std::vector<ControlHelp> menuControls(const MenuButtons& buttons);
     std::vector<ControlHelp> flatMenuControls(std::string_view openKey, std::string_view minimizeKey);
+    std::vector<std::string> menuTips(const MenuButtons& buttons);
+    std::vector<std::string> flatMenuTips(std::string_view minimizeKey);
     std::string openKeysName(const std::vector<model::KeyCombo>& keys);
     std::string bindingSentence(const input::InputBinding& binding, bool leftHanded);
     std::string shortBindingSentence(const input::InputBinding& binding, bool leftHanded);

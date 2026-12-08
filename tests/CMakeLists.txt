@@ -35,6 +35,7 @@ add_executable(${PROJECT_NAME}_linked_tests
   linked/model/ModSummaryTests.cpp
   linked/model/OptionSetsTests.cpp
   linked/model/ParseCacheTests.cpp
+  linked/model/RecentModsTests.cpp
   linked/model/SearchTests.cpp
   linked/model/SettingValuesTests.cpp
   linked/model/TextMarkupTests.cpp
@@ -121,6 +122,7 @@ add_executable(${PROJECT_NAME}_linked_tests
   ${SOURCE_DIR}/model/Languages.cpp
   ${SOURCE_DIR}/model/ModSummary.cpp
   ${SOURCE_DIR}/model/OptionSets.cpp
+  ${SOURCE_DIR}/model/RecentMods.cpp
   ${SOURCE_DIR}/model/Search.cpp
   ${SOURCE_DIR}/model/SettingValues.cpp
   ${SOURCE_DIR}/model/TextMarkup.cpp

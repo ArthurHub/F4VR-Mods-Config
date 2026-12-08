@@ -442,6 +442,10 @@ namespace mods_config::menu
             _port.saveDeveloper(*_developerToSave);
             _developerToSave.reset();
         }
+        if (_recentModsToSave) {
+            _port.saveRecentMods(*_recentModsToSave);
+            _recentModsToSave.reset();
+        }
         if (_treeWidthToSave) {
             // as the config keeps it, rounded to two decimal places
             const float units = std::round(*_treeWidthToSave / imgui::CANVAS_PIXELS_PER_UNIT * 100.0f) / 100.0f;
@@ -763,8 +767,9 @@ namespace mods_config::menu
      * Gives the Full panel what the config has for it: the controls its Help page tells, the player's handedness, which
      * a binding's buttons are printed by, whether Help stands out, which the Help page shown for the first time turns
      * off from the frame update, the Developer tools, whose filter and fold a press on the front page writes back from
-     * the frame update, the width of its tree and the number of mods it groups from. Called when the menu opens and
-     * when the config is loaded again while it is open, with the panel's look in the world.
+     * the frame update, the mods opened last, which a mod that is shown writes back from the frame update too, the tips of
+     * the front page, the width of its tree and the number of mods it groups from. Called when the menu opens and when
+     * the config is loaded again while it is open, with the panel's look in the world.
      */
     void MenuController::applyPanelConfig()
     {
@@ -774,15 +779,22 @@ namespace mods_config::menu
         _fullPanel.setHighlightHelp(g_config.highlightHelp, [this] {
             _helpOpened = true;
         });
+        // the mods the panel remembers while a write of them waits for the frame update
+        _fullPanel.setRecentMods(_recentModsToSave.value_or(g_config.recentMods), [this](const std::vector<model::RecentMod>& recent) {
+            _recentModsToSave = recent;
+        });
         const bool leftHanded = _port.isLeftHanded();
 #ifdef ENABLE_FALLOUT_VR
-        _fullPanel.setControls(ui::menuControls({ .openMenu = g_config.openMenuBinding,
+        const ui::MenuButtons buttons{ .openMenu = g_config.openMenuBinding,
             .back = g_config.backBinding,
             .move = g_config.panel.moveBinding,
             .recenter = g_config.panel.recenterBinding,
-            .leftHanded = leftHanded }));
+            .leftHanded = leftHanded };
+        _fullPanel.setControls(ui::menuControls(buttons));
+        _fullPanel.setTips(ui::menuTips(buttons));
 #else
         _fullPanel.setControls(ui::flatMenuControls(ui::openKeysName({ g_config.openMenuKey, g_config.openMenuPad }), ui::openKeysName({ g_config.minimizeMenuKey })));
+        _fullPanel.setTips(ui::flatMenuTips(ui::openKeysName({ g_config.minimizeMenuKey })));
         // on flat the mouse drags the gap beside the tree, and the width it leaves is kept
         _fullPanel.setTreeResized([this](const float width) {
             _treeWidthToSave = width;

@@ -64,6 +64,10 @@ bHighlightHelp = true
 # the game's language.
 sLanguage = ""
 
+# The mods you opened last in the menu, newest first, each with the page you left it on, which the menu's
+# front page lists under Recent: [modName, page, page under it]. The menu writes it.
+aRecentMods = []
+
 
 [Panel]
 

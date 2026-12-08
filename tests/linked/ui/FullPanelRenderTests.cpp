@@ -382,6 +382,22 @@ TEST_CASE("FullPanel render: the quick launch section folded with the ray on its
     }));
 }
 
+TEST_CASE("FullPanel render: the menu's front page with Recent and a tip, with the ray on a recent mod", "[.render]")
+{
+    auto panel = testSetPanel();
+    panel.setRecentMods({ { "Sim Settlements 2", { "Gameplay" } }, { "FallUI - Inventory", { "    Coloring" } }, { "XDI", {} }, { "Chemfluence", {} } }, {});
+    panel.setTips({ "Long press the grip on either hand while pointing to move the menu.", "Select ? in the title bar on any page for Help: the menu's controls and marks." });
+    WARN("Saved " << renderToFile(panel, "front-page-recent", ImVec2(640.0f, 335.0f)));
+}
+
+TEST_CASE("FullPanel render: a fresh install's front page, the overview and its tips", "[.render]")
+{
+    auto panel = testSetPanel();
+    panel.setQuickLaunch({});
+    panel.setTips({ "Search finds a setting by its name in every mod.", "Press Esc to go back a page, or to close the menu from its front page." });
+    WARN("Saved " << renderToFile(panel, "front-page-fresh", POINTER_AWAY));
+}
+
 TEST_CASE("FullPanel render: no mods and no quick launch", "[.render]")
 {
     FullPanel panel;
@@ -1399,7 +1415,7 @@ TEST_CASE("FullPanel render: settings that take effect after a restart, their st
     panel.select({});
     WARN("Saved " << renderToFile(panel, "front-page-restart-notice", POINTER_AWAY));
 
-    // the Notices heading is under the page's two lines of text: the panel has no quick launch
+    // the Notices heading is under the page's first line: the panel has no quick launch
     const ImVec2 notices(640.0f, 171.0f);
     WARN("Saved " << renderToFile(panel, "front-page-notices-folded", notices, false, [&panel, notices] {
         for (const bool pressed : { false, false, true, false }) {
@@ -2355,7 +2371,7 @@ TEST_CASE("FullPanel render: the front page's Developer section, open with the r
     };
 
     auto open = panelWith({ .enabled = true, .show = ui::ShowConfigSpecs::NeedingAttention, .configSpec = "Showcase", .folded = false });
-    // the ray on the first config spec's row, under the page's text, its notices, the heading and the filter
+    // the ray on the first config spec's row, under the page's first line, its notices, the heading and the filter
     WARN("Saved " << renderToFile(open, "front-page-developer", ImVec2(700.0f, 425.0f)));
     auto folded = panelWith({ .enabled = true, .show = ui::ShowConfigSpecs::NeedingAttention, .configSpec = {}, .folded = true });
     WARN("Saved " << renderToFile(folded, "front-page-developer-folded", POINTER_AWAY));

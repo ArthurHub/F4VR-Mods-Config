@@ -9,6 +9,7 @@
 #include "core/imgui/FlatPlacement.h"
 #include "core/input/HapticPatterns.h"
 #include "model/ConfigDefinition.h"
+#include "model/RecentMods.h"
 #include "model/Store.h"
 #include "spec/ConfigSpecLoader.h"
 #include "ui/Developer.h"
@@ -148,10 +149,11 @@ namespace mods_config::menu
         virtual bool isFrikConfigOpen() = 0;
         virtual void openFrikConfig() = 0;
 
-        // writes what the front page changed to the mod's config, at once
+        // writes what the front page and the panel changed to the mod's config, at once
         virtual void saveDeveloper(const ui::DeveloperView& view) = 0;
         virtual void saveHelpOpened() = 0;
         virtual void saveMcmHotkeysBoundOnly(bool on) = 0;
+        virtual void saveRecentMods(const std::vector<model::RecentMod>& recent) = 0;
         virtual void saveTreeWidth(float units) = 0;
         virtual void saveFlatPanel(const FlatPanelShares& shares) = 0;
         virtual void savePanelSize(float width, float height) = 0;

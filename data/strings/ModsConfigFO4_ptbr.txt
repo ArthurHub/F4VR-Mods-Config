@@ -424,8 +424,6 @@ $modTree.noMatch	Nenhum mod corresponde
 $modTree.notAvailable	Indisponível: {}.
 
 ; The front page
-$frontPage.intro	Configurações dos mods que você instalou. Escolha um mod à esquerda para ver as configurações dele.
-$frontPage.version	Versão {}
 $frontPage.quickLaunch	Acesso rápido
 $frontPage.quickLaunch.help	Mods com uma configuração própria, que abre daqui.
 $frontPage.notices	Avisos
@@ -434,6 +432,44 @@ $frontPage.open	Abrir
 $frontPage.restart.one	Reinicie o jogo: {} tem {} alteração salva que entra em vigor então.
 $frontPage.restart.other	Reinicie o jogo: {} tem {} alterações salvas que entram em vigor então.
 $frontPage.notAvailable	{} está indisponível: {}.
+$frontPage.overview.mods.one	{} mod
+$frontPage.overview.mods.other	{} mods
+$frontPage.overview.mcm	{} MCM
+$frontPage.overview.configSpec	{} config spec
+$frontPage.overview.kinds	{}: {}
+$frontPage.overview.list	{}, {}
+$frontPage.overview.allLoaded	Tudo carregado
+$frontPage.overview.notAvailable.one	{} indisponível
+$frontPage.overview.notAvailable.other	{} indisponíveis
+$frontPage.overview.restart.one	{} reinício
+$frontPage.overview.restart.other	{} reinícios
+$frontPage.menuSettings	Configurações do menu
+$frontPage.menuSettings.help	As configurações do próprio menu: seus botões, o painel e o ponteiro.
+$frontPage.recent	Recentes
+$frontPage.recent.help	Os mods que você abriu por último, na página em que você estava.
+$frontPage.recent.page	· {}
+$frontPage.recent.page.help	Abre a página {} dele, onde você esteve por último.
+$frontPage.recent.frontPage.help	Abre a página inicial dele, onde você esteve por último.
+$frontPage.recent.pageGone.help	Abre a página inicial dele: a página em que você estava não existe mais.
+$frontPage.tips	Dicas
+
+; The front page's tips, one picked each time the menu opens
+$tips.help	Selecione ? na barra de título em qualquer página para a ajuda: os controles e as marcas do menu.
+$tips.back	{} enquanto aponta para o menu para voltar uma página, ou para fechar o menu na página inicial.
+$tips.flat.back	Pressione Esc para voltar uma página, ou para fechar o menu na página inicial.
+$tips.move	{} enquanto aponta para o menu para movê-lo.
+$tips.resize	Arraste o canto inferior direito do menu com o gatilho para redimensioná-lo.
+$tips.recenter	{} para trazer o menu para a sua frente.
+$tips.minimize	Minimizar esconde o menu como está; Restaurar no seu pulso o mostra de novo.
+$tips.search	A busca encontra uma configuração pelo nome em todos os mods.
+$tips.amber	Um valor em âmbar ainda não foi salvo: Salvar, no rodapé, o grava.
+$tips.undo	A seta de desfazer depois de um valor em âmbar desfaz só essa alteração.
+$tips.greyed	Aponte para uma configuração acinzentada: a linha de ajuda explica por quê.
+$tips.mcm	Um mod MCM não diz quando uma alteração entra em vigor: alguns a aplicam na hora, outros só quando você seleciona Manter.
+$tips.favorites	Coloque um mod em Favoritos na página Categorias das Configurações do menu para mantê-lo no topo da lista.
+$tips.flat.window	Arraste a barra de título para mover o menu, e um canto inferior para redimensioná-lo.
+$tips.flat.search	Pressione Ctrl+F, ou Y no controle, para buscar nos mods.
+$tips.flat.minimize	Pressione {} para esconder o menu como está, e de novo para trazê-lo de volta.
 
 ; A mod's page
 $modPage.hidden.name	“{}”

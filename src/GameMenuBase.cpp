@@ -63,6 +63,11 @@ namespace mods_config
         g_config.saveMcmHotkeysBoundOnly(on);
     }
 
+    void GameMenuBase::saveRecentMods(const std::vector<model::RecentMod>& recent)
+    {
+        g_config.saveRecentMods(recent);
+    }
+
     void GameMenuBase::saveTreeWidth(const float units)
     {
         g_config.saveTreeWidth(units);

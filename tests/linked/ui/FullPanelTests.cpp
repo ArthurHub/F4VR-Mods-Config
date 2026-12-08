@@ -1378,7 +1378,7 @@ TEST_CASE("FullPanel: the Notices heading tells its help, and a press on it fold
     panel.setMods({ model::Mod{ .name = "SS2", .displayName = "Sim Settlements 2", .notAvailable = "its plugin SS2.esm is not loaded" } });
     drawFrames(panel, 2);
 
-    // the heading is under the page's two lines of text: the panel has no quick launch
+    // the heading is under the page's first line: the panel has no quick launch
     const ImVec2 heading(640.0f, 171.0f);
     point(panel, heading);
     CHECK(panel.helpLine().text().starts_with("Notices: "));
@@ -1397,7 +1397,7 @@ TEST_CASE("FullPanel: a press on the quick launch heading folds its entries, and
                             } } });
     drawFrames(panel, 2);
 
-    // the heading is under the page's two lines of text, and the entry's row under it
+    // the heading is under the page's first line, and the entry's row under it
     const ImVec2 heading(640.0f, 171.0f);
     const ImVec2 entry(640.0f, 227.0f);
     CHECK(pressActs(panel, heading));
@@ -1589,7 +1589,7 @@ TEST_CASE("FullPanel: the help line has the help of the quick launch entry the r
                             } } });
     drawFrames(panel, 2);
 
-    // the entry's row is under the page's two lines of text and the heading of its section
+    // the entry's row is under the page's first line and the heading of its section
     point(panel, ImVec2(640.0f, 215.0f));
     CHECK(panel.helpLine().text() == "FRIK: Opens FRIK's own configuration.");
     point(panel, treeRow(0));
@@ -4857,6 +4857,10 @@ TEST_CASE("FullPanel: the Developer section's filter steps to all the config spe
     CHECK(panel.developerView().show == ui::ShowConfigSpecs::All);
     REQUIRE(written.size() == 1);
     CHECK(written.back().show == ui::ShowConfigSpecs::All);
+    // listing all of them, the page is longer than its pane: it is scrolled to its end
+    point(panel, ImVec2(640.0f, 400.0f));
+    ImGui::GetIO().AddMouseWheelEvent(0.0f, -10.0f);
+    point(panel, ImVec2(640.0f, 400.0f));
     CHECK(listedConfigSpecs(panel) == Names{ "Beam", "Clean", "Hands", "Holsters", "Settlements" });
     rowWithHelp(panel, "Settlements:");
     CHECK(panel.helpLine().text() == "Settlements: Not available: its plugin SS2.esm is not loaded. Opens its report.");
@@ -5599,7 +5603,7 @@ TEST_CASE("FullPanel: a quick launch entry says its own button text, tells the r
             .notAvailable = "Not available: its mod's client failed, and is cut off until the game is restarted." } });
     drawFrames(panel, 2);
 
-    // the rows under the page's two lines of text and the heading of their section
+    // the rows under the page's first line and the heading of their section
     const ImVec2 holsters(640.0f, 215.0f);
     const ImVec2 flashlight(640.0f, 215.0f + theme::ROW_PITCH);
     CHECK(pressActs(panel, holsters));
@@ -7336,4 +7340,109 @@ TEST_CASE("FullPanel: the gap beside the tree does not drag with nothing told it
     dragGap(panel, gapBeside(theme::NAV_WIDTH), 0.0f);
     REQUIRE(told.size() == 1);
     CHECK(told[0] == Catch::Approx(theme::NAV_WIDTH));
+}
+
+TEST_CASE("FullPanel: Menu settings on the front page's first line opens the menu's own mod at its front page")
+{
+    const test_panel::PanelContext context;
+    std::vector<model::Mod> mods;
+    mods.push_back(modOf("Alpha", { "One" }));
+    auto own = modWithFront("ModsConfigFO4VR", { "Panel" });
+    own.source = model::Source::ConfigSpec;
+    mods.push_back(std::move(own));
+    FullPanel panel;
+    panel.setMods(std::move(mods));
+    panel.modList().setOwnMod("ModsConfigFO4VR");
+    drawFrames(panel, 2);
+
+    // the button is at the right of the line, before the page's right edge
+    const ImVec2 button(1050.0f, 120.0f);
+    point(panel, button);
+    CHECK(panel.helpLine().text() == "Menu settings: The menu's own settings: its buttons, the panel and the pointer.");
+    CHECK(pressActs(panel, button));
+    const auto& shown = panel.mods()[*panel.selection().mod];
+    CHECK(shown.name == "ModsConfigFO4VR");
+    CHECK(panel.selection().page.empty());
+}
+
+TEST_CASE("FullPanel: a mod that is shown goes first among the recent mods, at its page, and each change is written")
+{
+    const test_panel::PanelContext context;
+    auto panel = threeMods();
+    std::vector<std::vector<model::RecentMod>> written;
+    panel.setRecentMods({}, [&written](const std::vector<model::RecentMod>& recent) {
+        written.push_back(recent);
+    });
+    drawFrames(panel, 2);
+
+    panel.select({ .mod = 0, .page = {} });
+    panel.select({ .mod = 0, .page = { 1 } });
+    panel.select({ .mod = 2, .page = {} });
+    REQUIRE(written.size() == 3);
+    CHECK(written.back() == std::vector<model::RecentMod>{ { "Gamma", {} }, { "Alpha", { "Second" } } });
+
+    // the same mod at the same page again is not written again
+    panel.select({});
+    panel.select({ .mod = 2, .page = {} });
+    CHECK(written.size() == 3);
+}
+
+TEST_CASE("FullPanel: Recent lists the newest four mods that are there and available, and a press opens one at its page")
+{
+    const test_panel::PanelContext context;
+    std::vector<model::Mod> mods;
+    mods.push_back(modWithFront("Alpha", { "One", "Two" }));
+    mods.push_back(modWithFront("Beta", {}));
+    mods.push_back(modWithFront("Gamma", { "Hands" }));
+    mods.push_back(modWithFront("Delta", {}));
+    mods.push_back(modWithFront("Epsilon", {}));
+    mods.push_back(model::Mod{ .name = "SS2", .displayName = "Sim Settlements 2", .notAvailable = "its plugin SS2.esm is not loaded" });
+    FullPanel panel;
+    panel.setMods(std::move(mods));
+    // a mod that is not installed and one that is not available are left out, so Epsilon, the fifth, is not listed
+    panel.setRecentMods({ { "Gone", {} }, { "alpha", { "Two" } }, { "SS2", {} }, { "Gamma", { "Feet" } }, { "Beta", {} }, { "Delta", {} }, { "Epsilon", {} } }, {});
+    drawFrames(panel, 2);
+
+    const auto rows = panel.recentRows();
+    REQUIRE(rows.size() == 4);
+    CHECK(rows[0].displayName == "Alpha");
+    CHECK(rows[0].page == "Two");
+    CHECK(rows[0].opens == Selection{ .mod = 0, .page = { 1 } });
+    // a page that is no longer there opens the mod's front page
+    CHECK(rows[1].displayName == "Gamma");
+    CHECK(rows[1].page.empty());
+    CHECK(rows[1].pageGone);
+    CHECK(rows[1].opens == Selection{ .mod = 4, .page = {} });
+    CHECK(rows[2].displayName == "Beta");
+    CHECK_FALSE(rows[2].pageGone);
+    CHECK(rows[3].displayName == "Delta");
+
+    CHECK(rowWithHelp(panel, "Recent: The mods you opened last, at the page you were on."));
+    CHECK(rowWithHelp(panel, "Gamma: Opens its front page: the page you were on is no longer there."));
+    CHECK(rowWithHelp(panel, "Beta: Opens its front page, where you were last."));
+    const auto alpha = rowWithHelp(panel, "Alpha: Opens its Two page, where you were last.");
+    REQUIRE(alpha);
+    CHECK(pressActs(panel, *alpha));
+    CHECK(panel.selection() == Selection{ .mod = 0, .page = { 1 } });
+}
+
+TEST_CASE("FullPanel: the front page ends with two different tips of those it is given, one of a single tip, and none without them")
+{
+    const test_panel::PanelContext context;
+    FullPanel panel;
+    drawFrames(panel, 2);
+    CHECK(panel.shownTips().empty());
+
+    panel.setTips({ "Only tip." });
+    CHECK(panel.shownTips() == std::vector<std::string_view>{ "Only tip." });
+
+    // whatever the menu picks as it opens
+    panel.setTips({ "One.", "Two.", "Three." });
+    for (int open = 0; open < 20; ++open) {
+        panel.reset();
+        drawFrames(panel, 1);
+        const auto shown = panel.shownTips();
+        REQUIRE(shown.size() == 2);
+        CHECK(shown[0] != shown[1]);
+    }
 }

@@ -127,6 +127,16 @@ namespace mods_config::ui
     }
 
     /**
+     * The mods the player opened last, as the config keeps them, which the front page lists under Recent, and what writes
+     * them as a mod that is shown changes them, which the menu does: the panel does not know the config.
+     */
+    void FullPanel::setRecentMods(std::vector<model::RecentMod> recent, std::function<void(const std::vector<model::RecentMod>&)> write)
+    {
+        _recentMods = std::move(recent);
+        _writeRecentMods = std::move(write);
+    }
+
+    /**
      * Whether Help stands out in the title bar, as the settings have it, and what writes to them that the Help page
      * was shown. The Help page shown turns it off in the panel at once, and is told once.
      */
@@ -416,8 +426,44 @@ namespace mods_config::ui
             _selection = available(shown);
             return shownPage();
         });
+        rememberShown();
         pageShown();
         return true;
+    }
+
+    /**
+     * Puts the mod that is shown first among the recent mods, at the page that is shown, by the names of the pages to it,
+     * and has them written where that changed them. Nothing while no mod is shown.
+     */
+    void FullPanel::rememberShown()
+    {
+        if (!_selection.mod) {
+            return;
+        }
+        const auto& mod = mods()[*_selection.mod];
+        model::RecentMod opened{ .modName = mod.name, .pages = {} };
+        const auto* pages = &mod.pages;
+        for (const auto place : _selection.page) {
+            opened.pages.push_back((*pages)[place].name);
+            pages = &(*pages)[place].pages;
+        }
+        if (model::rememberRecent(_recentMods, std::move(opened)) && _writeRecentMods) {
+            _writeRecentMods(_recentMods);
+        }
+    }
+
+    /**
+     * The menu's own mod at its front page, as Menu settings opens it: none while the panel does not list it.
+     */
+    std::optional<Selection> FullPanel::ownMod() const
+    {
+        const auto own = std::ranges::find_if(mods(), [this](const model::Mod& mod) {
+            return _modList.isOwnMod(mod);
+        });
+        if (own == mods().end()) {
+            return std::nullopt;
+        }
+        return Selection{ .mod = static_cast<std::size_t>(own - mods().begin()), .page = {} };
     }
 
     /**
@@ -1070,8 +1116,9 @@ namespace mods_config::ui
      */
     FullPanel::ContentDrawn FullPanel::drawFrontPage()
     {
-        auto drawn = _frontPage.draw(frontPageMods());
+        auto drawn = _frontPage.draw(frontPageMods(), recentRows());
         ContentDrawn content{ .pointed = std::move(drawn.pointed) };
+        content.select = drawn.menuSettings ? ownMod() : drawn.opened;
         _pressActed = drawn.pressActed;
         if (_developerView.enabled) {
             auto developer = _developer.draw(mods(), _developerView, _scrollToDeveloper);
@@ -1085,6 +1132,7 @@ namespace mods_config::ui
             }
             _pressActed = _pressActed || developer.pressActed;
         }
+        _frontPage.drawTip();
         return content;
     }
 
@@ -1107,6 +1155,9 @@ namespace mods_config::ui
         }
         if (content.report) {
             return openReport(*content.report);
+        }
+        if (content.select) {
+            return select(*content.select);
         }
         return pressButton(pressedButton);
     }
@@ -1143,9 +1194,52 @@ namespace mods_config::ui
         frontPage.reserve(mods().size());
         for (const auto& mod : mods()) {
             const auto* store = storeOf(mod);
-            frontPage.push_back({ .displayName = mod.displayName, .savedRestartCount = store ? store->savedRestartCount(mod) : 0, .notAvailable = mod.notAvailable });
+            frontPage.push_back(
+                { .displayName = mod.displayName, .savedRestartCount = store ? store->savedRestartCount(mod) : 0, .notAvailable = mod.notAvailable, .source = mod.source });
         }
         return frontPage;
+    }
+
+    /**
+     * The rows of the front page's Recent: the newest of the recent mods the panel lists and that are available, as many
+     * as it shows. Each opens at the page it was left on, found by the names of the pages to it, or at its front page
+     * where that page is no longer there.
+     */
+    std::vector<RecentRow> FullPanel::recentRows() const
+    {
+        std::vector<RecentRow> rows;
+        for (const auto& recent : _recentMods) {
+            if (rows.size() == model::RECENT_MODS_SHOWN) {
+                break;
+            }
+            const auto key = common::str_tolower(recent.modName);
+            const auto found = std::ranges::find_if(mods(), [&key](const model::Mod& mod) {
+                return common::str_tolower(mod.name) == key;
+            });
+            if (found == mods().end() || !found->notAvailable.empty()) {
+                continue;
+            }
+            RecentRow row{ .displayName = found->displayName, .page = {}, .pageGone = false, .opens = { .mod = static_cast<std::size_t>(found - mods().begin()), .page = {} } };
+            const auto* pages = &found->pages;
+            const model::Page* last = nullptr;
+            for (const auto& name : recent.pages) {
+                const auto page = std::ranges::find(*pages, name, &model::Page::name);
+                if (page == pages->end()) {
+                    row.opens.page.clear();
+                    row.pageGone = true;
+                    last = nullptr;
+                    break;
+                }
+                row.opens.page.push_back(static_cast<std::size_t>(page - pages->begin()));
+                last = &*page;
+                pages = &page->pages;
+            }
+            if (last) {
+                row.page = common::trim(last->name);
+            }
+            rows.push_back(std::move(row));
+        }
+        return rows;
     }
 
     /**

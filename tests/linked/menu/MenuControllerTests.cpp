@@ -376,11 +376,11 @@ TEST_CASE("MenuController: Restore shows a minimized menu again and reads the sh
     menu.openAtMyMod();
     CHECK(common::fEqual(menu.scale(), 1.25f));
 
-    // while it is shown
+    // while it is shown: the frame update writes only the mod opened
     menu.writeScale("0.75");
     menu.controller.requestRestore();
     menu.frame();
-    CHECK(menu.port.take().empty());
+    CHECK(menu.port.take() == Calls{ "saveRecentMods MyMod" });
     CHECK(common::fEqual(menu.scale(), 1.25f));
 
     // Restore on the wrist
@@ -532,6 +532,9 @@ TEST_CASE("MenuController: Back steps back in the panel with the config's pulse 
     menu.controller.open();
     menu.controller.select({ .mod = menu.indexOf("MyMod"), .page = { 0 } });
     menu.port.take();
+    // the frame update writes the mod opened
+    menu.frame();
+    CHECK(menu.port.take() == Calls{ "saveRecentMods MyMod/General" });
 
     menu.port.backIsPressed = true;
     menu.frame();

@@ -292,6 +292,47 @@ namespace mods_config::ui
     }
 
     /**
+     * The tips the menu's front page ends with in VR, two picked each time the menu opens: what the Help page tells,
+     * with the bindings of the config in their short sentence. A tip of a control the config turns off is left out.
+     */
+    std::vector<std::string> menuTips(const MenuButtons& buttons)
+    {
+        std::vector<std::string> tips{ common::text("tips.help") };
+        if (buttons.back.isEnabled()) {
+            tips.push_back(common::formatText("tips.back", shortBindingSentence(buttons.back, buttons.leftHanded)));
+        }
+        if (buttons.move.isEnabled()) {
+            tips.push_back(common::formatText("tips.move", shortBindingSentence(buttons.move, buttons.leftHanded)));
+        }
+        tips.push_back(common::text("tips.resize"));
+        if (buttons.recenter.isEnabled()) {
+            tips.push_back(common::formatText("tips.recenter", shortBindingSentence(buttons.recenter, buttons.leftHanded)));
+        }
+        tips.push_back(common::text("tips.minimize"));
+        tips.push_back(common::text("tips.search"));
+        for (const auto* key : { "tips.amber", "tips.undo", "tips.greyed", "tips.mcm", "tips.favorites" }) {
+            tips.push_back(common::text(key));
+        }
+        return tips;
+    }
+
+    /**
+     * The tips the menu's front page ends with on flat Fallout 4, two picked each time the menu opens: Help, Esc, the mouse
+     * on the window, the search's keys and the minimize key, where the config has one, and the tips of the pages.
+     */
+    std::vector<std::string> flatMenuTips(const std::string_view minimizeKey)
+    {
+        std::vector<std::string> tips{ common::text("tips.help"), common::text("tips.flat.back"), common::text("tips.flat.window"), common::text("tips.flat.search") };
+        if (!minimizeKey.empty()) {
+            tips.push_back(common::formatText("tips.flat.minimize", minimizeKey));
+        }
+        for (const auto* key : { "tips.amber", "tips.undo", "tips.greyed", "tips.mcm", "tips.favorites" }) {
+            tips.push_back(common::text(key));
+        }
+        return tips;
+    }
+
+    /**
      * The menu's open keys as the Help page and the badge say them, each as its row shows it, joined by "or": `Home`,
      * `Ctrl-F10 or Pad LS-A`. A key of none is left out, and empty for none.
      */

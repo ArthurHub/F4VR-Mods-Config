@@ -427,8 +427,6 @@ $modTree.noMatch	No mod matches
 $modTree.notAvailable	Not available: {}.
 
 ; The front page
-$frontPage.intro	Settings for the mods you have installed. Pick a mod on the left to see its settings.
-$frontPage.version	Version {}
 $frontPage.quickLaunch	Quick launch
 $frontPage.quickLaunch.help	Mods with a configuration of their own, which opens from here.
 $frontPage.notices	Notices
@@ -437,6 +435,44 @@ $frontPage.open	Open
 $frontPage.restart.one	Restart the game: {} has {} saved change that takes effect then.
 $frontPage.restart.other	Restart the game: {} has {} saved changes that take effect then.
 $frontPage.notAvailable	{} is not available: {}.
+$frontPage.overview.mods.one	{} mod
+$frontPage.overview.mods.other	{} mods
+$frontPage.overview.mcm	{} MCM
+$frontPage.overview.configSpec	{} config spec
+$frontPage.overview.kinds	{}: {}
+$frontPage.overview.list	{}, {}
+$frontPage.overview.allLoaded	All loaded
+$frontPage.overview.notAvailable.one	{} not available
+$frontPage.overview.notAvailable.other	{} not available
+$frontPage.overview.restart.one	{} restart
+$frontPage.overview.restart.other	{} restart
+$frontPage.menuSettings	Menu settings
+$frontPage.menuSettings.help	The menu's own settings: its buttons, the panel and the pointer.
+$frontPage.recent	Recent
+$frontPage.recent.help	The mods you opened last, at the page you were on.
+$frontPage.recent.page	· {}
+$frontPage.recent.page.help	Opens its {} page, where you were last.
+$frontPage.recent.frontPage.help	Opens its front page, where you were last.
+$frontPage.recent.pageGone.help	Opens its front page: the page you were on is no longer there.
+$frontPage.tips	Tips
+
+; The front page's tips, one picked each time the menu opens
+$tips.help	Select ? in the title bar on any page for Help: the menu's controls and marks.
+$tips.back	{} while pointing at the menu to go back a page, or to close the menu from its front page.
+$tips.flat.back	Press Esc to go back a page, or to close the menu from its front page.
+$tips.move	{} while pointing to move the menu.
+$tips.resize	Drag the menu's bottom right corner with the trigger to resize it.
+$tips.recenter	{} to bring the menu in front of you.
+$tips.minimize	Minimize hides the menu as it is; Restore on your wrist shows it again.
+$tips.search	Search finds a setting by its name in every mod.
+$tips.amber	A value in amber is not saved yet: Save in the footer writes it.
+$tips.undo	The undo arrow after an amber value undoes just that change.
+$tips.greyed	Point at a greyed setting: the help line says why.
+$tips.mcm	An MCM mod doesn't say when a change takes effect: some apply it as you make it, others only when you select Keep.
+$tips.favorites	Put a mod in Favorites on the Categories page of Menu settings to keep it at the top of the list.
+$tips.flat.window	Drag the title bar to move the menu, and a bottom corner to resize it.
+$tips.flat.search	Press Ctrl+F, or Y on a gamepad, to search the mods.
+$tips.flat.minimize	Press {} to hide the menu as it is, and again to bring it back.
 
 ; A mod's page
 $modPage.hidden.name	“{}”

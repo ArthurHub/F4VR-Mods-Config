@@ -24,6 +24,7 @@
 #include "TitleBar.h"
 #include "UnsavedDialog.h"
 #include "model/ConfigDefinition.h"
+#include "model/RecentMods.h"
 #include "model/Search.h"
 #include "model/Store.h"
 
@@ -79,6 +80,14 @@ namespace mods_config::ui
 
         void setMenuActions(MenuActions actions);
         void setDeveloper(DeveloperView view, std::function<void(const DeveloperView&)> write);
+        void setRecentMods(std::vector<model::RecentMod> recent, std::function<void(const std::vector<model::RecentMod>&)> write);
+
+        // the tips the menu's front page can end with, of the controls the config has
+        void setTips(std::vector<std::string> tips)
+        {
+            _frontPage.setTips(std::move(tips));
+        }
+
         void setHighlightHelp(bool highlight, std::function<void()> opened);
         void setLiveCopyAction(std::function<void(const std::string& folder, LiveCopyAction action)> act);
         std::size_t replaceMod(model::Mod mod, std::string_view time);
@@ -109,6 +118,7 @@ namespace mods_config::ui
         model::Store* selectedStore() const;
         SessionStatus sessionStatus() const;
         std::vector<FrontPageMod> frontPageMods() const;
+        std::vector<RecentRow> recentRows() const;
         const model::Page* selectedPage() const;
 
         const std::vector<model::Mod>& mods() const
@@ -136,6 +146,18 @@ namespace mods_config::ui
         const std::vector<QuickLaunchEntry>& quickLaunch() const
         {
             return _frontPage.quickLaunch();
+        }
+
+        // the tips the menu's front page ends with, picked as the menu opened
+        std::vector<std::string_view> shownTips() const
+        {
+            return _frontPage.shownTips();
+        }
+
+        // the mods the player opened last, newest first, as the config keeps them
+        const std::vector<model::RecentMod>& recentMods() const
+        {
+            return _recentMods;
         }
 
         const HelpLine& helpLine() const
@@ -269,6 +291,9 @@ namespace mods_config::ui
 
             // the config spec whose report a press on the Developer section opens, by its place among the mods
             std::optional<std::size_t> report;
+
+            // what a press on a row of the front page's Recent, or on its Menu settings, shows
+            std::optional<Selection> select;
         };
 
         model::Store* storeOf(const model::Mod& mod) const;
@@ -276,6 +301,8 @@ namespace mods_config::ui
         Selection available(const Selection& selection) const;
         bool hasUnsavedChanges() const;
         bool show(const Selection& shown);
+        void rememberShown();
+        std::optional<Selection> ownMod() const;
         model::Page* shownPage();
         bool readContentAgain();
         bool leave();
@@ -359,6 +386,10 @@ namespace mods_config::ui
         DeveloperView _developerView;
         DeveloperSection _developer;
         std::function<void(const DeveloperView&)> _writeDeveloperView;
+
+        // the mods the player opened last, newest first, each at the page it was left on, and what writes them as they change
+        std::vector<model::RecentMod> _recentMods;
+        std::function<void(const std::vector<model::RecentMod>&)> _writeRecentMods;
 
         // what does what a press on a row of a report's live copy asks, which the menu does
         std::function<void(const std::string&, LiveCopyAction)> _liveCopyAction;

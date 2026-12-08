@@ -1992,14 +1992,15 @@ def recent_row(mod, page=None, state='', mark=None):
     label = mod + (f' <span class="page">· {page}</span>' if page else '')
     return row(label, '<div class="main"></div><span class="mc-go"><svg viewBox="0 0 14 14"><path d="M4 2 L11 7 L4 12 Z"/></svg></span>', state, mark=mark)
 
-def tip(text):
-    """The front page's last line: one tip, picked each time the menu opens."""
+def tip(*texts):
+    """The front page's last section: Tips, a heading that does not fold, and two tips, picked each time the menu opens."""
     info = ('<svg class="mc-done" viewBox="0 0 20 20"><circle class="ring" cx="10" cy="10" r="8.5"/>'
             '<rect class="i" x="9" y="8.5" width="2" height="6.5"/><circle class="i" cx="10" cy="5.8" r="1.3"/></svg>')
-    return f'<div class="mc-tip t-body">{info}<span><b>Tip:</b> {text}</span></div>'
+    return section("Tips") + ''.join(f'<div class="mc-tip t-body">{info}<span>{text}</span></div>' for text in texts)
 
-RECENT_ROWS = [('Immersive Flashlight VR', 'Beam'), ('FRIK', 'Hands'), ('Virtual Holsters', None)]
+RECENT_ROWS = [('Immersive Flashlight VR', 'Beam'), ('FRIK', 'Hands'), ('Virtual Holsters', None), ('Better Locational Damage', 'Limbs')]
 TIP_MOVE = 'Long press the grip while pointing to move the menu.'
+TIP_HELP = "Select ? in the title bar on any page for Help: the menu's controls and marks."
 
 # ---------------- Developer: what a config spec's author sees with Developer tools on ----------------
 GO = f'<span class="mc-go">{ARROW_R}</span>'
@@ -2219,9 +2220,10 @@ home_rows = ''.join([
     recent_row('Immersive Flashlight VR', 'Beam', 'is-hover', mark=(520, 20)),
     recent_row('FRIK', 'Hands'),
     recent_row('Virtual Holsters'),
+    recent_row('Better Locational Damage', 'Limbs'),
     collapse('Notices', True),
     f'<div class="mc-notice t-body">{RTAG}<span>Restart the game: Immersive Flashlight VR has 1 saved change that takes effect then.</span></div>',
-    tip(TIP_MOVE),
+    tip(TIP_MOVE, TIP_HELP),
 ])
 H_QUICK = 'Mods with a configuration of their own, which opens from here.'
 H_NOTICES = 'What needs your attention: a restart of the game, or a mod that is not available.'
@@ -2249,8 +2251,8 @@ fph_body = f'''<div class="mc-world mc-stack" style="gap:16px">
 {footer_help('Menu settings', "The menu's own settings: its buttons, the panel and the pointer.")}
 {footer_help('Recent', H_RECENT)}
 </div>
-<span class="t-detail mc-caption">A fresh install: nothing opened yet, so no Recent, and no Quick launch or Notices: the overview and a tip</span>
-<div class="mc-sheet" style="width:772px">{home_top()}{tip('Search finds a setting by its name in every mod.')}</div>
+<span class="t-detail mc-caption">A fresh install: nothing opened yet, so no Recent, and no Quick launch or Notices: the overview and Tips</span>
+<div class="mc-sheet" style="width:772px">{home_top()}{tip('Search finds a setting by its name in every mod.', TIP_HELP)}</div>
 <span class="t-detail mc-caption">Quick launch, Recent and Notices fold, and are open each time the menu opens. Under the ray a heading has a row&#39;s look, and its help in the help line</span>
 {h_sheet([
     ('Open', collapse('Quick launch', True)),
@@ -2272,7 +2274,7 @@ fph_body = f'''<div class="mc-world mc-stack" style="gap:16px">
 {footer_help('FRIK Pip-Boy', 'Put the Pip-Boy away first, then try again.', error=True)}
 </div>
 </div>'''
-write('FullPanelHome', page('<!-- @dsCard group="Panels" height=2230 width=1200 subtitle="The menu front page: its overview and Menu settings, then Quick launch, Recent and Notices, which fold, and a tip" -->', 'Full panel, menu front page', fph_body))
+write('FullPanelHome', page('<!-- @dsCard group="Panels" height=2330 width=1200 subtitle="The menu front page: its overview and Menu settings, then Quick launch, Recent and Notices, which fold, and Tips" -->', 'Full panel, menu front page', fph_body))
 print('ok home')
 
 # ---------------- FullPanelHelp: the Help page, over a page of a mod ----------------

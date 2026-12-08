@@ -424,8 +424,6 @@ $modTree.noMatch	Keine Mod passt
 $modTree.notAvailable	Nicht verfügbar: {}.
 
 ; The front page
-$frontPage.intro	Einstellungen für deine installierten Mods. Wähle links eine Mod, um ihre Einstellungen zu sehen.
-$frontPage.version	Version {}
 $frontPage.quickLaunch	Schnellstart
 $frontPage.quickLaunch.help	Mods mit einer eigenen Konfiguration, die sich von hier öffnet.
 $frontPage.notices	Hinweise
@@ -434,6 +432,44 @@ $frontPage.open	Öffnen
 $frontPage.restart.one	Starte das Spiel neu: {} hat {} gespeicherte Änderung, die dann wirkt.
 $frontPage.restart.other	Starte das Spiel neu: {} hat {} gespeicherte Änderungen, die dann wirken.
 $frontPage.notAvailable	{} ist nicht verfügbar: {}.
+$frontPage.overview.mods.one	{} Mod
+$frontPage.overview.mods.other	{} Mods
+$frontPage.overview.mcm	{} MCM
+$frontPage.overview.configSpec	{} Config-Spec
+$frontPage.overview.kinds	{}: {}
+$frontPage.overview.list	{}, {}
+$frontPage.overview.allLoaded	Alle geladen
+$frontPage.overview.notAvailable.one	{} nicht verfügbar
+$frontPage.overview.notAvailable.other	{} nicht verfügbar
+$frontPage.overview.restart.one	{} Neustart
+$frontPage.overview.restart.other	{} Neustart
+$frontPage.menuSettings	Menüeinstellungen
+$frontPage.menuSettings.help	Die Einstellungen des Menüs selbst: seine Tasten, das Panel und der Zeiger.
+$frontPage.recent	Zuletzt
+$frontPage.recent.help	Die Mods, die du zuletzt geöffnet hast, auf der Seite, auf der du warst.
+$frontPage.recent.page	· {}
+$frontPage.recent.page.help	Öffnet ihre Seite {}, wo du zuletzt warst.
+$frontPage.recent.frontPage.help	Öffnet ihre Startseite, wo du zuletzt warst.
+$frontPage.recent.pageGone.help	Öffnet ihre Startseite: Die Seite, auf der du warst, gibt es nicht mehr.
+$frontPage.tips	Tipps
+
+; The front page's tips, one picked each time the menu opens
+$tips.help	Wähle ? in der Titelleiste auf jeder Seite für die Hilfe: die Steuerung und die Markierungen des Menüs.
+$tips.back	{}, während du auf das Menü zeigst, um eine Seite zurückzugehen oder das Menü auf der Startseite zu schließen.
+$tips.flat.back	Drücke Esc, um eine Seite zurückzugehen oder das Menü auf der Startseite zu schließen.
+$tips.move	{}, während du auf das Menü zeigst, um es zu verschieben.
+$tips.resize	Ziehe die untere rechte Ecke des Menüs mit dem Trigger, um seine Größe zu ändern.
+$tips.recenter	{}, um das Menü vor dich zu holen.
+$tips.minimize	Minimieren blendet das Menü aus, wie es ist; Anzeigen am Handgelenk zeigt es wieder.
+$tips.search	Die Suche findet eine Einstellung über ihren Namen in jeder Mod.
+$tips.amber	Ein bernsteinfarbener Wert ist noch nicht gespeichert: Speichern in der Fußleiste schreibt ihn.
+$tips.undo	Der Pfeil hinter einem bernsteinfarbenen Wert macht nur diese Änderung rückgängig.
+$tips.greyed	Zeige auf eine ausgegraute Einstellung: Die Hilfezeile sagt, warum.
+$tips.mcm	Eine MCM-Mod sagt nicht, wann eine Änderung wirkt: Manche übernehmen sie sofort, andere erst, wenn du Behalten wählst.
+$tips.favorites	Lege eine Mod auf der Seite Kategorien der Menüeinstellungen in die Favoriten, damit sie oben in der Liste bleibt.
+$tips.flat.window	Ziehe die Titelleiste, um das Menü zu verschieben, und eine untere Ecke, um seine Größe zu ändern.
+$tips.flat.search	Drücke Strg+F oder Y auf dem Gamepad, um die Mods zu durchsuchen.
+$tips.flat.minimize	Drücke {}, um das Menü auszublenden, wie es ist, und erneut, um es zurückzuholen.
 
 ; A mod's page
 $modPage.hidden.name	„{}“

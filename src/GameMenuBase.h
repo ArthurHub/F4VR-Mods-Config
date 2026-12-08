@@ -32,6 +32,7 @@ namespace mods_config
         void saveDeveloper(const ui::DeveloperView& view) override;
         void saveHelpOpened() override;
         void saveMcmHotkeysBoundOnly(bool on) override;
+        void saveRecentMods(const std::vector<model::RecentMod>& recent) override;
         void saveTreeWidth(float units) override;
         void saveFlatPanel(const menu::FlatPanelShares& shares) override;
         void savePanelSize(float width, float height) override;

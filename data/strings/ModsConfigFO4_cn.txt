@@ -424,8 +424,6 @@ $modTree.noMatch	沒有符合的模組
 $modTree.notAvailable	無法使用：{}。
 
 ; The front page
-$frontPage.intro	你已安裝模組的設定。在左側選擇模組即可查看其設定。
-$frontPage.version	版本{}
 $frontPage.quickLaunch	快速啟動
 $frontPage.quickLaunch.help	擁有自己設定介面的模組，可從這裡開啟。
 $frontPage.notices	通知
@@ -434,6 +432,44 @@ $frontPage.open	開啟
 $frontPage.restart.one	請重新啟動遊戲：{}有{}項已儲存的變更屆時才會生效。
 $frontPage.restart.other	請重新啟動遊戲：{}有{}項已儲存的變更屆時才會生效。
 $frontPage.notAvailable	{}無法使用：{}。
+$frontPage.overview.mods.one	{} 個模組
+$frontPage.overview.mods.other	{} 個模組
+$frontPage.overview.mcm	{} 個 MCM
+$frontPage.overview.configSpec	{} 個設定規格
+$frontPage.overview.kinds	{}：{}
+$frontPage.overview.list	{}、{}
+$frontPage.overview.allLoaded	全部已載入
+$frontPage.overview.notAvailable.one	{} 個無法使用
+$frontPage.overview.notAvailable.other	{} 個無法使用
+$frontPage.overview.restart.one	{} 個需重新啟動
+$frontPage.overview.restart.other	{} 個需重新啟動
+$frontPage.menuSettings	選單設定
+$frontPage.menuSettings.help	選單本身的設定：它的按鈕、面板與指標。
+$frontPage.recent	最近
+$frontPage.recent.help	你最近開啟的模組，位於你上次所在的頁面。
+$frontPage.recent.page	· {}
+$frontPage.recent.page.help	開啟它的「{}」頁面，你上次在那裡。
+$frontPage.recent.frontPage.help	開啟它的首頁，你上次在那裡。
+$frontPage.recent.pageGone.help	開啟它的首頁：你上次所在的頁面已不存在。
+$frontPage.tips	提示
+
+; The front page's tips, one picked each time the menu opens
+$tips.help	在任何頁面選擇標題列的 ?，即可開啟說明：選單的操作與標記。
+$tips.back	指向選單時{}即可返回上一頁；在首頁時則會關閉選單。
+$tips.flat.back	按 Esc 可返回上一頁；在首頁時則會關閉選單。
+$tips.move	指向選單時{}即可移動它。
+$tips.resize	用扳機拖曳選單的右下角即可調整大小。
+$tips.recenter	{}即可將選單帶到你面前。
+$tips.minimize	「最小化」會原樣隱藏選單；手腕上的「恢復」會再次顯示它。
+$tips.search	搜尋可依名稱在所有模組中找到設定。
+$tips.amber	琥珀色的數值尚未儲存：頁尾的「儲存」會寫入它。
+$tips.undo	琥珀色數值後方的復原箭頭只會復原該項變更。
+$tips.greyed	指向灰色的設定，說明列會解釋原因。
+$tips.mcm	MCM 模組不會說明變更何時生效：有些會立即套用，有些則要等你選擇「保留」才會套用。
+$tips.favorites	在選單設定的「分類」頁面把模組加入「我的最愛」，即可讓它保持在清單頂端。
+$tips.flat.window	拖曳標題列可移動選單，拖曳下方的角可調整大小。
+$tips.flat.search	按 Ctrl+F，或手把上的 Y，即可搜尋模組。
+$tips.flat.minimize	按 {} 可原樣隱藏選單，再按一次即可叫回。
 
 ; A mod's page
 $modPage.hidden.name	「{}」

@@ -197,6 +197,18 @@ namespace test_menu_port
             calls.push_back(std::string("saveMcmHotkeysBoundOnly ") + (on ? "on" : "off"));
         }
 
+        void saveRecentMods(const std::vector<model::RecentMod>& recent) override
+        {
+            std::string text = "saveRecentMods";
+            for (const auto& mod : recent) {
+                text += " " + mod.modName;
+                for (const auto& page : mod.pages) {
+                    text += "/" + page;
+                }
+            }
+            calls.push_back(std::move(text));
+        }
+
         void saveTreeWidth(const float units) override
         {
             calls.push_back(std::format("saveTreeWidth {:.2f}", units));
