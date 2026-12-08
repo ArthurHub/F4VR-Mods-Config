@@ -738,7 +738,8 @@ namespace mods_config::ui
      * opened. With none of them, from the Help page to the page it was shown over, with the ray on the search field
      * and a query in it, the query is emptied, as Clear does, from a page filtered by the search
      * to the whole page, with the focus ring on the last row the ray was on, from a
-     * config spec's report to the Developer section of the menu's front page, from the page a problem of a report
+     * config spec's report to the Developer section of the menu's front page, then with a query the query is emptied,
+     * the page staying where it is, from the page a problem of a report
      * showed back to the report, from a page of a mod to the page it is under or to the mod's front page, and
      * from there to the menu's front page, which asks first while the mod has unsaved changes.
      * Returns false on the menu's front page, which has nothing before it: Back closes the menu there.
@@ -756,12 +757,17 @@ namespace mods_config::ui
             _modTree.clearSearch();
             return true;
         }
-        if (isFiltered()) {
+        if (_selection.mod && isFiltered()) {
             showWhole();
             return true;
         }
         if (_report) {
             return leaveReport(true);
+        }
+        // the page whole, the next Back ends the search, and the tree is whole again
+        if (!_modTree.query().empty()) {
+            _modTree.clearSearch();
+            return true;
         }
         if (_returnToReport && _selection.mod) {
             return openReport(*_returnToReport);

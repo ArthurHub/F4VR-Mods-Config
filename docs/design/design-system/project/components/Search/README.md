@@ -42,6 +42,6 @@ The search of the mods and their settings: the tree's header is the field, and a
 
 ## Back
 
-- Back shows the page whole, with the query kept and the tree filtered, and the focus ring on the last row the ray was on, in its sections opened. The rows that match keep their underline, and the crumb has no `(filtered)`. The next Back goes back as with no query.
+- Back shows the page whole, with the query kept and the tree filtered, and the focus ring on the last row the ray was on, in its sections opened. The rows that match keep their underline, and the crumb has no `(filtered)`. The next Back ends the search, as Clear does, on the same page, and the one after goes back as with no query. On the menu's front page, which is never filtered, the first Back ends it.
 - Clear empties the query and shows the page whole the same way, and so does Back while the ray is on the field.
 - A new query filters the page again, from its top.

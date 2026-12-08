@@ -6686,7 +6686,7 @@ TEST_CASE("FullPanel: a page reached while searching has only its rows that matc
     point(panel, pageRow(0));
     CHECK(panel.helpLine().text() == "Speed: What it does.");
 
-    // Back shows the page whole, with the query kept, and then goes a step back
+    // Back shows the page whole, with the query kept, then ends the search on the same page, and then goes a step back
     CHECK(pressActs(panel, searchClear()));
     search(panel, "hol");
     press(panel, treeRow(0));
@@ -6697,7 +6697,25 @@ TEST_CASE("FullPanel: a page reached while searching has only its rows that matc
     point(panel, pageRow(1));
     CHECK(panel.helpLine().text() == "Strength: What it does.");
     CHECK(panel.back());
+    drawFrames(panel, 1);
+    CHECK(panel.selection() == selectionOf(0));
+    CHECK(panel.search().query().empty());
+    CHECK(panel.back());
     CHECK(panel.selection() == Selection{});
+}
+
+TEST_CASE("FullPanel: Back on the menu's front page with a query ends the search before it closes the menu")
+{
+    const test_panel::PanelContext context;
+    auto panel = searchedMods();
+    panel.select(Selection{});
+    drawFrames(panel, 2);
+
+    search(panel, "hol");
+    CHECK(panel.back());
+    drawFrames(panel, 1);
+    CHECK(panel.search().query().empty());
+    CHECK_FALSE(panel.back());
 }
 
 TEST_CASE("FullPanel: Back ends the search's edit first, Clear shows the page whole, and a new query filters it again")
