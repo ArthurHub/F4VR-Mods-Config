@@ -104,7 +104,7 @@ What a row has beside its type:
 | `OnMCMSettingChange`, `OnMCMSettingChange\|<mod>` | As in MCM, after the action, as a change is made, and as Revert sets it back |
 | MCM's Papyrus functions: `GetModSetting*`, `SetModSetting*`, `RefreshMenu`, `IsInstalled`, `GetVersionCode` | MCM's own, which keep working. `RefreshMenu` refreshes MCM's menu alone, and this menu reads every value again by itself |
 | Hotkeys | MCM binds and runs them, for a key of the keyboard, the mouse or a gamepad. On flat the menu picks a key of the keyboard or mouse button 3 to 8 in a loaded game, through MCM's own calls in a hidden `MainMenu.swf` of the mod's, which MCM adds `root.mcm` to as to the pause menu's. A key MCM holds, for a hotkey of any mod or a control of the game, says which, as MCM's menu asks. In VR the menu shows them read-only: a button of a VR controller is no key MCM runs a hotkey for, and the menu does not add one |
-| MCM's `Hotkey manager` and `MCM Settings` | Not listed: a mod's hotkeys are on its own pages |
+| MCM's `Hotkey manager` and `MCM Settings` | Not listed: a mod's hotkeys are on its own pages, and on flat the tree's MCM Hotkeys entry has every mod's hotkeys by mod ([MCM hotkeys](flat-fallout4.md#mcm-hotkeys)) |
 | A DLL that reads MCM's file as the pause menu closes, which MCM's menu is in | After a Save of a session that wrote a ModSetting, the menu tells the game's listeners that the pause menu opened and closed, so the DLL reads its file. It gets the changes at Save, and not as each is made |
 | The game is paused while MCM's menu is open | The game keeps running, so a script acts on a change while the menu is open |
 

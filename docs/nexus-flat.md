@@ -49,7 +49,7 @@ Mods Config also displays your existing MCM menus in the same interface, without
 [list]
 [*][size=3][b]MCM compatibility:[/b] Browse existing pages, settings, images, help text, and translations. Supported buttons and presets execute their original scripts.[/size][/*]
 [*][size=3][b]Keep and Revert:[/b] MCM changes take effect immediately, just as they do in MCM. Keep accepts the changes, while Revert restores the previous settings.[/size][/*]
-[*][size=3][b]Hotkeys:[/b] Bind an MCM mod's hotkey in the menu: press its key, press the new key, and Save. The menu warns before taking a key the game or another hotkey uses.[/size][/*]
+[*][size=3][b]Hotkeys:[/b] Bind an MCM mod's hotkey in the menu: press its key, press the new key, and Save. The menu warns before taking a key the game or another hotkey uses. [b]MCM Hotkeys[/b] has every mod's hotkeys on one page.[/size][/*]
 [*][size=3][b]Color pickers:[/b] A color set with red, green and blue sliders, as FallUI's custom color, is edited with the color picker.[/size][/*]
 [/list]
 [size=3]

@@ -147,7 +147,7 @@ The left of the footer, with Discard and Save fixed to its right; only its text 
 What the Full panel shows with no mod selected: no tree row, the `MODS CONFIG FO4` crumb is its entry. A text with the version, then quick launch, notices and Developer; nothing is edited there ([FullPanelHome](design-system/project/components/FullPanelHome/README.md)).
 
 - **Quick launch:** an entry per UI a mod's client registered ([Functions and quick launch](#functions-and-quick-launch)), the whole row pressed. For a FRIK without the native API, the menu adds an entry while FRIK is installed. A mod's own UI is never drawn inside the panel ([The mod's own UI](#the-mods-own-ui)).
-- MCM's `MCM Settings` and `Hotkey manager` aren't listed: hotkeys are on each mod's pages.
+- MCM's `MCM Settings` isn't listed, nor its `Hotkey manager`: hotkeys are on each mod's pages, and on flat the tree's **MCM Hotkeys** entry has every MCM mod's hotkeys ([MCM hotkeys](flat-fallout4.md#mcm-hotkeys)).
 
 ### Notices
 

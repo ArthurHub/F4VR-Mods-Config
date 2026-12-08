@@ -45,7 +45,8 @@ Item     one of:
            Setting
            Group         a section: text, items, whether it folds, optional role, optional id
            Button        a row that runs an action, optional id
-           Hotkey        the key a mod's hotkey is bound to, which a key picked for it waits to replace
+           Hotkey        the key a mod's hotkey is bound to, which a key picked for it waits to replace; it can name
+                         another MCM mod as the one whose hotkey it is
            Text, Image, Spacer
            Placeholder   a control the menu doesn't support, with the reason
 ```
