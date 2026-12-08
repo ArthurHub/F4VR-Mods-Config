@@ -88,10 +88,10 @@ namespace mods_config::ui
             _search.setQuery(std::move(query));
         }
 
-        // starts the search field's edit as it is drawn next, as a press does: flat's Ctrl+F
-        void startSearch()
+        // Ctrl+F starts the search field's edit as it is drawn next, as a press does, while nothing else takes the keys
+        void setSearchShortcut(const bool on)
         {
-            _startSearch = true;
+            _searchShortcut = on;
         }
 
     private:
@@ -108,8 +108,8 @@ namespace mods_config::ui
         // the header: the search field
         SearchField _search;
 
-        // the search field's edit starts as it is drawn next
-        bool _startSearch = false;
+        // Ctrl+F starts the search field's edit
+        bool _searchShortcut = false;
 
         // the plate's width, in the panel's pixels
         float _width = theme::NAV_WIDTH;

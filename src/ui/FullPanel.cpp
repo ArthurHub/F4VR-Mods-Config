@@ -309,16 +309,6 @@ namespace mods_config::ui
     }
 
     /**
-     * Whether Ctrl+F is pressed in this frame to start the search, where it is on: not while a text field takes the
-     * typing, a dialog, a list or an editor is open, or a row of the page is in use, as a row waiting for a key takes it.
-     */
-    bool FullPanel::searchShortcutPressed() const
-    {
-        return _searchShortcut && ImGui::IsKeyChordPressed(ImGuiMod_Ctrl | ImGuiKey_F) && !ImGui::GetIO().WantTextInput && !ImGui::IsPopupOpen("", ImGuiPopupFlags_AnyPopupId) &&
-               !_modPage.isEditing();
-    }
-
-    /**
      * Makes the gap between the tree and the page a splitter that drags the tree's width, and tells the width a drag
      * left as it is let go, in the panel's pixels. None keeps the gap still.
      */
@@ -947,9 +937,9 @@ namespace mods_config::ui
         const float treeMax = (std::max)(TREE_MIN_WIDTH, ImGui::GetContentRegionAvail().x - look().space4 - PAGE_MIN_WIDTH);
         const float treeWidth = std::clamp(_treeWidth, TREE_MIN_WIDTH, treeMax);
         _modTree.setWidth(treeWidth);
-        if (searchShortcutPressed()) {
-            _modTree.startSearch();
-        }
+        // the framework passes Ctrl+F over while a text input, a popup or a drag takes the keys, and the page's rows
+        // while one is in use, as a row waiting for a key takes it
+        _modTree.setSearchShortcut(_searchShortcut && !_modPage.isEditing());
 
         const TreeSearch search{ .query = &_search.query(), .found = &_search.found(), .matches = _search.matches() };
         auto tree =

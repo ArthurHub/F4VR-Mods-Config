@@ -275,7 +275,6 @@ namespace mods_config::ui
         Selection existing(const Selection& selection) const;
         Selection available(const Selection& selection) const;
         bool hasUnsavedChanges() const;
-        bool searchShortcutPressed() const;
         bool show(const Selection& shown);
         model::Page* shownPage();
         bool readContentAgain();

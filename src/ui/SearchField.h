@@ -30,7 +30,7 @@ namespace mods_config::ui
     class SearchField
     {
     public:
-        SearchDrawn draw(const ImVec2& pos, float width, std::size_t mods, std::optional<std::size_t> matches, bool start = false);
+        SearchDrawn draw(const ImVec2& pos, float width, std::size_t mods, std::optional<std::size_t> matches, bool shortcut = false);
         bool isEdited() const;
         void clear();
         void setQuery(std::string query);
