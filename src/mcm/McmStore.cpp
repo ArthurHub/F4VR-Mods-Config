@@ -393,7 +393,8 @@ namespace mods_config::mcm
     {
         close();
         _modName = mod.name;
-        _writesAtOnce = mod.name != HOTKEYS_ENTRY_NAME;
+        _hotkeysEntry = mod.name == HOTKEYS_ENTRY_NAME;
+        _boundOnly = _hotkeysEntry && _readBoundOnly && _readBoundOnly();
         _modSettings.load(_mcmFolder, mod.name);
         std::map<std::string, std::string, std::less<>> hotkeyMods{ { lowerText(mod.name), mod.name } };
         addHotkeyMods(mod.frontPage.items, hotkeyMods);
@@ -441,7 +442,7 @@ namespace mods_config::mcm
             sendEvent("OnMCMMenuClose|" + _modName);
         }
         _modName.clear();
-        _writesAtOnce = true;
+        _hotkeysEntry = false;
         _modSettings.load({}, {});
         _keybinds.clear();
         _options.clear();
@@ -479,6 +480,9 @@ namespace mods_config::mcm
      */
     model::StoredValue McmStore::value(const model::Setting& setting)
     {
+        if (auto entryValue = _hotkeysEntry ? hotkeysEntryValue(setting.id) : std::nullopt) {
+            return std::move(*entryValue);
+        }
         return stored(setting);
     }
 
@@ -538,8 +542,30 @@ namespace mods_config::mcm
      */
     model::StoredValue McmStore::valueById(const std::string_view id)
     {
+        if (auto entryValue = _hotkeysEntry ? hotkeysEntryValue(id) : std::nullopt) {
+            return std::move(*entryValue);
+        }
         const auto found = _settings.find(id);
         return found != _settings.end() ? value(*found->second) : model::StoredValue{};
+    }
+
+    /**
+     * What the MCM Hotkeys entry's conditions read: its switch of the hotkeys that have a key alone, never dirty as it
+     * is written at once, and whether a hotkey has a key, by `hotkeyBoundId`, the key MCM's files had as the entry was
+     * selected or saved, so a key picked and not saved yet hides no row. None for any other id.
+     */
+    std::optional<model::StoredValue> McmStore::hotkeysEntryValue(const std::string_view id) const
+    {
+        if (id == HOTKEYS_BOUND_ONLY_ID) {
+            return model::StoredValue{ .value = _boundOnly, .available = true };
+        }
+        const auto hotkey = hotkeyOfBoundId(id);
+        if (!hotkey) {
+            return std::nullopt;
+        }
+        const auto found = _keybinds.find(lowerText(hotkey->first));
+        const auto key = found != _keybinds.end() ? found->second.key(hotkey->second) : std::nullopt;
+        return model::StoredValue{ .value = key && key->keyCode != 0, .available = true };
     }
 
     /**
@@ -559,6 +585,17 @@ namespace mods_config::mcm
      */
     bool McmStore::set(const model::Setting& setting, const model::Value& typed)
     {
+        if (_hotkeysEntry && setting.id == HOTKEYS_BOUND_ONLY_ID) {
+            const auto* on = std::get_if<bool>(&typed);
+            if (!on) {
+                return false;
+            }
+            _boundOnly = *on;
+            if (_writeBoundOnly) {
+                _writeBoundOnly(*on);
+            }
+            return true;
+        }
         if (const auto* color = std::get_if<model::ColorPartsStorage>(&setting.storage)) {
             const auto* text = std::get_if<std::string>(&typed);
             const auto parts = colorParts(*color);

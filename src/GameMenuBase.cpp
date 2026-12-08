@@ -58,6 +58,11 @@ namespace mods_config
         g_config.saveHelpOpened();
     }
 
+    void GameMenuBase::saveMcmHotkeysBoundOnly(const bool on)
+    {
+        g_config.saveMcmHotkeysBoundOnly(on);
+    }
+
     void GameMenuBase::saveTreeWidth(const float units)
     {
         g_config.saveTreeWidth(units);

@@ -269,6 +269,9 @@ $keyConflict.replace	Заменить
 ; MCM Hotkeys
 $mcmHotkeys.name	Горячие клавиши MCM
 $mcmHotkeys.help	Все горячие клавиши MCM по модам. Назначьте клавишу здесь или на странице мода.
+$mcmHotkeys.boundOnly	Только горячие клавиши с клавишей
+$mcmHotkeys.boundOnly.help	Показывает только горячие клавиши, у которых есть клавиша, как менеджер горячих клавиш MCM. Горячая клавиша, клавишу которой вы очистили, остаётся до сохранения.
+$mcmHotkeys.noneBound	Ни у одной горячей клавиши нет клавиши.
 
 ; A dialog
 $dialogButton.cancel	Отмена

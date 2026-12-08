@@ -95,10 +95,10 @@ namespace mods_config::mcm
 
         std::size_t dirtyCount() const override;
 
-        // but for the MCM Hotkeys entry, whose rows are all hotkeys, which wait for a Save
+        // but for the MCM Hotkeys entry, whose rows are hotkeys, which wait for a Save, and its switch, which is written at once
         bool writesChangesAtOnce() const override
         {
-            return _writesAtOnce;
+            return !_hotkeysEntry;
         }
 
         // a value that is no value of its setting is not set
@@ -150,6 +150,14 @@ namespace mods_config::mcm
         void setKeyBindingHolder(std::function<std::optional<model::HotkeyHolder>(model::HotkeyKey)> holder)
         {
             _keyBindingHolder = std::move(holder);
+        }
+
+        // the MCM Hotkeys entry's switch of the hotkeys that have a key alone: what the config has, read as the entry is
+        // selected, and what writes the config as the switch is set, at once
+        void setBoundOnlySwitch(std::function<bool()> read, std::function<void(bool)> write)
+        {
+            _readBoundOnly = std::move(read);
+            _writeBoundOnly = std::move(write);
         }
 
         void discardHotkey(const model::Hotkey& hotkey) override;
@@ -204,7 +212,13 @@ namespace mods_config::mcm
 
         // the name of the mod that is selected, as MCM has it. Empty with none
         std::string _modName;
-        bool _writesAtOnce = true;
+
+        // the mod that is selected is the MCM Hotkeys entry, with its switch of the hotkeys that have a key alone
+        bool _hotkeysEntry = false;
+        bool _boundOnly = false;
+        std::function<bool()> _readBoundOnly;
+        std::function<void(bool)> _writeBoundOnly;
+        std::optional<model::StoredValue> hotkeysEntryValue(std::string_view id) const;
 
         // the ModSettings of the mod that is selected, as MCM's files had them when they were last read, with
         // those that were set since

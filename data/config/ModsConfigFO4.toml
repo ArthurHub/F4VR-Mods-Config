@@ -45,6 +45,10 @@ sOpenMenuPad = "272+276"
 # sOpenMenuKey is: "Shift+36" is Shift-Home. It does nothing while the menu is closed. "" for none.
 sMinimizeMenuKey = "Shift+36"
 
+# Flat only. MCM Hotkeys, in the menu's list, shows only the hotkeys that have a key, as MCM's own Hotkey
+# Manager does. The switch at the top of its page sets it.
+bMcmHotkeysBoundOnly = false
+
 # Help in the menu's title bar stands out as "? Help", until you first open the Help page, which turns this
 # off. Turn it on to have it stand out again.
 bHighlightHelp = true

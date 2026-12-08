@@ -1,15 +1,40 @@
 #include "McmHotkeys.h"
 
 #include <algorithm>
+#include <format>
 #include <string>
 #include <system_error>
 
 #include "McmKeybinds.h"
 #include "core/common/CommonUtils.h"
+#include "model/TextMarkup.h"
 
 namespace
 {
     using namespace mods_config;
+    using Kind = model::Condition::Kind;
+
+    // what a hotkey's id for the entry's conditions starts with, before its mod and its id
+    constexpr std::string_view BOUND_PREFIX = "bound:";
+
+    model::Condition isOn(std::string id)
+    {
+        return { .kind = Kind::On, .setting = std::move(id) };
+    }
+
+    model::Condition joined(const Kind kind, std::vector<model::Condition> conditions)
+    {
+        return { .kind = kind, .setting = {}, .conditions = std::move(conditions) };
+    }
+
+    /**
+     * Shown while the switch of the hotkeys that have a key alone is off, or while one of the conditions holds.
+     */
+    model::Condition shownWhenAny(std::vector<model::Condition> bound)
+    {
+        auto any = joined(Kind::Any, std::move(bound));
+        return joined(Kind::Any, { joined(Kind::Not, { isOn(std::string(mcm::HOTKEYS_BOUND_ONLY_ID)) }), std::move(any) });
+    }
 
     /**
      * The hotkey row of an id, in any letter case, among the items, with those of the groups among them. None for an id
@@ -92,10 +117,14 @@ namespace mods_config::mcm
      * The MCM Hotkeys entry of the tree: a section for each mod in MCM's `Config` folder whose keybinds.json has a hotkey,
      * named as the tree lists the mod and sorted so, with a row for each hotkey in its file's order. A mod the tree lists
      * as not available is left out. None where no mod has a hotkey. Its name and help are the panel's texts.
+     * A switch at the top shows only the hotkeys that have a key, as MCM's Hotkey Manager: each row, and each section's
+     * heading, is shown while it is off or a hotkey of it has a key, which the MCM store reads by `hotkeyBoundId`, and
+     * a text says so while no hotkey has one.
      */
     std::optional<model::Mod> hotkeysEntry(const std::filesystem::path& mcmFolder, const std::vector<model::Mod>& mods)
     {
         std::vector<model::Group> sections;
+        std::vector<model::Condition> anyBound;
         std::error_code error;
         for (std::filesystem::directory_iterator entry(mcmFolder / "Config", error), end; !error && entry != end; entry.increment(error)) {
             std::error_code notFolder;
@@ -111,9 +140,16 @@ namespace mods_config::mcm
                 continue;
             }
             model::Group section{ .text = listed ? listed->displayName : keybinds.modName(), .items = {} };
+            std::vector<model::Condition> sectionBound;
             for (const auto& id : keybinds.ids()) {
-                section.items.emplace_back(entryRow(listed, keybinds, id, folder));
+                auto row = entryRow(listed, keybinds, id, folder);
+                auto bound = isOn(hotkeyBoundId(folder, id));
+                row.visibleWhen = shownWhenAny({ bound });
+                anyBound.push_back(bound);
+                sectionBound.push_back(std::move(bound));
+                section.items.emplace_back(std::move(row));
             }
+            section.visibleWhen = shownWhenAny(std::move(sectionBound));
             sections.push_back(std::move(section));
         }
         if (sections.empty()) {
@@ -129,9 +165,48 @@ namespace mods_config::mcm
             .help = common::text("mcmHotkeys.help"),
             .source = model::Source::Mcm,
             .category = "Interface" };
+        // the switch, and what the page says while it shows no hotkey
+        entry.frontPage.items.emplace_back(model::Setting{ .id = std::string(HOTKEYS_BOUND_ONLY_ID),
+            .sourceId = {},
+            .type = model::SettingType::Switcher,
+            .text = common::text("mcmHotkeys.boundOnly"),
+            .textRuns = {},
+            .help = common::text("mcmHotkeys.boundOnly.help"),
+            .textFromGame = {},
+            .helpFromGame = {},
+            .valueOptions = {},
+            .storage = model::NoStorage{} });
+        entry.frontPage.items.emplace_back(model::Text{ .lines = model::plainLines(common::text("mcmHotkeys.noneBound")),
+            .textFromGame = {},
+            .visibleWhen = joined(Kind::All, { isOn(std::string(HOTKEYS_BOUND_ONLY_ID)), joined(Kind::Not, { joined(Kind::Any, std::move(anyBound)) }) }) });
         for (auto& section : sections) {
             entry.frontPage.items.emplace_back(std::move(section));
         }
         return entry;
+    }
+
+    /**
+     * The id a condition of the entry reads whether a hotkey has a key by: `bound:<mod>/<id>`, its mod by its folder in
+     * MCM's `Config` and its id as its keybinds.json has it.
+     */
+    std::string hotkeyBoundId(const std::string_view mod, const std::string_view id)
+    {
+        return std::format("{}{}/{}", BOUND_PREFIX, mod, id);
+    }
+
+    /**
+     * The mod and the id of a hotkey's `hotkeyBoundId`, and none for an id that is no such one.
+     */
+    std::optional<std::pair<std::string, std::string>> hotkeyOfBoundId(const std::string_view boundId)
+    {
+        if (!boundId.starts_with(BOUND_PREFIX)) {
+            return std::nullopt;
+        }
+        const auto rest = boundId.substr(BOUND_PREFIX.size());
+        const auto slash = rest.find('/');
+        if (slash == std::string_view::npos) {
+            return std::nullopt;
+        }
+        return std::pair{ std::string(rest.substr(0, slash)), std::string(rest.substr(slash + 1)) };
     }
 }

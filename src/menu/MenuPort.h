@@ -144,6 +144,7 @@ namespace mods_config::menu
         // writes what the front page changed to the mod's config, at once
         virtual void saveDeveloper(const ui::DeveloperView& view) = 0;
         virtual void saveHelpOpened() = 0;
+        virtual void saveMcmHotkeysBoundOnly(bool on) = 0;
         virtual void saveTreeWidth(float units) = 0;
         virtual void saveFlatPanel(const FlatPanelShares& shares) = 0;
 

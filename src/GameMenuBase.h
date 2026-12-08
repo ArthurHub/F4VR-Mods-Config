@@ -31,6 +31,7 @@ namespace mods_config
         void showInFolder(const std::filesystem::path& file) override;
         void saveDeveloper(const ui::DeveloperView& view) override;
         void saveHelpOpened() override;
+        void saveMcmHotkeysBoundOnly(bool on) override;
         void saveTreeWidth(float units) override;
         void saveFlatPanel(const menu::FlatPanelShares& shares) override;
         std::chrono::system_clock::time_point now() override;

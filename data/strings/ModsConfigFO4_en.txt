@@ -271,6 +271,9 @@ $keyConflict.replace	Replace
 ; MCM Hotkeys, the tree's entry of every MCM mod's hotkeys, in flat Fallout 4
 $mcmHotkeys.name	MCM Hotkeys
 $mcmHotkeys.help	Every MCM hotkey, by mod. Bind a key here or on its mod's page.
+$mcmHotkeys.boundOnly	Only hotkeys with a key
+$mcmHotkeys.boundOnly.help	Shows only the hotkeys that have a key, as MCM's Hotkey Manager does. A hotkey whose key you clear stays until Save.
+$mcmHotkeys.noneBound	No hotkey has a key.
 
 ; A dialog
 $dialogButton.cancel	Cancel

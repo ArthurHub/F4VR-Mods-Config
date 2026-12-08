@@ -39,6 +39,9 @@ namespace mods_config
         // Help in the menu's title bar stands out, until the player first opens the Help page
         bool highlightHelp = false;
 
+        // Flat: MCM Hotkeys shows only the hotkeys that have a key, as MCM's own Hotkey Manager does
+        bool mcmHotkeysBoundOnly = false;
+
         // The language of the panel's own texts, as its translation files name it (`de`), or empty for the game's
         std::string language;
 
@@ -82,6 +85,7 @@ namespace mods_config
         void saveFlatPanel(const imgui::FlatPanelShares& shares);
         void saveTreeWidth(float units);
         void saveHelpOpened();
+        void saveMcmHotkeysBoundOnly(bool on);
 
     protected:
         virtual void loadConfigInternal(const toml::table& config) override;

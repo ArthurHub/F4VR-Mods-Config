@@ -192,6 +192,11 @@ namespace test_menu_port
             calls.emplace_back("saveHelpOpened");
         }
 
+        void saveMcmHotkeysBoundOnly(const bool on) override
+        {
+            calls.push_back(std::string("saveMcmHotkeysBoundOnly ") + (on ? "on" : "off"));
+        }
+
         void saveTreeWidth(const float units) override
         {
             calls.push_back(std::format("saveTreeWidth {:.2f}", units));

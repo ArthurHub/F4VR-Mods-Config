@@ -134,6 +134,9 @@ namespace mods_config::menu
         // the Help page was shown for the first time, which the frame update writes to the config
         bool _helpOpened = false;
 
+        // the MCM Hotkeys switch of the hotkeys that have a key alone, as it was set, which the frame update writes
+        std::optional<bool> _boundOnlyToSave;
+
         /**
          * What a press on a row of a config spec's live copy in its report asked, by the config spec's folder, which
          * the frame update does.

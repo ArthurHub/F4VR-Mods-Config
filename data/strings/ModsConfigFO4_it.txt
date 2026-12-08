@@ -268,6 +268,9 @@ $keyConflict.replace	Sostituisci
 ; MCM Hotkeys
 $mcmHotkeys.name	Scorciatoie MCM
 $mcmHotkeys.help	Tutte le scorciatoie MCM, per mod. Assegna un tasto qui o nella pagina della sua mod.
+$mcmHotkeys.boundOnly	Solo scorciatoie con un tasto
+$mcmHotkeys.boundOnly.help	Mostra solo le scorciatoie che hanno un tasto, come il gestore scorciatoie di MCM. Una scorciatoia di cui cancelli il tasto resta fino al salvataggio.
+$mcmHotkeys.noneBound	Nessuna scorciatoia ha un tasto.
 
 ; A dialog
 $dialogButton.cancel	Annulla

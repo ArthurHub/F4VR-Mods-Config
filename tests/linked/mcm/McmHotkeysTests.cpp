@@ -8,6 +8,7 @@
 #include "mcm/McmHotkeys.h"
 #include "mcm/McmLoader.h"
 #include "mcm/McmStore.h"
+#include "model/Conditions.h"
 #include "model/ConfigDefinition.h"
 
 using namespace mods_config;
@@ -53,6 +54,9 @@ namespace
         return { std::move(lamp), std::move(armor) };
     }
 
+    // the entry's switch and its text are its first rows, before its sections
+    constexpr std::size_t FIRST_SECTION = 2;
+
     /**
      * The sections of the entry, each its heading and its rows' texts.
      */
@@ -60,7 +64,11 @@ namespace
     {
         std::vector<std::pair<std::string, std::vector<std::string>>> sections;
         for (const auto& item : entry.frontPage.items) {
-            const auto& group = std::get<model::Group>(item);
+            const auto* found = std::get_if<model::Group>(&item);
+            if (!found) {
+                continue;
+            }
+            const auto& group = *found;
             auto& section = sections.emplace_back(group.text, std::vector<std::string>());
             for (const auto& row : group.items) {
                 section.second.push_back(std::get<model::Hotkey>(row).text);
@@ -71,7 +79,7 @@ namespace
 
     const model::Hotkey& rowOf(const model::Mod& entry, const std::size_t section, const std::size_t row)
     {
-        return std::get<model::Hotkey>(std::get<model::Group>(entry.frontPage.items[section]).items[row]);
+        return std::get<model::Hotkey>(std::get<model::Group>(entry.frontPage.items[FIRST_SECTION + section]).items[row]);
     }
 }
 
@@ -158,4 +166,70 @@ TEST_CASE("McmHotkeys: the MCM showcase's hotkeys, with the one no page of it sh
     CHECK(sections[0].first == mods[0].displayName);
     REQUIRE(sections[0].second.size() == 4);
     CHECK(sections[0].second[3] == "MCM Showcase: a hotkey no page shows, bound in MCM Hotkeys");
+}
+
+TEST_CASE("McmHotkeys: the switch shows only the hotkeys MCM has a key for, kept in the config and never a change to Save")
+{
+    const test_keybinds::TestKeybinds mcmKeys;
+    const test_files::TempFolder mcm;
+    writeMcmFolder(mcm);
+    const auto entry = mcm::hotkeysEntry(mcm.path, listedMods());
+    REQUIRE(entry);
+    const auto& toggle = std::get<model::Setting>(entry->frontPage.items[0]);
+    CHECK(toggle.id == mcm::HOTKEYS_BOUND_ONLY_ID);
+    CHECK(toggle.type == model::SettingType::Switcher);
+    CHECK(toggle.text == "Only hotkeys with a key");
+    const auto& noneBound = std::get<model::Text>(entry->frontPage.items[1]);
+
+    bool configured = false;
+    std::vector<bool> written;
+    mcm::McmStore store(mcm.path);
+    store.setBoundOnlySwitch(
+        [&configured] {
+            return configured;
+        },
+        [&written](const bool on) {
+            written.push_back(on);
+        });
+    const auto shown = [&store](const auto& item) {
+        return !item.visibleWhen || model::holds(*item.visibleWhen, &store);
+    };
+    const auto& armor = std::get<model::Group>(entry->frontPage.items[FIRST_SECTION]);
+    const auto& radio = std::get<model::Group>(entry->frontPage.items[FIRST_SECTION + 1]);
+
+    // off as the config has it: every row and section is shown
+    store.open(*entry);
+    CHECK(store.value(toggle).value == model::Value(false));
+    CHECK(shown(armor));
+    CHECK(shown(rowOf(*entry, 0, 0)));
+    CHECK(shown(rowOf(*entry, 1, 1)));
+    CHECK_FALSE(shown(noneBound));
+
+    // on: a hotkey with no key and a section with none are hidden, and the config is told at once, with nothing to Save
+    REQUIRE(store.set(toggle, true));
+    CHECK(written == std::vector<bool>{ true });
+    CHECK_FALSE(store.isDirty(toggle));
+    CHECK(store.dirtyCount() == 0);
+    CHECK_FALSE(shown(armor));
+    CHECK_FALSE(shown(rowOf(*entry, 0, 0)));
+    CHECK(shown(radio));
+    CHECK(shown(rowOf(*entry, 1, 0)));
+    CHECK_FALSE(shown(rowOf(*entry, 1, 1)));
+    CHECK(shown(rowOf(*entry, 2, 0)));
+    CHECK_FALSE(shown(noneBound));
+
+    // a key cleared and not saved keeps its row
+    REQUIRE(store.setHotkey(rowOf(*entry, 1, 0), {}));
+    CHECK(shown(rowOf(*entry, 1, 0)));
+
+    // read from the config as the entry is selected again
+    configured = true;
+    store.open(*entry);
+    CHECK(store.value(toggle).value == model::Value(true));
+
+    // with no hotkey that has a key, the page says so
+    mcm.write("Settings/Keybinds.json", R"({ "version": 1, "keybinds": [] })");
+    store.open(*entry);
+    CHECK_FALSE(shown(radio));
+    CHECK(shown(noneBound));
 }

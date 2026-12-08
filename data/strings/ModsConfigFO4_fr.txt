@@ -268,6 +268,9 @@ $keyConflict.replace	Remplacer
 ; MCM Hotkeys
 $mcmHotkeys.name	Raccourcis MCM
 $mcmHotkeys.help	Tous les raccourcis MCM, par mod. Assignez une touche ici ou sur la page de son mod.
+$mcmHotkeys.boundOnly	Seulement les raccourcis avec une touche
+$mcmHotkeys.boundOnly.help	N'affiche que les raccourcis qui ont une touche, comme le gestionnaire de raccourcis de MCM. Un raccourci dont vous effacez la touche reste jusqu'à l'enregistrement.
+$mcmHotkeys.noneBound	Aucun raccourci n'a de touche.
 
 ; A dialog
 $dialogButton.cancel	Annuler

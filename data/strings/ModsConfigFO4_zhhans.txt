@@ -268,6 +268,9 @@ $keyConflict.replace	替换
 ; MCM Hotkeys
 $mcmHotkeys.name	MCM 快捷键
 $mcmHotkeys.help	所有 MCM 快捷键，按模组列出。可在此处或其模组的页面绑定按键。
+$mcmHotkeys.boundOnly	只显示有按键的快捷键
+$mcmHotkeys.boundOnly.help	只显示已有按键的快捷键，如同 MCM 的快捷键管理器。清除按键的快捷键会保留到保存为止。
+$mcmHotkeys.noneBound	没有任何快捷键有按键。
 
 ; A dialog
 $dialogButton.cancel	取消

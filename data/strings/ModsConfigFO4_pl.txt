@@ -269,6 +269,9 @@ $keyConflict.replace	Zastąp
 ; MCM Hotkeys
 $mcmHotkeys.name	Skróty MCM
 $mcmHotkeys.help	Wszystkie skróty MCM, według modów. Przypisz klawisz tutaj lub na stronie jego moda.
+$mcmHotkeys.boundOnly	Tylko skróty z klawiszem
+$mcmHotkeys.boundOnly.help	Pokazuje tylko skróty, które mają klawisz, jak menedżer skrótów MCM. Skrót, którego klawisz wyczyścisz, zostaje do zapisu.
+$mcmHotkeys.noneBound	Żaden skrót nie ma klawisza.
 
 ; A dialog
 $dialogButton.cancel	Anuluj

@@ -65,6 +65,7 @@ namespace mods_config
         backBinding = getInputBindingValue(config, DEFAULT_SECTION, "kBackBinding", BACK_BINDING);
 
         highlightHelp = config[DEFAULT_SECTION]["bHighlightHelp"].value_or(true);
+        mcmHotkeysBoundOnly = config[DEFAULT_SECTION]["bMcmHotkeysBoundOnly"].value_or(false);
         language = config[DEFAULT_SECTION]["sLanguage"].value_or(""s);
 
         openMenuKey = getKeyComboValue(config, DEFAULT_SECTION, "sOpenMenuKey", { .modifiers = 0, .held = {}, .key = OPEN_MENU_KEY });
@@ -178,5 +179,15 @@ namespace mods_config
     {
         highlightHelp = false;
         saveConfigValue(DEFAULT_SECTION, "bHighlightHelp", false);
+    }
+
+    /**
+     * Keeps whether MCM Hotkeys shows only the hotkeys that have a key, as its switch was pressed, and writes it to the
+     * file at once: the switch has no Save.
+     */
+    void Config::saveMcmHotkeysBoundOnly(const bool on)
+    {
+        mcmHotkeysBoundOnly = on;
+        saveConfigValue(DEFAULT_SECTION, "bMcmHotkeysBoundOnly", on);
     }
 }

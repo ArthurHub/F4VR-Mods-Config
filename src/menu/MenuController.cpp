@@ -82,6 +82,14 @@ namespace mods_config::menu
         _store.setKeyBindingHolder([this](const model::HotkeyKey key) {
             return _configSpecStore.keyBindingHolder({ .modifiers = key.modifiers, .held = {}, .key = key.keyCode }, nullptr);
         });
+        // MCM Hotkeys' switch of the hotkeys that have a key alone is the config's, written as it is set
+        _store.setBoundOnlySwitch(
+            [] {
+                return g_config.mcmHotkeysBoundOnly;
+            },
+            [this](const bool on) {
+                _boundOnlyToSave = on;
+            });
         _nativeClients.setPendingValueAction([this](const std::string_view modName, const std::string_view id, const model::Value& value) -> std::expected<void, std::string> {
             if (_fullPanel.isAsking()) {
                 return std::unexpected(std::string("the menu asks what to do with the unsaved changes"));
@@ -409,6 +417,10 @@ namespace mods_config::menu
         if (_helpOpened) {
             _helpOpened = false;
             _port.saveHelpOpened();
+        }
+        if (_boundOnlyToSave) {
+            _port.saveMcmHotkeysBoundOnly(*_boundOnlyToSave);
+            _boundOnlyToSave.reset();
         }
         if (_liveCopyRequest) {
             const auto request = std::move(*_liveCopyRequest);

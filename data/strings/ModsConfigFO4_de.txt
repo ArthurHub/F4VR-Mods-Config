@@ -268,6 +268,9 @@ $keyConflict.replace	Ersetzen
 ; MCM Hotkeys
 $mcmHotkeys.name	MCM-Hotkeys
 $mcmHotkeys.help	Alle MCM-Hotkeys, nach Mod. Binde eine Taste hier oder auf der Seite ihrer Mod.
+$mcmHotkeys.boundOnly	Nur Hotkeys mit Taste
+$mcmHotkeys.boundOnly.help	Zeigt nur die Hotkeys, die eine Taste haben, wie der Hotkey-Manager von MCM. Ein Hotkey, dessen Taste du löschst, bleibt bis zum Speichern.
+$mcmHotkeys.noneBound	Kein Hotkey hat eine Taste.
 
 ; A dialog
 $dialogButton.cancel	Abbrechen

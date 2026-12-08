@@ -268,6 +268,9 @@ $keyConflict.replace	置き換える
 ; MCM Hotkeys
 $mcmHotkeys.name	MCM ホットキー
 $mcmHotkeys.help	すべての MCM ホットキーを Mod ごとに表示します。ここか、その Mod のページでキーを割り当てます。
+$mcmHotkeys.boundOnly	キーのあるホットキーのみ
+$mcmHotkeys.boundOnly.help	キーが割り当てられたホットキーだけを表示します（MCM のホットキーマネージャーと同じ）。キーを消したホットキーは保存するまで残ります。
+$mcmHotkeys.noneBound	キーのあるホットキーはありません。
 
 ; A dialog
 $dialogButton.cancel	キャンセル

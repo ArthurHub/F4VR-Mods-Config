@@ -2062,9 +2062,14 @@ TEST_CASE("FullPanel render: MCM Hotkeys, every MCM mod's hotkeys by mod, with a
     panel.setMods({ std::move(lamp), std::move(radio), std::move(*entry) });
     const auto place = static_cast<std::size_t>(std::ranges::find(panel.mods(), "MCM Hotkeys", &model::Mod::displayName) - panel.mods().begin());
     panel.select({ .mod = place, .page = {} });
-    const auto& brighter = std::get<model::Hotkey>(std::get<model::Group>(panel.mods()[place].frontPage.items[0]).items[1]);
+    const auto& brighter = std::get<model::Hotkey>(std::get<model::Group>(panel.mods()[place].frontPage.items[2]).items[1]);
     REQUIRE(store.setHotkey(brighter, { .keyCode = 66, .modifiers = 0 }));
-    WARN("Saved " << renderToFile(panel, "mcm-hotkeys", pageRow(1)));
+    WARN("Saved " << renderToFile(panel, "mcm-hotkeys", pageRow(3)));
+
+    // with only the hotkeys that have a key: Lamp's Brighter, which has none, is hidden, and nothing waits for a Save
+    store.discard();
+    REQUIRE(store.set(std::get<model::Setting>(panel.mods()[place].frontPage.items[0]), true));
+    WARN("Saved " << renderToFile(panel, "mcm-hotkeys-bound-only", pageRow(0)));
 }
 
 TEST_CASE("FullPanel render: the texts of a mod's text inputs, and the controls the menu does not have", "[.render]")

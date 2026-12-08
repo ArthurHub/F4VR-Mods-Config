@@ -268,6 +268,9 @@ $keyConflict.replace	Reemplazar
 ; MCM Hotkeys
 $mcmHotkeys.name	Atajos de MCM
 $mcmHotkeys.help	Todos los atajos de MCM, por mod. Asigna una tecla aquí o en la página de su mod.
+$mcmHotkeys.boundOnly	Solo atajos con tecla
+$mcmHotkeys.boundOnly.help	Muestra solo los atajos que tienen una tecla, como el gestor de atajos de MCM. Un atajo cuya tecla borres sigue hasta Guardar.
+$mcmHotkeys.noneBound	Ningún atajo tiene tecla.
 
 ; A dialog
 $dialogButton.cancel	Cancelar
