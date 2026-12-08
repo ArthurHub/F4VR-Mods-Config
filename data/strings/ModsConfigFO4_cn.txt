@@ -175,11 +175,11 @@ $helpControls.move.text	指向選單時{}即可抓住它。移動你的手來調
 $helpControls.resize	調整選單大小
 $helpControls.resize.text	指向選單右下角並按住扳機，然後移動你的手來調整大小。較大的選單能顯示頁面的更多內容，文字大小不變。
 $helpControls.recenter	重新置中
-$helpControls.recenter.text	{}即可將選單帶到你面前。若你離得太遠，它也會自動回來。
+$helpControls.recenter.text	{}即可將選單帶到你面前。
 $helpControls.navigate	切換頁面
 $helpControls.navigate.text	標題列中的路徑顯示你目前的位置。選擇任一較早的頁面即可跳回，或選擇MODS CONFIG FO4回到首頁。
 $helpControls.minimize	最小化
-$helpControls.minimize.text	選擇標題列中的「–」，即可在遊戲中檢視變更時隱藏選單。你目前的頁面與未儲存的編輯都會保留。用副手手腕上的「恢復」可叫回選單並重新整理其數值，用「離開」則會關閉選單（若有未儲存的變更會先警告）。
+$helpControls.minimize.text	選擇標題列中的「–」，即可在遊戲中檢視變更時隱藏選單。若你離得太遠，它也會自動最小化。你目前的頁面與未儲存的編輯都會保留。用副手手腕上的「恢復」可叫回選單並重新整理其數值，用「離開」則會關閉選單（若有未儲存的變更會先警告）。
 $helpControls.keyOrKey	{}或{}
 $flatHelpControls.pauseMenu	在暫停選單的「設定」中選擇MODS CONFIG FO4
 $flatHelpControls.pressKey	按下{}
@@ -788,8 +788,8 @@ $ownSpec.panel.tilt	傾斜
 $ownSpec.panel.tilt.help	選單頂端向後傾斜的程度，以度為單位。
 $ownSpec.panel.curve	弧度
 $ownSpec.panel.curve.help	選單環繞你彎曲的程度：為1時，兩側與你眼睛的距離和中央相同；數值越高越平，0為平面。
-$ownSpec.panel.recenterDistance	重新置中距離
-$ownSpec.panel.recenterDistance.help	當你與選單的距離超過此值時，選單會回到你面前，以遊戲單位計。0會讓它留在原處。於下次開啟選單時套用。
+$ownSpec.panel.recenterDistance	最小化距離
+$ownSpec.panel.recenterDistance.help	當你與選單的距離超過此值時，選單會最小化，以遊戲單位計；用「恢復」可將它叫回你面前。0會讓它留在原處。於下次開啟選單時套用。
 $ownSpec.panel.moveSmoothing	移動平滑
 $ownSpec.panel.moveSmoothing.help	選單跟上移動它的手所需的時間，以秒為單位。數值越高越平穩。0為不平滑。
 $ownSpec.page.panel.help.flat	選單的文字、視窗、開啟它的按鍵，以及手把的速度。

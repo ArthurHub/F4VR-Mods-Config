@@ -26,7 +26,7 @@ Flat Fallout 4 has the same menu, **Mods Config FO4**, a [download of its own](h
 - **Back:** Tap the pointing hand's grip to close a popup, cancel an edit, or go back a page. From Help it returns to your page; from the front page it closes the menu.
 - **Move:** Point at the menu, hold the grip, move your hand, and release.
 - **Resize:** Point at the menu's bottom right corner, hold the trigger, move your hand, and release. A larger menu shows more of a page, with its text the same size.
-- **Recenter:** Hold the offhand thumbstick down to bring the menu in front of you. It also comes back by itself when you walk too far away.
+- **Recenter:** Hold the offhand thumbstick down to bring the menu in front of you. Walk too far away and it minimizes by itself.
 - **Navigate:** Select a page in the title bar's breadcrumbs to jump back, or **MODS CONFIG FO4** for the front page.
 - **Minimize:** **–** in the title bar hides the menu and keeps your page and edits. **Restore** on your offhand wrist brings it back with fresh values; **Exit** closes it, asking first if you have unsaved changes.
 - **Help:** **?** in the title bar opens the Help page, with your controls. The line at the bottom explains what you point at.

@@ -120,8 +120,8 @@ fMoveSmoothing = 0.05
 # to press in the offhand thumbstick and hold it.
 kRecenterBinding = { hand = "offhand", type = "longpress", button = "thumbstick" }
 
-# VR only. The menu is also put in front of you again by itself when you are further than this from it, in
-# game units, about 1.4 cm each. 0 leaves it where it is at any distance.
+# VR only. The menu minimizes by itself when you are further than this from it, in game units, about 1.4 cm
+# each, and Restore brings it back in front of you. 0 leaves it where it is at any distance.
 # A change applies the next time the menu opens.
 fRecenterDistance = 350.0
 

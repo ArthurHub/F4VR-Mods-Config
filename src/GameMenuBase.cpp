@@ -103,6 +103,7 @@ namespace mods_config
                           .wristTitle = "MODS CONFIG",
                           .restorePressed = std::move(handlers.restorePressed),
                           .exitPressed = std::move(handlers.exitPressed),
+                          .minimizePressed = std::move(handlers.minimizePressed),
                           .drawBadge = std::move(handlers.drawMinimized),
                           .windowChanged = std::move(handlers.windowChanged),
                           .panelResized = std::move(handlers.panelResized),

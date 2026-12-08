@@ -175,11 +175,11 @@ $helpControls.move.text	메뉴를 가리킨 채 {}: 메뉴를 잡습니다. 손�
 $helpControls.resize	메뉴 크기 조절
 $helpControls.resize.text	메뉴의 오른쪽 아래 모서리를 가리킨 채 트리거를 누르고 손을 움직여 크기를 조절하세요. 메뉴가 클수록 페이지가 더 많이 보이며, 글자 크기는 그대로입니다.
 $helpControls.recenter	가운데로
-$helpControls.recenter.text	{}: 메뉴를 눈앞으로 가져옵니다. 너무 멀리 떨어지면 자동으로도 돌아옵니다.
+$helpControls.recenter.text	{}: 메뉴를 눈앞으로 가져옵니다.
 $helpControls.navigate	페이지 이동
 $helpControls.navigate.text	제목 표시줄의 경로가 현재 위치를 보여줍니다. 앞의 페이지를 선택하면 그 페이지로 돌아가고, MODS CONFIG FO4를 선택하면 첫 페이지로 돌아갑니다.
 $helpControls.minimize	최소화
-$helpControls.minimize.text	제목 표시줄의 – 버튼을 선택하면 게임에서 변경 사항을 확인하는 동안 메뉴가 숨겨집니다. 현재 페이지와 저장되지 않은 편집 내용은 그대로 남아 있습니다. 보조 손 손목의 복원으로 메뉴를 다시 불러와 값을 새로 고치거나, 종료로 메뉴를 닫습니다(저장되지 않은 변경 사항이 있으면 경고가 표시됩니다).
+$helpControls.minimize.text	제목 표시줄의 – 버튼을 선택하면 게임에서 변경 사항을 확인하는 동안 메뉴가 숨겨집니다. 너무 멀리 떨어지면 자동으로도 최소화됩니다. 현재 페이지와 저장되지 않은 편집 내용은 그대로 남아 있습니다. 보조 손 손목의 복원으로 메뉴를 다시 불러와 값을 새로 고치거나, 종료로 메뉴를 닫습니다(저장되지 않은 변경 사항이 있으면 경고가 표시됩니다).
 $helpControls.keyOrKey	{} 또는 {}
 $flatHelpControls.pauseMenu	일시 정지 메뉴의 설정에서 MODS CONFIG FO4 선택
 $flatHelpControls.pressKey	{} 누르기
@@ -788,8 +788,8 @@ $ownSpec.panel.tilt	기울기
 $ownSpec.panel.tilt.help	메뉴 위쪽이 뒤로 기우는 정도로, 도 단위입니다.
 $ownSpec.panel.curve	곡률
 $ownSpec.panel.curve.help	메뉴가 플레이어를 감싸며 휘는 정도입니다. 1이면 양옆이 가운데와 같은 거리에 있고, 높을수록 평평해지며, 0은 평평합니다.
-$ownSpec.panel.recenterDistance	복귀 거리
-$ownSpec.panel.recenterDistance.help	메뉴에서 이 거리보다 멀어지면 메뉴가 다시 눈앞으로 옵니다. 게임 단위입니다. 0이면 그 자리에 둡니다. 다음에 메뉴를 열 때 적용됩니다.
+$ownSpec.panel.recenterDistance	최소화 거리
+$ownSpec.panel.recenterDistance.help	메뉴에서 이 거리보다 멀어지면 메뉴가 최소화되고, 복원으로 다시 눈앞에 불러옵니다. 게임 단위입니다. 0이면 그 자리에 둡니다. 다음에 메뉴를 열 때 적용됩니다.
 $ownSpec.panel.moveSmoothing	이동 보정
 $ownSpec.panel.moveSmoothing.help	메뉴를 옮기는 손을 메뉴가 따라잡는 데 걸리는 시간으로, 초 단위입니다. 높을수록 안정적입니다. 0이면 보정하지 않습니다.
 $ownSpec.page.panel.help.flat	메뉴의 텍스트, 창, 메뉴를 여는 키, 게임패드 속도.

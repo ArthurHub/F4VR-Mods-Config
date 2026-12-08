@@ -175,11 +175,11 @@ $helpControls.move.text	{} mentre punti il menu per afferrarlo. Muovi la mano pe
 $helpControls.resize	Ridimensiona il menu
 $helpControls.resize.text	Punta l'angolo in basso a destra del menu, tieni premuto il grilletto e muovi la mano per ridimensionarlo. Un menu più grande mostra più di una pagina, con il testo della stessa dimensione.
 $helpControls.recenter	Ricentra
-$helpControls.recenter.text	{} per portare il menu davanti a te. Torna anche da solo se ti allontani troppo.
+$helpControls.recenter.text	{} per portare il menu davanti a te.
 $helpControls.navigate	Naviga tra le pagine
 $helpControls.navigate.text	Il percorso nella barra del titolo mostra dove ti trovi. Seleziona una pagina precedente per tornarci, o MODS CONFIG FO4 per tornare alla pagina iniziale.
 $helpControls.minimize	Riduci a icona
-$helpControls.minimize.text	Seleziona – nella barra del titolo per nascondere il menu mentre osservi le modifiche nel gioco. La pagina attuale e le modifiche non salvate vengono conservate. Usa Ripristina sul polso della mano secondaria per farlo tornare e aggiornarne i valori, o Esci per chiudere il menu (con un avviso se hai modifiche non salvate).
+$helpControls.minimize.text	Seleziona – nella barra del titolo per nascondere il menu mentre osservi le modifiche nel gioco. Si riduce anche da solo a icona se ti allontani troppo. La pagina attuale e le modifiche non salvate vengono conservate. Usa Ripristina sul polso della mano secondaria per farlo tornare e aggiornarne i valori, o Esci per chiudere il menu (con un avviso se hai modifiche non salvate).
 $helpControls.keyOrKey	{} o {}
 $flatHelpControls.pauseMenu	Seleziona MODS CONFIG FO4 nelle Impostazioni del menu di pausa
 $flatHelpControls.pressKey	Premi {}
@@ -788,8 +788,8 @@ $ownSpec.panel.tilt	Inclinazione
 $ownSpec.panel.tilt.help	Quanto la parte superiore del menu si inclina all'indietro, in gradi.
 $ownSpec.panel.curve	Curvatura
 $ownSpec.panel.curve.help	Quanto il menu si curva intorno a te: a 1 i suoi lati sono lontani dai tuoi occhi quanto il centro, più alto è più piatto, e 0 è piatto.
-$ownSpec.panel.recenterDistance	Distanza di ricentratura
-$ownSpec.panel.recenterDistance.help	Il menu torna davanti a te quando ne sei più lontano di così, in unità di gioco. 0 lo lascia dov'è. Si applica alla prossima apertura del menu.
+$ownSpec.panel.recenterDistance	Distanza di riduzione
+$ownSpec.panel.recenterDistance.help	Il menu si riduce a icona quando ne sei più lontano di così, in unità di gioco, e Ripristina lo riporta davanti a te. 0 lo lascia dov'è. Si applica alla prossima apertura del menu.
 $ownSpec.panel.moveSmoothing	Fluidità dello spostamento
 $ownSpec.panel.moveSmoothing.help	Quanto tempo impiega il menu a raggiungere la mano che lo sposta, in secondi. Più alto è più stabile. 0 è nessuna fluidità.
 $ownSpec.page.panel.help.flat	Il testo del menu, la sua finestra, il tasto che lo apre e le velocità del gamepad.

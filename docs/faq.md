@@ -200,7 +200,7 @@ In flat Fallout 4, drag the window's bottom corners to resize it, and its empty 
   <summary>The menu is inside a wall, or behind me</summary>
 &#10240;
 
-Press in the offhand thumbstick and hold it to bring the menu in front of you. Walking away from it does the same by itself, and **Recenter distance** on the Panel page sets how far.
+Press in the offhand thumbstick and hold it to bring the menu in front of you. Walking away from it minimizes it, and **Restore** on your offhand wrist brings it back in front of you; **Minimize distance** on the Panel page sets how far.
 
 </details>
 

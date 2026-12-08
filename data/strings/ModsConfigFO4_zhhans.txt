@@ -175,11 +175,11 @@ $helpControls.move.text	指向菜单时{}，即可抓住菜单。移动手来调
 $helpControls.resize	调整菜单大小
 $helpControls.resize.text	指向菜单右下角并按住扳机，然后移动手来调整大小。菜单越大，一页显示的内容越多，文字大小不变。
 $helpControls.recenter	重新居中
-$helpControls.recenter.text	{}，即可将菜单移到你面前。如果你离得太远，它也会自动回来。
+$helpControls.recenter.text	{}，即可将菜单移到你面前。
 $helpControls.navigate	页面导航
 $helpControls.navigate.text	标题栏中的路径显示你当前所在的位置。选择任一之前的页面即可跳回，选择 MODS CONFIG FO4 则返回首页。
 $helpControls.minimize	最小化
-$helpControls.minimize.text	选择标题栏中的 – 可隐藏菜单，方便在游戏中查看更改效果。你当前的页面和未保存的编辑都会保留。使用副手手腕上的“恢复”可将其调回并刷新数值，使用“退出”则关闭菜单（如有未保存的更改会发出警告）。
+$helpControls.minimize.text	选择标题栏中的 – 可隐藏菜单，方便在游戏中查看更改效果。如果你离得太远，它也会自动最小化。你当前的页面和未保存的编辑都会保留。使用副手手腕上的“恢复”可将其调回并刷新数值，使用“退出”则关闭菜单（如有未保存的更改会发出警告）。
 $helpControls.keyOrKey	{} 或 {}
 $flatHelpControls.pauseMenu	在暂停菜单的“设置”中选择 MODS CONFIG FO4
 $flatHelpControls.pressKey	按 {}
@@ -788,8 +788,8 @@ $ownSpec.panel.tilt	倾斜
 $ownSpec.panel.tilt.help	菜单顶部向后倾斜的角度，以度计。
 $ownSpec.panel.curve	弯曲
 $ownSpec.panel.curve.help	菜单环绕你弯曲的程度：为 1 时其两侧与你眼睛的距离与中间相同，数值越大越平，0 为完全平直。
-$ownSpec.panel.recenterDistance	重新居中距离
-$ownSpec.panel.recenterDistance.help	当你与菜单的距离超过此值时，菜单会回到你面前，以游戏单位计。0 表示保持原位。在下次打开菜单时生效。
+$ownSpec.panel.recenterDistance	最小化距离
+$ownSpec.panel.recenterDistance.help	当你与菜单的距离超过此值时，菜单会最小化，以游戏单位计；使用“恢复”可将其调回你面前。0 表示保持原位。在下次打开菜单时生效。
 $ownSpec.panel.moveSmoothing	移动平滑
 $ownSpec.panel.moveSmoothing.help	菜单跟上移动它的手所需的时间，以秒计。数值越大越平稳。0 表示不平滑。
 $ownSpec.page.panel.help.flat	菜单的文字、窗口、打开菜单的按键，以及手柄的速度。

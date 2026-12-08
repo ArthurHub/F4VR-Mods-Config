@@ -175,11 +175,11 @@ $helpControls.move.text	{} en pointant le menu pour le saisir. Bougez la main po
 $helpControls.resize	Redimensionner le menu
 $helpControls.resize.text	Pointez le coin inférieur droit du menu, maintenez la gâchette et bougez la main pour le redimensionner. Un menu plus grand montre davantage d'une page, avec un texte de même taille.
 $helpControls.recenter	Recentrer
-$helpControls.recenter.text	{} pour ramener le menu devant vous. Il revient aussi tout seul si vous vous éloignez trop.
+$helpControls.recenter.text	{} pour ramener le menu devant vous.
 $helpControls.navigate	Naviguer entre les pages
 $helpControls.navigate.text	Le fil d'Ariane dans la barre de titre indique où vous êtes. Sélectionnez une page précédente pour y revenir, ou MODS CONFIG FO4 pour retourner à la page d'accueil.
 $helpControls.minimize	Réduire
-$helpControls.minimize.text	Sélectionnez – dans la barre de titre pour cacher le menu pendant que vous examinez les changements en jeu. Votre page actuelle et vos modifications non enregistrées sont conservées. Utilisez Restaurer sur le poignet de votre main secondaire pour le faire revenir et actualiser ses valeurs, ou Quitter pour fermer le menu (avec un avertissement si vous avez des modifications non enregistrées).
+$helpControls.minimize.text	Sélectionnez – dans la barre de titre pour cacher le menu pendant que vous examinez les changements en jeu. Il se réduit aussi tout seul si vous vous éloignez trop. Votre page actuelle et vos modifications non enregistrées sont conservées. Utilisez Restaurer sur le poignet de votre main secondaire pour le faire revenir et actualiser ses valeurs, ou Quitter pour fermer le menu (avec un avertissement si vous avez des modifications non enregistrées).
 $helpControls.keyOrKey	{} ou {}
 $flatHelpControls.pauseMenu	Sélectionnez MODS CONFIG FO4 dans les Paramètres du menu pause
 $flatHelpControls.pressKey	Appuyez sur {}
@@ -788,8 +788,8 @@ $ownSpec.panel.tilt	Inclinaison
 $ownSpec.panel.tilt.help	À quel point le haut du menu penche en arrière, en degrés.
 $ownSpec.panel.curve	Courbure
 $ownSpec.panel.curve.help	À quel point le menu s'incurve autour de vous : à 1 ses côtés sont aussi loin de vos yeux que son milieu, plus haut est plus plat, et 0 est plat.
-$ownSpec.panel.recenterDistance	Distance de recentrage
-$ownSpec.panel.recenterDistance.help	Le menu revient devant vous quand vous en êtes plus loin que cela, en unités de jeu. 0 le laisse où il est. S'applique à la prochaine ouverture du menu.
+$ownSpec.panel.recenterDistance	Distance de réduction
+$ownSpec.panel.recenterDistance.help	Le menu se réduit quand vous en êtes plus loin que cela, en unités de jeu, et Restaurer le ramène devant vous. 0 le laisse où il est. S'applique à la prochaine ouverture du menu.
 $ownSpec.panel.moveSmoothing	Lissage du déplacement
 $ownSpec.panel.moveSmoothing.help	Le temps que met le menu à rattraper la main qui le déplace, en secondes. Plus haut est plus stable. 0 désactive le lissage.
 $ownSpec.page.panel.help.flat	Le texte du menu, sa fenêtre, la touche qui l'ouvre, et les vitesses de la manette.

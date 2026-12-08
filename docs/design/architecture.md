@@ -100,7 +100,7 @@ The panel is a large projected Pip-Boy interface, not a desktop window in VR: tr
 - The panel spawns in front of the player at a comfortable distance and height, level, and is world-locked: a panel moving with the head would move under the ray. It is curved so its sides face the player.
 - **Move:** point and hold the grip longer than Back's tap; the panel follows that hand, level, until release. It is the framework's world move binding, on any hand, rebindable or off.
 - **Resize:** the trigger on the grip of the panel's bottom right corner ([WindowGrip](design-system/project/components/WindowGrip/README.md)) drags the room for its rows, from 16 by 10 to 55 by 35 units, laid out again each frame; its top left corner stays, along the curve. The framework's `PanelContent::panelResized` hands the size on release, and `MenuController::panelResized` writes `fPanelWidth` and `fPanelHeight` at once, dropping a pending edit of their rows. Recenter and the next open put it in front again at its new size. The Panel page's Reset size and place (`resetPanel`, the menu's own client function) sets every slider above it (scale, distance, raise, background opacity, scroll speed, size and the tree's width) to its default as pending edits and recenters the panel.
-- Opening and Restore place it fresh. **Recenter** (long press of the offhand thumbstick, rebindable) respawns it in front, and so does walking away, without closing the menu.
+- Opening and Restore place it fresh. **Recenter** (long press of the offhand thumbstick, rebindable) respawns it in front. Walking further than `fRecenterDistance` away minimizes the menu (the framework's `PanelSettings::walkAway`, `Minimize` in `panelDefaults`), and Restore brings it back in front.
 
 ### Pointing and input
 

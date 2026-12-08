@@ -392,6 +392,18 @@ TEST_CASE("MenuController: Restore shows a minimized menu again and reads the sh
     CHECK(common::fEqual(menu.scale(), 0.75f));
 }
 
+TEST_CASE("MenuController: walking away from the panel minimizes the menu")
+{
+    Menu menu;
+    menu.controller.open();
+    menu.port.take();
+    REQUIRE(menu.port.handlers.minimizePressed);
+    menu.port.handlers.minimizePressed();
+    menu.frame();
+    CHECK(menu.controller.isMinimized());
+    CHECK(menu.port.take() == Calls{ "hidePanel", "showMinimized" });
+}
+
 TEST_CASE("MenuController: a client's request to read again reads the values of the mod that is shown, by its name in any case, and of no other")
 {
     Menu menu;

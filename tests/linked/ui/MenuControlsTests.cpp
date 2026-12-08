@@ -118,12 +118,13 @@ TEST_CASE("MenuControls: the Help page's Navigation has the controls of the conf
     CHECK(controls[4].text ==
           "Point at the menu's bottom right corner, hold the trigger and move your hand to resize it. "
           "A larger menu shows more of a page, with its text the same size.");
-    CHECK(controls[5].text == "Long press the thumbstick on the off hand to bring the menu in front of you. It also returns automatically if you move too far away.");
+    CHECK(controls[5].text == "Long press the thumbstick on the off hand to bring the menu in front of you.");
     CHECK(controls[6].text ==
           "The breadcrumbs in the title bar show your current location. "
           "Select any earlier page to jump back, or MODS CONFIG FO4 to return to the front page.");
     CHECK(controls[7].text ==
           "Select \xE2\x80\x93 in the title bar to hide the menu while inspecting changes in-game. "
+          "It also minimizes by itself when you walk too far away. "
           "Your current page and unsaved edits are preserved. "
           "Use Restore on your offhand wrist to bring it back and refresh its values, "
           "or Exit to close the menu (with a warning if you have unsaved changes).");

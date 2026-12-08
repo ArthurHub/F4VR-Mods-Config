@@ -175,11 +175,11 @@ $helpControls.move.text	{}, während du auf das Menü zeigst, um es zu greifen. 
 $helpControls.resize	Menügröße ändern
 $helpControls.resize.text	Zeige auf die untere rechte Ecke des Menüs, halte den Trigger gedrückt und bewege deine Hand, um die Größe zu ändern. Ein größeres Menü zeigt mehr von einer Seite, bei gleicher Textgröße.
 $helpControls.recenter	Zentrieren
-$helpControls.recenter.text	{}, um das Menü vor dich zu holen. Es kehrt auch von selbst zurück, wenn du dich zu weit entfernst.
+$helpControls.recenter.text	{}, um das Menü vor dich zu holen.
 $helpControls.navigate	Seiten wechseln
 $helpControls.navigate.text	Der Pfad in der Titelleiste zeigt, wo du bist. Wähle eine frühere Seite, um zu ihr zurückzuspringen, oder MODS CONFIG FO4, um zur Startseite zurückzukehren.
 $helpControls.minimize	Minimieren
-$helpControls.minimize.text	Wähle – in der Titelleiste, um das Menü auszublenden, während du Änderungen im Spiel ansiehst. Deine aktuelle Seite und ungespeicherte Änderungen bleiben erhalten. Mit Anzeigen am Handgelenk deiner Nebenhand holst du es zurück und aktualisierst seine Werte, mit Beenden schließt du das Menü (mit einer Warnung, wenn du ungespeicherte Änderungen hast).
+$helpControls.minimize.text	Wähle – in der Titelleiste, um das Menü auszublenden, während du Änderungen im Spiel ansiehst. Es minimiert sich auch von selbst, wenn du dich zu weit entfernst. Deine aktuelle Seite und ungespeicherte Änderungen bleiben erhalten. Mit Anzeigen am Handgelenk deiner Nebenhand holst du es zurück und aktualisierst seine Werte, mit Beenden schließt du das Menü (mit einer Warnung, wenn du ungespeicherte Änderungen hast).
 $helpControls.keyOrKey	{} oder {}
 $flatHelpControls.pauseMenu	Wähle MODS CONFIG FO4 in den Einstellungen des Pausenmenüs
 $flatHelpControls.pressKey	Drücke {}
@@ -788,8 +788,8 @@ $ownSpec.panel.tilt	Neigung
 $ownSpec.panel.tilt.help	Wie weit sich die Oberkante des Menüs nach hinten neigt, in Grad.
 $ownSpec.panel.curve	Krümmung
 $ownSpec.panel.curve.help	Wie stark sich das Menü um dich krümmt: Bei 1 sind seine Seiten so weit von deinen Augen entfernt wie seine Mitte, höher ist flacher, und 0 ist flach.
-$ownSpec.panel.recenterDistance	Zentrierabstand
-$ownSpec.panel.recenterDistance.help	Das Menü kehrt vor dich zurück, wenn du weiter als dieser Abstand von ihm entfernt bist, in Spieleinheiten. 0 lässt es, wo es ist. Gilt beim nächsten Öffnen des Menüs.
+$ownSpec.panel.recenterDistance	Minimierabstand
+$ownSpec.panel.recenterDistance.help	Das Menü minimiert sich, wenn du weiter als dieser Abstand von ihm entfernt bist, in Spieleinheiten, und Anzeigen holt es wieder vor dich. 0 lässt es, wo es ist. Gilt beim nächsten Öffnen des Menüs.
 $ownSpec.panel.moveSmoothing	Bewegungsglättung
 $ownSpec.panel.moveSmoothing.help	Wie lange das Menü braucht, um der Hand zu folgen, die es bewegt, in Sekunden. Höher ist ruhiger. 0 ist keine Glättung.
 $ownSpec.page.panel.help.flat	Der Text des Menüs, sein Fenster, die Taste, die es öffnet, und die Geschwindigkeiten des Gamepads.

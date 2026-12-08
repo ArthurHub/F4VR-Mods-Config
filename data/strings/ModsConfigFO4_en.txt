@@ -178,11 +178,11 @@ $helpControls.move.text	{} while pointing at the menu to grab it. Move your hand
 $helpControls.resize	Resize the menu
 $helpControls.resize.text	Point at the menu's bottom right corner, hold the trigger and move your hand to resize it. A larger menu shows more of a page, with its text the same size.
 $helpControls.recenter	Recenter
-$helpControls.recenter.text	{} to bring the menu in front of you. It also returns automatically if you move too far away.
+$helpControls.recenter.text	{} to bring the menu in front of you.
 $helpControls.navigate	Navigate pages
 $helpControls.navigate.text	The breadcrumbs in the title bar show your current location. Select any earlier page to jump back, or MODS CONFIG FO4 to return to the front page.
 $helpControls.minimize	Minimize
-$helpControls.minimize.text	Select – in the title bar to hide the menu while inspecting changes in-game. Your current page and unsaved edits are preserved. Use Restore on your offhand wrist to bring it back and refresh its values, or Exit to close the menu (with a warning if you have unsaved changes).
+$helpControls.minimize.text	Select – in the title bar to hide the menu while inspecting changes in-game. It also minimizes by itself when you walk too far away. Your current page and unsaved edits are preserved. Use Restore on your offhand wrist to bring it back and refresh its values, or Exit to close the menu (with a warning if you have unsaved changes).
 $helpControls.keyOrKey	{} or {}
 $flatHelpControls.pauseMenu	Select MODS CONFIG FO4 in the pause menu's Settings
 $flatHelpControls.pressKey	Press {}
@@ -791,8 +791,8 @@ $ownSpec.panel.tilt	Tilt
 $ownSpec.panel.tilt.help	How far the top of the menu leans back, in degrees.
 $ownSpec.panel.curve	Curve
 $ownSpec.panel.curve.help	How much the menu curves around you: at 1 its sides are as far from your eyes as its middle, higher is flatter, and 0 is flat.
-$ownSpec.panel.recenterDistance	Recenter distance
-$ownSpec.panel.recenterDistance.help	The menu comes back in front of you when you are further than this from it, in game units. 0 leaves it where it is. Applies the next time the menu opens.
+$ownSpec.panel.recenterDistance	Minimize distance
+$ownSpec.panel.recenterDistance.help	The menu minimizes when you are further than this from it, in game units, and Restore brings it back in front of you. 0 leaves it where it is. Applies the next time the menu opens.
 $ownSpec.panel.moveSmoothing	Move smoothing
 $ownSpec.panel.moveSmoothing.help	How long the menu takes to catch up with the hand that moves it, in seconds. Higher is steadier. 0 is no smoothing.
 $ownSpec.page.panel.help.flat	The menu's text, its window, the key that opens it, and the gamepad's speeds.

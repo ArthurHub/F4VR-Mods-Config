@@ -176,11 +176,11 @@ $helpControls.move.text	{}, wskazując menu, aby je chwycić. Porusz ręką, aby
 $helpControls.resize	Zmień rozmiar menu
 $helpControls.resize.text	Wskaż prawy dolny róg menu, przytrzymaj spust i porusz ręką, aby zmienić jego rozmiar. Większe menu pokazuje więcej ze strony, przy tym samym rozmiarze tekstu.
 $helpControls.recenter	Wyśrodkuj
-$helpControls.recenter.text	{}, aby przywołać menu przed siebie. Wraca też samo, gdy odejdziesz za daleko.
+$helpControls.recenter.text	{}, aby przywołać menu przed siebie.
 $helpControls.navigate	Poruszanie się po stronach
 $helpControls.navigate.text	Ścieżka na pasku tytułu pokazuje, gdzie jesteś. Wybierz wcześniejszą stronę, aby do niej wrócić, albo MODS CONFIG FO4, aby wrócić na stronę główną.
 $helpControls.minimize	Minimalizuj
-$helpControls.minimize.text	Wybierz – na pasku tytułu, aby ukryć menu i obejrzeć zmiany w grze. Bieżąca strona i niezapisane zmiany zostają zachowane. Użyj Przywróć na nadgarstku ręki pomocniczej, aby je przywrócić i odświeżyć wartości, albo Wyjdź, aby zamknąć menu (z ostrzeżeniem, jeśli masz niezapisane zmiany).
+$helpControls.minimize.text	Wybierz – na pasku tytułu, aby ukryć menu i obejrzeć zmiany w grze. Minimalizuje się też samo, gdy odejdziesz za daleko. Bieżąca strona i niezapisane zmiany zostają zachowane. Użyj Przywróć na nadgarstku ręki pomocniczej, aby je przywrócić i odświeżyć wartości, albo Wyjdź, aby zamknąć menu (z ostrzeżeniem, jeśli masz niezapisane zmiany).
 $helpControls.keyOrKey	{} lub {}
 $flatHelpControls.pauseMenu	Wybierz MODS CONFIG FO4 w Ustawieniach menu pauzy
 $flatHelpControls.pressKey	Naciśnij {}
@@ -789,8 +789,8 @@ $ownSpec.panel.tilt	Nachylenie
 $ownSpec.panel.tilt.help	Jak bardzo góra menu odchyla się do tyłu, w stopniach.
 $ownSpec.panel.curve	Zakrzywienie
 $ownSpec.panel.curve.help	Jak bardzo menu wygina się wokół ciebie: przy 1 jego boki są tak daleko od oczu jak środek, wyżej jest bardziej płasko, a 0 to płasko.
-$ownSpec.panel.recenterDistance	Odległość wyśrodkowania
-$ownSpec.panel.recenterDistance.help	Menu wraca przed ciebie, gdy jesteś od niego dalej niż ta odległość, w jednostkach gry. 0 zostawia je na miejscu. Działa przy następnym otwarciu menu.
+$ownSpec.panel.recenterDistance	Odległość minimalizacji
+$ownSpec.panel.recenterDistance.help	Menu minimalizuje się, gdy jesteś od niego dalej niż ta odległość, w jednostkach gry, a Przywróć przywołuje je z powrotem przed ciebie. 0 zostawia je na miejscu. Działa przy następnym otwarciu menu.
 $ownSpec.panel.moveSmoothing	Wygładzanie ruchu
 $ownSpec.panel.moveSmoothing.help	Ile czasu menu potrzebuje, by dogonić rękę, która je przesuwa, w sekundach. Wyżej jest stabilniej. 0 to brak wygładzania.
 $ownSpec.page.panel.help.flat	Tekst menu, jego okno, klawisz, który je otwiera, i szybkości pada.

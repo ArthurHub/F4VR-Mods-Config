@@ -5,6 +5,7 @@
 - The VR keyboard's Shift, Caps, Backspace and Enter are symbols.
 - A number, as a slider's value or a number row, is typed on a numeric VR keyboard: a numpad's digits, 7 8 9 on top, its point dimmed for a whole number and its minus where the value can't be negative. A key that does nothing in the field, Enter on a one-line text too, is dimmed whole. Both keyboards open higher, over the panel's bottom edge and in front of it, so one moved over the panel stays in front.
 - In VR, the menu's bottom right corner resizes it: point at it, hold the trigger and move your hand. A larger menu shows more of a page, with its text the same size, its top left corner stays put, and the size is kept at once. The menu is at most 55 by 35, and the Panel page's **Width** and **Height** go that far. **Reset size and place** on the Panel page puts every slider above it back at its first value and the menu in front of you, as in flat Fallout 4.
+- In VR, walking away from the menu minimizes it, where it came back in front of you before: Restore on your wrist brings it back in front of you. **Recenter distance** on the Panel page is now **Minimize distance**.
 - In VR, **Pause menu entry** has a section of its own on the Panel page, under the bindings.
 - **MODS CONFIG FO4** in the pause menu's Settings closes the pause menu and opens the menu in VR too. **Pause menu entry**, on the Panel page, takes it away in either game, after a restart.
 - While searching, Back shows a filtered page whole, then ends the search on the same page, before it goes back a page.

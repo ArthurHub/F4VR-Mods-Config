@@ -175,11 +175,11 @@ $helpControls.move.text	メニューをポイントしながら{}と、メニュ
 $helpControls.resize	メニューのサイズ変更
 $helpControls.resize.text	メニューの右下の角をポイントしてトリガーを押したまま、手を動かしてサイズを変えます。メニューが大きいほどページの多くが表示され、文字の大きさは変わりません。
 $helpControls.recenter	リセンター
-$helpControls.recenter.text	{}と、メニューが目の前に来ます。離れすぎたときも自動で戻ります。
+$helpControls.recenter.text	{}と、メニューが目の前に来ます。
 $helpControls.navigate	ページの移動
 $helpControls.navigate.text	タイトルバーのパンくずリストに現在の場所が表示されます。前のページを選ぶとそこに戻り、MODS CONFIG FO4を選ぶとトップページに戻ります。
 $helpControls.minimize	最小化
-$helpControls.minimize.text	タイトルバーの – を選ぶと、ゲーム内で変更を確かめる間、メニューを隠せます。現在のページと未保存の編集は保持されます。反対の手の手首にある「表示」でメニューを戻して値を更新し、「終了」でメニューを閉じます（未保存の変更があれば警告が出ます）。
+$helpControls.minimize.text	タイトルバーの – を選ぶと、ゲーム内で変更を確かめる間、メニューを隠せます。離れすぎたときも自動で最小化されます。現在のページと未保存の編集は保持されます。反対の手の手首にある「表示」でメニューを戻して値を更新し、「終了」でメニューを閉じます（未保存の変更があれば警告が出ます）。
 $helpControls.keyOrKey	{}または{}
 $flatHelpControls.pauseMenu	ポーズメニューの「設定」でMODS CONFIG FO4を選ぶ
 $flatHelpControls.pressKey	{}を押す
@@ -788,8 +788,8 @@ $ownSpec.panel.tilt	傾き
 $ownSpec.panel.tilt.help	メニューの上端が後ろに傾く角度です（度）。
 $ownSpec.panel.curve	湾曲
 $ownSpec.panel.curve.help	メニューがあなたを囲むように曲がる度合いです：1では左右の端が中央と同じだけ目から離れ、それより大きいほど平らになり、0で平面です。
-$ownSpec.panel.recenterDistance	リセンター距離
-$ownSpec.panel.recenterDistance.help	メニューからこの距離より離れると、メニューが目の前に戻ります（ゲーム単位）。0ではその場に残ります。次にメニューを開いたときから適用されます。
+$ownSpec.panel.recenterDistance	最小化距離
+$ownSpec.panel.recenterDistance.help	メニューからこの距離より離れると、メニューが最小化されます（ゲーム単位）。「表示」で目の前に戻ります。0ではその場に残ります。次にメニューを開いたときから適用されます。
 $ownSpec.panel.moveSmoothing	移動のスムージング
 $ownSpec.panel.moveSmoothing.help	メニューを動かす手にメニューが追いつくまでの時間です（秒）。大きいほど安定します。0でスムージングなし。
 $ownSpec.page.panel.help.flat	メニューの文字、ウィンドウ、開くキー、ゲームパッドの速度。

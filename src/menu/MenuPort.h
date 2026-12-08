@@ -57,6 +57,9 @@ namespace mods_config::menu
         std::function<void()> exitPressed;
         std::function<void()> drawMinimized;
 
+        // in VR, the player walked away from the panel, which minimizes the menu
+        std::function<void()> minimizePressed;
+
         // a hotkey's row waits for a key, which a press of a mouse button picks: no drag of the flat window or of the VR
         // panel's corner starts
         std::function<bool()> waitingForKey;

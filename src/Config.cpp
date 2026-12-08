@@ -26,7 +26,7 @@ namespace
     /**
      * The menu's panel where the config has no key: the framework's, in a larger layout, 30 by 16 units. A panel smaller
      * than 16 by 10 has no room for the tree of the mods beside a page, and for the title bar and the footer; one larger
-     * than 55 by 35 is more than the eyes take in at its distance.
+     * than 55 by 35 is more than the eyes take in at its distance. Walking away from it minimizes it.
      */
     f4cf::imgui::PanelSettings panelDefaults()
     {
@@ -37,6 +37,8 @@ namespace
         defaults.minHeight = 10.0f;
         defaults.maxWidth = 55.0f;
         defaults.maxHeight = 35.0f;
+        // a menu left behind waits on the wrist with its session, and Restore puts it in front of the player
+        defaults.walkAway = f4cf::imgui::PanelWalkAway::Minimize;
         return defaults;
     }
 

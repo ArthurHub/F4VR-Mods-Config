@@ -239,6 +239,10 @@ namespace mods_config::menu
                     }
                     ui::drawMinimizedBadge({ .restoreKey = ui::openKeysName(keys), .status = status.text, .look = status.look });
                 },
+            .minimizePressed =
+                [this] {
+                    _minimizeRequested = true;
+                },
             .waitingForKey =
                 [this] {
                     return isWaitingForKey();
