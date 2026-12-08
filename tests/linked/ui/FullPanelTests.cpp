@@ -3874,6 +3874,12 @@ TEST_CASE("FullPanel: a key is picked in flat Fallout 4 as a hotkey's is, asked 
     CHECK(pressActs(panel, pageRow(1)));
     CHECK(panel.back());
     CHECK_FALSE(panel.isWaitingForHotkey());
+
+    // a key pressed while a row waits is that row's: the row the pointer is on keeps its key
+    CHECK(pressActs(panel, pageRow(1)));
+    clearOn(0, 278);
+    CHECK(store.value(open).value == model::Value(120));
+    CHECK_FALSE(store.value(scan).value == model::Value(0));
 #endif
 }
 

@@ -252,10 +252,14 @@ namespace mods_config::ui
 
     /**
      * Whether the key of the row the pointer is on is cleared in this frame: by a right click, the gamepad's X, or Del
-     * while no text is typed, which it would delete in.
+     * while no text is typed, which it would delete in. Not while a row waited for a key as the frame's keys were given,
+     * whose key it is.
      */
     bool HotkeyRows::clearPressed() const
     {
+        if (!_clearable) {
+            return false;
+        }
         const bool typing = ImGui::GetIO().WantTextInput;
         return std::ranges::any_of(_input.presses, [typing](const model::HotkeyKey& press) {
             return press.keyCode == RIGHT_MOUSE_BUTTON || press.keyCode == GAMEPAD_X || (press.keyCode == DELETE_KEY && !typing);

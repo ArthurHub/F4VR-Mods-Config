@@ -84,9 +84,11 @@ namespace mods_config::ui
     class HotkeyRows
     {
     public:
+        // the frame's keys, before its rows: a key pressed while a row waits, or the dialog asks, is that row's alone
         void setInput(HotkeyInput input)
         {
             _input = std::move(input);
+            _clearable = !isWaiting();
         }
 
         std::optional<PointedRow> draw(const model::Hotkey& hotkey, model::Store* store, bool& pressActed, const model::SearchQuery* query);
@@ -131,6 +133,10 @@ namespace mods_config::ui
         void stopWaiting();
 
         HotkeyInput _input;
+
+        // the frame's keys can clear the key of the row the pointer is on: no row waited as they were given, so a key
+        // that ends a wait clears no row drawn after the waiting one
+        bool _clearable = true;
 
         // the hotkey or the key setting whose row waits for a key, and why the last key pressed for it was refused
         const model::Hotkey* _waiting = nullptr;
