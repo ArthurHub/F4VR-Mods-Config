@@ -1298,13 +1298,7 @@
             "scriptName": "ModsConfigFO4_McmShowcase",
             "propertyName": "Title"
           },
-          "help": "Its help reads the second text of an array property.",
-          "helpFromStringArrayProperty": {
-            "form": "ModsConfigFO4_McmShowcase_NotInstalled.esp|800",
-            "scriptName": "ModsConfigFO4_McmShowcase",
-            "propertyName": "Helps",
-            "index": 1
-          }
+          "help": "Its help is its own."
         }
       ]
     },
