@@ -97,6 +97,7 @@ namespace mods_config::mcm
     {
         _keys.clear();
         _modName.clear();
+        _folderName = modName;
         if (mcmFolder.empty()) {
             return;
         }

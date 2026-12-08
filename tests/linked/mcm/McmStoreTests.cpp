@@ -1172,6 +1172,64 @@ TEST_CASE("McmStore: a Save binds the picked keys with MCM's own calls, as its m
     CHECK(store.hotkey(clearMe).value == model::Value("None"s));
 }
 
+TEST_CASE("McmStore: a hotkey row that names another mod is that mod's hotkey, known by its mod and id")
+{
+    const test_keybinds::TestKeybinds mcmKeys;
+    const test_events::TestEvents events;
+    const test_files::TempFolder mcm;
+    mcm.write("Config/First/keybinds.json", R"({ "modName": "First", "keybinds": [
+        { "id": "Toggle", "desc": "Toggle the first", "action": { "type": "RunConsoleCommand", "command": "tgm" } }
+    ] })");
+    mcm.write("Config/Second/keybinds.json", R"({ "modName": "Second", "keybinds": [
+        { "id": "Toggle", "desc": "Toggle the second", "action": { "type": "RunConsoleCommand", "command": "tcl" } }
+    ] })");
+    mcm.write("Settings/Keybinds.json", R"({ "version": 1, "keybinds": [
+        { "keycode": 71, "modifiers": 0, "modName": "First", "id": "Toggle" },
+        { "keycode": 72, "modifiers": 0, "modName": "Second", "id": "Toggle" }
+    ] })");
+    // MCM answers each bound key with its hotkey
+    mcmKeys.held[{ .keyCode = 71, .modifiers = 0 }] = { .game = false, .modName = "First", .id = "Toggle", .name = "Toggle the first" };
+    mcmKeys.held[{ .keyCode = 72, .modifiers = 0 }] = { .game = false, .modName = "Second", .id = "Toggle", .name = "Toggle the second" };
+    mcmKeys.onCommit = [&mcm] {
+        mcm.write("Settings/Keybinds.json", R"({ "version": 1, "keybinds": [
+            { "keycode": 72, "modifiers": 0, "modName": "First", "id": "Toggle" },
+            { "keycode": 73, "modifiers": 0, "modName": "Second", "id": "Toggle" }
+        ] })");
+    };
+    const model::Hotkey first{ .id = "Toggle", .modName = "first", .text = "Toggle the first" };
+    const model::Hotkey second{ .id = "Toggle", .modName = "Second", .text = "Toggle the second" };
+    model::Mod mod{ .name = "Hotkeys", .displayName = {}, .frontPage = {}, .pages = {} };
+    mod.frontPage.items.push_back(first);
+    mod.frontPage.items.push_back(model::Group{ .text = "In a group", .items = { second } });
+    McmStore store(mcm.path);
+    store.open(mod);
+
+    // each has its own mod's key, and a hotkey row naming a mod none of the rows name has none
+    CHECK(store.hotkey(first).value == model::Value("G"s));
+    CHECK(store.hotkey(second).value == model::Value("H"s));
+    CHECK_FALSE(store.hotkey({ .id = "Toggle", .modName = "Third", .text = {} }).available);
+
+    // a key picked for one is its alone
+    REQUIRE(store.setHotkey(second, { .keyCode = 73, .modifiers = 0 }));
+    CHECK(store.isHotkeyDirty(second));
+    CHECK_FALSE(store.isHotkeyDirty(first));
+
+    // the other's key, which that other lets go, as it has a key picked
+    const auto held = store.hotkeyHolder(first, { .keyCode = 72, .modifiers = 0 });
+    CHECK_FALSE(held);
+    REQUIRE(store.setHotkey(first, { .keyCode = 72, .modifiers = 0 }));
+    CHECK(store.hotkey(first).reason.empty());
+    CHECK(store.dirtyCount() == 2);
+
+    // the Save binds each to its own mod, and reads every mod's keys again
+    CHECK(store.save());
+    CHECK(mcmKeys.calls ==
+          std::vector<std::string>{ "ClearKeybind(73, 0)", "RemapKeybind(Second, Toggle, 73, 0)", "ClearKeybind(72, 0)", "RemapKeybind(First, Toggle, 72, 0)", "OnMCMClose" });
+    CHECK(store.dirtyCount() == 0);
+    CHECK(store.hotkey(first).value == model::Value("H"s));
+    CHECK(store.hotkey(second).value == model::Value("I"s));
+}
+
 TEST_CASE("McmStore: a key MCM refuses to bind at a Save stays picked, with why, and the Save says so")
 {
     const test_keybinds::TestKeybinds mcmKeys;

@@ -890,6 +890,9 @@ namespace mods_config::model
     {
         // what its source knows the hotkey by. Empty for a row with none, which has no key
         std::string id;
+
+        // the mod whose hotkey it is, as its source knows the mod. Empty for the mod the row is in
+        std::string modName;
         std::string text;
         std::vector<TextRun> textRuns;
         std::string help;

@@ -24,6 +24,13 @@ namespace mods_config::mcm
     {
     public:
         void load(const std::filesystem::path& mcmFolder, std::string_view modName);
+
+        // reads the mod it last loaded again, as MCM's player file changed
+        void loadAgain(const std::filesystem::path& mcmFolder)
+        {
+            load(mcmFolder, std::string(_folderName));
+        }
+
         const std::string* find(std::string_view id) const;
         std::optional<model::HotkeyKey> key(std::string_view id) const;
         std::vector<std::string> ids() const;
@@ -54,5 +61,8 @@ namespace mods_config::mcm
 
         std::map<std::string, Bound, std::less<>> _keys;
         std::string _modName;
+
+        // the name of the mod's folder in MCM's `Config` it was loaded by
+        std::string _folderName;
     };
 }

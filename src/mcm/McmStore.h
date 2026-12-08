@@ -44,8 +44,9 @@ namespace mods_config::mcm
      * A ModSetting is read from MCM's files as its mod is selected, and the player's file again as another
      * of its pages is shown, as a script can set one. It is written through MCM. It alone has a default: the
      * value of the mod's own file.
-     * The key of a hotkey is read from MCM's files then too. A key the player picks for one waits for a Save, unlike
-     * a setting's change, as MCM binds it then: a hotkey with a picked key is dirty, and Discard takes it back.
+     * The key of a hotkey is read from MCM's files then too, of the mod or of the one its row names. A key the player
+     * picks for one waits for a Save, unlike a setting's change, as MCM binds it then: a hotkey with a picked key is
+     * dirty, and Discard takes it back.
      * A choice that reads its options in the game, from a FormList or a property of a script, reads them as
      * its mod is selected and again as another of its pages is shown, as MCM's menu does.
      * A global is read and written with `getGlobal` and `setGlobal`, and a property of a script with
@@ -162,10 +163,11 @@ namespace mods_config::mcm
             model::Value baseline;
         };
 
-        // a key the player picked for a hotkey, by the hotkey's id in small letters, which waits for a Save, what MCM had
-        // it bound to as it was picked, and whether MCM refused to bind it at the last Save
+        // a key the player picked for a hotkey, by the hotkey's mod and id in small letters, which waits for a Save, what
+        // MCM had it bound to as it was picked, and whether MCM refused to bind it at the last Save
         struct PickedKey
         {
+            std::string mod;
             std::string id;
             model::HotkeyKey key;
             std::optional<KeyHolder> holder;
@@ -181,10 +183,12 @@ namespace mods_config::mcm
 
         bool bindPicked(const PickedKey& picked) const;
 
-        std::vector<PickedKey>::iterator pickedKey(std::string_view id);
-        std::vector<PickedKey>::const_iterator pickedKey(std::string_view id) const;
+        std::string modOf(const model::Hotkey& hotkey) const;
+        const McmKeybinds* keybindsOf(const model::Hotkey& hotkey) const;
+        std::vector<PickedKey>::iterator pickedKey(std::string_view mod, std::string_view id);
+        std::vector<PickedKey>::const_iterator pickedKey(std::string_view mod, std::string_view id) const;
         std::string heldBy(const PickedKey& picked) const;
-        std::optional<model::HotkeyHolder> holderOf(std::string_view id, model::HotkeyKey key, const std::optional<KeyHolder>& holder) const;
+        std::optional<model::HotkeyHolder> holderOf(std::string_view mod, std::string_view id, model::HotkeyKey key, const std::optional<KeyHolder>& holder) const;
 
         model::StoredValue stored(const model::Setting& setting);
         std::vector<const model::Setting*> colorParts(const model::ColorPartsStorage& storage) const;
@@ -204,8 +208,9 @@ namespace mods_config::mcm
         // those that were set since
         McmModSettings _modSettings;
 
-        // the hotkeys of the mod that is selected, with the key of each as MCM's files had it when it was
-        McmKeybinds _keybinds;
+        // the hotkeys of the mod that is selected and of each mod its hotkey rows name, with the key of each as MCM's files
+        // had it when it was, by the mod's name in small letters
+        std::map<std::string, McmKeybinds, std::less<>> _keybinds;
 
         // the options of the choices of the mod that is selected
         model::ChoiceOptions _options;
@@ -223,7 +228,8 @@ namespace mods_config::mcm
         // Discard sets them back in the reverse of it
         std::vector<Change> _changes;
 
-        // the keys the player picked for hotkeys of the mod that is selected, in the order they were picked
+        // the keys the player picked for hotkeys of the mod that is selected, of any mod they are of, in the order they were
+        // picked
         std::vector<PickedKey> _pickedKeys;
         std::function<std::optional<model::HotkeyHolder>(model::HotkeyKey)> _keyBindingHolder;
 
@@ -237,12 +243,12 @@ namespace mods_config::mcm
             std::string game;
         };
 
-        // the notes of each hotkey of the mod whose key something else has, by its id in small letters, made as one is
-        // first asked for, and again as the mod is read or saved
-        std::optional<std::map<std::string, KeyNotes, std::less<>>> _keyNotes;
+        // the notes of each hotkey of the mod whose key something else has, by its mod and id in small letters, made as one
+        // is first asked for, and again as the mod is read or saved
+        std::optional<std::map<std::pair<std::string, std::string>, KeyNotes>> _keyNotes;
 
-        std::string sharedKey(std::string_view id);
-        const KeyNotes* keyNotes(std::string_view id);
+        std::string sharedKey(const model::Hotkey& hotkey);
+        const KeyNotes* keyNotes(const model::Hotkey& hotkey);
 
         // why the last Save did not bind every picked key, until the next change, Save or Discard. Empty with none
         std::string _saveFailure;

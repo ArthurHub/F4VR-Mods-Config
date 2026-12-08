@@ -325,6 +325,21 @@ namespace
     }
 
     /**
+     * Adds the mods the hotkey rows of the items name, with those of the groups among them, each by its name in small
+     * letters to the name a row has it by.
+     */
+    void addHotkeyMods(const std::vector<model::Item>& items, std::map<std::string, std::string, std::less<>>& mods)
+    {
+        for (const auto& item : items) {
+            if (const auto* hotkey = std::get_if<model::Hotkey>(&item); hotkey && !hotkey->modName.empty()) {
+                mods.try_emplace(lowerText(hotkey->modName), hotkey->modName);
+            } else if (const auto* group = std::get_if<model::Group>(&item)) {
+                addHotkeyMods(group->items, mods);
+            }
+        }
+    }
+
+    /**
      * Where a setting keeps its value, as the log names it for a change that is not written.
      */
     std::string storageName(const model::Setting& setting)
@@ -369,8 +384,8 @@ namespace mods_config::mcm
      * Starts the session of a mod, after it ends the one of the mod before it: the settings of an id are the
      * mod's. Its ModSettings are read from MCM's files now, and the player's file again as another of its pages
      * is shown: MCM writes it on every set, so the files have what MCM has. Its hotkeys are read now alone: MCM
-     * writes their file as its own menu closes. The options a choice reads in the game are read now, and again
-     * as another page is shown.
+     * writes their file as its own menu closes, with those of each mod a hotkey row names. The options a choice reads
+     * in the game are read now, and again as another page is shown.
      * The scripts are told that the mod is shown, as MCM's menu tells them for a press on the mod's row.
      */
     void McmStore::open(const model::Mod& mod)
@@ -378,14 +393,22 @@ namespace mods_config::mcm
         close();
         _modName = mod.name;
         _modSettings.load(_mcmFolder, mod.name);
-        _keybinds.load(_mcmFolder, mod.name);
-        _keyNotes.reset();
-        _options.read(mod);
-        logger::debug("Read {} ModSettings and {} hotkeys of '{}' from MCM's files", _modSettings.size(), _keybinds.size(), mod.name);
+        std::map<std::string, std::string, std::less<>> hotkeyMods{ { lowerText(mod.name), mod.name } };
+        addHotkeyMods(mod.frontPage.items, hotkeyMods);
         addSettings(mod.frontPage.items, _settings);
         for (const auto& page : mod.pages) {
+            addHotkeyMods(page.items, hotkeyMods);
             addSettings(page.items, _settings);
         }
+        std::size_t hotkeys = 0;
+        for (const auto& [lower, name] : hotkeyMods) {
+            auto& keybinds = _keybinds[lower];
+            keybinds.load(_mcmFolder, name);
+            hotkeys += keybinds.size();
+        }
+        _keyNotes.reset();
+        _options.read(mod);
+        logger::debug("Read {} ModSettings and {} hotkeys of '{}' from MCM's files", _modSettings.size(), hotkeys, mod.name);
         for (const auto& [id, setting] : _settings) {
             if (const auto* color = std::get_if<model::ColorPartsStorage>(&setting->storage)) {
                 for (const auto* part : colorParts(*color)) {
@@ -417,7 +440,7 @@ namespace mods_config::mcm
         }
         _modName.clear();
         _modSettings.load({}, {});
-        _keybinds.load({}, {});
+        _keybinds.clear();
         _options.clear();
         _held.clear();
         _settings.clear();
@@ -655,7 +678,9 @@ namespace mods_config::mcm
                 return !picked.refused;
             });
             commitKeybinds();
-            _keybinds.load(_mcmFolder, _modName);
+            for (auto& keybinds : _keybinds | std::views::values) {
+                keybinds.loadAgain(_mcmFolder);
+            }
             _keyNotes.reset();
             if (!_pickedKeys.empty()) {
                 const bool one = _pickedKeys.size() == 1;
@@ -853,16 +878,17 @@ namespace mods_config::mcm
      */
     model::StoredValue McmStore::hotkey(const model::Hotkey& hotkey)
     {
-        const auto* name = _keybinds.find(hotkey.id);
+        const auto* keybinds = keybindsOf(hotkey);
+        const auto* name = keybinds ? keybinds->find(hotkey.id) : nullptr;
         if (!name) {
             return { .value = keyName(0, 0),
                 .available = false,
                 .reason =
                     hotkey.id.empty() ? "Not available: the hotkey has no id."s : std::format("Not available: the hotkey {} is not in the keybinds.json of the mod.", hotkey.id) };
         }
-        const auto picked = pickedKey(hotkey.id);
+        const auto picked = pickedKey(modOf(hotkey), hotkey.id);
         if (picked == _pickedKeys.end()) {
-            return { .value = *name, .available = true, .reason = sharedKey(hotkey.id) };
+            return { .value = *name, .available = true, .reason = sharedKey(hotkey) };
         }
         auto reason = picked->refused ? std::string("MCM did not bind it at the Save: MCM's log says why.") : heldBy(*picked);
         return { .value = keyName(picked->key.keyCode, picked->key.modifiers), .available = true, .reason = std::move(reason) };
@@ -872,9 +898,9 @@ namespace mods_config::mcm
      * What a hotkey of the mod warns while a config spec's key binding has its bound key too, as both run on it: `Used by
      * My Mod: Open too.`.
      */
-    std::string McmStore::sharedKey(const std::string_view id)
+    std::string McmStore::sharedKey(const model::Hotkey& hotkey)
     {
-        const auto* notes = keyNotes(id);
+        const auto* notes = keyNotes(hotkey);
         return notes ? notes->shared : std::string();
     }
 
@@ -884,33 +910,53 @@ namespace mods_config::mcm
      */
     std::string McmStore::hotkeyGameKey(const model::Hotkey& hotkey)
     {
-        const auto* notes = keyNotes(hotkey.id);
+        const auto* notes = keyNotes(hotkey);
         return notes ? notes->game : std::string();
     }
 
     /**
-     * What each hotkey of the mod says of its bound key that something else has too, made for every hotkey at once, as
-     * one is first asked for: a config spec's key binding (`shared`), and a control of the game (`game`), as MCM has it.
+     * What each hotkey the mod's rows have says of its bound key that something else has too, made for every hotkey at
+     * once, as one is first asked for: a config spec's key binding (`shared`), and a control of the game (`game`), as MCM
+     * has it.
      */
-    const McmStore::KeyNotes* McmStore::keyNotes(const std::string_view id)
+    const McmStore::KeyNotes* McmStore::keyNotes(const model::Hotkey& hotkey)
     {
         if (!_keyNotes) {
             auto& notes = _keyNotes.emplace();
-            for (const auto& bound : _keybinds.ids()) {
-                const auto key = _keybinds.key(bound);
-                if (!key || key->keyCode == 0) {
-                    continue;
-                }
-                if (const auto holder = _keyBindingHolder ? _keyBindingHolder(*key) : std::nullopt) {
-                    notes[lowerText(bound)].shared = std::format("Used by {}: {} too.", holder->modName, holder->name);
-                }
-                if (const auto control = mcm::gameControlOf(*key)) {
-                    notes[lowerText(bound)].game = std::format("Also the game's {}.", *control);
+            for (const auto& [mod, keybinds] : _keybinds) {
+                for (const auto& bound : keybinds.ids()) {
+                    const auto key = keybinds.key(bound);
+                    if (!key || key->keyCode == 0) {
+                        continue;
+                    }
+                    if (const auto holder = _keyBindingHolder ? _keyBindingHolder(*key) : std::nullopt) {
+                        notes[{ mod, lowerText(bound) }].shared = std::format("Used by {}: {} too.", holder->modName, holder->name);
+                    }
+                    if (const auto control = mcm::gameControlOf(*key)) {
+                        notes[{ mod, lowerText(bound) }].game = std::format("Also the game's {}.", *control);
+                    }
                 }
             }
         }
-        const auto found = _keyNotes->find(lowerText(id));
+        const auto found = _keyNotes->find({ modOf(hotkey), lowerText(hotkey.id) });
         return found != _keyNotes->end() ? &found->second : nullptr;
+    }
+
+    /**
+     * The mod a hotkey row is of, by its name in small letters: the one it names, else the mod that is selected.
+     */
+    std::string McmStore::modOf(const model::Hotkey& hotkey) const
+    {
+        return lowerText(hotkey.modName.empty() ? _modName : hotkey.modName);
+    }
+
+    /**
+     * The hotkeys of the mod a hotkey row is of, as they were read as the mod was selected. None with no mod selected.
+     */
+    const McmKeybinds* McmStore::keybindsOf(const model::Hotkey& hotkey) const
+    {
+        const auto found = _keybinds.find(modOf(hotkey));
+        return found != _keybinds.end() ? &found->second : nullptr;
     }
 
     /**
@@ -918,35 +964,38 @@ namespace mods_config::mcm
      */
     bool McmStore::isHotkeyDirty(const model::Hotkey& hotkey) const
     {
-        return pickedKey(hotkey.id) != _pickedKeys.end();
+        return pickedKey(modOf(hotkey), hotkey.id) != _pickedKeys.end();
     }
 
     /**
-     * Picks a key for a hotkey of the mod that is selected, which waits for a Save: no key clears it, and the key it is
-     * bound to makes it clean again. A key picked for another of its hotkeys moves to this one, which takes it last, and
-     * the other has its own key again. It ends the last Save, as a set does. False for a hotkey that is not available.
+     * Picks a key for a hotkey of the mod that is selected, or of the mod its row names, which waits for a Save: no key
+     * clears it, and the key it is bound to makes it clean again. A key picked for another hotkey moves to this one, which
+     * takes it last, and the other has its own key again. It ends the last Save, as a set does. False for a hotkey that is not available.
      */
     bool McmStore::setHotkey(const model::Hotkey& hotkey, const model::HotkeyKey key)
     {
-        const auto bound = _keybinds.key(hotkey.id);
+        const auto* keybinds = keybindsOf(hotkey);
+        const auto bound = keybinds ? keybinds->key(hotkey.id) : std::nullopt;
         if (!bound) {
             return false;
         }
-        const auto id = lowerText(hotkey.id);
+        auto mod = modOf(hotkey);
+        auto id = lowerText(hotkey.id);
         std::erase_if(_pickedKeys, [&](const PickedKey& picked) {
-            return picked.id == id || (key.keyCode != 0 && picked.key == key);
+            return (picked.mod == mod && picked.id == id) || (key.keyCode != 0 && picked.key == key);
         });
         if (key != *bound) {
-            const auto* mcmId = _keybinds.mcmId(hotkey.id);
+            const auto* mcmId = keybinds->mcmId(hotkey.id);
             auto holder = key.keyCode != 0 ? mcm::keyHolder(key) : std::nullopt;
             auto shared = key.keyCode != 0 && !holder && _keyBindingHolder ? _keyBindingHolder(key) : std::nullopt;
-            _pickedKeys.push_back({ .id = id,
+            _pickedKeys.push_back({ .mod = std::move(mod),
+                .id = std::move(id),
                 .key = key,
                 .holder = std::move(holder),
                 .shared = std::move(shared),
                 .refused = false,
                 .mcmId = mcmId ? *mcmId : hotkey.id,
-                .mcmModName = _keybinds.modName() });
+                .mcmModName = keybinds->modName() });
         }
         _lastSave.reset();
         _saveFailure.clear();
@@ -958,7 +1007,7 @@ namespace mods_config::mcm
      */
     void McmStore::discardHotkey(const model::Hotkey& hotkey)
     {
-        if (const auto picked = pickedKey(hotkey.id); picked != _pickedKeys.end()) {
+        if (const auto picked = pickedKey(modOf(hotkey), hotkey.id); picked != _pickedKeys.end()) {
             _pickedKeys.erase(picked);
             _lastSave.reset();
             _saveFailure.clear();
@@ -971,21 +1020,26 @@ namespace mods_config::mcm
      */
     std::optional<std::string> McmStore::savedHotkey(const model::Hotkey& hotkey)
     {
-        const auto* name = _keybinds.find(hotkey.id);
+        const auto* keybinds = keybindsOf(hotkey);
+        const auto* name = keybinds ? keybinds->find(hotkey.id) : nullptr;
         return name && isHotkeyDirty(hotkey) ? std::optional(*name) : std::nullopt;
     }
 
     /**
-     * The key picked for a hotkey of the mod that is selected, by its id in any letter case.
+     * The key picked for a hotkey, by its mod's name and its id in any letter case.
      */
-    std::vector<McmStore::PickedKey>::iterator McmStore::pickedKey(const std::string_view id)
+    std::vector<McmStore::PickedKey>::iterator McmStore::pickedKey(const std::string_view mod, const std::string_view id)
     {
-        return std::ranges::find(_pickedKeys, lowerText(id), &PickedKey::id);
+        return std::ranges::find_if(_pickedKeys, [mod = lowerText(mod), id = lowerText(id)](const PickedKey& picked) {
+            return picked.mod == mod && picked.id == id;
+        });
     }
 
-    std::vector<McmStore::PickedKey>::const_iterator McmStore::pickedKey(const std::string_view id) const
+    std::vector<McmStore::PickedKey>::const_iterator McmStore::pickedKey(const std::string_view mod, const std::string_view id) const
     {
-        return std::ranges::find(_pickedKeys, lowerText(id), &PickedKey::id);
+        return std::ranges::find_if(_pickedKeys, [mod = lowerText(mod), id = lowerText(id)](const PickedKey& picked) {
+            return picked.mod == mod && picked.id == id;
+        });
     }
 
     /**
@@ -994,7 +1048,7 @@ namespace mods_config::mcm
      */
     std::string McmStore::heldBy(const PickedKey& picked) const
     {
-        const auto holder = holderOf(picked.id, picked.key, picked.holder);
+        const auto holder = holderOf(picked.mod, picked.id, picked.key, picked.holder);
         if (!holder && picked.shared) {
             return std::format("Used by {}: {} too. Save binds it anyway.", picked.shared->modName, picked.shared->name);
         }
@@ -1017,15 +1071,16 @@ namespace mods_config::mcm
         if (!holder && _keyBindingHolder) {
             return _keyBindingHolder(key);
         }
-        return holderOf(lowerText(hotkey.id), key, holder);
+        return holderOf(modOf(hotkey), lowerText(hotkey.id), key, holder);
     }
 
     /**
-     * What MCM's holder of a key is to a hotkey of the mod, by its id in small letters: a control of the game, which keeps
-     * the key too, or another hotkey, by its description, or by its mod and id with none. None for no holder, the hotkey
-     * itself, and another of the mod's with another key picked, which lets the key go.
+     * What MCM's holder of a key is to a hotkey, by its mod and id in small letters: a control of the game, which keeps the
+     * key too, or another hotkey, by its description, or by its mod and id with none. None for no holder, the hotkey
+     * itself, and another hotkey with another key picked in the session, which lets the key go.
      */
-    std::optional<model::HotkeyHolder> McmStore::holderOf(const std::string_view id, const model::HotkeyKey key, const std::optional<KeyHolder>& holder) const
+    std::optional<model::HotkeyHolder> McmStore::holderOf(const std::string_view mod, const std::string_view id, const model::HotkeyKey key,
+        const std::optional<KeyHolder>& holder) const
     {
         if (!holder) {
             return std::nullopt;
@@ -1034,8 +1089,8 @@ namespace mods_config::mcm
         if (holder->game) {
             return model::HotkeyHolder{ .game = true, .name = holder->name, .modName = holder->modName, .keyName = keyText };
         }
-        const bool ownMod = lowerText(holder->modName) == lowerText(_modName);
-        if (ownMod && (lowerText(holder->id) == id || pickedKey(holder->id) != _pickedKeys.end())) {
+        const bool itself = lowerText(holder->modName) == mod && lowerText(holder->id) == id;
+        if (itself || pickedKey(holder->modName, holder->id) != _pickedKeys.end()) {
             return std::nullopt;
         }
         auto name = !holder->name.empty() ? holder->name : std::format("{}: {}", holder->modName, holder->id);
