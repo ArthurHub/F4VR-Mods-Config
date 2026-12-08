@@ -802,7 +802,7 @@ $ownSpec.main.openMenuPad.help	Przycisk pada, który otwiera i zamyka menu, albo
 $ownSpec.main.minimizeMenuKey	Klawisz minimalizacji
 $ownSpec.main.minimizeMenuKey.help	Klawisz, który minimalizuje otwarte menu i pokazuje je znowu po zminimalizowaniu, z przytrzymanymi Ctrl, Alt i Shift. Gdy menu jest zamknięte, nic nie robi.
 $ownSpec.main.pauseMenuEntry	Pozycja w menu pauzy
-$ownSpec.main.pauseMenuEntry.help	MODS CONFIG FO4 w Ustawieniach menu pauzy, która otwiera to menu. Wyłączona: menu otwiera się tylko swoimi klawiszami. Działa po ponownym uruchomieniu gry.
+$ownSpec.main.pauseMenuEntry.help	MODS CONFIG FO4 w Ustawieniach menu pauzy, która otwiera to menu. Działa po ponownym uruchomieniu gry.
 $ownSpec.section.sizeAndPlace.help	Okno menu, które ustawia się też, przesuwając je i zmieniając jego rozmiar myszą, oraz lista modów w nim.
 $ownSpec.panel.screenWidth	Szerokość
 $ownSpec.panel.screenWidth.help	Jaką część szerokości ekranu zajmuje okno. Szersze okno ma więcej miejsca na wiersze.

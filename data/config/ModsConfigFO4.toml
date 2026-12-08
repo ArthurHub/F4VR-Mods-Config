@@ -45,9 +45,9 @@ sOpenMenuPad = "272+276"
 # sOpenMenuKey is: "Shift+36" is Shift-Home. It does nothing while the menu is closed. "" for none.
 sMinimizeMenuKey = "Shift+36"
 
-# Flat only. MODS CONFIG FO4 in the pause menu's Settings, which opens the menu. Turn it off to leave the
-# pause menu as it is; the menu then opens only with sOpenMenuKey or sOpenMenuPad. A change applies the next
-# time the game starts.
+# MODS CONFIG FO4 in the pause menu's Settings, which opens the menu. Turn it off to leave the pause menu
+# as it is; the menu then opens only with kOpenMenuBinding in VR, or sOpenMenuKey and sOpenMenuPad in flat
+# Fallout 4. A change applies the next time the game starts.
 bPauseMenuEntry = true
 
 # Flat only. MCM Hotkeys, in the menu's list, shows only the hotkeys that have a key, as MCM's own Hotkey

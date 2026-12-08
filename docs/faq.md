@@ -16,7 +16,7 @@ Common questions and fixes. How the menu works: [documentation](README.md). Inst
   <summary>The menu doesn't open</summary>
 &#10240;
 
-Press in **both** thumbsticks and hold them for a second. If nothing happens, check that the mod is loaded: its log, `%USERPROFILE%\Documents\My Games\Fallout4VR\F4SE\ModsConfigFO4VR.log`, is written each time the game starts. No log means F4SE VR didn't load the plugin: check [F4SE VR](https://f4se.silverlock.org/) and the [VR Address Library](https://www.nexusmods.com/fallout4/mods/64879).
+Press in **both** thumbsticks and hold them for a second, or open it from the pause menu: **Settings**, then **MODS CONFIG FO4**. If nothing happens, check that the mod is loaded: its log, `%USERPROFILE%\Documents\My Games\Fallout4VR\F4SE\ModsConfigFO4VR.log`, is written each time the game starts. No log means F4SE VR didn't load the plugin: check [F4SE VR](https://f4se.silverlock.org/) and the [VR Address Library](https://www.nexusmods.com/fallout4/mods/64879).
 
 The gesture is `kOpenMenuBinding` in the menu's config file, in case it was changed there.
 

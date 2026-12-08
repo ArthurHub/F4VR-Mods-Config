@@ -21,6 +21,7 @@ Flat Fallout 4 has the same menu, **Mods Config FO4**, a [download of its own](h
 ## Quick Start
 
 - **Open / Close:** Hold both thumbsticks down. It also restores a minimized menu.
+- **From the pause menu:** **Settings**, then **MODS CONFIG FO4**, last in the list, closes the pause menu and opens the menu. **Pause menu entry**, in the **Panel** page's bindings, takes the entry away, after a restart of the game.
 - **Point and select:** One hand controls the menu at a time, the one with the mark at the end of its ray. Its trigger selects and its thumbstick scrolls, and neither reaches the game while you point at the menu. [Switching hands](faq.md#the-menu-itself).
 - **Back:** Tap the pointing hand's grip to close a popup, cancel an edit, or go back a page. From Help it returns to your page; from the front page it closes the menu.
 - **Move:** Point at the menu, hold the grip, move your hand, and release.

@@ -801,7 +801,7 @@ $ownSpec.main.openMenuPad.help	Il pulsante del gamepad che apre e chiude il menu
 $ownSpec.main.minimizeMenuKey	Tasto di riduzione
 $ownSpec.main.minimizeMenuKey.help	Il tasto che riduce a icona il menu aperto e lo mostra di nuovo quando è ridotto a icona, con Ctrl, Alt e Maiusc tenuti premuti. Non fa nulla mentre il menu è chiuso.
 $ownSpec.main.pauseMenuEntry	Voce nel menu di pausa
-$ownSpec.main.pauseMenuEntry.help	MODS CONFIG FO4 nelle Impostazioni del menu di pausa, che apre questo menu. Disattivata, il menu si apre solo con i suoi tasti. Si applica dopo il riavvio del gioco.
+$ownSpec.main.pauseMenuEntry.help	MODS CONFIG FO4 nelle Impostazioni del menu di pausa, che apre questo menu. Si applica dopo il riavvio del gioco.
 $ownSpec.section.sizeAndPlace.help	La finestra del menu, che si imposta anche spostandola e ridimensionandola con il mouse, e l'elenco delle mod al suo interno.
 $ownSpec.panel.screenWidth	Larghezza
 $ownSpec.panel.screenWidth.help	Quanta larghezza dello schermo occupa la finestra. Una finestra più larga ha più spazio per le sue righe.

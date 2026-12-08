@@ -801,7 +801,7 @@ $ownSpec.main.openMenuPad.help	開啟和關閉選單的手把按鈕，或組合�
 $ownSpec.main.minimizeMenuKey	最小化按鍵
 $ownSpec.main.minimizeMenuKey.help	將開啟中的選單最小化、並在最小化時再次顯示選單的按鍵，可搭配按住的Ctrl、Alt與Shift。選單關閉時沒有作用。
 $ownSpec.main.pauseMenuEntry	暫停選單項目
-$ownSpec.main.pauseMenuEntry.help	暫停選單「設定」中的MODS CONFIG FO4，用來開啟此選單。關閉後，選單只能以其按鍵開啟。重新啟動遊戲後生效。
+$ownSpec.main.pauseMenuEntry.help	暫停選單「設定」中的MODS CONFIG FO4，用來開啟此選單。重新啟動遊戲後生效。
 $ownSpec.section.sizeAndPlace.help	選單的視窗（用滑鼠移動或調整大小時也會設定此處），以及其中的模組清單。
 $ownSpec.panel.screenWidth	寬度
 $ownSpec.panel.screenWidth.help	視窗佔螢幕寬度的比例。較寬的視窗有更多空間顯示各列。

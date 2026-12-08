@@ -801,7 +801,7 @@ $ownSpec.main.openMenuPad.help	打开和关闭菜单的手柄按键，或组合�
 $ownSpec.main.minimizeMenuKey	最小化按键
 $ownSpec.main.minimizeMenuKey.help	将打开的菜单最小化、并在最小化时重新显示它的按键，需同时按住所设的 Ctrl、Alt 和 Shift。菜单关闭时它不起作用。
 $ownSpec.main.pauseMenuEntry	暂停菜单项
-$ownSpec.main.pauseMenuEntry.help	暂停菜单“设置”中的 MODS CONFIG FO4，用于打开此菜单。关闭后，菜单只能用其按键打开。重启游戏后生效。
+$ownSpec.main.pauseMenuEntry.help	暂停菜单“设置”中的 MODS CONFIG FO4，用于打开此菜单。重启游戏后生效。
 $ownSpec.section.sizeAndPlace.help	菜单的窗口（用鼠标移动和调整窗口大小也会设置它），以及其中的模组列表。
 $ownSpec.panel.screenWidth	宽度
 $ownSpec.panel.screenWidth.help	窗口占屏幕宽度的比例。窗口越宽，容纳行的空间越大。

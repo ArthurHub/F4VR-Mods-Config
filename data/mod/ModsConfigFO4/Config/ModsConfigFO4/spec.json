@@ -199,6 +199,15 @@
               "storage": { "path": ["Main", "kOpenMenuBinding"] }
             },
             {
+              "type": "switcher",
+              "id": "vrPauseMenuEntry",
+              "text": "$ownSpec.main.pauseMenuEntry",
+              "help": "$ownSpec.main.pauseMenuEntry.help",
+              "default": true,
+              "applies": "restart",
+              "storage": { "path": ["Main", "bPauseMenuEntry"] }
+            },
+            {
               "type": "cf.inputBinding",
               "text": "$ownSpec.main.backBinding",
               "help": "$ownSpec.main.backBinding.help",

@@ -801,7 +801,7 @@ $ownSpec.main.openMenuPad.help	El botón del mando que abre y cierra el menú, o
 $ownSpec.main.minimizeMenuKey	Tecla de minimizar
 $ownSpec.main.minimizeMenuKey.help	La tecla que minimiza el menú abierto y lo vuelve a mostrar cuando está minimizado, con Ctrl, Alt y Mayús mantenidas. No hace nada mientras el menú está cerrado.
 $ownSpec.main.pauseMenuEntry	Entrada en el menú de pausa
-$ownSpec.main.pauseMenuEntry.help	MODS CONFIG FO4 en los Ajustes del menú de pausa, que abre este menú. Desactivada, el menú solo se abre con sus teclas. Se aplica tras reiniciar el juego.
+$ownSpec.main.pauseMenuEntry.help	MODS CONFIG FO4 en los Ajustes del menú de pausa, que abre este menú. Se aplica tras reiniciar el juego.
 $ownSpec.section.sizeAndPlace.help	La ventana del menú, que también se ajusta al moverla y redimensionarla con el ratón, y la lista de mods que contiene.
 $ownSpec.panel.screenWidth	Ancho
 $ownSpec.panel.screenWidth.help	Cuánto del ancho de la pantalla ocupa la ventana. Una ventana más ancha tiene más espacio para sus filas.

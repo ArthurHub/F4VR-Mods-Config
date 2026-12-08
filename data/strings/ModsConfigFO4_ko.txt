@@ -801,7 +801,7 @@ $ownSpec.main.openMenuPad.help	메뉴를 열고 닫는 게임패드 버튼, 또�
 $ownSpec.main.minimizeMenuKey	최소화 키
 $ownSpec.main.minimizeMenuKey.help	열린 메뉴를 최소화하고, 최소화된 메뉴를 다시 표시하는 키로, 함께 누르는 Ctrl, Alt, Shift도 포함됩니다. 메뉴가 닫혀 있을 때는 아무것도 하지 않습니다.
 $ownSpec.main.pauseMenuEntry	일시 정지 메뉴 항목
-$ownSpec.main.pauseMenuEntry.help	일시 정지 메뉴의 설정에 있는 MODS CONFIG FO4로, 이 메뉴를 엽니다. 끄면 메뉴는 자신의 키로만 열립니다. 게임을 다시 시작한 후 적용됩니다.
+$ownSpec.main.pauseMenuEntry.help	일시 정지 메뉴의 설정에 있는 MODS CONFIG FO4로, 이 메뉴를 엽니다. 게임을 다시 시작한 후 적용됩니다.
 $ownSpec.section.sizeAndPlace.help	메뉴 창(마우스로 옮기거나 크기를 바꿔도 설정됨)과 그 안의 모드 목록.
 $ownSpec.panel.screenWidth	너비
 $ownSpec.panel.screenWidth.help	창이 차지하는 화면 너비의 비율입니다. 창이 넓을수록 행을 위한 공간이 많아집니다.

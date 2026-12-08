@@ -3,6 +3,7 @@
 #include "core/common/Texts.h"
 #include "core/game/GameTranslations.h"
 #include "core/game/GameUtils.h"
+#include "core/game/PauseMenuEntry.h"
 #include "core/game/PlayerNodes.h"
 #include "core/perf/Perf.h"
 #include "devbench/MCDevBench.h"
@@ -16,7 +17,6 @@
 #include "vr/input/VRControllersManager.h"
 #else
 #include "flat/game/GameInput.h"
-#include "flat/game/PauseMenuEntry.h"
 #include "mcm/McmHost.h"
 #endif
 
@@ -121,12 +121,17 @@ namespace mods_config
             }
         });
 
-#ifndef ENABLE_FALLOUT_VR
-        // its entry in the pause menu's Settings opens the menu over the pause menu, which stays open and paused: closing
-        // the menu returns to it. The config turns it off; the framework adds it for the whole session, so a change
-        // applies the next time the game starts
+        // its entry in the pause menu's Settings opens the menu. On flat over the pause menu, which stays open and paused:
+        // closing the menu returns to it. In VR it closes the pause menu.
+        // The config turns the entry off; the framework adds it for the whole session, so a change applies the next time
+        // the game starts
         if (g_config.pauseMenuEntry) {
             game::PauseMenuEntry::get().add("MODS CONFIG FO4", [this] {
+#ifdef ENABLE_FALLOUT_VR
+                if (auto* queue = RE::UIMessageQueue::GetSingleton()) {
+                    queue->AddMessage("PauseMenu", RE::UI_MESSAGE_TYPE::kHide);
+                }
+#endif
                 if (_menu.isMinimized()) {
                     _menu.requestRestore();
                 } else {
@@ -136,7 +141,6 @@ namespace mods_config
         } else {
             logger::info("No entry in the pause menu's Settings: bPauseMenuEntry is off");
         }
-#endif
         _gameLoaded = true;
     }
 

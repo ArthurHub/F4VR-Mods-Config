@@ -12,7 +12,7 @@ A VR-first configuration menu for Fallout 4 VR mods. Access your existing MCM me
 [size=4][b]Getting Started[/b][/size]
 [list=1]
 [*][size=3]Install the mod and its requirements.[/size][/*]
-[*][size=3]In game, [b][color=#ffd966]hold both thumbsticks[/color][/b] for about one second to open the menu.[/size][/*]
+[*][size=3]In game, [b][color=#ffd966]hold both thumbsticks[/color][/b] for about one second to open the menu, or pick [b][color=#ffd966]MODS CONFIG FO4[/color][/b] in the pause menu's Settings.[/size][/*]
 [*][size=3]Point at the menu with either hand. Use the [b][color=#ffd966]trigger[/color][/b] to select and the [b][color=#ffd966]thumbstick[/color][/b] to scroll.[/size][/*]
 [*][size=3]Tap [b][color=#ffd966]grip[/color][/b] to go back, or hold it while pointing at the menu to move the panel.[/size][/*]
 [*][size=3]Select a mod from the list and start configuring it.[/size][/*]
