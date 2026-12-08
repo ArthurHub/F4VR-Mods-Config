@@ -189,7 +189,7 @@ $flatHelpControls.openClose.text	{} to open or close the menu. This also restore
 $flatHelpControls.point.text	Use the mouse to select and the wheel to scroll. While the menu is open, the game does not get the mouse buttons or the keys, and it keeps running.
 $flatHelpControls.back.text	Press Esc to close a popup, cancel an edit, or go back one page. From Help, it returns to your previous page. From the front page, it closes the menu.
 $flatHelpControls.type	Type
-$flatHelpControls.type.text	Select a text field and type with the keyboard.
+$flatHelpControls.type.text	Select a text field and type with the keyboard. Press Ctrl+F to search the mods.
 $flatHelpControls.minimize.text	Select – in the title bar to hide the menu while inspecting changes in-game. Your current page and unsaved edits are preserved. {} to bring it back and refresh its values.
 $flatHelpControls.minimizeKey.text	Select – in the title bar or press {} to hide the menu while inspecting changes in-game. Your current page and unsaved edits are preserved. Press it again to bring it back and refresh its values.
 

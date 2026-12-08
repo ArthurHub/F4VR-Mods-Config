@@ -112,7 +112,7 @@ namespace mods_config::ui
 
         if (controls::beginNavPane("Mods", _width, height)) {
             const auto pos = ImGui::GetCursorScreenPos();
-            auto field = _search.draw(pos, rowWidth, mods.size(), search ? std::optional(search->matches) : std::nullopt);
+            auto field = _search.draw(pos, rowWidth, mods.size(), search ? std::optional(search->matches) : std::nullopt, std::exchange(_startSearch, false));
             drawn.searchActed = field.pressActed;
             drawn.searchPointed = field.pointed.has_value();
             drawn.pointed = std::move(field.pointed);

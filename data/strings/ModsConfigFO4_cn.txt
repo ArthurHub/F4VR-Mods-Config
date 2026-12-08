@@ -186,7 +186,7 @@ $flatHelpControls.openClose.text	{}即可開啟或關閉選單。這也會恢復
 $flatHelpControls.point.text	用滑鼠選擇，用滾輪捲動。選單開啟時，遊戲不會收到滑鼠按鍵或鍵盤按鍵，且會持續執行。
 $flatHelpControls.back.text	按Esc可關閉彈出視窗、取消編輯或返回上一頁。從「說明」會回到你先前的頁面；在首頁則會關閉選單。
 $flatHelpControls.type	輸入
-$flatHelpControls.type.text	選擇文字欄位，然後用鍵盤輸入。
+$flatHelpControls.type.text	選擇文字欄位，然後用鍵盤輸入。按 Ctrl+F 搜尋模組。
 $flatHelpControls.minimize.text	選擇標題列中的「–」，即可在遊戲中檢視變更時隱藏選單。你目前的頁面與未儲存的編輯都會保留。{}即可叫回選單並重新整理其數值。
 $flatHelpControls.minimizeKey.text	選擇標題列中的「–」或按下{}，即可在遊戲中檢視變更時隱藏選單。你目前的頁面與未儲存的編輯都會保留。再按一次即可叫回選單並重新整理其數值。
 

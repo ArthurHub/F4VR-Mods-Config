@@ -88,6 +88,12 @@ namespace mods_config::ui
             _search.setQuery(std::move(query));
         }
 
+        // starts the search field's edit as it is drawn next, as a press does: flat's Ctrl+F
+        void startSearch()
+        {
+            _startSearch = true;
+        }
+
     private:
         void drawCategories(const std::vector<model::Mod>& mods, const std::vector<model::CategoryGroup>& categories, const Selection& selection, float rowWidth, TreeDrawn& drawn,
             model::Store* store);
@@ -101,6 +107,9 @@ namespace mods_config::ui
 
         // the header: the search field
         SearchField _search;
+
+        // the search field's edit starts as it is drawn next
+        bool _startSearch = false;
 
         // the plate's width, in the panel's pixels
         float _width = theme::NAV_WIDTH;

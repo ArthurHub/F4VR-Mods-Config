@@ -186,7 +186,7 @@ $flatHelpControls.openClose.text	{}: 메뉴를 열거나 닫습니다. 최소화
 $flatHelpControls.point.text	마우스로 선택하고 휠로 스크롤합니다. 메뉴가 열려 있는 동안 게임은 마우스 버튼과 키 입력을 받지 않으며, 계속 진행됩니다.
 $flatHelpControls.back.text	Esc를 눌러 팝업을 닫거나, 편집을 취소하거나, 한 페이지 뒤로 갑니다. 도움말에서는 이전 페이지로 돌아갑니다. 첫 페이지에서는 메뉴를 닫습니다.
 $flatHelpControls.type	입력
-$flatHelpControls.type.text	텍스트 필드를 선택하고 키보드로 입력합니다.
+$flatHelpControls.type.text	텍스트 필드를 선택하고 키보드로 입력합니다. Ctrl+F를 눌러 모드를 검색합니다.
 $flatHelpControls.minimize.text	제목 표시줄의 – 버튼을 선택하면 게임에서 변경 사항을 확인하는 동안 메뉴가 숨겨집니다. 현재 페이지와 저장되지 않은 편집 내용은 그대로 남아 있습니다. 다시 불러와 값을 새로 고치려면: {}.
 $flatHelpControls.minimizeKey.text	제목 표시줄의 – 버튼을 선택하거나 {} 키를 누르면 게임에서 변경 사항을 확인하는 동안 메뉴가 숨겨집니다. 현재 페이지와 저장되지 않은 편집 내용은 그대로 남아 있습니다. 다시 누르면 메뉴가 다시 표시되고 값이 새로 고쳐집니다.
 

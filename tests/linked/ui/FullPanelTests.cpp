@@ -6605,6 +6605,40 @@ TEST_CASE("FullPanel: the search field says what it searches, and Back ends its 
 
 namespace
 {
+    /**
+     * Ctrl+F pressed in one frame and let go of in the next, with the ray on no row.
+     */
+    void pressCtrlF(FullPanel& panel)
+    {
+        for (const bool down : { true, false }) {
+            ImGui::GetIO().AddKeyEvent(ImGuiMod_Ctrl, down);
+            ImGui::GetIO().AddKeyEvent(ImGuiKey_F, down);
+            test_panel::drawFrame(panel, test_panel::POINTER_AWAY);
+        }
+    }
+}
+
+TEST_CASE("FullPanel: Ctrl+F starts the search field's edit where the shortcut is on, as on flat")
+{
+    const test_panel::PanelContext context;
+    auto panel = threeMods();
+    drawFrames(panel, 2);
+
+    // off, as in VR: nothing is edited
+    pressCtrlF(panel);
+    CHECK(ImGui::GetActiveID() == 0);
+
+    // on: the field is edited, and the keys typed filter the tree
+    panel.setSearchShortcut(true);
+    pressCtrlF(panel);
+    CHECK(ImGui::GetActiveID() != 0);
+    typeText(panel, "sec");
+    press(panel, treeRow(1));
+    CHECK(panel.selection() == selectionOf(0, 1));
+}
+
+namespace
+{
     model::Item searchedRow(std::string text)
     {
         return model::Setting{ .type = model::SettingType::Switcher, .text = std::move(text), .help = "What it does.", .valueOptions = {} };

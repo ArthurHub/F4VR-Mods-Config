@@ -21,13 +21,14 @@ namespace mods_config::ui
     /**
      * Draws the field at a place, in a width, as the framework's search field: idle "Search 11 mods", or the query, then
      * how many settings match and Clear while it has one. A press edits it on the framework's live text input, and the
-     * query is its text as it is typed, which a physical keyboard's Escape keeps.
+     * query is its text as it is typed, which a physical keyboard's Escape keeps. `start` edits it as a press does, for
+     * flat's Ctrl+F.
      */
-    SearchDrawn SearchField::draw(const ImVec2& pos, const float width, const std::size_t mods, const std::optional<std::size_t> matches)
+    SearchDrawn SearchField::draw(const ImVec2& pos, const float width, const std::size_t mods, const std::optional<std::size_t> matches, const bool start)
     {
         _queryId = ImGui::GetID(QUERY_ID);
         const auto placeholder = common::pluralText("searchField.placeholder", mods, mods);
-        auto field = controls::searchField(QUERY_ID, pos, width, _query, { .placeholder = placeholder, .count = matches });
+        auto field = controls::searchField(QUERY_ID, pos, width, _query, { .placeholder = placeholder, .count = matches, .start = start });
         if (field.write) {
             _query = std::move(*field.write);
         }

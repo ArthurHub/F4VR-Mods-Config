@@ -186,7 +186,7 @@ $flatHelpControls.openClose.text	{}, um das Menü zu öffnen oder zu schließen.
 $flatHelpControls.point.text	Mit der Maus wählst du aus, mit dem Mausrad scrollst du. Solange das Menü offen ist, erhält das Spiel weder die Maustasten noch die Tasten, und es läuft weiter.
 $flatHelpControls.back.text	Drücke Esc, um ein Popup zu schließen, eine Bearbeitung abzubrechen oder eine Seite zurückzugehen. Von der Hilfe aus kehrst du zu deiner vorherigen Seite zurück. Auf der Startseite schließt es das Menü.
 $flatHelpControls.type	Tippen
-$flatHelpControls.type.text	Wähle ein Textfeld und tippe mit der Tastatur.
+$flatHelpControls.type.text	Wähle ein Textfeld und tippe mit der Tastatur. Drücke Strg+F, um die Mods zu durchsuchen.
 $flatHelpControls.minimize.text	Wähle – in der Titelleiste, um das Menü auszublenden, während du Änderungen im Spiel ansiehst. Deine aktuelle Seite und ungespeicherte Änderungen bleiben erhalten. {}, um es zurückzuholen und seine Werte zu aktualisieren.
 $flatHelpControls.minimizeKey.text	Wähle – in der Titelleiste oder drücke {}, um das Menü auszublenden, während du Änderungen im Spiel ansiehst. Deine aktuelle Seite und ungespeicherte Änderungen bleiben erhalten. Drücke sie erneut, um es zurückzuholen und seine Werte zu aktualisieren.
 

@@ -86,6 +86,13 @@ namespace mods_config::ui
         void setStore(model::Source source, model::Store* store);
         void setTreeWidth(float width);
         void setTreeResized(std::function<void(float width)> resized);
+
+        // Ctrl+F starts the search field's edit, on flat, where a physical keyboard types
+        void setSearchShortcut(const bool on)
+        {
+            _searchShortcut = on;
+        }
+
         bool select(const Selection& selection);
         std::vector<Crumb> breadcrumbs() const;
         bool pressCrumb(const CrumbTarget& target);
@@ -268,6 +275,7 @@ namespace mods_config::ui
         Selection existing(const Selection& selection) const;
         Selection available(const Selection& selection) const;
         bool hasUnsavedChanges() const;
+        bool searchShortcutPressed() const;
         bool show(const Selection& shown);
         model::Page* shownPage();
         bool readContentAgain();
@@ -333,6 +341,9 @@ namespace mods_config::ui
         // keeps the gap beside it still
         float _treeWidth = theme::NAV_WIDTH;
         std::function<void(float width)> _treeResized;
+
+        // Ctrl+F starts the search field's edit
+        bool _searchShortcut = false;
         ModPage _modPage;
         HelpLine _helpLine;
 

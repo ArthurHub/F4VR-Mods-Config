@@ -186,7 +186,7 @@ $flatHelpControls.openClose.text	{} pour ouvrir ou fermer le menu. Cela restaure
 $flatHelpControls.point.text	Utilisez la souris pour sélectionner et la molette pour faire défiler. Tant que le menu est ouvert, le jeu ne reçoit ni les boutons de la souris ni les touches, et il continue de tourner.
 $flatHelpControls.back.text	Appuyez sur Échap pour fermer une fenêtre, annuler une modification ou revenir d'une page. Depuis l'Aide, cela ramène à votre page précédente. Depuis la page d'accueil, cela ferme le menu.
 $flatHelpControls.type	Saisir
-$flatHelpControls.type.text	Sélectionnez un champ de texte et tapez au clavier.
+$flatHelpControls.type.text	Sélectionnez un champ de texte et tapez au clavier. Appuyez sur Ctrl+F pour rechercher dans les mods.
 $flatHelpControls.minimize.text	Sélectionnez – dans la barre de titre pour cacher le menu pendant que vous examinez les changements en jeu. Votre page actuelle et vos modifications non enregistrées sont conservées. {} pour le faire revenir et actualiser ses valeurs.
 $flatHelpControls.minimizeKey.text	Sélectionnez – dans la barre de titre ou appuyez sur {} pour cacher le menu pendant que vous examinez les changements en jeu. Votre page actuelle et vos modifications non enregistrées sont conservées. Appuyez de nouveau dessus pour le faire revenir et actualiser ses valeurs.
 

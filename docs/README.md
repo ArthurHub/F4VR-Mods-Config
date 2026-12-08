@@ -91,7 +91,7 @@ Mods Config FO4 runs in Fallout 4 1.10.163, 1.10.984 and 1.11.240. The menu is a
 - **Select and scroll:** the mouse selects and the wheel scrolls. While the menu is open, the game gets neither the mouse buttons nor the keys.
 - **Back:** **Esc** closes a popup, cancels an edit, or goes back a page. From the front page it closes the menu.
 - **Gamepad:** the right stick moves the cursor, **A** or **RT** presses, **B** goes back, and the left stick scrolls, and steps a slider or a choice pushed to a side. The pause menu's **MODS CONFIG FO4** opens the menu.
-- **Type:** select a text field and type.
+- **Type:** select a text field and type. **Ctrl** + **F** starts a search of the mods, as a click on the search field does.
 - **Move and resize:** drag the window by its empty space to move it, and by its bottom corners to resize it. Drag the gap beside the mod list to widen the list.
 - **Minimize:** **–** in the title bar hides the menu and keeps your page and edits. **Shift** + **Home** does it too. A small badge at the top right says it is there, and the open key or **Shift** + **Home** brings it back. The **Panel** page sets another minimize key.
 - **MCM hotkeys:** in a loaded game, press a hotkey's key in its row, then press the new key, and Save. MCM binds it, as its own menu does. **MCM Hotkeys** in the list has every MCM mod's hotkeys on one page, by mod.

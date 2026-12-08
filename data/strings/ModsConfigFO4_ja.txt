@@ -186,7 +186,7 @@ $flatHelpControls.openClose.text	{}と、メニューを開閉します。最小
 $flatHelpControls.point.text	マウスで選択し、ホイールでスクロールします。メニューを開いている間、マウスボタンとキーはゲームに渡らず、ゲームは動き続けます。
 $flatHelpControls.back.text	Escを押すと、ポップアップを閉じたり、編集をキャンセルしたり、1ページ戻ったりします。ヘルプからは前のページに戻ります。トップページではメニューを閉じます。
 $flatHelpControls.type	入力
-$flatHelpControls.type.text	テキスト欄を選び、キーボードで入力します。
+$flatHelpControls.type.text	テキスト欄を選び、キーボードで入力します。Ctrl+F でMODを検索します。
 $flatHelpControls.minimize.text	タイトルバーの – を選ぶと、ゲーム内で変更を確かめる間、メニューを隠せます。現在のページと未保存の編集は保持されます。{}と、メニューが戻り、値が更新されます。
 $flatHelpControls.minimizeKey.text	タイトルバーの – を選ぶか{}を押すと、ゲーム内で変更を確かめる間、メニューを隠せます。現在のページと未保存の編集は保持されます。もう一度押すと、メニューが戻り、値が更新されます。
 

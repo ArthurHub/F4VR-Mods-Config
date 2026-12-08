@@ -741,6 +741,7 @@ namespace mods_config::menu
         _fullPanel.setTreeResized([this](const float width) {
             _treeWidthToSave = width;
         });
+        _fullPanel.setSearchShortcut(true);
 #endif
         _fullPanel.setLeftHanded(leftHanded);
         _fullPanel.setTreeWidth(g_config.treeWidth * imgui::CANVAS_PIXELS_PER_UNIT);

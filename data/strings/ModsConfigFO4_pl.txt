@@ -187,7 +187,7 @@ $flatHelpControls.openClose.text	{}, aby otworzyć lub zamknąć menu. To przywr
 $flatHelpControls.point.text	Myszą wybierasz, a kółkiem przewijasz. Gdy menu jest otwarte, gra nie dostaje przycisków myszy ani klawiszy i dalej działa.
 $flatHelpControls.back.text	Naciśnij Esc, aby zamknąć okienko, anulować edycję lub cofnąć się o stronę. Z Pomocy wraca do poprzedniej strony. Na stronie głównej zamyka menu.
 $flatHelpControls.type	Pisanie
-$flatHelpControls.type.text	Wybierz pole tekstowe i pisz na klawiaturze.
+$flatHelpControls.type.text	Wybierz pole tekstowe i pisz na klawiaturze. Naciśnij Ctrl+F, aby przeszukać mody.
 $flatHelpControls.minimize.text	Wybierz – na pasku tytułu, aby ukryć menu i obejrzeć zmiany w grze. Bieżąca strona i niezapisane zmiany zostają zachowane. {}, aby je przywrócić i odświeżyć wartości.
 $flatHelpControls.minimizeKey.text	Wybierz – na pasku tytułu lub naciśnij {}, aby ukryć menu i obejrzeć zmiany w grze. Bieżąca strona i niezapisane zmiany zostają zachowane. Naciśnij go ponownie, aby je przywrócić i odświeżyć wartości.
 

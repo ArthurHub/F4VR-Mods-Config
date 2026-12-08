@@ -186,7 +186,7 @@ $flatHelpControls.openClose.text	{} para abrir ou fechar o menu. Isso também re
 $flatHelpControls.point.text	Use o mouse para selecionar e a roda para rolar. Enquanto o menu está aberto, o jogo não recebe os botões do mouse nem as teclas, e continua rodando.
 $flatHelpControls.back.text	Pressione Esc para fechar uma janela, cancelar uma edição ou voltar uma página. Na Ajuda, volta à sua página anterior. Na página inicial, fecha o menu.
 $flatHelpControls.type	Digitar
-$flatHelpControls.type.text	Selecione um campo de texto e digite com o teclado.
+$flatHelpControls.type.text	Selecione um campo de texto e digite com o teclado. Pressione Ctrl+F para buscar nos mods.
 $flatHelpControls.minimize.text	Selecione – na barra de título para esconder o menu enquanto confere as mudanças no jogo. Sua página atual e as alterações não salvas são preservadas. {} para trazê-lo de volta e atualizar seus valores.
 $flatHelpControls.minimizeKey.text	Selecione – na barra de título ou pressione {} para esconder o menu enquanto confere as mudanças no jogo. Sua página atual e as alterações não salvas são preservadas. Pressione-a de novo para trazê-lo de volta e atualizar seus valores.
 
