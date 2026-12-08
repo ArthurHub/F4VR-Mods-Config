@@ -265,6 +265,10 @@ $keyConflict.replace.text	Reemplazar quitará la tecla del otro atajo.
 $keyConflict.bindAnyway	Asignar igualmente
 $keyConflict.replace	Reemplazar
 
+; MCM Hotkeys
+$mcmHotkeys.name	Atajos de MCM
+$mcmHotkeys.help	Todos los atajos de MCM, por mod. Asigna una tecla aquí o en la página de su mod.
+
 ; A dialog
 $dialogButton.cancel	Cancelar
 

@@ -265,6 +265,10 @@ $keyConflict.replace.text	置き換えると、もう一方のホットキーの
 $keyConflict.bindAnyway	それでも割り当てる
 $keyConflict.replace	置き換える
 
+; MCM Hotkeys
+$mcmHotkeys.name	MCM ホットキー
+$mcmHotkeys.help	すべての MCM ホットキーを Mod ごとに表示します。ここか、その Mod のページでキーを割り当てます。
+
 ; A dialog
 $dialogButton.cancel	キャンセル
 

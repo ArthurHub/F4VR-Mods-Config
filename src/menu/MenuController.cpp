@@ -10,6 +10,7 @@
 #include "Config.h"
 #include "core/imgui/ImGuiCanvas.h"
 #include "core/perf/Perf.h"
+#include "mcm/McmHotkeys.h"
 #include "model/Languages.h"
 #include "spec/ConfigSpecLoader.h"
 #include "ui/MenuControls.h"
@@ -291,12 +292,20 @@ namespace mods_config::menu
 
     /**
      * The mods the menu lists, the texts of the game's language they were read with, which a config spec is read
-     * again with from its live copy, and the shipped table of their categories.
+     * again with from its live copy, and the shipped table of their categories. Where the setup asks for it, the MCM
+     * Hotkeys entry is listed with them.
      */
     void MenuController::setMods(std::vector<model::Mod> mods, model::Translations translations, model::CategoryTable categories)
     {
         // the textures are kept by the pixels of the mods that are replaced
         _port.dropImageTextures();
+
+        if (_setup.mcmHotkeys) {
+            if (auto entry = mcm::hotkeysEntry(_setup.mcm, mods)) {
+                logger::info("MCM Hotkeys lists the hotkeys of {} mods", entry->frontPage.items.size());
+                mods.push_back(std::move(*entry));
+            }
+        }
 
         // the rows of the Categories page of the mod's own config spec, which its client gives, take their options
         // from its own client, which only the controller that owns the client adds them to

@@ -268,6 +268,10 @@ $keyConflict.replace.text	Replacing will unbind the other hotkey.
 $keyConflict.bindAnyway	Bind anyway
 $keyConflict.replace	Replace
 
+; MCM Hotkeys, the tree's entry of every MCM mod's hotkeys, in flat Fallout 4
+$mcmHotkeys.name	MCM Hotkeys
+$mcmHotkeys.help	Every MCM hotkey, by mod. Bind a key here or on its mod's page.
+
 ; A dialog
 $dialogButton.cancel	Cancel
 

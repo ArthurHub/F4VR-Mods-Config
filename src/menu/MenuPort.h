@@ -40,6 +40,9 @@ namespace mods_config::menu
         std::filesystem::path categories;
 
         spec::PluginChecks plugins;
+
+        // the tree lists MCM Hotkeys, every MCM mod's hotkeys on one page: on flat alone, as VR binds none
+        bool mcmHotkeys = false;
     };
 
     /**

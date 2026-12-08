@@ -265,6 +265,10 @@ $keyConflict.replace.text	Substituir vai remover a tecla da outra tecla de atalh
 $keyConflict.bindAnyway	Atribuir mesmo assim
 $keyConflict.replace	Substituir
 
+; MCM Hotkeys
+$mcmHotkeys.name	Teclas de atalho do MCM
+$mcmHotkeys.help	Todas as teclas de atalho do MCM, por mod. Atribua uma tecla aqui ou na página do mod.
+
 ; A dialog
 $dialogButton.cancel	Cancelar
 

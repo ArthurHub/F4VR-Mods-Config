@@ -95,9 +95,10 @@ namespace mods_config::mcm
 
         std::size_t dirtyCount() const override;
 
+        // but for the MCM Hotkeys entry, whose rows are all hotkeys, which wait for a Save
         bool writesChangesAtOnce() const override
         {
-            return true;
+            return _writesAtOnce;
         }
 
         // a value that is no value of its setting is not set
@@ -203,6 +204,7 @@ namespace mods_config::mcm
 
         // the name of the mod that is selected, as MCM has it. Empty with none
         std::string _modName;
+        bool _writesAtOnce = true;
 
         // the ModSettings of the mod that is selected, as MCM's files had them when they were last read, with
         // those that were set since

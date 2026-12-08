@@ -20,6 +20,7 @@ add_executable(${PROJECT_NAME}_linked_tests
   linked/api/NativeClientsTests.cpp
   linked/mcm/FallUITranslationsTests.cpp
   linked/mcm/McmGameTextsTests.cpp
+  linked/mcm/McmHotkeysTests.cpp
   linked/mcm/McmLoaderTests.cpp
   linked/mcm/McmStoreTests.cpp
   linked/mcm/SwfImagesTests.cpp
@@ -101,6 +102,7 @@ add_executable(${PROJECT_NAME}_linked_tests
   ${SOURCE_DIR}/mcm/FallUITranslations.cpp
   ${SOURCE_DIR}/mcm/McmConfigImages.cpp
   ${SOURCE_DIR}/mcm/McmGameTexts.cpp
+  ${SOURCE_DIR}/mcm/McmHotkeys.cpp
   ${SOURCE_DIR}/mcm/McmKeybinds.cpp
   ${SOURCE_DIR}/mcm/McmLoader.cpp
   ${SOURCE_DIR}/mcm/McmModSettings.cpp

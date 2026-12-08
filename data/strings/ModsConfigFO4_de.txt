@@ -265,6 +265,10 @@ $keyConflict.replace.text	Ersetzen hebt die Belegung des anderen Hotkeys auf.
 $keyConflict.bindAnyway	Trotzdem belegen
 $keyConflict.replace	Ersetzen
 
+; MCM Hotkeys
+$mcmHotkeys.name	MCM-Hotkeys
+$mcmHotkeys.help	Alle MCM-Hotkeys, nach Mod. Binde eine Taste hier oder auf der Seite ihrer Mod.
+
 ; A dialog
 $dialogButton.cancel	Abbrechen
 

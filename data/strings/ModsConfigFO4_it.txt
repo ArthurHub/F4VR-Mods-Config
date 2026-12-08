@@ -265,6 +265,10 @@ $keyConflict.replace.text	Sostituire rimuoverà il tasto dall'altra scorciatoia.
 $keyConflict.bindAnyway	Associa comunque
 $keyConflict.replace	Sostituisci
 
+; MCM Hotkeys
+$mcmHotkeys.name	Scorciatoie MCM
+$mcmHotkeys.help	Tutte le scorciatoie MCM, per mod. Assegna un tasto qui o nella pagina della sua mod.
+
 ; A dialog
 $dialogButton.cancel	Annulla
 

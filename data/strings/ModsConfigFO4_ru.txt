@@ -266,6 +266,10 @@ $keyConflict.replace.text	Замена снимет клавишу с друго
 $keyConflict.bindAnyway	Все равно привязать
 $keyConflict.replace	Заменить
 
+; MCM Hotkeys
+$mcmHotkeys.name	Горячие клавиши MCM
+$mcmHotkeys.help	Все горячие клавиши MCM по модам. Назначьте клавишу здесь или на странице мода.
+
 ; A dialog
 $dialogButton.cancel	Отмена
 

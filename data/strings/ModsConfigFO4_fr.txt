@@ -265,6 +265,10 @@ $keyConflict.replace.text	Remplacer retirera la touche de l'autre raccourci.
 $keyConflict.bindAnyway	Associer quand même
 $keyConflict.replace	Remplacer
 
+; MCM Hotkeys
+$mcmHotkeys.name	Raccourcis MCM
+$mcmHotkeys.help	Tous les raccourcis MCM, par mod. Assignez une touche ici ou sur la page de son mod.
+
 ; A dialog
 $dialogButton.cancel	Annuler
 

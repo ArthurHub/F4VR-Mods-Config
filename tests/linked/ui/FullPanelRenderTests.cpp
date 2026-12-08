@@ -28,6 +28,7 @@
 #include "TestFiles.h"
 #include "TestGlobals.h"
 #include "TestIniSettings.h"
+#include "TestKeybinds.h"
 #include "TestOwnConfigSpec.h"
 #include "TestPanel.h"
 #include "TestProperties.h"
@@ -35,6 +36,7 @@
 #include "Theme.h"
 #include "core/common/CommonUtils.h"
 #include "core/render/CjkFonts.h"
+#include "mcm/McmHotkeys.h"
 #include "mcm/McmLoader.h"
 #include "mcm/McmStore.h"
 #include "model/TextMarkup.h"
@@ -2029,6 +2031,40 @@ TEST_CASE("FullPanel render: the keys of a mod's hotkeys", "[.render]")
         panel.select({ .mod = 0, .page = {} });
         WARN("Saved " << renderToFile(panel, available ? "hotkeys" : "hotkeys-not-available", pageRow(available ? 0 : 4)));
     }
+}
+
+TEST_CASE("FullPanel render: MCM Hotkeys, every MCM mod's hotkeys by mod, with a key picked", "[.render]")
+{
+    const test_keybinds::TestKeybinds mcmKeys;
+    const test_files::TempFolder files;
+    files.write("Config/Lamp/keybinds.json", R"({ "modName": "Lamp", "keybinds": [
+        { "id": "Toggle", "desc": "Toggle the lamp", "action": { "type": "RunConsoleCommand", "command": "tgm" } },
+        { "id": "Brighter", "desc": "Make the lamp brighter", "action": { "type": "RunConsoleCommand", "command": "tgm" } }
+    ] })");
+    files.write("Config/Radio/keybinds.json", R"({ "modName": "Radio", "keybinds": [
+        { "id": "Toggle", "desc": "Toggle the radio", "action": { "type": "RunConsoleCommand", "command": "tgm" } },
+        { "id": "Next", "desc": "Next station", "action": { "type": "RunConsoleCommand", "command": "tgm" } }
+    ] })");
+    files.write("Settings/Keybinds.json", R"({ "version": 1, "keybinds": [
+        { "keycode": 71, "modifiers": 0, "modName": "Lamp", "id": "Toggle" },
+        { "keycode": 72, "modifiers": 2, "modName": "Radio", "id": "Toggle" },
+        { "keycode": 260, "modifiers": 0, "modName": "Radio", "id": "Next" }
+    ] })");
+    model::Mod lamp{ .name = "Lamp", .displayName = "Lamp", .frontPage = {}, .pages = {} };
+    lamp.frontPage.items.push_back(model::Hotkey{ .id = "Toggle", .text = "Toggle", .help = "Turns the lamp on and off." });
+    model::Mod radio{ .name = "Radio", .displayName = "Radio", .frontPage = {}, .pages = {} };
+    auto entry = mcm::hotkeysEntry(files.path, { lamp, radio });
+    REQUIRE(entry);
+    mcm::McmStore store(files.path);
+
+    FullPanel panel;
+    panel.setStore(model::Source::Mcm, &store);
+    panel.setMods({ std::move(lamp), std::move(radio), std::move(*entry) });
+    const auto place = static_cast<std::size_t>(std::ranges::find(panel.mods(), "MCM Hotkeys", &model::Mod::displayName) - panel.mods().begin());
+    panel.select({ .mod = place, .page = {} });
+    const auto& brighter = std::get<model::Hotkey>(std::get<model::Group>(panel.mods()[place].frontPage.items[0]).items[1]);
+    REQUIRE(store.setHotkey(brighter, { .keyCode = 66, .modifiers = 0 }));
+    WARN("Saved " << renderToFile(panel, "mcm-hotkeys", pageRow(1)));
 }
 
 TEST_CASE("FullPanel render: the texts of a mod's text inputs, and the controls the menu does not have", "[.render]")

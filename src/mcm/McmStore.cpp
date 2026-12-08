@@ -11,6 +11,7 @@
 #include <unordered_set>
 #include <variant>
 
+#include "McmHotkeys.h"
 #include "core/common/CommonUtils.h"
 #include "core/perf/Perf.h"
 #include "model/Colors.h"
@@ -392,6 +393,7 @@ namespace mods_config::mcm
     {
         close();
         _modName = mod.name;
+        _writesAtOnce = mod.name != HOTKEYS_ENTRY_NAME;
         _modSettings.load(_mcmFolder, mod.name);
         std::map<std::string, std::string, std::less<>> hotkeyMods{ { lowerText(mod.name), mod.name } };
         addHotkeyMods(mod.frontPage.items, hotkeyMods);
@@ -439,6 +441,7 @@ namespace mods_config::mcm
             sendEvent("OnMCMMenuClose|" + _modName);
         }
         _modName.clear();
+        _writesAtOnce = true;
         _modSettings.load({}, {});
         _keybinds.clear();
         _options.clear();

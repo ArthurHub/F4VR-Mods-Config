@@ -265,6 +265,10 @@ $keyConflict.replace.text	替换将解除另一个快捷键的绑定。
 $keyConflict.bindAnyway	仍然绑定
 $keyConflict.replace	替换
 
+; MCM Hotkeys
+$mcmHotkeys.name	MCM 快捷键
+$mcmHotkeys.help	所有 MCM 快捷键，按模组列出。可在此处或其模组的页面绑定按键。
+
 ; A dialog
 $dialogButton.cancel	取消
 

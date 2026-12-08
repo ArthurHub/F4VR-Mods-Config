@@ -532,6 +532,7 @@ namespace mods_config::devbench
                             const auto key = store.hotkey(it);
                             return { { "kind", "hotkey" },
                                 { "id", it.id },
+                                { "modName", it.modName },
                                 { "text", it.text },
                                 { "help", it.help },
                                 { "value", valueToJson(key.value) },

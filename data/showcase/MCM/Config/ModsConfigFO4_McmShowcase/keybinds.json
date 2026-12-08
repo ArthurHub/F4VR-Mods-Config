@@ -15,6 +15,11 @@
       "id": "TestHotkeyB",
       "desc": "MCM Showcase: a hotkey with modifiers",
       "action": { "type": "CallGlobalFunction", "script": "Debug", "function": "Notification", "params": ["MCM Showcase: the hotkey with modifiers ran"] }
+    },
+    {
+      "id": "TestHotkeyNoRow",
+      "desc": "MCM Showcase: a hotkey no page shows, bound in MCM Hotkeys",
+      "action": { "type": "CallGlobalFunction", "script": "Debug", "function": "Notification", "params": ["MCM Showcase: the hotkey no page shows ran"] }
     }
   ]
 }

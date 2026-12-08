@@ -266,6 +266,10 @@ $keyConflict.replace.text	Zastąpienie usunie klawisz z drugiego skrótu.
 $keyConflict.bindAnyway	Przypisz mimo to
 $keyConflict.replace	Zastąp
 
+; MCM Hotkeys
+$mcmHotkeys.name	Skróty MCM
+$mcmHotkeys.help	Wszystkie skróty MCM, według modów. Przypisz klawisz tutaj lub na stronie jego moda.
+
 ; A dialog
 $dialogButton.cancel	Anuluj
 

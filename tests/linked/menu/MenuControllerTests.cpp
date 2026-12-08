@@ -16,6 +16,7 @@
 #include "TestFiles.h"
 #include "TestMenuPort.h"
 #include "core/common/CommonUtils.h"
+#include "mcm/McmHotkeys.h"
 #include "menu/MenuController.h"
 #include "spec/ConfigSpecLoader.h"
 
@@ -896,4 +897,22 @@ TEST_CASE("MenuController: the config specs read again for a language replace th
     menu.changeScale();
     menu.frame();
     CHECK(common::fEqual(menu.scale(), 0.5f));
+}
+
+TEST_CASE("MenuController: the MCM Hotkeys entry is listed where the setup asks for it, as on flat, and an MCM mod has hotkeys")
+{
+    const test_files::TempFolder folder;
+    folder.write("Data/MCM/Config/Lamp/keybinds.json", R"({ "modName": "Lamp", "keybinds": [
+        { "id": "Toggle", "desc": "Toggle the lamp", "action": { "type": "RunConsoleCommand", "command": "tgm" } }
+    ] })");
+    for (const bool asked : { false, true }) {
+        RecordingMenuPort port;
+        menu::MenuController controller{ port, { .mcm = folder.path / "Data" / "MCM", .categories = folder.path / "Categories.toml", .mcmHotkeys = asked } };
+        controller.setMods({ configSpecOf(OTHER_MOD) }, {}, {});
+        const auto listed = std::ranges::any_of(controller.mods(), [](const model::Mod& mod) {
+            return mod.name == mcm::HOTKEYS_ENTRY_NAME;
+        });
+        CHECK(listed == asked);
+        CHECK(controller.mods().size() == (asked ? 2u : 1u));
+    }
 }

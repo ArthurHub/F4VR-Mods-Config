@@ -35,6 +35,7 @@ namespace mods_config::mcm
         std::optional<model::HotkeyKey> key(std::string_view id) const;
         std::vector<std::string> ids() const;
         const std::string* mcmId(std::string_view id) const;
+        const std::string* description(std::string_view id) const;
 
         // the mod's name as its keybinds.json has it, which MCM's calls take. Empty with no hotkeys
         const std::string& modName() const
@@ -50,16 +51,20 @@ namespace mods_config::mcm
         }
 
     private:
-        // the key of each hotkey the mod has, by its id in small letters, its name, and its id as the mod's keybinds.json
-        // has it. No key for one with none
+        // the key of each hotkey the mod has, by its id in small letters, its name, and its id and `desc` as the mod's
+        // keybinds.json has them. No key for one with none
         struct Bound
         {
             model::HotkeyKey key;
             std::string name;
             std::string id;
+            std::string description;
         };
 
         std::map<std::string, Bound, std::less<>> _keys;
+
+        // the ids of the hotkeys in small letters, in the order of the mod's keybinds.json
+        std::vector<std::string> _order;
         std::string _modName;
 
         // the name of the mod's folder in MCM's `Config` it was loaded by

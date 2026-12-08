@@ -96,6 +96,7 @@ namespace mods_config::mcm
     void McmKeybinds::load(const std::filesystem::path& mcmFolder, const std::string_view modName)
     {
         _keys.clear();
+        _order.clear();
         _modName.clear();
         _folderName = modName;
         if (mcmFolder.empty()) {
@@ -111,7 +112,11 @@ namespace mods_config::mcm
             const auto id = getText(keybind, "id");
             const auto action = keybind.find("action");
             if (!id.empty() && action != keybind.end() && std::ranges::contains(ACTION_TYPES, getText(*action, "type"))) {
-                _keys.insert_or_assign(toLower(id), Bound{ .key = {}, .name = keyName(0, 0), .id = id });
+                auto lower = toLower(id);
+                if (!_keys.contains(lower)) {
+                    _order.push_back(lower);
+                }
+                _keys.insert_or_assign(std::move(lower), Bound{ .key = {}, .name = keyName(0, 0), .id = id, .description = getText(keybind, "desc") });
             }
         }
 
@@ -171,15 +176,25 @@ namespace mods_config::mcm
     }
 
     /**
-     * The ids of the mod's hotkeys, as its keybinds.json has them.
+     * The ids of the mod's hotkeys, as its keybinds.json has them and in its order.
      */
     std::vector<std::string> McmKeybinds::ids() const
     {
         std::vector<std::string> ids;
-        for (const auto& bound : _keys | std::views::values) {
-            ids.push_back(bound.id);
+        for (const auto& lower : _order) {
+            ids.push_back(_keys.at(lower).id);
         }
         return ids;
+    }
+
+    /**
+     * What the mod's keybinds.json says a hotkey does, its `desc`, by its id in any letter case. Empty for none, and none
+     * for a hotkey the mod does not have.
+     */
+    const std::string* McmKeybinds::description(const std::string_view id) const
+    {
+        const auto found = _keys.find(toLower(id));
+        return found != _keys.end() ? &found->second.description : nullptr;
     }
 
     /**

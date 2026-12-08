@@ -79,7 +79,12 @@ namespace mods_config
             .configSpecs = spec::CONFIG_SPEC_FOLDER,
             .liveCopies = modFolder + R"(\Dev)",
             .categories = modFolder + R"(\Categories.toml)",
-            .plugins = spec::gamePluginChecks() };
+            .plugins = spec::gamePluginChecks(),
+#ifdef ENABLE_FALLOUT_VR
+            .mcmHotkeys = false };
+#else
+            .mcmHotkeys = true };
+#endif
     }
 
     /**
