@@ -44,11 +44,11 @@ namespace test_panel
     /**
      * One frame of a content the panel's size, as the framework's canvas draws it: the panel's background and its
      * border, and the content inside its padding. The pointer is where the ray is on the panel, and it is pressed while
-     * the trigger is held.
+     * the trigger is held. What the framework draws over the content, as the corner's grip, is `chrome`.
      */
-    inline void drawContentFrame(const std::function<void()>& content, const ImVec2 pointer, const bool pressed = false)
+    inline void drawContentFrame(const std::function<void()>& content, const ImVec2 pointer, const bool pressed = false, const std::function<void()>& chrome = {})
     {
-        f4cf::test::drawCanvasFrame(content, pointer, pressed);
+        f4cf::test::drawCanvasFrame(content, pointer, pressed, chrome);
         // ImGui only counts a user error in a Release build, and shows it in a tooltip of the next frame
         CHECK(GImGui->ErrorCountCurrentFrame == 0);
     }
@@ -56,14 +56,15 @@ namespace test_panel
     /**
      * One frame of the panel, as `drawContentFrame` draws a content.
      */
-    inline void drawFrame(ui::FullPanel& panel, const ImVec2 pointer, const bool pressed = false)
+    inline void drawFrame(ui::FullPanel& panel, const ImVec2 pointer, const bool pressed = false, const std::function<void()>& chrome = {})
     {
         drawContentFrame(
             [&panel] {
                 panel.draw();
             },
             pointer,
-            pressed);
+            pressed,
+            chrome);
     }
 
     // the tree's header, the search field, as ModTree.cpp has it

@@ -71,7 +71,7 @@ Install its own [Nexus Mods](https://www.nexusmods.com/fallout4/mods/110946) pac
 
 ## Usage
 
-Press in both thumbsticks and hold them to open the menu. Point at it with either hand: the trigger presses and the thumbstick scrolls. Tap the grip to go back, and hold it to move the menu. **? Help** in the title bar shows how the menu works, with the buttons your config has.
+Press in both thumbsticks and hold them to open the menu. Point at it with either hand: the trigger presses and the thumbstick scrolls. Tap the grip to go back, and hold it to move the menu; hold the trigger on its bottom right corner to resize it. **? Help** in the title bar shows how the menu works, with the buttons your config has.
 
 The menu's own settings are in its list too: pick **Mods Config FO4 VR**. They are kept in `Documents\My Games\Fallout4VR\Mods_Config\ModsConfigFO4VR\ModsConfigFO4VR.toml`, which the running game reloads as you save it.
 

@@ -73,6 +73,11 @@ namespace mods_config
         g_config.saveFlatPanel(shares);
     }
 
+    void GameMenuBase::savePanelSize(const float width, const float height)
+    {
+        g_config.savePanelSize(width, height);
+    }
+
     std::chrono::system_clock::time_point GameMenuBase::now()
     {
         return std::chrono::system_clock::now();
@@ -100,6 +105,7 @@ namespace mods_config
                           .exitPressed = std::move(handlers.exitPressed),
                           .drawBadge = std::move(handlers.drawMinimized),
                           .windowChanged = std::move(handlers.windowChanged),
+                          .panelResized = std::move(handlers.panelResized),
                           .keyAwaited = std::move(handlers.waitingForKey) },
             g_config.panel);
         applyInputLook();

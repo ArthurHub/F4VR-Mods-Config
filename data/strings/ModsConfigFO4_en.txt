@@ -175,6 +175,8 @@ $helpControls.back	Back
 $helpControls.back.text	{} while pointing at the menu to close a popup, cancel an edit, or go back one page. From Help, it returns to your previous page. From the front page, it closes the menu.
 $helpControls.move	Move the menu
 $helpControls.move.text	{} while pointing at the menu to grab it. Move your hand to reposition it, then release.
+$helpControls.resize	Resize the menu
+$helpControls.resize.text	Point at the menu's bottom right corner, hold the trigger and move your hand to resize it. A larger menu shows more of a page, with its text the same size.
 $helpControls.recenter	Recenter
 $helpControls.recenter.text	{} to bring the menu in front of you. It also returns automatically if you move too far away.
 $helpControls.navigate	Navigate pages
@@ -778,9 +780,9 @@ $ownSpec.section.layoutAndScrolling.help	How much the menu shows, with its text 
 $ownSpec.pointer.scrollSpeed	Scroll speed
 $ownSpec.pointer.scrollSpeed.help	How fast the thumbstick of the hand that points scrolls the menu, in lines a second when pushed all the way. 0 is no scrolling.
 $ownSpec.panel.panelWidth	Width
-$ownSpec.panel.panelWidth.help	The room the menu has for its rows, across. A wider menu shows more of a row.
+$ownSpec.panel.panelWidth.help	The room the menu has for its rows, across. A wider menu shows more of a row. Or drag the menu's bottom right corner with the trigger.
 $ownSpec.panel.panelHeight	Height
-$ownSpec.panel.panelHeight.help	The room the menu has for its rows, up and down. A higher menu shows more of a page.
+$ownSpec.panel.panelHeight.help	The room the menu has for its rows, up and down. A higher menu shows more of a page. Or drag the menu's bottom right corner with the trigger.
 $ownSpec.panel.treeWidth	Mod list width
 $ownSpec.panel.treeWidth.help	How wide the list of mods on the left is. Widen it if your mods' names are cut short.
 $ownSpec.section.placement	Placement
@@ -818,6 +820,7 @@ $ownSpec.panel.treeWidth.flat	Tree width
 $ownSpec.panel.treeWidth.help.flat	How wide the list of mods on the left is. Widen it if your mods' names are cut short. Dragging the gap beside it with the mouse sets it too.
 $ownSpec.button.resetWindow	Reset size and place
 $ownSpec.button.resetWindow.help	Puts the window back in the middle of the screen at its first size, and the list of mods at its first width. Save keeps it.
+$ownSpec.button.resetPanel.help	Puts each setting above back at its first value, and the menu in front of you. Save keeps it.
 $ownSpec.button.reset	Reset
 $ownSpec.section.gamepad	Gamepad
 $ownSpec.section.gamepad.help	With a gamepad, the right stick moves the cursor, A or RT presses, B goes back, X clears a key, Y searches the mods, and the left stick scrolls, and steps a slider pushed to a side.
@@ -826,6 +829,7 @@ $ownSpec.gamepad.cursorSpeed.help	How fast the right stick moves the cursor push
 $ownSpec.gamepad.scrollSpeed	Scroll speed
 $ownSpec.gamepad.scrollSpeed.help	How fast the left stick scrolls pushed all the way, in lines of text a second.
 $ownSpec.section.bindings	Bindings
+$ownSpec.section.pauseMenu	Pause menu
 $ownSpec.main.openMenuBinding	Open the menu
 $ownSpec.main.openMenuBinding.help	Opens and closes this menu. With FRIK installed, FRIK's own config no longer opens with it.
 $ownSpec.main.backBinding	Back

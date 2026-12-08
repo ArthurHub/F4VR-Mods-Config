@@ -25,15 +25,18 @@ namespace
 
     /**
      * The menu's panel where the config has no key: the framework's, in a larger layout, 30 by 16 units. A panel smaller
-     * than 16 by 10 has no room for the tree of the mods beside a page, and for the title bar and the footer.
+     * than 16 by 10 has no room for the tree of the mods beside a page, and for the title bar and the footer; one larger
+     * than 55 by 35 is more than the eyes take in at its distance.
      */
     f4cf::imgui::PanelSettings panelDefaults()
     {
         f4cf::imgui::PanelSettings defaults;
-        defaults.width = 30.0f;
-        defaults.height = 16.0f;
+        defaults.width = mods_config::PANEL_WIDTH_DEFAULT;
+        defaults.height = mods_config::PANEL_HEIGHT_DEFAULT;
         defaults.minWidth = 16.0f;
         defaults.minHeight = 10.0f;
+        defaults.maxWidth = 55.0f;
+        defaults.maxHeight = 35.0f;
         return defaults;
     }
 
@@ -81,7 +84,7 @@ namespace mods_config
         // would have less room than its controls take
         treeWidth = (std::max)(panelSection["fTreeWidth"].value_or(TREE_WIDTH_DEFAULT), 4.0f);
         categoriesMinMods = (std::max)(panelSection["iCategoriesMinMods"].value_or(model::CATEGORIES_MIN_MODS_DEFAULT), 0);
-        panelBackgroundOpacity = static_cast<std::uint8_t>(std::clamp(panelSection["iBackgroundOpacity"].value_or(225), 0, 255));
+        panelBackgroundOpacity = static_cast<std::uint8_t>(std::clamp(panelSection["iBackgroundOpacity"].value_or(BACKGROUND_OPACITY_DEFAULT), 0, 255));
 
         // a key that is missing keeps the framework's default look
         const imgui::PointerStyle defaults;
@@ -95,7 +98,7 @@ namespace mods_config
         pointerStyle.markSize = pointer["fMarkSize"].value_or(defaults.markSize);
         pointerStyle.markBorderColor = getColorValue(config, POINTER_SECTION, "cMarkBorderColor", defaults.markBorderColor);
         pointerStyle.markBorderWidth = pointer["fMarkBorderWidth"].value_or(defaults.markBorderWidth);
-        pointerStyle.scrollSpeed = pointer["fScrollSpeed"].value_or(defaults.scrollSpeed);
+        pointerStyle.scrollSpeed = pointer["fScrollSpeed"].value_or(SCROLL_SPEED_DEFAULT);
 
         const auto gamepad = config[GAMEPAD_SECTION];
         gamepadCursorSpeed = (std::max)(gamepad["fCursorSpeed"].value_or(0.8f), 0.0f);
@@ -160,6 +163,36 @@ namespace mods_config
         panel.window.centerX = shares.centerX;
         panel.window.centerY = shares.centerY;
         imgui::savePanelWindow(*this, shares);
+    }
+
+    /**
+     * Keeps the VR panel's size as a drag of its corner left it, in its units, and writes it to the file at once: a drag
+     * has no Save.
+     */
+    void Config::savePanelSize(const float width, const float height)
+    {
+        panel.width = width;
+        panel.height = height;
+        saveConfigValues(PANEL_SECTION, { { "fPanelWidth", width }, { "fPanelHeight", height } });
+    }
+
+    /**
+     * Sets what the VR Panel page's Reset size and place resets to the defaults, without writing them: the panel's
+     * scale, distance, height, background opacity and size, the thumbstick's scroll speed and the tree's width. The
+     * panel takes them at the next frame update.
+     */
+    void Config::resetVrPanel()
+    {
+        const auto defaults = panelDefaults();
+        panel.scale = defaults.scale;
+        panel.distance = defaults.distance;
+        panel.elevation = defaults.elevation;
+        panel.width = defaults.width;
+        panel.height = defaults.height;
+        panelBackgroundOpacity = static_cast<std::uint8_t>(BACKGROUND_OPACITY_DEFAULT);
+        pointerStyle.scrollSpeed = SCROLL_SPEED_DEFAULT;
+        treeWidth = TREE_WIDTH_DEFAULT;
+        panelChanged = true;
     }
 
     /**

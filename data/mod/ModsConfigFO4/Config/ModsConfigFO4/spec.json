@@ -157,7 +157,7 @@
               "text": "$ownSpec.panel.panelWidth",
               "help": "$ownSpec.panel.panelWidth.help",
               "default": 30.0,
-              "valueOptions": { "min": 16.0, "max": 60.0, "step": 1.0 },
+              "valueOptions": { "min": 16.0, "max": 55.0, "step": 1.0 },
               "storage": { "path": ["Panel", "fPanelWidth"] }
             },
             {
@@ -166,7 +166,7 @@
               "text": "$ownSpec.panel.panelHeight",
               "help": "$ownSpec.panel.panelHeight.help",
               "default": 16.0,
-              "valueOptions": { "min": 10.0, "max": 40.0, "step": 1.0 },
+              "valueOptions": { "min": 10.0, "max": 35.0, "step": 1.0 },
               "storage": { "path": ["Panel", "fPanelHeight"] }
             },
             {
@@ -177,6 +177,13 @@
               "default": 8.0,
               "valueOptions": { "min": 4.0, "max": 20.0, "step": 0.5 },
               "storage": { "path": ["Panel", "fTreeWidth"] }
+            },
+            {
+              "type": "button",
+              "text": "$ownSpec.button.resetWindow",
+              "help": "$ownSpec.button.resetPanel.help",
+              "buttonText": "$ownSpec.button.reset",
+              "action": { "type": "CallNativeFunction", "function": "resetPanel" }
             }
           ]
         },
@@ -197,15 +204,6 @@
                 "modifier": { "hand": "offhand", "button": "thumbstick" }
               },
               "storage": { "path": ["Main", "kOpenMenuBinding"] }
-            },
-            {
-              "type": "switcher",
-              "id": "vrPauseMenuEntry",
-              "text": "$ownSpec.main.pauseMenuEntry",
-              "help": "$ownSpec.main.pauseMenuEntry.help",
-              "default": true,
-              "applies": "restart",
-              "storage": { "path": ["Main", "bPauseMenuEntry"] }
             },
             {
               "type": "cf.inputBinding",
@@ -244,6 +242,22 @@
                 "button": "thumbstick"
               },
               "storage": { "path": ["Panel", "kRecenterBinding"] }
+            }
+          ]
+        },
+        { "type": "spacer" },
+        {
+          "type": "section",
+          "text": "$ownSpec.section.pauseMenu",
+          "content": [
+            {
+              "type": "switcher",
+              "id": "vrPauseMenuEntry",
+              "text": "$ownSpec.main.pauseMenuEntry",
+              "help": "$ownSpec.main.pauseMenuEntry.help",
+              "default": true,
+              "applies": "restart",
+              "storage": { "path": ["Main", "bPauseMenuEntry"] }
             }
           ]
         },

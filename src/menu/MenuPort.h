@@ -57,11 +57,15 @@ namespace mods_config::menu
         std::function<void()> exitPressed;
         std::function<void()> drawMinimized;
 
-        // a hotkey's row waits for a key, which a press of a mouse button picks: on flat, no drag of the window starts
+        // a hotkey's row waits for a key, which a press of a mouse button picks: no drag of the flat window or of the VR
+        // panel's corner starts
         std::function<bool()> waitingForKey;
 
         // on flat, a drag of the window left it where these shares of the screen have it
         std::function<void(const FlatPanelShares& shares)> windowChanged;
+
+        // in VR, a drag of the panel's bottom right corner left it at this size, in the panel's units
+        std::function<void(float width, float height)> panelResized;
     };
 
     /**
@@ -147,6 +151,7 @@ namespace mods_config::menu
         virtual void saveMcmHotkeysBoundOnly(bool on) = 0;
         virtual void saveTreeWidth(float units) = 0;
         virtual void saveFlatPanel(const FlatPanelShares& shares) = 0;
+        virtual void savePanelSize(float width, float height) = 0;
 
         virtual std::chrono::system_clock::time_point now() = 0;
     };

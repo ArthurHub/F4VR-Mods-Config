@@ -172,6 +172,8 @@ $helpControls.back	返回
 $helpControls.back.text	指向菜单时{}，即可关闭弹窗、取消编辑或返回上一页。在帮助页中，它会回到你之前的页面。在首页上，它会关闭菜单。
 $helpControls.move	移动菜单
 $helpControls.move.text	指向菜单时{}，即可抓住菜单。移动手来调整其位置，然后松开。
+$helpControls.resize	调整菜单大小
+$helpControls.resize.text	指向菜单右下角并按住扳机，然后移动手来调整大小。菜单越大，一页显示的内容越多，文字大小不变。
 $helpControls.recenter	重新居中
 $helpControls.recenter.text	{}，即可将菜单移到你面前。如果你离得太远，它也会自动回来。
 $helpControls.navigate	页面导航
@@ -775,9 +777,9 @@ $ownSpec.section.layoutAndScrolling.help	在文字大小不变的情况下菜单
 $ownSpec.pointer.scrollSpeed	滚动速度
 $ownSpec.pointer.scrollSpeed.help	指向的手推动摇杆滚动菜单的速度，以推到底时每秒滚动的行数计。0 表示不滚动。
 $ownSpec.panel.panelWidth	宽度
-$ownSpec.panel.panelWidth.help	菜单横向可容纳行的空间。菜单越宽，一行显示的内容越多。
+$ownSpec.panel.panelWidth.help	菜单横向可容纳行的空间。菜单越宽，一行显示的内容越多。也可以用扳机拖动菜单的右下角。
 $ownSpec.panel.panelHeight	高度
-$ownSpec.panel.panelHeight.help	菜单纵向可容纳行的空间。菜单越高，一页显示的内容越多。
+$ownSpec.panel.panelHeight.help	菜单纵向可容纳行的空间。菜单越高，一页显示的内容越多。也可以用扳机拖动菜单的右下角。
 $ownSpec.panel.treeWidth	模组列表宽度
 $ownSpec.panel.treeWidth.help	左侧模组列表的宽度。如果模组名称被截断，请加宽它。
 $ownSpec.section.placement	放置
@@ -815,6 +817,7 @@ $ownSpec.panel.treeWidth.flat	列表宽度
 $ownSpec.panel.treeWidth.help.flat	左侧模组列表的宽度。如果模组名称被截断，请加宽它。用鼠标拖动其旁边的间隙也可设置它。
 $ownSpec.button.resetWindow	重置大小和位置
 $ownSpec.button.resetWindow.help	将窗口以初始大小放回屏幕中央，并将模组列表改回初始宽度。“保存”会保留此更改。
+$ownSpec.button.resetPanel.help	将上方的每项设置恢复为初始值，并将菜单放回你面前。“保存”会保留此更改。
 $ownSpec.button.reset	重置
 $ownSpec.section.gamepad	手柄
 $ownSpec.section.gamepad.help	使用手柄时，右摇杆移动光标，A 或 RT 用于按下，B 用于返回，X 清除按键，Y 搜索模组；左摇杆用于滚动，向一侧推动时可逐步调整滑块。
@@ -823,6 +826,7 @@ $ownSpec.gamepad.cursorSpeed.help	右摇杆推到底时移动光标的速度，�
 $ownSpec.gamepad.scrollSpeed	滚动速度
 $ownSpec.gamepad.scrollSpeed.help	左摇杆推到底时的滚动速度，以每秒滚动的文字行数计。
 $ownSpec.section.bindings	绑定
+$ownSpec.section.pauseMenu	暂停菜单
 $ownSpec.main.openMenuBinding	打开菜单
 $ownSpec.main.openMenuBinding.help	打开和关闭此菜单。安装 FRIK 后，FRIK 自己的配置将不再通过它打开。
 $ownSpec.main.backBinding	返回

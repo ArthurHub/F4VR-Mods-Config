@@ -172,6 +172,8 @@ $helpControls.back	戻る
 $helpControls.back.text	メニューをポイントしながら{}と、ポップアップを閉じたり、編集をキャンセルしたり、1ページ戻ったりします。ヘルプからは前のページに戻ります。トップページではメニューを閉じます。
 $helpControls.move	メニューを移動
 $helpControls.move.text	メニューをポイントしながら{}と、メニューをつかみます。手を動かして位置を変え、離します。
+$helpControls.resize	メニューのサイズ変更
+$helpControls.resize.text	メニューの右下の角をポイントしてトリガーを押したまま、手を動かしてサイズを変えます。メニューが大きいほどページの多くが表示され、文字の大きさは変わりません。
 $helpControls.recenter	リセンター
 $helpControls.recenter.text	{}と、メニューが目の前に来ます。離れすぎたときも自動で戻ります。
 $helpControls.navigate	ページの移動
@@ -775,9 +777,9 @@ $ownSpec.section.layoutAndScrolling.help	文字サイズはそのままで、メ
 $ownSpec.pointer.scrollSpeed	スクロール速度
 $ownSpec.pointer.scrollSpeed.help	ポイントしている手のサムスティックを最後まで倒したときの、メニューのスクロールの速さです（1秒あたりの行数）。0でスクロールしません。
 $ownSpec.panel.panelWidth	幅
-$ownSpec.panel.panelWidth.help	メニューが行を表示する横幅です。幅が広いほど、行の多くが表示されます。
+$ownSpec.panel.panelWidth.help	メニューが行を表示する横幅です。幅が広いほど、行の多くが表示されます。メニューの右下の角をトリガーでドラッグしても変えられます。
 $ownSpec.panel.panelHeight	高さ
-$ownSpec.panel.panelHeight.help	メニューが行を表示する縦幅です。高いほど、ページの多くが表示されます。
+$ownSpec.panel.panelHeight.help	メニューが行を表示する縦幅です。高いほど、ページの多くが表示されます。メニューの右下の角をトリガーでドラッグしても変えられます。
 $ownSpec.panel.treeWidth	Modリストの幅
 $ownSpec.panel.treeWidth.help	左のModリストの幅です。Modの名前が途中で切れるときは広げてください。
 $ownSpec.section.placement	配置
@@ -815,6 +817,7 @@ $ownSpec.panel.treeWidth.flat	リストの幅
 $ownSpec.panel.treeWidth.help.flat	左のModリストの幅です。Modの名前が途中で切れるときは広げてください。リストの横の隙間をマウスでドラッグしても設定できます。
 $ownSpec.button.resetWindow	サイズと位置をリセット
 $ownSpec.button.resetWindow.help	ウィンドウを画面中央に最初のサイズで戻し、Modリストを最初の幅に戻します。「保存」で保持されます。
+$ownSpec.button.resetPanel.help	上の各設定を最初の値に戻し、メニューを目の前に戻します。「保存」で保持されます。
 $ownSpec.button.reset	リセット
 $ownSpec.section.gamepad	ゲームパッド
 $ownSpec.section.gamepad.help	ゲームパッドでは、右スティックでカーソルを動かし、AまたはRTで押し、Bで戻り、Xでキーを消去し、YでMODを検索し、左スティックでスクロールします。左スティックを左右に倒すと、スライダーが1段階ずつ動きます。
@@ -823,6 +826,7 @@ $ownSpec.gamepad.cursorSpeed.help	右スティックを最後まで倒したと�
 $ownSpec.gamepad.scrollSpeed	スクロール速度
 $ownSpec.gamepad.scrollSpeed.help	左スティックを最後まで倒したときのスクロールの速さです（1秒あたりのテキスト行数）。
 $ownSpec.section.bindings	割り当て
+$ownSpec.section.pauseMenu	ポーズメニュー
 $ownSpec.main.openMenuBinding	メニューを開く
 $ownSpec.main.openMenuBinding.help	このメニューを開閉します。FRIKがインストールされている場合、FRIK独自の設定はこの操作では開かなくなります。
 $ownSpec.main.backBinding	戻る

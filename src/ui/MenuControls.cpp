@@ -235,7 +235,7 @@ namespace mods_config::ui
 {
     /**
      * The Navigation section of the Help page, as the design system's FullPanelHelp has it: how the menu is opened,
-     * pointed at, stepped back, moved, recentered, navigated by its breadcrumbs and minimized, with the buttons and the
+     * pointed at, stepped back, moved, resized, recentered, navigated by its breadcrumbs and minimized, with the buttons and the
      * bindings of the config in their short sentence. A control the config turns off is left out.
      */
     std::vector<ControlHelp> menuControls(const MenuButtons& buttons)
@@ -258,6 +258,9 @@ namespace mods_config::ui
             controls.push_back(
                 { .name = common::text("helpControls.move"), .text = common::formatText("helpControls.move.text", shortBindingSentence(buttons.move, buttons.leftHanded)) });
         }
+
+        // the trigger on the panel's corner, which no binding changes
+        controls.push_back({ .name = common::text("helpControls.resize"), .text = common::text("helpControls.resize.text") });
 
         if (buttons.recenter.isEnabled()) {
             controls.push_back({ .name = common::text("helpControls.recenter"),

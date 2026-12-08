@@ -173,6 +173,8 @@ $helpControls.back	Назад
 $helpControls.back.text	{}, наведясь на меню, чтобы закрыть окно, отменить правку или вернуться на страницу назад. Из Справки возвращает на предыдущую страницу. С главной страницы закрывает меню.
 $helpControls.move	Перемещение меню
 $helpControls.move.text	{}, наведясь на меню, чтобы схватить его. Двигайте руку, чтобы переставить его, затем отпустите.
+$helpControls.resize	Размер меню
+$helpControls.resize.text	Наведитесь на правый нижний угол меню, удерживайте триггер и двигайте руку, чтобы изменить его размер. Большее меню показывает больше страницы, а текст остаётся того же размера.
 $helpControls.recenter	Центрирование
 $helpControls.recenter.text	{}, чтобы вернуть меню перед собой. Оно также возвращается само, если вы отойдете слишком далеко.
 $helpControls.navigate	Переход по страницам
@@ -776,9 +778,9 @@ $ownSpec.section.layoutAndScrolling.help	Сколько показывает м�
 $ownSpec.pointer.scrollSpeed	Скорость прокрутки
 $ownSpec.pointer.scrollSpeed.help	Как быстро стик наводящейся руки прокручивает меню, в строках в секунду при отклонении до упора. 0 — без прокрутки.
 $ownSpec.panel.panelWidth	Ширина
-$ownSpec.panel.panelWidth.help	Место для строк меню по ширине. Более широкое меню показывает больше строки.
+$ownSpec.panel.panelWidth.help	Место для строк меню по ширине. Более широкое меню показывает больше строки. Или перетащите правый нижний угол меню триггером.
 $ownSpec.panel.panelHeight	Высота
-$ownSpec.panel.panelHeight.help	Место для строк меню по высоте. Более высокое меню показывает больше страницы.
+$ownSpec.panel.panelHeight.help	Место для строк меню по высоте. Более высокое меню показывает больше страницы. Или перетащите правый нижний угол меню триггером.
 $ownSpec.panel.treeWidth	Ширина списка модов
 $ownSpec.panel.treeWidth.help	Насколько широк список модов слева. Расширьте его, если названия модов обрезаются.
 $ownSpec.section.placement	Расположение
@@ -816,6 +818,7 @@ $ownSpec.panel.treeWidth.flat	Ширина дерева
 $ownSpec.panel.treeWidth.help.flat	Насколько широк список модов слева. Расширьте его, если названия модов обрезаются. Перетаскивание промежутка рядом с ним мышью тоже его задает.
 $ownSpec.button.resetWindow	Сбросить размер и место
 $ownSpec.button.resetWindow.help	Возвращает окно в середину экрана с начальным размером, а список модов — к начальной ширине. Сохранить оставляет это.
+$ownSpec.button.resetPanel.help	Возвращает каждую настройку выше к начальному значению, а меню — перед вами. Сохранить оставляет это.
 $ownSpec.button.reset	Сбросить
 $ownSpec.section.gamepad	Геймпад
 $ownSpec.section.gamepad.help	С геймпадом правый стик двигает курсор, A или RT нажимает, B возвращает назад, X очищает клавишу, Y ищет по модам, а левый стик прокручивает и меняет ползунок при отклонении в сторону.
@@ -824,6 +827,7 @@ $ownSpec.gamepad.cursorSpeed.help	Как быстро правый стик дв
 $ownSpec.gamepad.scrollSpeed	Скорость прокрутки
 $ownSpec.gamepad.scrollSpeed.help	Как быстро прокручивает левый стик при отклонении до упора, в строках текста в секунду.
 $ownSpec.section.bindings	Привязки
+$ownSpec.section.pauseMenu	Меню паузы
 $ownSpec.main.openMenuBinding	Открыть меню
 $ownSpec.main.openMenuBinding.help	Открывает и закрывает это меню. Если установлен FRIK, его собственная настройка этим больше не открывается.
 $ownSpec.main.backBinding	Назад

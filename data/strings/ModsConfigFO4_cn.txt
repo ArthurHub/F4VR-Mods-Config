@@ -172,6 +172,8 @@ $helpControls.back	返回
 $helpControls.back.text	指向選單時{}，可關閉彈出視窗、取消編輯或返回上一頁。從「說明」會回到你先前的頁面；在首頁則會關閉選單。
 $helpControls.move	移動選單
 $helpControls.move.text	指向選單時{}即可抓住它。移動你的手來調整位置，然後放開。
+$helpControls.resize	調整選單大小
+$helpControls.resize.text	指向選單右下角並按住扳機，然後移動你的手來調整大小。較大的選單能顯示頁面的更多內容，文字大小不變。
 $helpControls.recenter	重新置中
 $helpControls.recenter.text	{}即可將選單帶到你面前。若你離得太遠，它也會自動回來。
 $helpControls.navigate	切換頁面
@@ -775,9 +777,9 @@ $ownSpec.section.layoutAndScrolling.help	在文字大小不變的情況下，選
 $ownSpec.pointer.scrollSpeed	捲動速度
 $ownSpec.pointer.scrollSpeed.help	指向的手的搖桿推到底時捲動選單的速度，以每秒行數計。0為不捲動。
 $ownSpec.panel.panelWidth	寬度
-$ownSpec.panel.panelWidth.help	選單用來顯示各列的橫向空間。較寬的選單能顯示一列中更多的內容。
+$ownSpec.panel.panelWidth.help	選單用來顯示各列的橫向空間。較寬的選單能顯示一列中更多的內容。也可以用扳機拖曳選單的右下角。
 $ownSpec.panel.panelHeight	高度
-$ownSpec.panel.panelHeight.help	選單用來顯示各列的縱向空間。較高的選單能顯示一頁中更多的內容。
+$ownSpec.panel.panelHeight.help	選單用來顯示各列的縱向空間。較高的選單能顯示一頁中更多的內容。也可以用扳機拖曳選單的右下角。
 $ownSpec.panel.treeWidth	模組清單寬度
 $ownSpec.panel.treeWidth.help	左側模組清單的寬度。若模組名稱被截斷，請加寬。
 $ownSpec.section.placement	擺放
@@ -815,6 +817,7 @@ $ownSpec.panel.treeWidth.flat	清單寬度
 $ownSpec.panel.treeWidth.help.flat	左側模組清單的寬度。若模組名稱被截斷，請加寬。用滑鼠拖曳旁邊的間隙也能設定。
 $ownSpec.button.resetWindow	重設大小與位置
 $ownSpec.button.resetWindow.help	將視窗以初始大小放回螢幕中央，並將模組清單恢復為初始寬度。「儲存」會保留此變更。
+$ownSpec.button.resetPanel.help	將上方的每項設定恢復為初始值，並將選單放回你面前。「儲存」會保留此變更。
 $ownSpec.button.reset	重設
 $ownSpec.section.gamepad	手把
 $ownSpec.section.gamepad.help	使用手把時，右搖桿移動游標，A或RT按下，B返回，X清除按鍵，Y搜尋模組，左搖桿捲動，向側邊推動時則調整滑桿。
@@ -823,6 +826,7 @@ $ownSpec.gamepad.cursorSpeed.help	右搖桿推到底時移動游標的速度，�
 $ownSpec.gamepad.scrollSpeed	捲動速度
 $ownSpec.gamepad.scrollSpeed.help	左搖桿推到底時的捲動速度，以每秒文字行數計。
 $ownSpec.section.bindings	綁定
+$ownSpec.section.pauseMenu	暫停選單
 $ownSpec.main.openMenuBinding	開啟選單
 $ownSpec.main.openMenuBinding.help	開啟和關閉此選單。安裝FRIK時，FRIK自己的設定將不再以此開啟。
 $ownSpec.main.backBinding	返回

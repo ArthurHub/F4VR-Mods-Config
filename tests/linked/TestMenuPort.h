@@ -202,6 +202,11 @@ namespace test_menu_port
             calls.push_back(std::format("saveTreeWidth {:.2f}", units));
         }
 
+        void savePanelSize(const float width, const float height) override
+        {
+            calls.push_back(std::format("savePanelSize {:.2f} {:.2f}", width, height));
+        }
+
         void saveFlatPanel(const menu::FlatPanelShares& shares) override
         {
             calls.push_back(std::format("saveFlatPanel {:.3f} {:.3f} {:.3f} {:.3f}", shares.width, shares.height, shares.centerX, shares.centerY));

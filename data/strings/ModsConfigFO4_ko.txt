@@ -172,6 +172,8 @@ $helpControls.back	뒤로
 $helpControls.back.text	메뉴를 가리킨 채 {}: 팝업을 닫거나, 편집을 취소하거나, 한 페이지 뒤로 갑니다. 도움말에서는 이전 페이지로 돌아갑니다. 첫 페이지에서는 메뉴를 닫습니다.
 $helpControls.move	메뉴 이동
 $helpControls.move.text	메뉴를 가리킨 채 {}: 메뉴를 잡습니다. 손을 움직여 위치를 옮긴 다음 놓으세요.
+$helpControls.resize	메뉴 크기 조절
+$helpControls.resize.text	메뉴의 오른쪽 아래 모서리를 가리킨 채 트리거를 누르고 손을 움직여 크기를 조절하세요. 메뉴가 클수록 페이지가 더 많이 보이며, 글자 크기는 그대로입니다.
 $helpControls.recenter	가운데로
 $helpControls.recenter.text	{}: 메뉴를 눈앞으로 가져옵니다. 너무 멀리 떨어지면 자동으로도 돌아옵니다.
 $helpControls.navigate	페이지 이동
@@ -775,9 +777,9 @@ $ownSpec.section.layoutAndScrolling.help	같은 텍스트 크기에서 메뉴가
 $ownSpec.pointer.scrollSpeed	스크롤 속도
 $ownSpec.pointer.scrollSpeed.help	가리키는 손의 썸스틱을 끝까지 밀었을 때 메뉴가 스크롤되는 속도로, 초당 줄 수입니다. 0이면 스크롤하지 않습니다.
 $ownSpec.panel.panelWidth	너비
-$ownSpec.panel.panelWidth.help	메뉴가 행에 쓰는 가로 공간입니다. 메뉴가 넓을수록 행이 더 많이 보입니다.
+$ownSpec.panel.panelWidth.help	메뉴가 행에 쓰는 가로 공간입니다. 메뉴가 넓을수록 행이 더 많이 보입니다. 메뉴의 오른쪽 아래 모서리를 트리거로 끌어서 바꿀 수도 있습니다.
 $ownSpec.panel.panelHeight	높이
-$ownSpec.panel.panelHeight.help	메뉴가 행에 쓰는 세로 공간입니다. 메뉴가 높을수록 페이지가 더 많이 보입니다.
+$ownSpec.panel.panelHeight.help	메뉴가 행에 쓰는 세로 공간입니다. 메뉴가 높을수록 페이지가 더 많이 보입니다. 메뉴의 오른쪽 아래 모서리를 트리거로 끌어서 바꿀 수도 있습니다.
 $ownSpec.panel.treeWidth	모드 목록 너비
 $ownSpec.panel.treeWidth.help	왼쪽 모드 목록의 너비입니다. 모드 이름이 잘리면 넓히세요.
 $ownSpec.section.placement	배치
@@ -815,6 +817,7 @@ $ownSpec.panel.treeWidth.flat	목록 너비
 $ownSpec.panel.treeWidth.help.flat	왼쪽 모드 목록의 너비입니다. 모드 이름이 잘리면 넓히세요. 옆의 경계를 마우스로 드래그해도 설정됩니다.
 $ownSpec.button.resetWindow	크기와 위치 초기화
 $ownSpec.button.resetWindow.help	창을 처음 크기로 화면 가운데에 되돌리고, 모드 목록을 처음 너비로 되돌립니다. 저장하면 확정됩니다.
+$ownSpec.button.resetPanel.help	위의 각 설정을 처음 값으로 되돌리고, 메뉴를 눈앞에 되돌립니다. 저장하면 확정됩니다.
 $ownSpec.button.reset	초기화
 $ownSpec.section.gamepad	게임패드
 $ownSpec.section.gamepad.help	게임패드에서는 오른쪽 스틱으로 커서를 움직이고, A나 RT로 누르고, B로 뒤로 가고, X로 키를 지우고, Y로 모드를 검색하며, 왼쪽 스틱으로 스크롤하고 옆으로 밀어 슬라이더를 조절합니다.
@@ -823,6 +826,7 @@ $ownSpec.gamepad.cursorSpeed.help	오른쪽 스틱을 끝까지 밀었을 때 �
 $ownSpec.gamepad.scrollSpeed	스크롤 속도
 $ownSpec.gamepad.scrollSpeed.help	왼쪽 스틱을 끝까지 밀었을 때 스크롤되는 속도로, 초당 텍스트 줄 수입니다.
 $ownSpec.section.bindings	바인딩
+$ownSpec.section.pauseMenu	일시 정지 메뉴
 $ownSpec.main.openMenuBinding	메뉴 열기
 $ownSpec.main.openMenuBinding.help	이 메뉴를 열고 닫습니다. FRIK이 설치되어 있으면 FRIK 자체 설정은 더 이상 이 입력으로 열리지 않습니다.
 $ownSpec.main.backBinding	뒤로

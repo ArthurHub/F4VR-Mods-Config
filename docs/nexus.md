@@ -20,6 +20,7 @@ A VR-first configuration menu for Fallout 4 VR mods. Access your existing MCM me
 
 [size=3][b]Useful controls:[/b][/size]
 [list]
+[*][size=3][b]Resize:[/b] Point at the menu's bottom right corner, hold the [b][color=#ffd966]trigger[/color][/b] and move your hand. A larger menu shows more of a page.[/size][/*]
 [*][size=3][b]Recenter:[/b] Hold the offhand thumbstick to bring the menu in front of you.[/size][/*]
 [*][size=3][b]Minimize:[/b] Use the – button in the title bar. Restore it from your offhand wrist without losing your place or changes.[/size][/*]
 [*][size=3][b]Help:[/b] Select [color=#ffd966][b]? Help[/b][/color] in the title bar to see the current controls and tips.[/size][/*]

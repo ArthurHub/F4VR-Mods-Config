@@ -190,6 +190,8 @@ The menu is English where no translation for your language is installed, and a t
 
 Pick **Mods Config FO4 VR** in the list, then the **Panel** page: its scale, its size, its distance and height, its tilt and curve, and how much the background hides the world. Changes show as you make them.
 
+To give the menu more room, point at its bottom right corner, hold the trigger and move your hand: a larger menu shows more of a page, with its text the same size. Its top left corner stays where it is, and the size is kept at once. **Reset size and place** on the **Panel** page puts the menu's scale, distance, raise, background, scroll speed, size and list width back to their first values, in front of you.
+
 In flat Fallout 4, drag the window's bottom corners to resize it, and its empty space to move it. **Text size** on the **Panel** page of **Mods Config FO4** makes the text bigger or smaller, and **Reset size and place** puts the window back in the middle.
 
 </details>

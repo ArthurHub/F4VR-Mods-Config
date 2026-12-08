@@ -105,7 +105,7 @@ TEST_CASE("MenuControls: the Help page says a binding short, with no time, and a
 TEST_CASE("MenuControls: the Help page's Navigation has the controls of the config, and leaves out the ones it turns off")
 {
     const auto controls = ui::menuControls({ .openMenu = OPEN_MENU, .back = BACK, .move = MOVE, .recenter = RECENTER, .leftHanded = false });
-    CHECK(namesOf(controls) == Names{ "Open / Close", "Point and select", "Back", "Move the menu", "Recenter", "Navigate pages", "Minimize" });
+    CHECK(namesOf(controls) == Names{ "Open / Close", "Point and select", "Back", "Move the menu", "Resize the menu", "Recenter", "Navigate pages", "Minimize" });
     CHECK(controls[0].text == "Long press both thumbsticks to open or close the menu. This also restores a minimized menu.");
     CHECK(controls[1].text ==
           "Only one hand controls the menu at a time, indicated by the mark at the end of its ray. "
@@ -115,11 +115,14 @@ TEST_CASE("MenuControls: the Help page's Navigation has the controls of the conf
           "Tap the grip on either hand while pointing at the menu to close a popup, cancel an edit, or go back one page. "
           "From Help, it returns to your previous page. From the front page, it closes the menu.");
     CHECK(controls[3].text == "Long press the grip on either hand while pointing at the menu to grab it. Move your hand to reposition it, then release.");
-    CHECK(controls[4].text == "Long press the thumbstick on the off hand to bring the menu in front of you. It also returns automatically if you move too far away.");
-    CHECK(controls[5].text ==
+    CHECK(controls[4].text ==
+          "Point at the menu's bottom right corner, hold the trigger and move your hand to resize it. "
+          "A larger menu shows more of a page, with its text the same size.");
+    CHECK(controls[5].text == "Long press the thumbstick on the off hand to bring the menu in front of you. It also returns automatically if you move too far away.");
+    CHECK(controls[6].text ==
           "The breadcrumbs in the title bar show your current location. "
           "Select any earlier page to jump back, or MODS CONFIG FO4 to return to the front page.");
-    CHECK(controls[6].text ==
+    CHECK(controls[7].text ==
           "Select \xE2\x80\x93 in the title bar to hide the menu while inspecting changes in-game. "
           "Your current page and unsaved edits are preserved. "
           "Use Restore on your offhand wrist to bring it back and refresh its values, "
@@ -127,7 +130,7 @@ TEST_CASE("MenuControls: the Help page's Navigation has the controls of the conf
 
     const InputBinding none{ .type = ActivationType::Disabled };
     const auto fewer = ui::menuControls({ .openMenu = none, .back = none, .move = none, .recenter = none, .leftHanded = false });
-    CHECK(namesOf(fewer) == Names{ "Point and select", "Navigate pages", "Minimize" });
+    CHECK(namesOf(fewer) == Names{ "Point and select", "Resize the menu", "Navigate pages", "Minimize" });
 }
 
 TEST_CASE("MenuControls: the Help page's Navigation on flat has the open key, the mouse, Esc and typing")

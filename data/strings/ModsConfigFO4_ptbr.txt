@@ -172,6 +172,8 @@ $helpControls.back	Voltar
 $helpControls.back.text	{} enquanto aponta para o menu para fechar uma janela, cancelar uma edição ou voltar uma página. Na Ajuda, volta à sua página anterior. Na página inicial, fecha o menu.
 $helpControls.move	Mover o menu
 $helpControls.move.text	{} enquanto aponta para o menu para pegá-lo. Mova a mão para reposicioná-lo e solte.
+$helpControls.resize	Redimensionar o menu
+$helpControls.resize.text	Aponte para o canto inferior direito do menu, segure o gatilho e mova a mão para redimensioná-lo. Um menu maior mostra mais de uma página, com o texto do mesmo tamanho.
 $helpControls.recenter	Recentralizar
 $helpControls.recenter.text	{} para trazer o menu para a sua frente. Ele também volta sozinho se você se afastar demais.
 $helpControls.navigate	Navegar entre páginas
@@ -775,9 +777,9 @@ $ownSpec.section.layoutAndScrolling.help	O quanto o menu mostra, com o texto do 
 $ownSpec.pointer.scrollSpeed	Velocidade de rolagem
 $ownSpec.pointer.scrollSpeed.help	A velocidade com que o analógico da mão que aponta rola o menu, em linhas por segundo empurrado até o fim. 0 é sem rolagem.
 $ownSpec.panel.panelWidth	Largura
-$ownSpec.panel.panelWidth.help	O espaço que o menu tem para as linhas, na horizontal. Um menu mais largo mostra mais de uma linha.
+$ownSpec.panel.panelWidth.help	O espaço que o menu tem para as linhas, na horizontal. Um menu mais largo mostra mais de uma linha. Ou arraste o canto inferior direito do menu com o gatilho.
 $ownSpec.panel.panelHeight	Altura
-$ownSpec.panel.panelHeight.help	O espaço que o menu tem para as linhas, na vertical. Um menu mais alto mostra mais de uma página.
+$ownSpec.panel.panelHeight.help	O espaço que o menu tem para as linhas, na vertical. Um menu mais alto mostra mais de uma página. Ou arraste o canto inferior direito do menu com o gatilho.
 $ownSpec.panel.treeWidth	Largura da lista de mods
 $ownSpec.panel.treeWidth.help	A largura da lista de mods à esquerda. Alargue-a se os nomes dos seus mods estiverem cortados.
 $ownSpec.section.placement	Posicionamento
@@ -815,6 +817,7 @@ $ownSpec.panel.treeWidth.flat	Largura da árvore
 $ownSpec.panel.treeWidth.help.flat	A largura da lista de mods à esquerda. Alargue-a se os nomes dos seus mods estiverem cortados. Arrastar o espaço ao lado dela com o mouse também a define.
 $ownSpec.button.resetWindow	Redefinir tamanho e posição
 $ownSpec.button.resetWindow.help	Coloca a janela de volta no meio da tela com o tamanho inicial, e a lista de mods com a largura inicial. Salvar mantém isso.
+$ownSpec.button.resetPanel.help	Volta cada ajuste acima ao valor inicial, e o menu à sua frente. Salvar mantém isso.
 $ownSpec.button.reset	Redefinir
 $ownSpec.section.gamepad	Controle
 $ownSpec.section.gamepad.help	Com um controle, o analógico direito move o cursor, A ou RT pressiona, B volta, X limpa uma tecla, Y busca nos mods, e o analógico esquerdo rola, e ajusta um controle deslizante empurrado para um lado.
@@ -823,6 +826,7 @@ $ownSpec.gamepad.cursorSpeed.help	A velocidade com que o analógico direito move
 $ownSpec.gamepad.scrollSpeed	Velocidade de rolagem
 $ownSpec.gamepad.scrollSpeed.help	A velocidade com que o analógico esquerdo rola empurrado até o fim, em linhas de texto por segundo.
 $ownSpec.section.bindings	Atalhos
+$ownSpec.section.pauseMenu	Menu de pausa
 $ownSpec.main.openMenuBinding	Abrir o menu
 $ownSpec.main.openMenuBinding.help	Abre e fecha este menu. Com o FRIK instalado, a configuração própria do FRIK não abre mais com ele.
 $ownSpec.main.backBinding	Voltar

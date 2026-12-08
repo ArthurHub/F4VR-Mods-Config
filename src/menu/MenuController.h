@@ -100,6 +100,7 @@ namespace mods_config::menu
         void doClientRequests();
         void readSelectedAgain();
         void windowChanged(const FlatPanelShares& shares);
+        void panelResized(float width, float height);
         void ownValuesWritten(std::initializer_list<std::pair<std::string_view, float>> values);
         void tellMenuEvent(model::ClientEvent event);
         void updateStores();

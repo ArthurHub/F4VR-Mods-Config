@@ -21,13 +21,22 @@ namespace
     // the id of the Config spec setting of the menu's own config spec, whose options the menu gives
     constexpr auto DEVELOPER_CONFIG_SPEC_ID = "developerConfigSpec";
 
-    // the ids of the settings of the flat window and the tree's width on the Panel page, and the function of its reset
+    // the ids of the settings of the flat window, the VR panel's size and place and the tree's width on the Panel page,
+    // and the functions of their resets
     constexpr std::string_view SCREEN_WIDTH_ID = "fScreenWidth:Panel";
     constexpr std::string_view SCREEN_HEIGHT_ID = "fScreenHeight:Panel";
     constexpr std::string_view SCREEN_X_ID = "fScreenX:Panel";
     constexpr std::string_view SCREEN_Y_ID = "fScreenY:Panel";
     constexpr std::string_view TREE_WIDTH_ID = "fTreeWidth:Panel";
+    constexpr std::string_view PANEL_WIDTH_ID = "fPanelWidth:Panel";
+    constexpr std::string_view PANEL_HEIGHT_ID = "fPanelHeight:Panel";
+    constexpr std::string_view SCALE_ID = "fScale:Panel";
+    constexpr std::string_view DISTANCE_ID = "fDistance:Panel";
+    constexpr std::string_view ELEVATION_ID = "fHeight:Panel";
+    constexpr std::string_view BACKGROUND_OPACITY_ID = "iBackgroundOpacity:Panel";
+    constexpr std::string_view SCROLL_SPEED_ID = "fScrollSpeed:Pointer";
     constexpr auto RESET_WINDOW_FUNCTION = "resetWindow";
+    constexpr auto RESET_PANEL_FUNCTION = "resetPanel";
 
     // the name FRIK's client of the native API registers under, whose quick launch entry replaces the menu's own
     constexpr auto FRIK_CLIENT_NAME = "FRIK";
@@ -140,7 +149,25 @@ namespace mods_config::menu
         api::ModsConfigFO4Client::get().addPageContent(model::CATEGORIES_PAGE_ID, [this] {
             return std::optional<std::string>(_fullPanel.modList().categoryPageContent());
         });
-#ifndef ENABLE_FALLOUT_VR
+#ifdef ENABLE_FALLOUT_VR
+        // Reset size and place, on the VR Panel page: every slider above it at its default, as pending edits that Save
+        // keeps, and the panel in front of the player again, where a drag of its corner moved it from. Each is applied
+        // before it is handed over, as the preview of a value handed over loads nothing.
+        api::ModsConfigFO4Client::get().addFunction(RESET_PANEL_FUNCTION, [this](const api::Params&) {
+            g_config.resetVrPanel();
+            auto& client = api::ModsConfigFO4Client::get();
+            client.setPendingValue(SCALE_ID, g_config.panel.scale);
+            client.setPendingValue(DISTANCE_ID, g_config.panel.distance);
+            client.setPendingValue(ELEVATION_ID, g_config.panel.elevation);
+            client.setPendingValue(BACKGROUND_OPACITY_ID, BACKGROUND_OPACITY_DEFAULT);
+            client.setPendingValue(SCROLL_SPEED_ID, SCROLL_SPEED_DEFAULT);
+            client.setPendingValue(PANEL_WIDTH_ID, g_config.panel.width);
+            client.setPendingValue(PANEL_HEIGHT_ID, g_config.panel.height);
+            client.setPendingValue(TREE_WIDTH_ID, TREE_WIDTH_DEFAULT);
+            recenter();
+            return api::FunctionResult{ .done = true };
+        });
+#else
         // Reset size and place, on the flat Panel page: the window's and the tree's defaults, as pending edits that Save
         // keeps. Each is applied before it is handed over, as the preview of a value handed over loads nothing.
         api::ModsConfigFO4Client::get().addFunction(RESET_WINDOW_FUNCTION, [](const api::Params&) {
@@ -219,6 +246,10 @@ namespace mods_config::menu
             .windowChanged =
                 [this](const FlatPanelShares& shares) {
                     windowChanged(shares);
+                },
+            .panelResized =
+                [this](const float width, const float height) {
+                    panelResized(width, height);
                 } });
         _open = true;
         _minimized = false;
@@ -633,6 +664,17 @@ namespace mods_config::menu
     {
         _port.saveFlatPanel(shares);
         ownValuesWritten({ { SCREEN_WIDTH_ID, shares.width }, { SCREEN_HEIGHT_ID, shares.height }, { SCREEN_X_ID, shares.centerX }, { SCREEN_Y_ID, shares.centerY } });
+    }
+
+    /**
+     * Writes the size a drag of the VR panel's corner left, at once, as a drag has no Save, rounded as the file keeps it.
+     */
+    void MenuController::panelResized(const float width, const float height)
+    {
+        const float keptWidth = std::round(width * 100.0f) / 100.0f;
+        const float keptHeight = std::round(height * 100.0f) / 100.0f;
+        _port.savePanelSize(keptWidth, keptHeight);
+        ownValuesWritten({ { PANEL_WIDTH_ID, keptWidth }, { PANEL_HEIGHT_ID, keptHeight } });
     }
 
     /**

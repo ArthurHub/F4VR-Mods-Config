@@ -173,6 +173,8 @@ $helpControls.back	Wstecz
 $helpControls.back.text	{}, wskazując menu, aby zamknąć okienko, anulować edycję lub cofnąć się o stronę. Z Pomocy wraca do poprzedniej strony. Na stronie głównej zamyka menu.
 $helpControls.move	Przesuń menu
 $helpControls.move.text	{}, wskazując menu, aby je chwycić. Porusz ręką, aby je przestawić, i puść.
+$helpControls.resize	Zmień rozmiar menu
+$helpControls.resize.text	Wskaż prawy dolny róg menu, przytrzymaj spust i porusz ręką, aby zmienić jego rozmiar. Większe menu pokazuje więcej ze strony, przy tym samym rozmiarze tekstu.
 $helpControls.recenter	Wyśrodkuj
 $helpControls.recenter.text	{}, aby przywołać menu przed siebie. Wraca też samo, gdy odejdziesz za daleko.
 $helpControls.navigate	Poruszanie się po stronach
@@ -776,9 +778,9 @@ $ownSpec.section.layoutAndScrolling.help	Ile menu pokazuje przy tym samym rozmia
 $ownSpec.pointer.scrollSpeed	Szybkość przewijania
 $ownSpec.pointer.scrollSpeed.help	Jak szybko gałka ręki wskazującej przewija menu, w wierszach na sekundę przy pchnięciu do oporu. 0 to brak przewijania.
 $ownSpec.panel.panelWidth	Szerokość
-$ownSpec.panel.panelWidth.help	Miejsce, jakie menu ma na wiersze, w poziomie. Szersze menu pokazuje więcej z wiersza.
+$ownSpec.panel.panelWidth.help	Miejsce, jakie menu ma na wiersze, w poziomie. Szersze menu pokazuje więcej z wiersza. Albo przeciągnij prawy dolny róg menu spustem.
 $ownSpec.panel.panelHeight	Wysokość
-$ownSpec.panel.panelHeight.help	Miejsce, jakie menu ma na wiersze, w pionie. Wyższe menu pokazuje więcej ze strony.
+$ownSpec.panel.panelHeight.help	Miejsce, jakie menu ma na wiersze, w pionie. Wyższe menu pokazuje więcej ze strony. Albo przeciągnij prawy dolny róg menu spustem.
 $ownSpec.panel.treeWidth	Szerokość listy modów
 $ownSpec.panel.treeWidth.help	Jak szeroka jest lista modów po lewej. Poszerz ją, jeśli nazwy modów są ucięte.
 $ownSpec.section.placement	Umiejscowienie
@@ -816,6 +818,7 @@ $ownSpec.panel.treeWidth.flat	Szerokość drzewa
 $ownSpec.panel.treeWidth.help.flat	Jak szeroka jest lista modów po lewej. Poszerz ją, jeśli nazwy modów są ucięte. Przeciąganie przerwy obok niej myszą też ją ustawia.
 $ownSpec.button.resetWindow	Resetuj rozmiar i położenie
 $ownSpec.button.resetWindow.help	Ustawia okno z powrotem na środku ekranu w pierwotnym rozmiarze, a listę modów w pierwotnej szerokości. Zapisz to zachowuje.
+$ownSpec.button.resetPanel.help	Przywraca każde ustawienie powyżej do pierwotnej wartości, a menu ustawia z powrotem przed tobą. Zapisz to zachowuje.
 $ownSpec.button.reset	Resetuj
 $ownSpec.section.gamepad	Pad
 $ownSpec.section.gamepad.help	Na padzie prawa gałka porusza kursorem, A lub RT naciska, B cofa, X czyści klawisz, Y przeszukuje mody, a lewa gałka przewija i zmienia suwak pchnięta w bok.
@@ -824,6 +827,7 @@ $ownSpec.gamepad.cursorSpeed.help	Jak szybko prawa gałka porusza kursorem pchni
 $ownSpec.gamepad.scrollSpeed	Szybkość przewijania
 $ownSpec.gamepad.scrollSpeed.help	Jak szybko lewa gałka przewija pchnięta do oporu, w wierszach tekstu na sekundę.
 $ownSpec.section.bindings	Przypisania
+$ownSpec.section.pauseMenu	Menu pauzy
 $ownSpec.main.openMenuBinding	Otwórz menu
 $ownSpec.main.openMenuBinding.help	Otwiera i zamyka to menu. Gdy FRIK jest zainstalowany, jego własna konfiguracja przestaje się tym otwierać.
 $ownSpec.main.backBinding	Wstecz

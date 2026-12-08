@@ -34,6 +34,7 @@ namespace mods_config
         void saveMcmHotkeysBoundOnly(bool on) override;
         void saveTreeWidth(float units) override;
         void saveFlatPanel(const menu::FlatPanelShares& shares) override;
+        void savePanelSize(float width, float height) override;
         std::chrono::system_clock::time_point now() override;
 
     protected:

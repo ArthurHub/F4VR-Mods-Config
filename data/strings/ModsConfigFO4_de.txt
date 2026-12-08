@@ -172,6 +172,8 @@ $helpControls.back	Zurück
 $helpControls.back.text	{}, während du auf das Menü zeigst, um ein Popup zu schließen, eine Bearbeitung abzubrechen oder eine Seite zurückzugehen. Von der Hilfe aus kehrst du zu deiner vorherigen Seite zurück. Auf der Startseite schließt es das Menü.
 $helpControls.move	Menü bewegen
 $helpControls.move.text	{}, während du auf das Menü zeigst, um es zu greifen. Bewege deine Hand, um es zu verschieben, und lass dann los.
+$helpControls.resize	Menügröße ändern
+$helpControls.resize.text	Zeige auf die untere rechte Ecke des Menüs, halte den Trigger gedrückt und bewege deine Hand, um die Größe zu ändern. Ein größeres Menü zeigt mehr von einer Seite, bei gleicher Textgröße.
 $helpControls.recenter	Zentrieren
 $helpControls.recenter.text	{}, um das Menü vor dich zu holen. Es kehrt auch von selbst zurück, wenn du dich zu weit entfernst.
 $helpControls.navigate	Seiten wechseln
@@ -775,9 +777,9 @@ $ownSpec.section.layoutAndScrolling.help	Wie viel das Menü zeigt, bei gleicher 
 $ownSpec.pointer.scrollSpeed	Scrollgeschwindigkeit
 $ownSpec.pointer.scrollSpeed.help	Wie schnell der Thumbstick der zeigenden Hand das Menü scrollt, in Zeilen pro Sekunde, wenn er ganz durchgedrückt ist. 0 ist kein Scrollen.
 $ownSpec.panel.panelWidth	Breite
-$ownSpec.panel.panelWidth.help	Der Platz, den das Menü für seine Zeilen in der Breite hat. Ein breiteres Menü zeigt mehr von einer Zeile.
+$ownSpec.panel.panelWidth.help	Der Platz, den das Menü für seine Zeilen in der Breite hat. Ein breiteres Menü zeigt mehr von einer Zeile. Oder ziehe die untere rechte Ecke des Menüs mit dem Trigger.
 $ownSpec.panel.panelHeight	Höhe
-$ownSpec.panel.panelHeight.help	Der Platz, den das Menü für seine Zeilen in der Höhe hat. Ein höheres Menü zeigt mehr von einer Seite.
+$ownSpec.panel.panelHeight.help	Der Platz, den das Menü für seine Zeilen in der Höhe hat. Ein höheres Menü zeigt mehr von einer Seite. Oder ziehe die untere rechte Ecke des Menüs mit dem Trigger.
 $ownSpec.panel.treeWidth	Breite der Mod-Liste
 $ownSpec.panel.treeWidth.help	Wie breit die Liste der Mods links ist. Verbreitere sie, wenn die Namen deiner Mods abgeschnitten werden.
 $ownSpec.section.placement	Platzierung
@@ -815,6 +817,7 @@ $ownSpec.panel.treeWidth.flat	Listenbreite
 $ownSpec.panel.treeWidth.help.flat	Wie breit die Liste der Mods links ist. Verbreitere sie, wenn die Namen deiner Mods abgeschnitten werden. Das Ziehen der Lücke daneben mit der Maus legt sie auch fest.
 $ownSpec.button.resetWindow	Größe und Ort zurücksetzen
 $ownSpec.button.resetWindow.help	Setzt das Fenster in die Mitte des Bildschirms mit seiner ersten Größe zurück, und die Liste der Mods auf ihre erste Breite. Speichern behält es.
+$ownSpec.button.resetPanel.help	Setzt jede Einstellung darüber auf ihren ersten Wert zurück, und das Menü wieder vor dich. Speichern behält es.
 $ownSpec.button.reset	Zurücksetzen
 $ownSpec.section.gamepad	Gamepad
 $ownSpec.section.gamepad.help	Mit einem Gamepad bewegt der rechte Stick den Cursor, A oder RT drückt, B geht zurück, X löscht eine Taste, Y durchsucht die Mods, und der linke Stick scrollt und ändert einen Schieberegler, wenn er zur Seite gedrückt wird.
@@ -823,6 +826,7 @@ $ownSpec.gamepad.cursorSpeed.help	Wie schnell der rechte Stick den Cursor bewegt
 $ownSpec.gamepad.scrollSpeed	Scrollgeschwindigkeit
 $ownSpec.gamepad.scrollSpeed.help	Wie schnell der linke Stick scrollt, wenn er ganz durchgedrückt ist, in Textzeilen pro Sekunde.
 $ownSpec.section.bindings	Belegungen
+$ownSpec.section.pauseMenu	Pausenmenü
 $ownSpec.main.openMenuBinding	Menü öffnen
 $ownSpec.main.openMenuBinding.help	Öffnet und schließt dieses Menü. Mit installiertem FRIK öffnet sich FRIKs eigene Konfiguration nicht mehr damit.
 $ownSpec.main.backBinding	Zurück

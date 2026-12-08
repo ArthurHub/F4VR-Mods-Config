@@ -89,7 +89,8 @@ iBackgroundOpacity = 225
 fScale = 6.0
 
 # VR only. How much room the menu has for its rows: its width and its height, in its own units, which fScale
-# makes larger. A larger menu shows more of a page, with its text at the same size. At least 16 by 10.
+# makes larger. A larger menu shows more of a page, with its text at the same size. At least 16 by 10, at
+# most 55 by 35. Dragging the menu's bottom right corner with the trigger writes them.
 fPanelWidth = 30.0
 fPanelHeight = 16.0
 

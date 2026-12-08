@@ -86,6 +86,8 @@ namespace mods_config
 
         void saveDeveloper(const ui::DeveloperView& view);
         void saveFlatPanel(const imgui::FlatPanelShares& shares);
+        void savePanelSize(float width, float height);
+        void resetVrPanel();
         void saveTreeWidth(float units);
         void saveHelpOpened();
         void saveMcmHotkeysBoundOnly(bool on);
@@ -97,6 +99,14 @@ namespace mods_config
 
     // the tree's width in the panel's units as the config ships it
     inline constexpr float TREE_WIDTH_DEFAULT = 8.0f;
+
+    // the VR panel's size where the config has none, in its units, which Reset size and place sets
+    inline constexpr float PANEL_WIDTH_DEFAULT = 30.0f;
+    inline constexpr float PANEL_HEIGHT_DEFAULT = 16.0f;
+
+    // the background's opacity and the thumbstick's scroll speed where the config has none, as the shipped config has them
+    inline constexpr int BACKGROUND_OPACITY_DEFAULT = 225;
+    inline constexpr float SCROLL_SPEED_DEFAULT = 50.0f;
 
     // Global singleton for easy access
     inline Config g_config;

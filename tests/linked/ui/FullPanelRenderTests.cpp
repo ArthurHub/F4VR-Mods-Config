@@ -35,6 +35,7 @@
 #include "TestRender.h"
 #include "Theme.h"
 #include "core/common/CommonUtils.h"
+#include "core/imgui/CanvasGrip.h"
 #include "core/render/CjkFonts.h"
 #include "mcm/McmHotkeys.h"
 #include "mcm/McmLoader.h"
@@ -332,6 +333,29 @@ TEST_CASE("FullPanel render: the menu's front page", "[.render]")
 {
     auto panel = testSetPanel();
     WARN("Saved " << renderToFile(panel, "front-page", POINTER_AWAY));
+}
+
+TEST_CASE("FullPanel render: the VR panel's resize grip at its bottom right corner, at rest and lit under the ray", "[.render]")
+{
+    using f4cf::imgui::internal::WindowGesture;
+    for (const auto& [name, lit] : { std::pair{ "resize-grip-rest", WindowGesture::None }, std::pair{ "resize-grip-lit", WindowGesture::ResizeRight } }) {
+        auto panel = testSetPanel();
+        const test_panel::PanelContext context;
+        const auto grip = [lit] {
+            f4cf::imgui::internal::drawGrips(
+                { .origin = ImVec2(0.0f, 0.0f), .size = ImVec2(test_panel::PANEL_WIDTH, test_panel::PANEL_HEIGHT), .border = theme::BORDER_PANEL, .radius = theme::RADIUS_PANEL },
+                false,
+                f4cf::imgui::PANEL_GRIP_PIXELS,
+                f4cf::imgui::PANEL_GRIP_HIT_PIXELS,
+                lit);
+        };
+        // the ray on the grip, inside the corner's square
+        const ImVec2 pointer = lit == WindowGesture::None ? POINTER_AWAY : ImVec2(test_panel::PANEL_WIDTH - 24.0f, test_panel::PANEL_HEIGHT - 24.0f);
+        for (int i = 0; i < 5; ++i) {
+            test_panel::drawFrame(panel, pointer, false, grip);
+        }
+        WARN("Saved " << test_render::saveRender(name));
+    }
 }
 
 TEST_CASE("FullPanel render: Help until it is first opened", "[.render]")
@@ -779,12 +803,22 @@ TEST_CASE("FullPanel render: the pages of the mod's own config spec, with the ra
     spec::ConfigSpecStore store({}, myGames.path);
 
     // a panel for each image: a panel sets its style once, on the ImGui context it is first drawn in
-    const auto render = [&mods, &store](std::vector<std::size_t> page, const std::string& name, const ImVec2& pointer) {
+    const auto render = [&mods, &store](std::vector<std::size_t> page, const std::string& name, const ImVec2& pointer, const float wheel = 0.0f) {
         FullPanel panel;
         panel.setStore(model::Source::ConfigSpec, &store);
         panel.setMods(mods);
         panel.select({ .mod = 0, .page = std::move(page) });
-        WARN("Saved " << renderToFile(panel, name, pointer));
+        // the page scrolled down by the wheel's lines, with the pointer on it
+        const auto scroll = [&panel, wheel] {
+            if (wheel <= 0.0f) {
+                return;
+            }
+            test_panel::drawFrame(panel, pageRow(3));
+            test_panel::drawFrame(panel, pageRow(3));
+            ImGui::GetIO().AddMouseWheelEvent(0.0f, -wheel);
+            test_panel::drawFrame(panel, pageRow(3));
+        };
+        WARN("Saved " << renderToFile(panel, name, pointer, false, scroll));
     };
     // the second row of the tree, which is the config spec's first page
     const float rowsTop = test_panel::CONTENT_START + theme::TITLEBAR_HEIGHT + theme::SPACE_3 + theme::SPACE_2 + 40.0f + theme::SPACE_1;
@@ -793,6 +827,8 @@ TEST_CASE("FullPanel render: the pages of the mod's own config spec, with the ra
     for (std::size_t page = 0; page < mods[0].pages.size(); ++page) {
         render({ page }, std::format("config-spec-page-{}", page + 1), POINTER_AWAY);
     }
+    // the Panel page further down: the room for the rows with its reset, the bindings and the pause menu's entry
+    render({ 0 }, "config-spec-page-1-scrolled", POINTER_AWAY, 6.0f);
 }
 
 TEST_CASE("FullPanel render: hidden and disabled pages", "[.render]")

@@ -778,6 +778,16 @@ TEST_CASE("MenuController: a drag of the flat window writes its shares of the sc
     CHECK(menu.port.take() == Calls{ "saveFlatPanel 0.500 0.600 0.300 0.400" });
 }
 
+TEST_CASE("MenuController: a drag of the VR panel's corner writes its size at once, to two decimal places")
+{
+    Menu menu;
+    menu.controller.open();
+    menu.port.take();
+    REQUIRE(menu.port.handlers.panelResized);
+    menu.port.handlers.panelResized(31.354166f, 18.0208333f);
+    CHECK(menu.port.take() == Calls{ "savePanelSize 31.35 18.02" });
+}
+
 TEST_CASE("MenuController: a change of the Developer section's filter or fold is written to the config in the frame update")
 {
     const auto before = g_config.developer;

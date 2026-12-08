@@ -172,6 +172,8 @@ $helpControls.back	Indietro
 $helpControls.back.text	{} mentre punti il menu per chiudere una finestra, annullare una modifica o tornare indietro di una pagina. Da Aiuto, torna alla pagina precedente. Dalla pagina iniziale, chiude il menu.
 $helpControls.move	Sposta il menu
 $helpControls.move.text	{} mentre punti il menu per afferrarlo. Muovi la mano per riposizionarlo, poi rilascia.
+$helpControls.resize	Ridimensiona il menu
+$helpControls.resize.text	Punta l'angolo in basso a destra del menu, tieni premuto il grilletto e muovi la mano per ridimensionarlo. Un menu più grande mostra più di una pagina, con il testo della stessa dimensione.
 $helpControls.recenter	Ricentra
 $helpControls.recenter.text	{} per portare il menu davanti a te. Torna anche da solo se ti allontani troppo.
 $helpControls.navigate	Naviga tra le pagine
@@ -775,9 +777,9 @@ $ownSpec.section.layoutAndScrolling.help	Quanto mostra il menu, con il testo all
 $ownSpec.pointer.scrollSpeed	Velocità di scorrimento
 $ownSpec.pointer.scrollSpeed.help	Quanto velocemente la levetta della mano che punta fa scorrere il menu, in righe al secondo spinta a fondo. 0 è nessuno scorrimento.
 $ownSpec.panel.panelWidth	Larghezza
-$ownSpec.panel.panelWidth.help	Lo spazio che il menu ha per le sue righe, in larghezza. Un menu più largo mostra più di una riga.
+$ownSpec.panel.panelWidth.help	Lo spazio che il menu ha per le sue righe, in larghezza. Un menu più largo mostra più di una riga. Oppure trascina l'angolo in basso a destra del menu con il grilletto.
 $ownSpec.panel.panelHeight	Altezza
-$ownSpec.panel.panelHeight.help	Lo spazio che il menu ha per le sue righe, in altezza. Un menu più alto mostra più di una pagina.
+$ownSpec.panel.panelHeight.help	Lo spazio che il menu ha per le sue righe, in altezza. Un menu più alto mostra più di una pagina. Oppure trascina l'angolo in basso a destra del menu con il grilletto.
 $ownSpec.panel.treeWidth	Larghezza dell'elenco delle mod
 $ownSpec.panel.treeWidth.help	Quanto è largo l'elenco delle mod a sinistra. Allargalo se i nomi delle tue mod sono tagliati.
 $ownSpec.section.placement	Posizionamento
@@ -815,6 +817,7 @@ $ownSpec.panel.treeWidth.flat	Larghezza dell'albero
 $ownSpec.panel.treeWidth.help.flat	Quanto è largo l'elenco delle mod a sinistra. Allargalo se i nomi delle tue mod sono tagliati. Anche trascinare lo spazio accanto con il mouse lo imposta.
 $ownSpec.button.resetWindow	Ripristina dimensione e posizione
 $ownSpec.button.resetWindow.help	Riporta la finestra al centro dello schermo alla dimensione iniziale, e l'elenco delle mod alla larghezza iniziale. Salva lo mantiene.
+$ownSpec.button.resetPanel.help	Riporta ogni impostazione qui sopra al valore iniziale, e il menu davanti a te. Salva lo mantiene.
 $ownSpec.button.reset	Ripristina
 $ownSpec.section.gamepad	Gamepad
 $ownSpec.section.gamepad.help	Con un gamepad, la levetta destra muove il cursore, A o RT preme, B torna indietro, X cancella un tasto, Y cerca nelle mod, e la levetta sinistra scorre, e regola un cursore a scorrimento spinta di lato.
@@ -823,6 +826,7 @@ $ownSpec.gamepad.cursorSpeed.help	Quanto velocemente la levetta destra muove il 
 $ownSpec.gamepad.scrollSpeed	Velocità di scorrimento
 $ownSpec.gamepad.scrollSpeed.help	Quanto velocemente scorre la levetta sinistra spinta a fondo, in righe di testo al secondo.
 $ownSpec.section.bindings	Associazioni
+$ownSpec.section.pauseMenu	Menu di pausa
 $ownSpec.main.openMenuBinding	Apri il menu
 $ownSpec.main.openMenuBinding.help	Apre e chiude questo menu. Con FRIK installato, la configurazione propria di FRIK non si apre più con esso.
 $ownSpec.main.backBinding	Indietro
