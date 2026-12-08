@@ -455,6 +455,14 @@
           "default": "Shift+36",
           "storage": { "path": ["Main", "sMinimizeMenuKey"] }
         },
+        {
+          "type": "switcher",
+          "text": "$ownSpec.main.pauseMenuEntry",
+          "help": "$ownSpec.main.pauseMenuEntry.help",
+          "default": true,
+          "applies": "restart",
+          "storage": { "path": ["Main", "bPauseMenuEntry"] }
+        },
         { "type": "spacer" },
         {
           "type": "section",

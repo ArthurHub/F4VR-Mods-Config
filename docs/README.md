@@ -87,7 +87,7 @@ The menu comes in English, German, French, Spanish, Italian, Polish, Brazilian P
 Mods Config FO4 runs in Fallout 4 1.10.163, 1.10.984 and 1.11.240. The menu is a window on the screen, and the game keeps running behind it.
 
 - **Open / Close:** press **Home**, or on a gamepad press **A** while the left stick is pressed in. It also restores a minimized menu. The **Panel** page sets other keys, with Ctrl, Alt or Shift, and another gamepad button or chord, as **LB** + **RB** + **Back**.
-- **From the pause menu:** **Settings**, then **MODS CONFIG FO4**, last in the list. The pause menu stays open behind the menu, and closing the menu returns to it.
+- **From the pause menu:** **Settings**, then **MODS CONFIG FO4**, last in the list. The pause menu stays open behind the menu, and closing the menu returns to it. **Pause menu entry**, on the **Panel** page, takes the entry away, after a restart of the game.
 - **Select and scroll:** the mouse selects and the wheel scrolls. While the menu is open, the game gets neither the mouse buttons nor the keys.
 - **Back:** **Esc** closes a popup, cancels an edit, or goes back a page. From the front page it closes the menu.
 - **Gamepad:** the right stick moves the cursor, **A** or **RT** presses, **B** goes back, and the left stick scrolls, and steps a slider or a choice pushed to a side. The pause menu's **MODS CONFIG FO4** opens the menu.

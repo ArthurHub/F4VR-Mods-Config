@@ -36,6 +36,9 @@ namespace mods_config
         // Flat: the key that minimizes the open config menu and restores a minimized one, Shift-Home by default
         model::KeyCombo minimizeMenuKey;
 
+        // Flat: the menu's entry in the pause menu's Settings, read as the game starts
+        bool pauseMenuEntry = true;
+
         // Help in the menu's title bar stands out, until the player first opens the Help page
         bool highlightHelp = false;
 

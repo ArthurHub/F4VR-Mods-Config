@@ -803,6 +803,8 @@ $ownSpec.main.openMenuPad	Open key (gamepad)
 $ownSpec.main.openMenuPad.help	The gamepad's button that opens and closes the menu, or a chord: hold buttons, press the last, and let go. Its buttons still reach the game too.
 $ownSpec.main.minimizeMenuKey	Minimize key
 $ownSpec.main.minimizeMenuKey.help	The key that minimizes the open menu and shows it again when it is minimized, with the Ctrl, Alt and Shift held. It does nothing while the menu is closed.
+$ownSpec.main.pauseMenuEntry	Pause menu entry
+$ownSpec.main.pauseMenuEntry.help	MODS CONFIG FO4 in the pause menu's Settings, which opens this menu. Off, the menu opens only with its keys. Applies after restarting the game.
 $ownSpec.section.sizeAndPlace.help	The menu's window, which moving and resizing it with the mouse sets too, and the list of mods in it.
 $ownSpec.panel.screenWidth	Width
 $ownSpec.panel.screenWidth.help	How much of the screen's width the window takes. A wider window has more room for its rows.

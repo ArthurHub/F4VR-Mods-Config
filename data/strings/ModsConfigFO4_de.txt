@@ -800,6 +800,8 @@ $ownSpec.main.openMenuPad	Öffnen-Taste (Gamepad)
 $ownSpec.main.openMenuPad.help	Die Gamepad-Taste, die das Menü öffnet und schließt, oder eine Kombination: Halte Tasten, drücke die letzte und lass los. Ihre Tasten erreichen trotzdem auch das Spiel.
 $ownSpec.main.minimizeMenuKey	Minimieren-Taste
 $ownSpec.main.minimizeMenuKey.help	Die Taste, die das offene Menü minimiert und es wieder zeigt, wenn es minimiert ist, mit den gehaltenen Strg, Alt und Umschalt. Solange das Menü geschlossen ist, tut sie nichts.
+$ownSpec.main.pauseMenuEntry	Eintrag im Pausenmenü
+$ownSpec.main.pauseMenuEntry.help	MODS CONFIG FO4 in den Einstellungen des Pausenmenüs, der dieses Menü öffnet. Aus, öffnet sich das Menü nur mit seinen Tasten. Gilt nach einem Neustart des Spiels.
 $ownSpec.section.sizeAndPlace.help	Das Fenster des Menüs, das auch Verschieben und Größenändern mit der Maus festlegt, und die Liste der Mods darin.
 $ownSpec.panel.screenWidth	Breite
 $ownSpec.panel.screenWidth.help	Wie viel der Bildschirmbreite das Fenster einnimmt. Ein breiteres Fenster hat mehr Platz für seine Zeilen.

@@ -800,6 +800,8 @@ $ownSpec.main.openMenuPad	Touche d'ouverture (manette)
 $ownSpec.main.openMenuPad.help	Le bouton de la manette qui ouvre et ferme le menu, ou un accord : maintenez des boutons, appuyez sur le dernier, et relâchez. Ses boutons arrivent aussi au jeu.
 $ownSpec.main.minimizeMenuKey	Touche de réduction
 $ownSpec.main.minimizeMenuKey.help	La touche qui réduit le menu ouvert et le réaffiche quand il est réduit, avec Ctrl, Alt et Maj maintenues. Elle ne fait rien quand le menu est fermé.
+$ownSpec.main.pauseMenuEntry	Entrée du menu pause
+$ownSpec.main.pauseMenuEntry.help	MODS CONFIG FO4 dans les Paramètres du menu pause, qui ouvre ce menu. Désactivée, le menu ne s'ouvre qu'avec ses touches. S'applique après un redémarrage du jeu.
 $ownSpec.section.sizeAndPlace.help	La fenêtre du menu, que la déplacer et la redimensionner à la souris règle aussi, et la liste des mods qu'elle contient.
 $ownSpec.panel.screenWidth	Largeur
 $ownSpec.panel.screenWidth.help	La part de la largeur de l'écran que prend la fenêtre. Une fenêtre plus large a plus de place pour ses lignes.

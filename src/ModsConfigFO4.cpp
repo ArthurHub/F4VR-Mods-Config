@@ -123,14 +123,19 @@ namespace mods_config
 
 #ifndef ENABLE_FALLOUT_VR
         // its entry in the pause menu's Settings opens the menu over the pause menu, which stays open and paused: closing
-        // the menu returns to it
-        game::PauseMenuEntry::get().add("MODS CONFIG FO4", [this] {
-            if (_menu.isMinimized()) {
-                _menu.requestRestore();
-            } else {
-                _menu.open();
-            }
-        });
+        // the menu returns to it. The config turns it off; the framework adds it for the whole session, so a change
+        // applies the next time the game starts
+        if (g_config.pauseMenuEntry) {
+            game::PauseMenuEntry::get().add("MODS CONFIG FO4", [this] {
+                if (_menu.isMinimized()) {
+                    _menu.requestRestore();
+                } else {
+                    _menu.open();
+                }
+            });
+        } else {
+            logger::info("No entry in the pause menu's Settings: bPauseMenuEntry is off");
+        }
 #endif
         _gameLoaded = true;
     }

@@ -2680,6 +2680,23 @@ TEST_CASE("FullPanel render: the Categories page of the mod's own config spec, w
     WARN("Saved " << renderToFile(panel, "categories-page", test_panel::POINTER_AWAY));
 }
 
+TEST_CASE("FullPanel render: the Panel page of the mod's own config spec on flat: its keys and the pause menu's entry", "[.render]")
+{
+    auto own = test_own_config_spec::ownConfigSpecs(false);
+    REQUIRE(own.size() == 1);
+    spec::ConfigSpecStore store({}, {});
+    FullPanel panel;
+    panel.setStore(model::Source::ConfigSpec, &store);
+    panel.setMods(std::move(own));
+    const auto& ownMod = panel.mods()[0];
+    // the flat Panel page follows VR's, of the same name, which the game hides
+    const auto flatPage = std::ranges::find_last(ownMod.pages, "Panel", &model::Page::name);
+    REQUIRE_FALSE(flatPage.empty());
+    const auto page = static_cast<std::size_t>(flatPage.begin() - ownMod.pages.begin());
+    panel.select({ .mod = 0, .page = { page } });
+    WARN("Saved " << renderToFile(panel, "own-flat-panel-page", pageRow(5)));
+}
+
 TEST_CASE("FullPanel render: Type your own in the list of a row of the Categories page, the name typed, and offered in another row", "[.render]")
 {
     auto own = test_own_config_spec::ownConfigSpecs();

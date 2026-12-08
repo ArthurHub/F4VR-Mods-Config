@@ -800,6 +800,8 @@ $ownSpec.main.openMenuPad	開くキー（ゲームパッド）
 $ownSpec.main.openMenuPad.help	メニューを開閉するゲームパッドのボタン、または組み合わせです：ボタンを押したまま最後のボタンを押して、離します。そのボタンの入力はゲームにも届きます。
 $ownSpec.main.minimizeMenuKey	最小化キー
 $ownSpec.main.minimizeMenuKey.help	開いているメニューを最小化し、最小化しているときは再表示するキーです。押したままのCtrl、Alt、Shiftも含みます。メニューが閉じている間は何もしません。
+$ownSpec.main.pauseMenuEntry	ポーズメニューの項目
+$ownSpec.main.pauseMenuEntry.help	ポーズメニューの設定にあるMODS CONFIG FO4で、このメニューを開きます。オフにすると、メニューは自分のキーでのみ開きます。ゲームの再起動後に適用されます。
 $ownSpec.section.sizeAndPlace.help	メニューのウィンドウ（マウスでの移動やサイズ変更でも設定されます）と、その中のModリスト。
 $ownSpec.panel.screenWidth	幅
 $ownSpec.panel.screenWidth.help	ウィンドウが画面の幅をどれだけ占めるかです。幅が広いほど、行を表示する余裕が増えます。
