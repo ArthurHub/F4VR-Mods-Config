@@ -664,15 +664,11 @@ $categories.minMods	카테고리로 묶을 최소 모드 수
 $categories.minMods.help	모드가 이 수 이상이면 모드 목록을 카테고리별로 묶습니다. 이보다 짧은 목록은 이름순의 단일 목록입니다. 0이면 항상 묶습니다.
 $categories.page.mods	모드
 $categories.name.gameplay	게임플레이
-$categories.name.survival	생존
 $categories.name.combat	전투
 $categories.name.weaponsAndArmor	무기 및 방어구
 $categories.name.settlements	정착지
-$categories.name.characters	캐릭터
 $categories.name.interface	인터페이스
-$categories.name.visuals	비주얼
-$categories.name.audio	오디오
-$categories.name.performance	성능
+$categories.name.visualsAndAudio	비주얼 및 오디오
 $categories.name.vr	VR
 $categories.name.utilities	유틸리티
 

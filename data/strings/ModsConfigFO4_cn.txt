@@ -664,15 +664,11 @@ $categories.minMods	依分類分組的最少模組數
 $categories.minMods.help	模組清單至少有這麼多模組時，會依分類分組。較短的清單則為依名稱排列的單一清單。0代表一律分組。
 $categories.page.mods	模組
 $categories.name.gameplay	遊戲玩法
-$categories.name.survival	生存
 $categories.name.combat	戰鬥
 $categories.name.weaponsAndArmor	武器與護甲
 $categories.name.settlements	聚落
-$categories.name.characters	角色
 $categories.name.interface	介面
-$categories.name.visuals	視覺效果
-$categories.name.audio	音效
-$categories.name.performance	效能
+$categories.name.visualsAndAudio	視覺與音效
 $categories.name.vr	VR
 $categories.name.utilities	工具
 

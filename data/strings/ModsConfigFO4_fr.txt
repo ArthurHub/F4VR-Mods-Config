@@ -664,15 +664,11 @@ $categories.minMods	Mods min. pour grouper par catégorie
 $categories.minMods.help	La liste des mods est groupée par catégorie quand elle a au moins ce nombre de mods. Une liste plus courte est une seule liste par nom. 0 la groupe toujours.
 $categories.page.mods	Mods
 $categories.name.gameplay	Gameplay
-$categories.name.survival	Survie
 $categories.name.combat	Combat
 $categories.name.weaponsAndArmor	Armes et armures
 $categories.name.settlements	Colonies
-$categories.name.characters	Personnages
 $categories.name.interface	Interface
-$categories.name.visuals	Graphismes
-$categories.name.audio	Audio
-$categories.name.performance	Performances
+$categories.name.visualsAndAudio	Graphismes et audio
 $categories.name.vr	VR
 $categories.name.utilities	Utilitaires
 

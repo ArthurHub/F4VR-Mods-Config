@@ -21,17 +21,13 @@ namespace
 
     // the key of the text of each shipped name, which a translation gives in its language. The names stay English in
     // every config, so a translation changes only what is shown
-    constexpr std::array<std::pair<std::string_view, std::string_view>, 12> SHIPPED_NAME_KEYS{ {
+    constexpr std::array<std::pair<std::string_view, std::string_view>, 8> SHIPPED_NAME_KEYS{ {
         { "Gameplay", "categories.name.gameplay" },
-        { "Survival", "categories.name.survival" },
         { "Combat", "categories.name.combat" },
         { "Weapons and Armor", "categories.name.weaponsAndArmor" },
         { "Settlements", "categories.name.settlements" },
-        { "Characters", "categories.name.characters" },
         { "Interface", "categories.name.interface" },
-        { "Visuals", "categories.name.visuals" },
-        { "Audio", "categories.name.audio" },
-        { "Performance", "categories.name.performance" },
+        { "Visuals and Audio", "categories.name.visualsAndAudio" },
         { "VR", "categories.name.vr" },
         { "Utilities", "categories.name.utilities" },
     } };

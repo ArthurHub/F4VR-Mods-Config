@@ -664,15 +664,11 @@ $categories.minMods	カテゴリー分けする最少Mod数
 $categories.minMods.help	Modリストにこの数以上のModがあると、カテゴリーごとにまとめられます。それより短いリストは名前順の1つのリストになります。0なら常にまとめます。
 $categories.page.mods	Mod
 $categories.name.gameplay	ゲームプレイ
-$categories.name.survival	サバイバル
 $categories.name.combat	戦闘
 $categories.name.weaponsAndArmor	武器と防具
 $categories.name.settlements	居住地
-$categories.name.characters	キャラクター
 $categories.name.interface	インターフェース
-$categories.name.visuals	グラフィック
-$categories.name.audio	オーディオ
-$categories.name.performance	パフォーマンス
+$categories.name.visualsAndAudio	グラフィックとオーディオ
 $categories.name.vr	VR
 $categories.name.utilities	ユーティリティ
 

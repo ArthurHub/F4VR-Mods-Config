@@ -664,15 +664,11 @@ $categories.minMods	按分类分组的最少模组数
 $categories.minMods.help	当模组列表中的模组数量至少达到此值时，按分类分组。较短的列表则按名称排成单一列表。0 表示始终分组。
 $categories.page.mods	模组
 $categories.name.gameplay	玩法
-$categories.name.survival	生存
 $categories.name.combat	战斗
 $categories.name.weaponsAndArmor	武器和护甲
 $categories.name.settlements	聚落
-$categories.name.characters	角色
 $categories.name.interface	界面
-$categories.name.visuals	视觉
-$categories.name.audio	音频
-$categories.name.performance	性能
+$categories.name.visualsAndAudio	视觉和音频
 $categories.name.vr	VR
 $categories.name.utilities	工具
 

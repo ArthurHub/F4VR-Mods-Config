@@ -664,15 +664,11 @@ $categories.minMods	Mod min. per raggruppare per categoria
 $categories.minMods.help	L'elenco delle mod è raggruppato per categoria quando ha almeno questo numero di mod. Un elenco più corto è un solo elenco per nome. 0 lo raggruppa sempre.
 $categories.page.mods	Mod
 $categories.name.gameplay	Gameplay
-$categories.name.survival	Sopravvivenza
 $categories.name.combat	Combattimento
 $categories.name.weaponsAndArmor	Armi e armature
 $categories.name.settlements	Insediamenti
-$categories.name.characters	Personaggi
 $categories.name.interface	Interfaccia
-$categories.name.visuals	Grafica
-$categories.name.audio	Audio
-$categories.name.performance	Prestazioni
+$categories.name.visualsAndAudio	Grafica e audio
 $categories.name.vr	VR
 $categories.name.utilities	Utilità
 

@@ -665,15 +665,11 @@ $categories.minMods	Мин. модов для групп
 $categories.minMods.help	Список модов группируется по категориям, когда в нем не меньше этого числа модов. Более короткий список — один список по названиям. 0 — группировать всегда.
 $categories.page.mods	Моды
 $categories.name.gameplay	Геймплей
-$categories.name.survival	Выживание
 $categories.name.combat	Бой
 $categories.name.weaponsAndArmor	Оружие и броня
 $categories.name.settlements	Поселения
-$categories.name.characters	Персонажи
 $categories.name.interface	Интерфейс
-$categories.name.visuals	Графика
-$categories.name.audio	Звук
-$categories.name.performance	Производительность
+$categories.name.visualsAndAudio	Графика и звук
 $categories.name.vr	VR
 $categories.name.utilities	Утилиты
 

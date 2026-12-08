@@ -140,12 +140,11 @@ TEST_CASE("Categories: a mod's own category is spelled as the table spells a shi
     CHECK(model::ownCategory(mod("MyMod", "my own"), known).name == "my own");
 }
 
-TEST_CASE("Categories: the shipped table has the twelve shipped names, and every mod of it is in one of them")
+TEST_CASE("Categories: the shipped table has the eight shipped names, and every mod of it is in one of them")
 {
     const auto shipped = model::loadCategoryTable(MODS_CONFIG_CATEGORY_TABLE);
 
-    const std::vector<std::string>
-        names{ "Gameplay", "Survival", "Combat", "Weapons and Armor", "Settlements", "Characters", "Interface", "Visuals", "Audio", "Performance", "VR", "Utilities" };
+    const std::vector<std::string> names{ "Gameplay", "Combat", "Weapons and Armor", "Settlements", "Interface", "Visuals and Audio", "VR", "Utilities" };
     CHECK(shipped.names == names);
     CHECK(!shipped.mods.empty());
     for (const auto& [modName, category] : shipped.mods) {
@@ -172,14 +171,14 @@ TEST_CASE("Categories: a shipped name shows its text in the panel's language, in
 
 TEST_CASE("Categories: in another language the groups and the options are in the order of their texts, and keep the English names")
 {
-    const auto known = table(R"({ "categories": ["Combat", "Interface", "Visuals"] })");
-    const std::vector<model::Mod> mods{ mod("Alpha", "Interface"), mod("Beta", "Combat"), mod("Gamma", "Visuals"), mod("Delta", "My Own") };
+    const auto known = table(R"({ "categories": ["Combat", "Interface", "Visuals and Audio"] })");
+    const std::vector<model::Mod> mods{ mod("Alpha", "Interface"), mod("Beta", "Combat"), mod("Gamma", "Visuals and Audio"), mod("Delta", "My Own") };
     const PanelLanguage german("de");
 
-    // Grafik, Kampf, My Own, Oberfläche
+    // Grafik und Sound, Kampf, My Own, Oberfläche
     const auto groups = model::groupByCategory(mods, known);
     REQUIRE(groups.size() == 4);
-    CHECK(groups[0] == model::CategoryGroup{ .name = "Visuals", .mods = { 2 } });
+    CHECK(groups[0] == model::CategoryGroup{ .name = "Visuals and Audio", .mods = { 2 } });
     CHECK(groups[1] == model::CategoryGroup{ .name = "Combat", .mods = { 1 } });
     CHECK(groups[2] == model::CategoryGroup{ .name = "My Own", .mods = { 3 } });
     CHECK(groups[3] == model::CategoryGroup{ .name = "Interface", .mods = { 0 } });

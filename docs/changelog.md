@@ -10,6 +10,7 @@
 - **MODS CONFIG FO4** in the pause menu's Settings closes the pause menu and opens the menu in VR too. **Pause menu entry**, on the Panel page, takes it away in either game, after a restart.
 - While searching, Back shows a filtered page whole, then ends the search on the same page, before it goes back a page.
 - The menu's own Controls and Pointer pages are now on its Panel page: the bindings in their own section, and the pointer in a section folded at first. **Min mods to group by category** moved from the Panel page to the top of the Categories page, and the list is grouped from 15 mods, not 20.
+- Fewer, fuller categories: Survival and Characters are now in Gameplay, Visuals and Audio are one category, and Performance is in Utilities. A mod you moved to one of the old five keeps that name as a category of its own.
 - For mod authors: a config spec's and a quick launch entry's `$` tokens are looked up in the mod's own `<modName>_<language>.txt` first, in the menu's language, also without a game plugin.
 - For mod authors: native API version 3 gives the menu's language and tells its changes; a CommonFramework mod's texts follow it with no code, and the framework's texts files translate its config spec's `$` tokens and its own texts from one file per language.
 - A quieter log: one line per config spec and MCM mod, with its pages and settings, and for a config spec how many errors and warnings it has. Each problem is listed at the Debug log level; the Developer section shows them either way.
