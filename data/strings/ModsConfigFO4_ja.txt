@@ -656,13 +656,16 @@ $sphere.icons.both.helpApart	アイコンが{}表示され、その横に割り�
 ; The Categories page
 $categories.none	カテゴリーなし
 $categories.none.help	このModはどのカテゴリーにも属さず、リストの最後に表示されます。
+$categories.favorites.help	すぐ使うModをリストの先頭に。このメニューの設定の「カテゴリー」ページで、Modに「お気に入り」を指定します。
+$categories.favorites.option	グループ化の有無にかかわらず、Modリストの先頭に表示されます。
 $categories.reset.mod	リセットすると{}になります（Mod自身のカテゴリー）。
 $categories.reset.table	リセットすると{}になります（既知のModの表から）。
 $categories.reset.none	リセットすると{}になります。このModには独自のカテゴリーがありません。
-$categories.page.text	Modリストが長いと、カテゴリーごとにまとめられます。下の行でModのカテゴリーを変更できます。
+$categories.page.text	Modリストが長いと、カテゴリーごとにまとめられます。下の行でModのカテゴリーを変更できます。「お気に入り」にするとリストの先頭に表示されます。
 $categories.minMods	カテゴリー分けする最少Mod数
 $categories.minMods.help	Modリストにこの数以上のModがあると、カテゴリーごとにまとめられます。それより短いリストは名前順の1つのリストになります。0なら常にまとめます。
 $categories.page.mods	Mod
+$categories.name.favorites	お気に入り
 $categories.name.gameplay	ゲームプレイ
 $categories.name.combat	戦闘
 $categories.name.weaponsAndArmor	武器と防具

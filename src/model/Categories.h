@@ -19,6 +19,10 @@ namespace mods_config::model
     // what the mods with no category are under, last
     constexpr auto NO_CATEGORY = "categories.none";
 
+    // the category only the player gives a mod: first in the list, grouped or not, and in a grouped list even with no
+    // mod. A mod's own config and the shipped table cannot give it
+    constexpr auto FAVORITES = "Favorites";
+
     // the dynamic page of the mod's own config spec whose client gives a row for each mod (`categoryPageContent`), the
     // file of the config spec the page keeps the player's choices in, and what the id of a mod's row starts with,
     // before its `modName`
@@ -98,6 +102,7 @@ namespace mods_config::model
     std::string categoryName(std::string_view text);
     std::string categoryKey(std::string_view name);
     std::string categoryText(std::string_view name);
+    bool isFavorites(std::string_view name);
     std::expected<CategoryTable, std::string> readCategoryTable(std::string_view text);
     CategoryTable loadCategoryTable(const std::filesystem::path& file);
     std::expected<CategoryChoices, std::string> readCategoryChoices(std::string_view text);
@@ -106,6 +111,7 @@ namespace mods_config::model
     ModCategory categoryOf(const Mod& mod, const CategoryTable& table, const CategoryChoices& choices);
     bool isGrouped(std::size_t modCount, int minMods);
     std::vector<CategoryGroup> groupByCategory(const std::vector<Mod>& mods, const CategoryTable& table, const CategoryChoices& choices = {});
+    std::vector<std::size_t> favoritesFirst(const std::vector<Mod>& mods, const CategoryTable& table, const CategoryChoices& choices);
     std::vector<std::string> categoryNames(const std::vector<Mod>& mods, const CategoryTable& table, const CategoryChoices& choices);
     std::vector<Option> categoryOptions(const std::vector<Mod>& mods, const CategoryTable& table, const CategoryChoices& choices);
     std::string categoryPageContent(const std::vector<Mod>& mods, const CategoryTable& table);

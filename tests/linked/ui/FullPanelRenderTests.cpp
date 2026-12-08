@@ -2620,7 +2620,7 @@ TEST_CASE("FullPanel render: a script button of a mod with unsaved changes asks 
     WARN("Saved " << renderToFile(panel, "button-save-first-invalid", POINTER_AWAY, false, press(pageRow(1))));
 }
 
-TEST_CASE("FullPanel render: a tree grouped by category, closed, with one open and the ray on a category, and with a mod of it selected", "[.render]")
+TEST_CASE("FullPanel render: a tree grouped by category, closed under Favorites, with one open and the ray on a category, and with a mod of it selected", "[.render]")
 {
     const auto in = [](const std::string& name, const std::string& category, const std::vector<std::string>& pages = {}) {
         auto mod = modOf(name, pages);
@@ -2655,15 +2655,23 @@ TEST_CASE("FullPanel render: a tree grouped by category, closed, with one open a
         }
     };
 
-    // Interface, the third category, is opened, and the ray stays on it
-    WARN("Saved " << renderToFile(panel, "categories-open", row(2), false, [&] {
-        press(row(2));
+    // Interface, the third category after Favorites, open and empty, is opened, and the ray stays on it
+    WARN("Saved " << renderToFile(panel, "categories-open", row(3), false, [&] {
+        press(row(3));
     }));
 
     // FallUI, its first mod, is selected, with its pages under it
     WARN("Saved " << renderToFile(panel, "categories-mod-selected", test_panel::POINTER_AWAY, false, [&] {
-        press(row(3));
+        press(row(4));
     }));
+
+    // two mods the player gave Favorites are under it, and the ray on it says how a mod is put there
+    panel.modList().setCategoryChoices({ { "xdi", "Favorites" }, { "sim settlements 2", "favorites" } });
+    WARN("Saved " << renderToFile(panel, "categories-favorites", row(0)));
+
+    // a list too short to be grouped has them first
+    panel.modList().setCategoriesMinMods(20);
+    WARN("Saved " << renderToFile(panel, "categories-favorites-flat", test_panel::POINTER_AWAY));
 }
 
 TEST_CASE("FullPanel render: the Categories page of the mod's own config spec, with a mod given another category", "[.render]")

@@ -656,13 +656,16 @@ $sphere.icons.both.helpApart	其圖示{}顯示，其綁定的圖示則{}顯示�
 ; The Categories page
 $categories.none	無分類
 $categories.none.help	此模組不屬於任何分類，排在清單最後。
+$categories.favorites.help	常用的模組，排在清單最前面。在此選單設定的「分類」頁面中為模組指定「我的最愛」。
+$categories.favorites.option	無論是否分組，都排在模組清單最前面。
 $categories.reset.mod	重設會得到{}，即模組自己的分類。
 $categories.reset.table	重設會得到{}，來自已知模組表。
 $categories.reset.none	重設會得到{}：此模組沒有自己的分類。
-$categories.page.text	模組清單較長時會依分類分組。可在下方模組所在的列中為其指定其他分類。
+$categories.page.text	模組清單較長時會依分類分組。可在下方模組所在的列中為其指定其他分類，指定「我的最愛」則會排在清單最前面。
 $categories.minMods	依分類分組的最少模組數
 $categories.minMods.help	模組清單至少有這麼多模組時，會依分類分組。較短的清單則為依名稱排列的單一清單。0代表一律分組。
 $categories.page.mods	模組
+$categories.name.favorites	我的最愛
 $categories.name.gameplay	遊戲玩法
 $categories.name.combat	戰鬥
 $categories.name.weaponsAndArmor	武器與護甲

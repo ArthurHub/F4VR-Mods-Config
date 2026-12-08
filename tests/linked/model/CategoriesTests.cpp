@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <filesystem>
+#include <map>
 #include <string>
 #include <vector>
 
@@ -161,9 +162,11 @@ TEST_CASE("Categories: a shipped name shows its text in the panel's language, in
 {
     CHECK(model::categoryText("") == "No category");
     CHECK(model::categoryText("My Own") == "My Own");
+    CHECK(model::categoryText("favorites") == "Favorites");
 
     const PanelLanguage german("de");
     CHECK(model::categoryText("Combat") == "Kampf");
+    CHECK(model::categoryText("Favorites") == "Favoriten");
     CHECK(model::categoryText("weapons AND armor") == "Waffen und Rüstung");
     CHECK(model::categoryText("") == "Keine Kategorie");
     CHECK(model::categoryText("My Own") == "My Own");
@@ -175,19 +178,21 @@ TEST_CASE("Categories: in another language the groups and the options are in the
     const std::vector<model::Mod> mods{ mod("Alpha", "Interface"), mod("Beta", "Combat"), mod("Gamma", "Visuals and Audio"), mod("Delta", "My Own") };
     const PanelLanguage german("de");
 
-    // Grafik und Sound, Kampf, My Own, Oberfläche
+    // Favoriten first, then Grafik und Sound, Kampf, My Own, Oberfläche
     const auto groups = model::groupByCategory(mods, known);
-    REQUIRE(groups.size() == 4);
-    CHECK(groups[0] == model::CategoryGroup{ .name = "Visuals and Audio", .mods = { 2 } });
-    CHECK(groups[1] == model::CategoryGroup{ .name = "Combat", .mods = { 1 } });
-    CHECK(groups[2] == model::CategoryGroup{ .name = "My Own", .mods = { 3 } });
-    CHECK(groups[3] == model::CategoryGroup{ .name = "Interface", .mods = { 0 } });
+    REQUIRE(groups.size() == 5);
+    CHECK(groups[0] == model::CategoryGroup{ .name = "Favorites", .mods = {} });
+    CHECK(groups[1] == model::CategoryGroup{ .name = "Visuals and Audio", .mods = { 2 } });
+    CHECK(groups[2] == model::CategoryGroup{ .name = "Combat", .mods = { 1 } });
+    CHECK(groups[3] == model::CategoryGroup{ .name = "My Own", .mods = { 3 } });
+    CHECK(groups[4] == model::CategoryGroup{ .name = "Interface", .mods = { 0 } });
 
     const auto options = model::categoryOptions(mods, known, {});
-    REQUIRE(options.size() == 5);
-    CHECK(options[1].value == model::Value(std::string("Combat")));
-    CHECK(options[1].text == "Kampf");
-    CHECK(options[4].text == "Keine Kategorie");
+    REQUIRE(options.size() == 6);
+    CHECK(options[0].text == "Favoriten");
+    CHECK(options[2].value == model::Value(std::string("Combat")));
+    CHECK(options[2].text == "Kampf");
+    CHECK(options[5].text == "Keine Kategorie");
     // a translated name typed is the shipped one
     CHECK(model::typedOptionValue("kampf", options) == model::Value(std::string("Combat")));
 
@@ -213,23 +218,53 @@ TEST_CASE("Categories: the mods are grouped by their categories in the order of 
 
     const auto groups = model::groupByCategory(mods, known);
 
-    REQUIRE(groups.size() == 4);
+    REQUIRE(groups.size() == 5);
+    // Favorites is first, there with no mod
+    CHECK(groups[0] == model::CategoryGroup{ .name = "Favorites", .mods = {} });
     // any other name is as the first of its mods writes it
-    CHECK(groups[0] == model::CategoryGroup{ .name = "combat", .mods = { 4, 5 } });
+    CHECK(groups[1] == model::CategoryGroup{ .name = "combat", .mods = { 4, 5 } });
     // a shipped name is as the table spells it
-    CHECK(groups[1] == model::CategoryGroup{ .name = "Interface", .mods = { 2 } });
+    CHECK(groups[2] == model::CategoryGroup{ .name = "Interface", .mods = { 2 } });
     // the mod's own and the table's are one category
-    CHECK(groups[2] == model::CategoryGroup{ .name = "Settlements", .mods = { 0, 3 } });
-    CHECK(groups[3] == model::CategoryGroup{ .name = "", .mods = { 1 } });
+    CHECK(groups[3] == model::CategoryGroup{ .name = "Settlements", .mods = { 0, 3 } });
+    CHECK(groups[4] == model::CategoryGroup{ .name = "", .mods = { 1 } });
 }
 
-TEST_CASE("Categories: mods that all have a category have no group of none, and no mods have no groups")
+TEST_CASE("Categories: mods that all have a category have no group of none, and no mods have Favorites alone")
 {
     const auto groups = model::groupByCategory({ mod("Alpha", "Combat"), mod("Beta", "Combat") }, {});
-    REQUIRE(groups.size() == 1);
-    CHECK(groups[0] == model::CategoryGroup{ .name = "Combat", .mods = { 0, 1 } });
+    REQUIRE(groups.size() == 2);
+    CHECK(groups[1] == model::CategoryGroup{ .name = "Combat", .mods = { 0, 1 } });
 
-    CHECK(model::groupByCategory({}, {}).empty());
+    CHECK(model::groupByCategory({}, {}) == std::vector<model::CategoryGroup>{ { .name = "Favorites", .mods = {} } });
+}
+
+TEST_CASE("Categories: the player's Favorites, in any case, is first, grouped or not")
+{
+    const auto known = table(R"({ "categories": ["Gameplay"] })");
+    const std::vector<model::Mod> mods{ mod("Alpha", "Gameplay"), mod("Beta"), mod("Gamma", "Gameplay"), mod("Delta") };
+    const model::CategoryChoices choices{ { "gamma", "favorites" }, { "delta", "Favorites" } };
+
+    CHECK(model::categoryOf(mods[2], known, choices) == ModCategory{ .name = "Favorites", .source = CategorySource::Player });
+    const auto groups = model::groupByCategory(mods, known, choices);
+    REQUIRE(groups.size() == 3);
+    CHECK(groups[0] == model::CategoryGroup{ .name = "Favorites", .mods = { 2, 3 } });
+    CHECK(groups[1] == model::CategoryGroup{ .name = "Gameplay", .mods = { 0 } });
+    CHECK(groups[2] == model::CategoryGroup{ .name = "", .mods = { 1 } });
+
+    // a flat list has its favorites first, then the others, each in the list's order
+    CHECK(model::favoritesFirst(mods, known, choices) == std::vector<std::size_t>{ 2, 3, 0, 1 });
+    CHECK(model::favoritesFirst(mods, known, {}) == std::vector<std::size_t>{ 0, 1, 2, 3 });
+}
+
+TEST_CASE("Categories: Favorites is the player's alone: a mod's own config and the table cannot give it")
+{
+    const auto read = table(R"({ "categories": ["Gameplay", "Favorites"], "mods": { "One": "favorites", "Two": "Gameplay" } })");
+    CHECK(read.names == std::vector<std::string>{ "Gameplay" });
+    CHECK(read.mods == std::map<std::string, std::string>{ { "two", "Gameplay" } });
+
+    CHECK(model::ownCategory(mod("MyMod", "Favorites"), read) == ModCategory{});
+    CHECK(model::groupByCategory({ mod("MyMod", "favorites") }, read)[0] == model::CategoryGroup{ .name = "Favorites", .mods = {} });
 }
 
 TEST_CASE("Categories: the player's choices are read by their modName in any case, with an empty text for no category")
@@ -258,28 +293,31 @@ TEST_CASE("Categories: the player's choice is before a mod's own category and th
     CHECK(model::categoryOf(mod("SS2"), known, {}) == ModCategory{ .name = "Settlements", .source = CategorySource::Table });
 
     const auto groups = model::groupByCategory({ mod("SS2"), mod("MyMod", "Settlements"), mod("Untouched", "Settlements") }, known, choices);
-    REQUIRE(groups.size() == 3);
-    CHECK(groups[0] == model::CategoryGroup{ .name = "Gameplay", .mods = { 0 } });
-    CHECK(groups[1] == model::CategoryGroup{ .name = "Settlements", .mods = { 2 } });
-    CHECK(groups[2] == model::CategoryGroup{ .name = "", .mods = { 1 } });
+    REQUIRE(groups.size() == 4);
+    CHECK(groups[1] == model::CategoryGroup{ .name = "Gameplay", .mods = { 0 } });
+    CHECK(groups[2] == model::CategoryGroup{ .name = "Settlements", .mods = { 2 } });
+    CHECK(groups[3] == model::CategoryGroup{ .name = "", .mods = { 1 } });
 }
 
-TEST_CASE("Categories: the names a mod can be given are the shipped ones and the others in use, in the order of their names, and no category is the last option")
+TEST_CASE("Categories: the names a mod can be given are Favorites, then the shipped ones and the others in use, in the order of their names, and no category is the last option")
 {
     const auto known = table(R"({ "categories": ["Gameplay", "Settlements"], "mods": { "SS2": "Settlements" } })");
     const std::vector<model::Mod> mods{ mod("SS2"), mod("Alpha", "Zeta"), mod("Beta", "gameplay"), mod("Gamma", "zeta"), mod("Delta") };
-    const model::CategoryChoices choices{ { "alpha", "My Own" }, { "delta", "" }, { "gone", "Not Listed" } };
+    const model::CategoryChoices choices{ { "alpha", "My Own" }, { "delta", "" }, { "gone", "Not Listed" }, { "beta", "favorites" } };
 
     // Zeta is in use as the category Alpha has without the player's choice, and the choice of a mod that is not
     // listed is not
-    CHECK(model::categoryNames(mods, known, choices) == std::vector<std::string>{ "Gameplay", "My Own", "Settlements", "Zeta" });
+    CHECK(model::categoryNames(mods, known, choices) == std::vector<std::string>{ "Favorites", "Gameplay", "My Own", "Settlements", "Zeta" });
 
     const auto options = model::categoryOptions(mods, known, choices);
-    REQUIRE(options.size() == 5);
-    CHECK(options[0].value == model::Value(std::string("Gameplay")));
-    CHECK(options[0].text == "Gameplay");
-    CHECK(options[4].value == model::Value(std::string()));
-    CHECK(options[4].text == "No category");
+    REQUIRE(options.size() == 6);
+    CHECK(options[0].value == model::Value(std::string("Favorites")));
+    CHECK(options[0].help == "First in the mod list, grouped or not.");
+    CHECK(options[1].value == model::Value(std::string("Gameplay")));
+    CHECK(options[1].text == "Gameplay");
+    CHECK(options[1].help.empty());
+    CHECK(options[5].value == model::Value(std::string()));
+    CHECK(options[5].text == "No category");
 }
 
 TEST_CASE("Categories: the Categories page's content is a line and a row for each mod, in the order of their names, kept under its modName")
@@ -339,6 +377,7 @@ TEST_CASE("Categories: a typed name is trimmed, takes the spelling of an option 
     };
     CHECK(typed("  Mods I Like ") == model::Value(std::string("Mods I Like")));
     CHECK(typed("gAMEPLAY") == model::Value(std::string("Gameplay")));
+    CHECK(typed("favorites") == model::Value(std::string("Favorites")));
     // the text of the option of no category gives no category
     CHECK(typed("no category") == model::Value(std::string()));
     CHECK_FALSE(typed("   "));

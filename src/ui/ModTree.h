@@ -53,13 +53,14 @@ namespace mods_config::ui
      * selected, a level further in. A press on the selected row closes it, and another opens it again. While the
      * field has a query, the rows are the mods and pages it found.
      * A grouped tree has its categories as its top level, each a row that a press opens and closes, with its mods
-     * under it, a level further in. The categories the player opened stay open while the game runs.
+     * under it, a level further in. Favorites is open at first, and the categories the player opened or closed stay
+     * so while the game runs. A flat tree shows its mods in the order it is given, the player's favorites first.
      */
     class ModTree
     {
     public:
         TreeDrawn draw(const std::vector<model::Mod>& mods, const Selection& selection, float height, model::Store* store, const TreeSearch* search,
-            const std::vector<model::CategoryGroup>* categories = nullptr);
+            const std::vector<model::CategoryGroup>* categories = nullptr, const std::vector<std::size_t>* flatOrder = nullptr);
         void showSelection();
         void showTop();
         void setWidth(float width);
@@ -119,7 +120,7 @@ namespace mods_config::ui
         bool _showTop = false;
 
         // the categories that are open, by their names in lower case, the mods with none by an empty one
-        std::unordered_set<std::string> _openCategories;
+        std::unordered_set<std::string> _openCategories{ model::categoryKey(model::FAVORITES) };
 
         // the category a press opened, whose first mods are scrolled to when they are drawn next: none for none
         std::optional<std::string> _openedCategory;

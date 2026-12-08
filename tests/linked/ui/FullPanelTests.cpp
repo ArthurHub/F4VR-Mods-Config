@@ -6814,7 +6814,8 @@ namespace
 
     /**
      * A panel with four mods whose tree is grouped. In its order they are Alpha with two pages and Gamma with one in
-     * Combat, Delta in Interface, and Beta with no category: the mods are 0 Alpha, 1 Beta, 2 Delta and 3 Gamma.
+     * Combat, Delta in Interface, and Beta with no category: the mods are 0 Alpha, 1 Beta, 2 Delta and 3 Gamma. Its
+     * first row is Favorites, open and empty.
      */
     FullPanel groupedMods()
     {
@@ -6831,34 +6832,34 @@ TEST_CASE("FullPanel: a grouped tree has a row for each category, closed, and a 
     auto panel = groupedMods();
     drawFrames(panel, 2);
 
-    // Combat, Interface and No category: no mod has a row yet
-    press(panel, treeRow(0));
+    // Favorites, open and empty, then Combat, Interface and No category: no mod has a row yet
+    press(panel, treeRow(1));
     CHECK(panel.selection() == Selection{});
 
     // Combat is open, with Alpha and Gamma under it
-    press(panel, treeRow(2));
+    press(panel, treeRow(3));
     CHECK(panel.selection() == selectionOf(3));
     // Gamma is open, with its page, and Interface is after it
-    press(panel, treeRow(3));
-    CHECK(panel.selection() == selectionOf(3, 0));
     press(panel, treeRow(4));
+    CHECK(panel.selection() == selectionOf(3, 0));
+    press(panel, treeRow(5));
     CHECK(panel.selection() == selectionOf(3, 0));
 
     // Interface is open too, with Delta under it: several are open
-    press(panel, treeRow(5));
+    press(panel, treeRow(6));
     CHECK(panel.selection() == selectionOf(2));
-    press(panel, treeRow(1));
+    press(panel, treeRow(2));
     CHECK(panel.selection() == selectionOf(0));
 
-    // Combat closes, with the selected mod in it, which stays selected: Interface is the second row now
-    press(panel, treeRow(0));
+    // Combat closes, with the selected mod in it, which stays selected: Interface is the third row now
+    press(panel, treeRow(1));
     CHECK(panel.selection() == selectionOf(0));
-    press(panel, treeRow(2));
+    press(panel, treeRow(3));
     CHECK(panel.selection() == selectionOf(2));
 
     // the mods with no category are under the last row
-    press(panel, treeRow(3));
     press(panel, treeRow(4));
+    press(panel, treeRow(5));
     CHECK(panel.selection() == selectionOf(1));
 }
 
@@ -6872,7 +6873,7 @@ TEST_CASE("FullPanel: the category of a mod that is selected from outside the tr
     drawFrames(panel, 2);
 
     // Combat is open: Alpha is its first mod
-    press(panel, treeRow(1));
+    press(panel, treeRow(2));
     CHECK(panel.selection() == selectionOf(0));
 }
 
@@ -6919,7 +6920,7 @@ TEST_CASE("FullPanel: a mod selected while searching has its category opened as 
     drawFrames(panel, 2);
 
     // Combat is open: Alpha is its first mod
-    press(panel, treeRow(1));
+    press(panel, treeRow(2));
     CHECK(panel.selection() == selectionOf(0));
 }
 
@@ -6931,15 +6932,44 @@ TEST_CASE("FullPanel: a mod the player gave a category is under it, and the tree
     drawFrames(panel, 2);
 
     // Combat has Alpha, Beta and Gamma, and there is no row for the mods with no category
-    press(panel, treeRow(0));
-    press(panel, treeRow(2));
+    press(panel, treeRow(1));
+    press(panel, treeRow(3));
     CHECK(panel.selection() == selectionOf(1));
 
     // with no choice, Beta has no category again: the second mod of Combat is Gamma
     panel.modList().setCategoryChoices({});
     drawFrames(panel, 2);
-    press(panel, treeRow(2));
+    press(panel, treeRow(3));
     CHECK(panel.selection() == selectionOf(3));
+}
+
+TEST_CASE("FullPanel: Favorites is open at first, its row says how a mod is put there, and a flat tree has the favorites first")
+{
+    const test_panel::PanelContext context;
+    auto panel = groupedMods();
+    panel.modList().setCategoryChoices({ { "delta", "Favorites" } });
+    drawFrames(panel, 2);
+
+    // Delta is under Favorites, open at first
+    press(panel, treeRow(1));
+    CHECK(panel.selection() == selectionOf(2));
+    point(panel, treeRow(0));
+    CHECK(panel.helpLine().text() == "Favorites: Your mods to keep at hand, first in the list. Give a mod Favorites on the Categories page of this menu's own settings.");
+
+    // a press closes it, as any category: Combat is the second row, and Alpha its first mod
+    press(panel, treeRow(0));
+    press(panel, treeRow(1));
+    press(panel, treeRow(2));
+    CHECK(panel.selection() == selectionOf(0));
+
+    // in a list too short to be grouped, Delta is the first row
+    panel.select({});
+    panel.modList().setCategoriesMinMods(5);
+    drawFrames(panel, 2);
+    press(panel, treeRow(0));
+    CHECK(panel.selection() == selectionOf(2));
+    press(panel, treeRow(1));
+    CHECK(panel.selection() == selectionOf(0));
 }
 
 namespace

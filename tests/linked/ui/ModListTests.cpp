@@ -119,11 +119,12 @@ TEST_CASE("ModList: a mod read again is in the order of the names and under its 
     FullPanel panel;
     panel.modList().setCategoriesMinMods(0);
     panel.setMods({ configSpec("Alpha", "Alpha", "Combat"), configSpec("Beta", "Beta", "Interface") });
-    CHECK(panel.modList().groups() == std::vector<model::CategoryGroup>{ { .name = "Combat", .mods = { 0 } }, { .name = "Interface", .mods = { 1 } } });
+    CHECK(panel.modList().groups() ==
+          std::vector<model::CategoryGroup>{ { .name = "Favorites", .mods = {} }, { .name = "Combat", .mods = { 0 } }, { .name = "Interface", .mods = { 1 } } });
 
     panel.replaceMod(configSpec("Alpha", "Zeta", "Interface"), "10:42:05");
     CHECK(panel.mods()[1].displayName == "Zeta");
-    CHECK(panel.modList().groups() == std::vector<model::CategoryGroup>{ { .name = "Interface", .mods = { 0, 1 } } });
+    CHECK(panel.modList().groups() == std::vector<model::CategoryGroup>{ { .name = "Favorites", .mods = {} }, { .name = "Interface", .mods = { 0, 1 } } });
 }
 
 TEST_CASE("ModList: the rows offer the names in use, with the player's choices and the ones on the own mod's page that wait for a Save")

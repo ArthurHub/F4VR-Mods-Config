@@ -431,7 +431,8 @@ page_tree = flat_mods('Immersive Flashlight VR', ('Beam', (DISABLED_CAL, 1, None
 NESTED_PAGES = (('Beam', 1, 'r'), ('Hand mount', 1, 'd'), ('Primary hand', 2, None), ('Off hand', 2, None), ('Battery', 1, None))
 nested_tree = flat_mods('Immersive Flashlight VR', NESTED_PAGES, selected='Off hand', unsaved=('Beam', 'Off hand'))
 grouped_tree = ''.join([
-    cat_row('Combat', 6, state='is-hover', mark=(150, 20)), cat_row('Gameplay', 8), cat_row('Interface', 3),
+    cat_row('Favorites', 2, open_=True), tree_row('Immersive Flashlight VR', arrow='r', cat=True), tree_row('Sim Settlements 2', arrow='r', cat=True),
+    cat_row('Combat', 6, state='is-hover', mark=(150, 20)), cat_row('Gameplay', 6), cat_row('Interface', 3),
     cat_row('Settlements', 4), cat_row('Utilities', 2), cat_row('Visuals and Audio', 5), cat_row('VR', 4),
     cat_row('No category', 2),
 ])
@@ -445,12 +446,14 @@ mt_body = f'''<div class="mc-world mc-stack" style="gap:16px"><div style="displa
 <div class="mc-stack"><span class="t-detail mc-caption">A page of a page, a level in; unsaved dots</span>
 <div class="mc-sheet" style="width:336px;padding:0">{nav(nested_tree, '', 11, offset=4 * (ROW_H + ROW_GAP), height=TREE_H)}</div></div>
 </div>
+<span class="t-detail mc-caption">Favorites, first and open at first, there with no mod too: the help line says how a mod is put there</span>
+<div class="mc-sheet" style="width:1120px;padding:0"><div class="mc-footer">{helpline('Favorites', 'Your mods to keep at hand, first in the list. Give a mod Favorites on the Categories page of this menu&#39;s own settings.')}</div></div>
 <span class="t-detail mc-caption">A page disabled by its enabledWhen: the help line says so before the page&#39;s help</span>
 <div class="mc-sheet" style="width:1120px;padding:0"><div class="mc-footer">{helpline('Calibration', 'This page is disabled. Measures your height and the length of your arms.')}</div></div>
 <span class="t-detail mc-caption">A page with the pending dot: the help line counts its unsaved changes, with those of its pages while it is closed</span>
 <div class="mc-sheet" style="width:1120px;padding:0"><div class="mc-footer">{helpline('Beam', 'How the beam looks. 2 unsaved changes.')}</div></div>
 </div>'''
-write('ModTree', page('<!-- @dsCard group="Navigation" height=860 width=1470 subtitle="Flat under 30 mods, grouped by category from 30; the pages of a page a level in; a page disabled by its condition; the pending dot on a page with unsaved changes; a bar while the list scrolls" -->', 'Mod tree', mt_body))
+write('ModTree', page('<!-- @dsCard group="Navigation" height=860 width=1470 subtitle="Flat under 15 mods, the player&#39;s favorites first, grouped by category from 15 under Favorites, first and open; the pages of a page a level in; a page disabled by its condition; the pending dot on a page with unsaved changes; a bar while the list scrolls" -->', 'Mod tree', mt_body))
 
 # ---------------- FullPanel ----------------
 fp_nav = flat_mods('Immersive Flashlight VR', ('Beam', 'Hand mount'), selected='Immersive Flashlight VR')
@@ -586,12 +589,13 @@ write('FullPanelSubpage', page('<!-- @dsCard group="Panels" height=768 width=120
 
 # ---------------- FullPanelCategories: Mods Config FO4 VR's own Categories page, with the tree grouped ----------------
 cat_tree = ''.join([
-    cat_row('Combat', 6), cat_row('Gameplay', 8), cat_row('Interface', 3, open_=True),
+    cat_row('Favorites', 1, open_=True), tree_row('FRIK', arrow='r', cat=True),
+    cat_row('Combat', 6), cat_row('Gameplay', 7), cat_row('Interface', 3, open_=True),
     tree_row('Baka Fullscreen Pip-Boy', arrow='r', cat=True),
     tree_row('FallUI - HUD', arrow='r', cat=True),
     tree_row('Mods Config FO4', arrow='d', cat=True),
     tree_row('Categories', kind='page', state='is-selected', cat=True),
-    cat_row('Settlements', 4), cat_row('Utilities', 2), cat_row('Visuals and Audio', 5), cat_row('VR', 4), cat_row('No category', 2),
+    cat_row('Settlements', 4), cat_row('Utilities', 2), cat_row('Visuals and Audio', 5), cat_row('VR', 3), cat_row('No category', 2),
 ])
 NEW_OPTS = (f'<div class="mc-popup has-scroll t-body" style="position:absolute;right:56px;top:52px;width:392px;z-index:2">'
             f'<div class="mc-option"><span class="check"></span><span>Visuals and Audio</span></div>'
@@ -610,7 +614,7 @@ cat_rows = ''.join([
     row('Better Locational Damage', combo('Combat')),
     row('Companion Command', combo('Gameplay', show_reset=True, pending=True), gutter=DOT),
     row('FallUI - HUD', combo('Interface')),
-    row('FRIK', combo('VR')),
+    row('FRIK', combo('Favorites')),
 ])
 fpc_body = f'''<div class="mc-world">
 <div class="mc-panel">

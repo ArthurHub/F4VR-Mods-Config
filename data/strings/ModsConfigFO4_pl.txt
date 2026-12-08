@@ -657,13 +657,16 @@ $sphere.icons.both.helpApart	Jej ikona pojawia się {}, a ikony jej przypisań o
 ; The Categories page
 $categories.none	Bez kategorii
 $categories.none.help	Mod nie ma kategorii i jest ostatni na liście.
+$categories.favorites.help	Twoje mody pod ręką, na początku listy. Nadaj modowi kategorię Ulubione na stronie Kategorie w ustawieniach tego menu.
+$categories.favorites.option	Na początku listy modów, pogrupowanej lub nie.
 $categories.reset.mod	Reset daje {}, własną kategorię moda.
 $categories.reset.table	Reset daje {}, z tabeli znanych modów.
 $categories.reset.none	Reset daje {}: mod nie ma własnej kategorii.
-$categories.page.text	Lista modów jest grupowana według kategorii, gdy jest długa. Nadaj modowi inną kategorię w jego wierszu poniżej.
+$categories.page.text	Lista modów jest grupowana według kategorii, gdy jest długa. Nadaj modowi inną kategorię w jego wierszu poniżej albo Ulubione, by był na początku listy.
 $categories.minMods	Min. modów do grupowania
 $categories.minMods.help	Lista modów jest grupowana według kategorii, gdy ma co najmniej tyle modów. Krótsza lista to jedna lista według nazw. 0 grupuje ją zawsze.
 $categories.page.mods	Mody
+$categories.name.favorites	Ulubione
 $categories.name.gameplay	Rozgrywka
 $categories.name.combat	Walka
 $categories.name.weaponsAndArmor	Broń i pancerze

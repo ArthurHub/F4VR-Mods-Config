@@ -45,6 +45,13 @@ namespace mods_config::ui
             return _groups;
         }
 
+        // the places of the mods in the order a flat tree shows them, the player's favorites first: empty for a
+        // grouped tree
+        const std::vector<std::size_t>& flatOrder() const
+        {
+            return _flatOrder;
+        }
+
         // the last read of the live copy of the config spec of a folder, and none while it was not read
         const LiveCopyRead* liveCopyRead(const std::string_view folder) const
         {
@@ -92,6 +99,7 @@ namespace mods_config::ui
         std::optional<int> _categoriesMinMods;
 
         std::vector<model::CategoryGroup> _groups;
+        std::vector<std::size_t> _flatOrder;
 
         // the last read of each config spec's live copy, by its folder
         std::map<std::string, LiveCopyRead, std::less<>> _liveCopyReads;

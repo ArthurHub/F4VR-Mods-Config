@@ -61,7 +61,7 @@ Mods Config also displays your existing MCM menus in the same interface, without
 [size=3][b][color=#ffd966]Find and organize your settings[/color][/b][/size]
 [list]
 [*][size=3][b]Search across mods:[/b] Search for a setting by name, even if you don't remember which mod it belongs to. Matching mods and pages show their result counts, and pages filter to matching settings.[/size][/*]
-[*][size=3][b]Categories:[/b] Large mod lists are grouped into categories such as Gameplay, Interface, and Settlements. Reassign mods or create your own categories.[/size][/*]
+[*][size=3][b]Categories:[/b] Large mod lists are grouped into categories such as Gameplay, Interface, and Settlements. Reassign mods, pin the ones you use most to Favorites at the top, or create your own categories.[/size][/*]
 [*][size=3][b]Helpful notices:[/b] See why a mod cannot be configured, such as a missing dependency, or which saved settings require a game restart.[/size][/*]
 [*][size=3][b]Your language:[/b] The menu comes in English, German, French, Spanish, Italian, Polish, Brazilian Portuguese, Russian, Japanese, Chinese (Traditional and Simplified) and Korean, and follows your game's language, or the one you pick. [url=https://github.com/ArthurHub/F4VR-Mods-Config/blob/main/docs/translating.md]Translate it[/url].[/size][/*]
 [/list]

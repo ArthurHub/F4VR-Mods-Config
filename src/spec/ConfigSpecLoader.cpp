@@ -418,6 +418,9 @@ namespace mods_config::spec
         if (configSpec.contains("category") && mod.category.empty()) {
             const Into into(reading, "category");
             reading.report(model::Severity::Warning, "The category is not read: it is a plain name, as \"Gameplay\", and not a `$` token.");
+        } else if (model::isFavorites(mod.category)) {
+            const Into into(reading, "category");
+            reading.report(model::Severity::Warning, "The category is not read: Favorites is the player's own, which a mod cannot give itself.");
         }
         mod.help = readShownText(configSpec, "help", reading);
         mod.f4sePlugins = requiredPlugins(configSpec, "f4sePluginRequirements");

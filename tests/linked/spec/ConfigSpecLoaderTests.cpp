@@ -1024,6 +1024,13 @@ TEST_CASE("ConfigSpecLoader: a config spec's category is read as it is written, 
         CHECK(mod.problems[0].path == "category");
     }
 
+    // Favorites is the player's own: a mod that names it has no category from it
+    const auto favorites = loaded(R"({ "minSchemaVersion": 1, "modName": "MyMod", "category": "favorites" })");
+    CHECK(model::ownCategory(favorites, {}) == model::ModCategory{});
+    REQUIRE(favorites.problems.size() == 1);
+    CHECK(favorites.problems[0].severity == model::Severity::Warning);
+    CHECK(favorites.problems[0].path == "category");
+
     const auto newer = loaded(R"({ "minSchemaVersion": 99, "modName": "MyMod", "category": "Combat" })");
     CHECK(!newer.notAvailable.empty());
     CHECK(newer.category == "Combat");

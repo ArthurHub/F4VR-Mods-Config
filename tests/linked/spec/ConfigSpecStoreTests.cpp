@@ -2600,7 +2600,7 @@ TEST_CASE("ConfigSpecStore: a row of the Categories page of the mod's own config
     CHECK(value.available);
     CHECK(!value.invalid);
     CHECK(value.value == model::Value(std::string("Settlements")));
-    CHECK(store.options(ss2).size() == 3);
+    CHECK(store.options(ss2).size() == 4);
 
     // another category is kept under the mod's modName
     REQUIRE(store.set(ss2, std::string("Gameplay")));
@@ -2749,7 +2749,7 @@ TEST_CASE("ConfigSpecStore: a name typed in a row of the Categories page is offe
     CHECK_FALSE(store.value(second).invalid);
     const auto texts = store.options(first) | std::views::transform(&model::Option::text) | std::ranges::to<std::vector>();
     // the menu's own category, Interface, is none of the listed mods', so the store offers it as the first row's value
-    CHECK(texts == std::vector<std::string>{ "Gameplay", "Mods I Like", "Settlements", "No category", "Interface" });
+    CHECK(texts == std::vector<std::string>{ "Favorites", "Gameplay", "Mods I Like", "Settlements", "No category", "Interface" });
 }
 
 namespace

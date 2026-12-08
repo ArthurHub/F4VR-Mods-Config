@@ -657,13 +657,16 @@ $sphere.icons.both.helpApart	Ее значок появляется {}, а зн�
 ; The Categories page
 $categories.none	Без категории
 $categories.none.help	Мод не входит ни в одну категорию и стоит последним в списке.
+$categories.favorites.help	Ваши моды под рукой, первыми в списке. Дайте моду категорию «Избранное» на странице «Категории» в настройках этого меню.
+$categories.favorites.option	Первыми в списке модов, сгруппированном или нет.
 $categories.reset.mod	Сброс дает {}, собственную категорию мода.
 $categories.reset.table	Сброс дает {}, из таблицы известных модов.
 $categories.reset.none	Сброс дает {}: у мода нет собственной категории.
-$categories.page.text	Длинный список модов группируется по категориям. Дайте моду другую категорию в его строке ниже.
+$categories.page.text	Длинный список модов группируется по категориям. Дайте моду другую категорию в его строке ниже или «Избранное», чтобы он был первым в списке.
 $categories.minMods	Мин. модов для групп
 $categories.minMods.help	Список модов группируется по категориям, когда в нем не меньше этого числа модов. Более короткий список — один список по названиям. 0 — группировать всегда.
 $categories.page.mods	Моды
+$categories.name.favorites	Избранное
 $categories.name.gameplay	Геймплей
 $categories.name.combat	Бой
 $categories.name.weaponsAndArmor	Оружие и броня

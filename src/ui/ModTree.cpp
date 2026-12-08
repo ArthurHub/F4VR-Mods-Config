@@ -91,13 +91,13 @@ namespace mods_config::ui
      * A mod that is not available is a disabled row, in its place, which says why while the ray is on it. An
      * MCM mod's row has the MCM tag, as its change is made at once, which its help says.
      * With a search, the rows are the mods and pages it found (`drawFound`), and else with categories, the tree is
-     * grouped by them (`drawCategories`).
+     * grouped by them (`drawCategories`), and else its mods are in `flatOrder`, where it is given, by their places.
      * Returns what a pressed row selects, and the row the ray is on where it has something to say: the reason
      * of a mod that is not available, the help of an MCM mod, or the help of a mod or a page, which a config spec
      * gives them.
      */
     TreeDrawn ModTree::draw(const std::vector<model::Mod>& mods, const Selection& selection, const float height, model::Store* store, const TreeSearch* search,
-        const std::vector<model::CategoryGroup>* categories)
+        const std::vector<model::CategoryGroup>* categories, const std::vector<std::size_t>* flatOrder)
     {
         F4CF_PERF_FUNCTION();
         TreeDrawn drawn;
@@ -124,6 +124,10 @@ namespace mods_config::ui
                     drawFound(mods, selection, *search, rowWidth, drawn);
                 } else if (categories) {
                     drawCategories(mods, *categories, selection, rowWidth, drawn, store);
+                } else if (flatOrder) {
+                    for (const auto modIndex : *flatOrder) {
+                        drawMod(mods, modIndex, 0, selection, rowWidth, drawn, store);
+                    }
                 } else {
                     for (std::size_t modIndex = 0; modIndex < mods.size(); ++modIndex) {
                         drawMod(mods, modIndex, 0, selection, rowWidth, drawn, store);
@@ -142,7 +146,7 @@ namespace mods_config::ui
      * further in. A press opens and closes a category, and several can be open. The category of the selected mod is
      * opened as the mod is selected, and as its row is to be scrolled to, so the row is there. A category that a
      * press opened has the selected row scrolled to, where it has it, and else the rows of its first mods, where they
-     * are under the shown rows.
+     * are under the shown rows. The ray on Favorites says how a mod is put there.
      */
     void ModTree::drawCategories(const std::vector<model::Mod>& mods, const std::vector<model::CategoryGroup>& categories, const Selection& selection, const float rowWidth,
         TreeDrawn& drawn, model::Store* store)
@@ -162,8 +166,9 @@ namespace mods_config::ui
             const auto row = controls::treeGroupRow(name, category.mods.size(), open, unsaved > 0, rowWidth);
             // its devbench target is the same in every language
             controls::targets().add(target::CATEGORY, category.name.empty() ? std::string("No category") : category.name, ImRect(ImGui::GetItemRectMin(), ImGui::GetItemRectMax()));
-            if (row.pointed && unsaved > 0) {
-                drawn.pointed = PointedRow{ .text = name, .help = withUnsaved({}, unsaved) };
+            const bool favorites = model::isFavorites(category.name);
+            if (row.pointed && (favorites || unsaved > 0)) {
+                drawn.pointed = PointedRow{ .text = name, .help = withUnsaved(favorites ? common::text("categories.favorites.help") : std::string(), unsaved) };
             }
             if (row.pressed) {
                 open = !open;

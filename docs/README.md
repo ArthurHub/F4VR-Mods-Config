@@ -57,7 +57,9 @@ The list's header is a search field: type a name and the list shows the mods and
 
 With 15 mods or more, the list is grouped by category: Gameplay, Interface, Settlements and so on, with **No category** last. A press on a category opens or closes it. A mod is in the category its author gave it, or the one the menu knows for it.
 
-To move a mod, pick **Mods Config FO4 VR**, then the **Categories** page: each mod has a dropdown of the categories. **Type your own**, last in the list, makes a category of your own. Save keeps your choices, and **Reset** puts a mod back in its own category. Change from how many mods the list is grouped with **Min mods to group by category**, at the top of the **Categories** page: 0 always groups it.
+**Favorites** is first, and open when the game starts: put the mods you use most there. Only you put a mod in it, and it's there even while empty. In a list too short to be grouped, your favorites are its first mods.
+
+To move a mod, pick **Mods Config FO4 VR**, then the **Categories** page: each mod has a dropdown of the categories. **Favorites**, first in the list, puts the mod at the top. **Type your own**, last in the list, makes a category of your own. Save keeps your choices, and **Reset** puts a mod back in its own category. Change from how many mods the list is grouped with **Min mods to group by category**, at the top of the **Categories** page: 0 always groups it.
 
 ![The Categories page](assets/categories-page.jpg)
 

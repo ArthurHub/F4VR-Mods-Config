@@ -1206,6 +1206,9 @@ namespace mods_config::mcm
         }
         // no field of MCM's: its menu does not read it, and the menu groups a long list of mods by it
         mod.category = model::categoryName(getText(config, "category"));
+        if (model::isFavorites(mod.category)) {
+            logger::warn("MCM config '{}': the category Favorites is not read, as it is the player's own", mod.name);
+        }
         mod.notAvailable = findMissingPlugins(config, isPluginLoaded);
         if (!mod.notAvailable.empty()) {
             return mod;

@@ -177,13 +177,17 @@ namespace mods_config::ui
     }
 
     /**
-     * Groups the mods by their categories again: none for a list too short to be grouped, whose tree is flat.
+     * Groups the mods by their categories again: none for a list too short to be grouped, whose tree is flat, with
+     * the player's favorites first.
      */
     void ModList::group()
     {
         _groups.clear();
+        _flatOrder.clear();
         if (_categoriesMinMods && !_mods.empty() && model::isGrouped(_mods.size(), *_categoriesMinMods)) {
             _groups = model::groupByCategory(_mods, _categoryTable, _categoryChoices);
+        } else {
+            _flatOrder = model::favoritesFirst(_mods, _categoryTable, _categoryChoices);
         }
     }
 }

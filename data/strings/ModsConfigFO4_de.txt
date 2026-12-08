@@ -656,13 +656,16 @@ $sphere.icons.both.helpApart	Ihr Symbol erscheint {}, und die Symbole ihrer Bele
 ; The Categories page
 $categories.none	Keine Kategorie
 $categories.none.help	Die Mod steht unter keiner Kategorie, zuletzt in der Liste.
+$categories.favorites.help	Deine Mods griffbereit, zuerst in der Liste. Gib einer Mod auf der Seite Kategorien in den Einstellungen dieses Menüs die Kategorie Favoriten.
+$categories.favorites.option	Zuerst in der Mod-Liste, gruppiert oder nicht.
 $categories.reset.mod	Zurücksetzen ergibt {}, die eigene Kategorie der Mod.
 $categories.reset.table	Zurücksetzen ergibt {}, aus der Tabelle bekannter Mods.
 $categories.reset.none	Zurücksetzen ergibt {}: Die Mod hat keine eigene Kategorie.
-$categories.page.text	Die Mod-Liste wird nach Kategorien gruppiert, wenn sie lang ist. Gib einer Mod in ihrer Zeile unten eine andere Kategorie.
+$categories.page.text	Die Mod-Liste wird nach Kategorien gruppiert, wenn sie lang ist. Gib einer Mod in ihrer Zeile unten eine andere Kategorie, oder Favoriten, damit sie zuerst in der Liste steht.
 $categories.minMods	Mindestzahl Mods für Kategorien
 $categories.minMods.help	Die Mod-Liste wird nach Kategorien gruppiert, wenn sie mindestens so viele Mods hat. Eine kürzere Liste ist eine Liste nach Namen. 0 gruppiert immer.
 $categories.page.mods	Mods
+$categories.name.favorites	Favoriten
 $categories.name.gameplay	Spielmechanik
 $categories.name.combat	Kampf
 $categories.name.weaponsAndArmor	Waffen und Rüstung

@@ -5,6 +5,7 @@
 #include <array>
 #include <format>
 #include <fstream>
+#include <numeric>
 #include <ranges>
 #include <sstream>
 
@@ -56,6 +57,9 @@ namespace mods_config::model
      */
     std::string CategoryTable::spelled(const std::string_view name) const
     {
+        if (isFavorites(name)) {
+            return FAVORITES;
+        }
         const auto shipped = std::ranges::find_if(names, [name](const std::string& known) {
             return sameName(known, name);
         });
@@ -81,13 +85,16 @@ namespace mods_config::model
     }
 
     /**
-     * The text a category shows in the panel's language: a shipped name's translation, in any case, `No category` for
-     * no name, and any other name as it is.
+     * The text a category shows in the panel's language: a shipped name's or Favorites' translation, in any case,
+     * `No category` for no name, and any other name as it is.
      */
     std::string categoryText(const std::string_view name)
     {
         if (name.empty()) {
             return common::text(NO_CATEGORY);
+        }
+        if (isFavorites(name)) {
+            return common::text("categories.name.favorites");
         }
         const auto shipped = std::ranges::find_if(SHIPPED_NAME_KEYS, [name](const auto& entry) {
             return sameName(entry.first, name);
@@ -96,9 +103,17 @@ namespace mods_config::model
     }
 
     /**
+     * Whether a name is Favorites, the player's own category, in any case.
+     */
+    bool isFavorites(const std::string_view name)
+    {
+        return sameName(name, FAVORITES);
+    }
+
+    /**
      * Reads the shipped table: `categories`, the shipped names, and `mods`, the category of a mod by its `modName`.
-     * A name that is no text, a second spelling of a shipped name, and a mod that is listed again in another case
-     * are left out, with a warning in the log. Comments are skipped, as in a config spec.
+     * A name that is no text, a second spelling of a shipped name, Favorites, which only the player gives, and a mod
+     * that is listed again in another case are left out, with a warning in the log. Comments are skipped, as in a config spec.
      * The error says why the table cannot be read.
      */
     std::expected<CategoryTable, std::string> readCategoryTable(const std::string_view text)
@@ -117,7 +132,7 @@ namespace mods_config::model
         if (const auto names = json.find("categories"); names != json.end() && names->is_array()) {
             for (const auto& entry : *names) {
                 const auto name = entry.is_string() ? categoryName(entry.get<std::string>()) : std::string();
-                if (name.empty() || table.spelled(name) != name) {
+                if (name.empty() || isFavorites(name) || table.spelled(name) != name) {
                     logger::warn("Category table: the name {} is left out", entry.dump());
                     continue;
                 }
@@ -127,7 +142,7 @@ namespace mods_config::model
         if (const auto mods = json.find("mods"); mods != json.end() && mods->is_object()) {
             for (const auto& [modName, entry] : mods->items()) {
                 const auto name = entry.is_string() ? categoryName(entry.get<std::string>()) : std::string();
-                if (name.empty() || !table.mods.try_emplace(common::str_tolower(modName), table.spelled(name)).second) {
+                if (name.empty() || isFavorites(name) || !table.mods.try_emplace(common::str_tolower(modName), table.spelled(name)).second) {
                     logger::warn("Category table: the mod '{}' is left out", modName);
                 }
             }
@@ -159,11 +174,12 @@ namespace mods_config::model
 
     /**
      * The category a mod has without the player's choice: the one of its own config, and else the table's for its
-     * `modName`, without regard to case. A shipped name is spelled as the table spells it.
+     * `modName`, without regard to case. A shipped name is spelled as the table spells it. Its own config's Favorites,
+     * which only the player gives, is no category.
      */
     ModCategory ownCategory(const Mod& mod, const CategoryTable& table)
     {
-        if (!mod.category.empty()) {
+        if (!mod.category.empty() && !isFavorites(mod.category)) {
             return { .name = table.spelled(mod.category), .source = CategorySource::Mod };
         }
         if (const auto listed = table.mods.find(common::str_tolower(mod.name)); listed != table.mods.end()) {
@@ -233,10 +249,10 @@ namespace mods_config::model
     }
 
     /**
-     * The mods of a list by their categories: the categories in the order of the texts they show (`categoryText`),
-     * without regard to case, and the mods with none last, each with its mods in the list's order. A category is known
-     * by its name without regard to case, and is spelled as the first of its mods writes it, a shipped name as the
-     * table spells it. A category with no mod is not there.
+     * The mods of a list by their categories: Favorites first, there even with no mod, then the categories in the
+     * order of the texts they show (`categoryText`), without regard to case, and the mods with none last, each with
+     * its mods in the list's order. A category is known by its name without regard to case, and is spelled as the
+     * first of its mods writes it, a shipped name as the table spells it. Any other category with no mod is not there.
      */
     std::vector<CategoryGroup> groupByCategory(const std::vector<Mod>& mods, const CategoryTable& table, const CategoryChoices& choices)
     {
@@ -250,14 +266,17 @@ namespace mods_config::model
             group.mods.push_back(place);
         }
 
+        const auto favoritesKey = categoryKey(FAVORITES);
         std::vector<CategoryGroup> groups;
-        groups.reserve(byName.size());
+        groups.reserve(byName.size() + 1);
         for (auto& [key, group] : byName) {
-            if (!key.empty()) {
+            if (!key.empty() && key != favoritesKey) {
                 groups.push_back(std::move(group));
             }
         }
         std::ranges::stable_sort(groups, shownBefore, &CategoryGroup::name);
+        const auto favorites = byName.find(favoritesKey);
+        groups.insert(groups.begin(), favorites != byName.end() ? std::move(favorites->second) : CategoryGroup{ .name = FAVORITES, .mods = {} });
         if (const auto none = byName.find(std::string()); none != byName.end()) {
             groups.push_back(std::move(none->second));
         }
@@ -265,15 +284,30 @@ namespace mods_config::model
     }
 
     /**
-     * The names a mod can be given, in the order of the texts they show without regard to case: the shipped ones, and the
-     * others in use, the category each mod has and the one it has without the player's choice, which Reset gives it.
-     * A name is there once, a shipped one as the table spells it and any other as the first mod that has it writes it.
+     * The places of the mods of a list that is not grouped, in the order its tree shows them: the mods the player
+     * gave Favorites first, then the others, each in the list's order.
+     */
+    std::vector<std::size_t> favoritesFirst(const std::vector<Mod>& mods, const CategoryTable& table, const CategoryChoices& choices)
+    {
+        std::vector<std::size_t> order(mods.size());
+        std::iota(order.begin(), order.end(), std::size_t{ 0 });
+        std::ranges::stable_partition(order, [&](const std::size_t place) {
+            return isFavorites(categoryOf(mods[place], table, choices).name);
+        });
+        return order;
+    }
+
+    /**
+     * The names a mod can be given: Favorites first, then in the order of the texts they show without regard to case,
+     * the shipped ones and the others in use, the category each mod has and the one it has without the player's
+     * choice, which Reset gives it. A name is there once, a shipped one as the table spells it and any other as the
+     * first mod that has it writes it.
      */
     std::vector<std::string> categoryNames(const std::vector<Mod>& mods, const CategoryTable& table, const CategoryChoices& choices)
     {
         std::map<std::string, std::string> byKey;
         const auto add = [&byKey](const std::string& name) {
-            if (!name.empty()) {
+            if (!name.empty() && !isFavorites(name)) {
                 byKey.try_emplace(categoryKey(name), name);
             }
         };
@@ -288,19 +322,21 @@ namespace mods_config::model
             names.push_back(std::move(name));
         }
         std::ranges::stable_sort(names, shownBefore);
+        names.insert(names.begin(), FAVORITES);
         return names;
     }
 
     /**
      * The options of a mod's row of the Categories page: each name a mod can be given, showing its text in the panel's
-     * language, and no category last, whose value is an empty text.
+     * language, Favorites with a help, and no category last, whose value is an empty text.
      */
     std::vector<Option> categoryOptions(const std::vector<Mod>& mods, const CategoryTable& table, const CategoryChoices& choices)
     {
         std::vector<Option> options;
         for (auto& name : categoryNames(mods, table, choices)) {
             auto text = categoryText(name);
-            options.push_back({ .value = std::move(name), .text = std::move(text), .help = {} });
+            auto help = isFavorites(name) ? common::text("categories.favorites.option") : std::string();
+            options.push_back({ .value = std::move(name), .text = std::move(text), .help = std::move(help) });
         }
         options.push_back({ .value = std::string(), .text = common::text(NO_CATEGORY), .help = common::text("categories.none.help") });
         return options;

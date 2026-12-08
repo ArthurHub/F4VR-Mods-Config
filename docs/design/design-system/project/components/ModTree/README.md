@@ -51,9 +51,10 @@ From `iCategoriesMinMods` mods (15 as shipped; 0 groups any list) the categories
 - A category row is `control-height` tall, in `green-muted`: a drawn arrow, the name, a `rule` line to the count, and the count in `t-detail`. The rule and the muted text set it apart from a mod, which is `green` with no rule.
 - Pressing it opens or closes it, and several can be open. It is never selected: it has no page. Hover is `hover` with a `frame-border` outline; the text stays `green-muted`, as a heading's does.
 - Mods under a category are a level in, and their pages a level more.
-- Categories are alphabetical, and so are their mods. `No category` is the last row. A category with no mod is not shown.
+- `Favorites` is the first row, open at first, and shown with no mod too, its count 0: the help line on it says how a mod is put there. The others are alphabetical, and so are the mods of each. `No category` is the last row. Any other category with no mod is not shown.
+- A flat list has the player's favorites first, with no heading.
 - The category of the selected mod is open. The category is not a breadcrumb, and Back does not stop at it.
-- Which categories are open is kept until the game closes.
+- Which categories are open or closed is kept until the game closes.
 
 ## Scrolling
 

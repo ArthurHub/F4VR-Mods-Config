@@ -656,13 +656,16 @@ $sphere.icons.both.helpApart	其图标{}显示，其绑定的图标{}显示在�
 ; The Categories page
 $categories.none	无分类
 $categories.none.help	该模组不属于任何分类，排在列表最后。
+$categories.favorites.help	常用的模组，排在列表最前面。在此菜单设置的“分类”页面中为模组指定“收藏”。
+$categories.favorites.option	无论是否分组，都排在模组列表最前面。
 $categories.reset.mod	重置为 {}，即模组自身的分类。
 $categories.reset.table	重置为 {}，来自已知模组表。
 $categories.reset.none	重置为 {}：该模组没有自己的分类。
-$categories.page.text	模组列表较长时会按分类分组。可在下方模组所在的行中为其指定其他分类。
+$categories.page.text	模组列表较长时会按分类分组。可在下方模组所在的行中为其指定其他分类，指定“收藏”则会排在列表最前面。
 $categories.minMods	按分类分组的最少模组数
 $categories.minMods.help	当模组列表中的模组数量至少达到此值时，按分类分组。较短的列表则按名称排成单一列表。0 表示始终分组。
 $categories.page.mods	模组
+$categories.name.favorites	收藏
 $categories.name.gameplay	玩法
 $categories.name.combat	战斗
 $categories.name.weaponsAndArmor	武器和护甲

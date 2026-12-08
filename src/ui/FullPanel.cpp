@@ -942,8 +942,13 @@ namespace mods_config::ui
         _modTree.setSearchShortcut(_searchShortcut && !_modPage.isEditing());
 
         const TreeSearch search{ .query = &_search.query(), .found = &_search.found(), .matches = _search.matches() };
-        auto tree =
-            _modTree.draw(mods(), _selection, bodyHeight, selectedStore(), _search.query().empty() ? nullptr : &search, _modList.groups().empty() ? nullptr : &_modList.groups());
+        auto tree = _modTree.draw(mods(),
+            _selection,
+            bodyHeight,
+            selectedStore(),
+            _search.query().empty() ? nullptr : &search,
+            _modList.groups().empty() ? nullptr : &_modList.groups(),
+            &_modList.flatOrder());
         _onSearchField = tree.searchPointed;
 
         // a drag moves the width it keeps, and a narrower panel shows less of it

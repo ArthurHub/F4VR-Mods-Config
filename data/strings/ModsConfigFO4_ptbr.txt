@@ -656,13 +656,16 @@ $sphere.icons.both.helpApart	O ícone dela aparece {}, e os ícones dos atalhos 
 ; The Categories page
 $categories.none	Sem categoria
 $categories.none.help	O mod não está em nenhuma categoria, por último na lista.
+$categories.favorites.help	Seus mods à mão, no topo da lista. Dê Favoritos a um mod na página Categorias das configurações deste menu.
+$categories.favorites.option	No topo da lista de mods, agrupada ou não.
 $categories.reset.mod	Redefinir dá {}, a categoria própria do mod.
 $categories.reset.table	Redefinir dá {}, da tabela de mods conhecidos.
 $categories.reset.none	Redefinir dá {}: o mod não tem categoria própria.
-$categories.page.text	A lista de mods é agrupada por categoria quando é longa. Dê outra categoria a um mod na linha dele, mais abaixo.
+$categories.page.text	A lista de mods é agrupada por categoria quando é longa. Dê outra categoria a um mod na linha dele, mais abaixo, ou Favoritos para mantê-lo no topo da lista.
 $categories.minMods	Mín. de mods para agrupar por categoria
 $categories.minMods.help	A lista de mods é agrupada por categoria quando tem pelo menos esta quantidade de mods. Uma lista mais curta é uma lista só, por nome. 0 sempre a agrupa.
 $categories.page.mods	Mods
+$categories.name.favorites	Favoritos
 $categories.name.gameplay	Jogabilidade
 $categories.name.combat	Combate
 $categories.name.weaponsAndArmor	Armas e armaduras
