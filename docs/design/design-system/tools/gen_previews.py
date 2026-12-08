@@ -1972,6 +1972,35 @@ def launch_row(name, button='Open', state='', mark=None, gutter=''):
     Open. The whole row is pressed, so the button is only drawn."""
     return row(name, run_btn(button), state, gutter=gutter, mark=mark)
 
+# ---------------- the menu's front page: its overview, Menu settings, Recent and a tip ----------------
+def overview(counts='11 mods: 7 MCM, 4 config spec', status=None):
+    """The overview: how many mods of each kind, then All loaded in green, or what needs attention in amber."""
+    st = f'<span class="warn">{status}</span>' if status else '<span class="ok">All loaded</span>'
+    return f'<span class="mc-overview t-body"><span>{counts}</span><span class="sep">|</span>{st}</span>'
+
+def menu_settings_btn(state='', mark=False):
+    mk = '<span class="mc-mark" style="left:40px;top:22px"></span>' if mark else ''
+    return (f'<span class="mc-btn t-body is-labeled{" " + state if state else ""}" style="position:relative">'
+            f'{BTN_ICONS["gear"]}<span>Menu settings</span>{mk}</span>')
+
+def home_top(status=None, btn_state='', mark=False):
+    """The front page's first line: the overview, and Menu settings at its right."""
+    return f'<div class="mc-hometop">{overview(status=status)}{menu_settings_btn(btn_state, mark)}</div>'
+
+def recent_row(mod, page=None, state='', mark=None):
+    """A mod of Recent: its name, the page it was left on muted after it, and the arrow; the whole row is pressed."""
+    label = mod + (f' <span class="page">· {page}</span>' if page else '')
+    return row(label, '<div class="main"></div><span class="mc-go"><svg viewBox="0 0 14 14"><path d="M4 2 L11 7 L4 12 Z"/></svg></span>', state, mark=mark)
+
+def tip(text):
+    """The front page's last line: one tip, picked each time the menu opens."""
+    info = ('<svg class="mc-done" viewBox="0 0 20 20"><circle class="ring" cx="10" cy="10" r="8.5"/>'
+            '<rect class="i" x="9" y="8.5" width="2" height="6.5"/><circle class="i" cx="10" cy="5.8" r="1.3"/></svg>')
+    return f'<div class="mc-tip t-body">{info}<span><b>Tip:</b> {text}</span></div>'
+
+RECENT_ROWS = [('Immersive Flashlight VR', 'Beam'), ('FRIK', 'Hands'), ('Virtual Holsters', None)]
+TIP_MOVE = 'Long press the grip while pointing to move the menu.'
+
 # ---------------- Developer: what a config spec's author sees with Developer tools on ----------------
 GO = f'<span class="mc-go">{ARROW_R}</span>'
 CAUTION_D = ('<svg class="mc-caution" viewBox="0 0 20 18"><path class="tri" d="M10 1.5 L18.5 16.5 H1.5 Z"/>'
@@ -2084,7 +2113,7 @@ write('Developer', page('<!-- @dsCard group="Developer" height=2080 width=1170 s
 
 # ---------------- FullPanelDeveloper: the menu's front page with Developer tools on ----------------
 fd_rows = ''.join([
-    pagehelp('Settings for the mods you have installed. Pick a mod on the left to see its settings.<br>Version 1.0.0'),
+    home_top(),
     collapse('Quick launch', True),
     launch_row('FRIK'),
     collapse('Notices', True),
@@ -2181,17 +2210,22 @@ print('ok developer')
 # ---------------- FullPanelHome: the menu's front page ----------------
 home_nav = flat_mods()
 home_rows = ''.join([
-    pagehelp('Settings for the mods you have installed. Pick a mod on the left to see its settings.<br>Version 1.0.0'),
+    home_top(),
     collapse('Quick launch', True),
-    launch_row('FRIK', state='is-hover', mark=(520, 20)),
+    launch_row('FRIK'),
     launch_row('FRIK Pip-Boy', 'Configure'),
     launch_row('Virtual Holsters', state='is-disabled'),
+    collapse('Recent', True),
+    recent_row('Immersive Flashlight VR', 'Beam', 'is-hover', mark=(520, 20)),
+    recent_row('FRIK', 'Hands'),
+    recent_row('Virtual Holsters'),
     collapse('Notices', True),
     f'<div class="mc-notice t-body">{RTAG}<span>Restart the game: Immersive Flashlight VR has 1 saved change that takes effect then.</span></div>',
-    pagehelp('Sim Settlements 2 is not available: its plugin SS2.esm is not loaded.'),
+    tip(TIP_MOVE),
 ])
 H_QUICK = 'Mods with a configuration of their own, which opens from here.'
 H_NOTICES = 'What needs your attention: a restart of the game, or a mod that is not available.'
+H_RECENT = 'The mods you opened last, at the page you were on.'
 fph_panel = f'''<div class="mc-panel">
 <div class="mc-titlebar"><div class="mc-crumbs t-title"><span class="mc-crumb is-selected">MODS CONFIG FO4</span></div>
 {HELP_NEW}<span class="mc-btn is-icon">{MIN}</span><span class="mc-btn is-icon">{X}</span></div>
@@ -2201,11 +2235,23 @@ fph_panel = f'''<div class="mc-panel">
 <div class="mc-scroll"><div class="rows">{home_rows}</div></div>
 </div>
 </div>
-<div class="mc-footer">{helpline('FRIK', "Opens FRIK's own configuration in the world: body height, arm length, and the weapon and Pip-Boy positions.")}<span class="mc-btn t-body is-disabled">Discard</span><span class="mc-btn t-body is-primary is-disabled">Save</span></div>
+<div class="mc-footer">{helpline('Immersive Flashlight VR', 'Opens its Beam page, where you were last.')}<span class="mc-btn t-body is-disabled">Discard</span><span class="mc-btn t-body is-primary is-disabled">Save</span></div>
 </div>'''
 fph_body = f'''<div class="mc-world mc-stack" style="gap:16px">
 {fph_panel}
-<span class="t-detail mc-caption">Quick launch and Notices fold, and are open each time the menu opens. Under the ray a heading has a row&#39;s look, and its help in the help line</span>
+<span class="t-detail mc-caption">The first line: the overview, All loaded in green or what needs attention in amber, and Menu settings, which opens the menu&#39;s own settings</span>
+<div class="mc-sheet mc-stack" style="width:772px;gap:0">
+{home_top()}
+{home_top(status='1 not available')}
+{home_top(status='1 not available, 1 restart', btn_state='is-hover', mark=True)}
+</div>
+<div class="mc-sheet mc-stack" style="width:1120px;padding:0;gap:0">
+{footer_help('Menu settings', "The menu's own settings: its buttons, the panel and the pointer.")}
+{footer_help('Recent', H_RECENT)}
+</div>
+<span class="t-detail mc-caption">A fresh install: nothing opened yet, so no Recent, and no Quick launch or Notices: the overview and a tip</span>
+<div class="mc-sheet" style="width:772px">{home_top()}{tip('Search finds a setting by its name in every mod.')}</div>
+<span class="t-detail mc-caption">Quick launch, Recent and Notices fold, and are open each time the menu opens. Under the ray a heading has a row&#39;s look, and its help in the help line</span>
 {h_sheet([
     ('Open', collapse('Quick launch', True)),
     ('Under the ray', collapse('Quick launch', False, hover=True, mark=(300, 22))),
@@ -2226,7 +2272,7 @@ fph_body = f'''<div class="mc-world mc-stack" style="gap:16px">
 {footer_help('FRIK Pip-Boy', 'Put the Pip-Boy away first, then try again.', error=True)}
 </div>
 </div>'''
-write('FullPanelHome', page('<!-- @dsCard group="Panels" height=1620 width=1200 subtitle="The menu front page: what the menu opens on, with Quick launch and Notices, which fold" -->', 'Full panel, menu front page', fph_body))
+write('FullPanelHome', page('<!-- @dsCard group="Panels" height=2230 width=1200 subtitle="The menu front page: its overview and Menu settings, then Quick launch, Recent and Notices, which fold, and a tip" -->', 'Full panel, menu front page', fph_body))
 print('ok home')
 
 # ---------------- FullPanelHelp: the Help page, over a page of a mod ----------------

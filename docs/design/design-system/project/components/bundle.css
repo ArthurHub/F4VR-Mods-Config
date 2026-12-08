@@ -452,6 +452,19 @@ svg.mc-ico.spin { width: 20px; height: 20px; }
 
 /* ---------- restart: the notice of a saved change that needs one ---------- */
 .mc-footer .status .mc-tag { margin-left: 0; }
+/* the menu's front page: its overview and Menu settings, Recent, and a tip */
+.mc-hometop { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-1) var(--space-2) var(--space-2) var(--space-3); min-height: var(--control-height); }
+.mc-overview { flex: 1; min-width: 0; overflow: hidden; display: flex; align-items: center; gap: var(--space-2); color: var(--green-muted); white-space: nowrap; }
+.mc-overview .sep { color: var(--rule); }
+.mc-overview .ok, .mc-overview .warn { display: inline-flex; align-items: center; gap: 6px; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.mc-overview .ok { color: var(--green); }
+.mc-overview .warn { color: var(--amber); }
+.mc-overview .ok::before, .mc-overview .warn::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.mc-btn.is-labeled { width: auto; min-width: 0; padding: 0 var(--space-3); gap: var(--space-2); white-space: nowrap; }
+.mc-btn.is-labeled svg { width: 20px; height: 20px; }
+.mc-row .name .page { color: var(--green-muted); }
+.mc-tip { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-3) var(--space-2) var(--space-1) var(--space-3); color: var(--green-muted); }
+.mc-tip b { font-weight: inherit; color: var(--green); }
 .mc-notice { display: flex; align-items: baseline; gap: var(--space-2); padding: var(--space-1) var(--space-2) var(--space-2) var(--space-3); color: var(--green); }
 .mc-notice .mc-tag { margin-left: 0; flex: none; }
 

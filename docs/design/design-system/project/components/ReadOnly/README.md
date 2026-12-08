@@ -9,4 +9,5 @@ A setting with `readOnly`: a value the mod writes for the player to read, as a m
 - While its storage has no value, its control shows none: a slider's track with no fill and no grab and an empty value box, a toggle with neither side on, an empty text box.
 - The ray on it still shows its help, with `(Read-only)` first: "Measured height: (Read-only) The height FRIK measured at the last calibration."
 - It is never pending or invalid, and is not counted by Save.
+- A row of the other game is drawn the same way, read-only, with `(VR only)` or `(non-VR only)` first in its help in place of `(Read-only)`: on flat Fallout 4 a `cf.inputBinding`, a `cf.haptic` and every row of a `cf.activationSphere`, and in VR a `keyBinding`. A Save keeps its value as the file has it.
 - A value it has from the file is shown as it is, even outside the control's range: the slider's grab stops at its end, and the value box has the number.

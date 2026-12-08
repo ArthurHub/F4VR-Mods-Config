@@ -10,7 +10,7 @@ The main browsing and editing view: title bar, mod tree, content pane and footer
 - Breadcrumbs: the last crumb in `green`, the others in `green-muted`, `»` (U+00BB) between them. Each crumb but the last is a 48 px target: `MODS CONFIG FO4` clears the selection, as Back does; the mod opens its front page. When they do not fit, the mod's name shortens with an ellipsis first.
 - Body: `ModTree` at `nav-width`, its rows scrolling under its header, a `space-4` gap, then the content pane: the rows in a child window that scrolls with the thumbstick, the page's own help as their first item in `green-muted`.
 - Footer: Discard and Save on the right (`SaveBar`), for every mod, and on the left the help line (`DescriptionArea`): help for what the ray is on, else the status.
-- The tree keeps its place and width. Selecting a mod opens the mod's front page, its root `content`, shown here; a page opens from a row under the mod (`FullPanelPage`). The menu's front page (`FullPanelHome`), which the menu opens on, is reached from the first breadcrumb.
+- The tree keeps its place and width. Selecting a mod opens the mod's front page, its root `content`, shown here, or its first page that can open where its front page has no rows, as an MCM config with no or an empty `content` (Back from there goes to the menu's front page); a page opens from a row under the mod (`FullPanelPage`). The menu's front page (`FullPanelHome`), which the menu opens on, is reached from the first breadcrumb.
 - Back goes from the Help page to the page it was shown over, from a page to its mod's front page, and from a mod's front page to the menu's front page. On the menu's front page it closes the menu.
 - Keep the panel world-locked and level. Do not follow the head.
 

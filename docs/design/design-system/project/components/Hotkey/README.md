@@ -24,4 +24,13 @@ An MCM hotkey: the key MCM has bound to it, in a box. On flat, in a loaded game,
 
 A config spec's `keyBinding` setting whose `gamepad` names another key binding's row has two boxes in its row, the gamepad's after the key's, shown while a gamepad is connected: the first takes keys of the keyboard and the mouse, and refuses a gamepad's button ("Pad A is a gamepad's button: press it in the gamepad's box."), and the second takes a gamepad's buttons alone. The row's slot is one for both. A config spec's `keyBinding` setting is the same box, in a setting's row: its slot is the setting's Discard and Reset. It takes the left and right mouse buttons too, as the mod reads its own input, and one kept as a text keeps the Shift, Ctrl and Alt held, `Ctrl-Shift-H`, and a gamepad's chord, `Pad LB-A`, picked as its first button is let go, while the box says the buttons held so far, `Pad LB-...`; one kept as a code leaves them out and takes the first button pressed. On flat it can be pressed also outside a loaded game, where MCM is not asked about the key; its own key is taken as it is, also the menu's open key. The dialog is the same: **Bind anyway** for a control of the game, and **Replace** for another mod's hotkey, which the Save takes the key from. In VR the row is read-only, as a setting of the other game: "(flat only) Opens it." The behavior is in [Key bindings](../../../../schema.md#key-bindings).
 
+## MCM Hotkeys (flat)
+
+On flat Fallout 4 the tree has an **MCM Hotkeys** entry, under the `Interface` category, with every MCM mod's hotkeys on one page, bound and saved as on each mod's own page. It is not there in VR, nor while no MCM mod has a hotkey.
+
+- Its help: "Every MCM hotkey, by mod. Bind a key here or on its mod's page." It has the `MCM` tag, as an MCM mod.
+- First a switch, **Only hotkeys with a key**, off as shipped: on, it shows only the hotkeys that have a key, and the sections that have one, as MCM's Hotkey Manager does. Its help: "Shows only the hotkeys that have a key, as MCM's Hotkey Manager does. A hotkey whose key you clear stays until Save." It is written to the config as it is set, never a change to Save.
+- While it is on and no hotkey has a key, a text in `green-muted` says "No hotkey has a key."
+- Then a section per MCM mod whose `keybinds.json` has a hotkey, named as the tree lists the mod and sorted so, with a row for each hotkey in its file's order. A mod that is not available is left out.
+
 Don't offer to bind a button of a VR controller: MCM runs a hotkey for a key of the keyboard, the mouse or a gamepad. The behavior is in [MCM support](../../../../mcm.md#rows).
