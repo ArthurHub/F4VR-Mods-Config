@@ -186,7 +186,7 @@ $flatHelpControls.openClose.text	{}: 메뉴를 열거나 닫습니다. 최소화
 $flatHelpControls.point.text	마우스로 선택하고 휠로 스크롤합니다. 메뉴가 열려 있는 동안 게임은 마우스 버튼과 키 입력을 받지 않으며, 계속 진행됩니다.
 $flatHelpControls.back.text	Esc를 눌러 팝업을 닫거나, 편집을 취소하거나, 한 페이지 뒤로 갑니다. 도움말에서는 이전 페이지로 돌아갑니다. 첫 페이지에서는 메뉴를 닫습니다.
 $flatHelpControls.type	입력
-$flatHelpControls.type.text	텍스트 필드를 선택하고 키보드로 입력합니다. Ctrl+F를 눌러 모드를 검색합니다.
+$flatHelpControls.type.text	텍스트 필드를 선택하고 키보드로 입력합니다. Ctrl+F나 게임패드의 Y를 눌러 모드를 검색합니다.
 $flatHelpControls.minimize.text	제목 표시줄의 – 버튼을 선택하면 게임에서 변경 사항을 확인하는 동안 메뉴가 숨겨집니다. 현재 페이지와 저장되지 않은 편집 내용은 그대로 남아 있습니다. 다시 불러와 값을 새로 고치려면: {}.
 $flatHelpControls.minimizeKey.text	제목 표시줄의 – 버튼을 선택하거나 {} 키를 누르면 게임에서 변경 사항을 확인하는 동안 메뉴가 숨겨집니다. 현재 페이지와 저장되지 않은 편집 내용은 그대로 남아 있습니다. 다시 누르면 메뉴가 다시 표시되고 값이 새로 고쳐집니다.
 
@@ -238,7 +238,7 @@ $helpPage.mcm.keepRevert.text	MCM 자체 메뉴처럼 변경하는 즉시 적용
 
 ; Hotkeys and key bindings
 $hotkey.waiting	키를 누르세요...
-$hotkey.clearKey.help	오른쪽 클릭이나 Del로 키를 지웁니다.
+$hotkey.clearKey.help	오른쪽 클릭, 게임패드의 X나 Del로 키를 지웁니다.
 $hotkey.pick.help	눌러서 키를 지정합니다.
 $hotkey.press.help	바인딩할 키를 누르세요. Esc로 취소합니다.
 $hotkey.press.modifiers.help	바인딩할 키를 누르세요. 원하면 Shift, Ctrl, Alt를 함께 누를 수 있습니다. Esc로 취소합니다.
@@ -817,7 +817,7 @@ $ownSpec.button.resetWindow	크기와 위치 초기화
 $ownSpec.button.resetWindow.help	창을 처음 크기로 화면 가운데에 되돌리고, 모드 목록을 처음 너비로 되돌립니다. 저장하면 확정됩니다.
 $ownSpec.button.reset	초기화
 $ownSpec.section.gamepad	게임패드
-$ownSpec.section.gamepad.help	게임패드에서는 오른쪽 스틱으로 커서를 움직이고, A나 RT로 누르고, B로 뒤로 가며, 왼쪽 스틱으로 스크롤하고 옆으로 밀어 슬라이더를 조절합니다.
+$ownSpec.section.gamepad.help	게임패드에서는 오른쪽 스틱으로 커서를 움직이고, A나 RT로 누르고, B로 뒤로 가고, X로 키를 지우고, Y로 모드를 검색하며, 왼쪽 스틱으로 스크롤하고 옆으로 밀어 슬라이더를 조절합니다.
 $ownSpec.gamepad.cursorSpeed	커서 속도
 $ownSpec.gamepad.cursorSpeed.help	오른쪽 스틱을 끝까지 밀었을 때 커서가 움직이는 속도로, 초당 화면 높이 단위입니다. 덜 밀면 더 느리게 움직입니다.
 $ownSpec.gamepad.scrollSpeed	스크롤 속도

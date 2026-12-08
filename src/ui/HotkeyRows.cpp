@@ -32,6 +32,10 @@ namespace
     constexpr std::uint32_t LEFT_MOUSE_BUTTON = 256;
     constexpr std::uint32_t RIGHT_MOUSE_BUTTON = 257;
 
+    // the gamepad's X, which clears the key of the row the pointer is on as a right click does: the framework makes it
+    // the right mouse button on flat
+    constexpr std::uint32_t GAMEPAD_X = 278;
+
     // the mouse buttons a click of which goes to the picker alone while a row waits for a key
     constexpr std::array LOCKED_MOUSE_KEYS{ ImGuiKey_MouseLeft, ImGuiKey_MouseRight, ImGuiKey_MouseMiddle, ImGuiKey_MouseX1, ImGuiKey_MouseX2 };
 
@@ -113,7 +117,7 @@ namespace mods_config::ui
             pressActed = true;
             stored = store->hotkey(hotkey);
         }
-        // a right click or Del on a row that does not wait clears its key
+        // a right click, the gamepad's X or Del on a row that does not wait clears its key
         if (editable && row.pointed && _waiting != &hotkey && clearPressed() && store->setHotkey(hotkey, {})) {
             pressActed = true;
             stored = store->hotkey(hotkey);
@@ -247,14 +251,14 @@ namespace mods_config::ui
     }
 
     /**
-     * Whether the key of the row the pointer is on is cleared in this frame: by a right click, or by Del while no text is
-     * typed, which it would delete in.
+     * Whether the key of the row the pointer is on is cleared in this frame: by a right click, the gamepad's X, or Del
+     * while no text is typed, which it would delete in.
      */
     bool HotkeyRows::clearPressed() const
     {
         const bool typing = ImGui::GetIO().WantTextInput;
         return std::ranges::any_of(_input.presses, [typing](const model::HotkeyKey& press) {
-            return press.keyCode == RIGHT_MOUSE_BUTTON || (press.keyCode == DELETE_KEY && !typing);
+            return press.keyCode == RIGHT_MOUSE_BUTTON || press.keyCode == GAMEPAD_X || (press.keyCode == DELETE_KEY && !typing);
         });
     }
 
@@ -275,8 +279,8 @@ namespace mods_config::ui
 
     /**
      * Edits the key of a key setting, as a hotkey's box does: a press on its row waits for the next key pressed, which
-     * is taken in a later frame, also while the row is scrolled out, and a right click or Del while the pointer is on a
-     * row that does not wait clears its key. A row that cannot be edited stops waiting, and its dialog closes. Returns whether a press or a
+     * is taken in a later frame, also while the row is scrolled out, and a right click, the gamepad's X or Del while the
+     * pointer is on a row that does not wait clears its key. A row that cannot be edited stops waiting, and its dialog closes. Returns whether a press or a
      * key acted.
      */
     bool HotkeyRows::editKey(const model::Setting& setting, model::Store* store, const bool editable, const bool pressed, const bool pointed, const KeyKinds takes)

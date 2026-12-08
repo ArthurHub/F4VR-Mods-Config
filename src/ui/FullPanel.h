@@ -87,7 +87,7 @@ namespace mods_config::ui
         void setTreeWidth(float width);
         void setTreeResized(std::function<void(float width)> resized);
 
-        // Ctrl+F starts the search field's edit, on flat, where a physical keyboard types
+        // Ctrl+F or the gamepad's Y starts the search field's edit, on flat, where a physical keyboard types
         void setSearchShortcut(const bool on)
         {
             _searchShortcut = on;

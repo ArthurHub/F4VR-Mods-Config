@@ -186,7 +186,7 @@ $flatHelpControls.openClose.text	{}, um das Menü zu öffnen oder zu schließen.
 $flatHelpControls.point.text	Mit der Maus wählst du aus, mit dem Mausrad scrollst du. Solange das Menü offen ist, erhält das Spiel weder die Maustasten noch die Tasten, und es läuft weiter.
 $flatHelpControls.back.text	Drücke Esc, um ein Popup zu schließen, eine Bearbeitung abzubrechen oder eine Seite zurückzugehen. Von der Hilfe aus kehrst du zu deiner vorherigen Seite zurück. Auf der Startseite schließt es das Menü.
 $flatHelpControls.type	Tippen
-$flatHelpControls.type.text	Wähle ein Textfeld und tippe mit der Tastatur. Drücke Strg+F, um die Mods zu durchsuchen.
+$flatHelpControls.type.text	Wähle ein Textfeld und tippe mit der Tastatur. Drücke Strg+F oder Y auf dem Gamepad, um die Mods zu durchsuchen.
 $flatHelpControls.minimize.text	Wähle – in der Titelleiste, um das Menü auszublenden, während du Änderungen im Spiel ansiehst. Deine aktuelle Seite und ungespeicherte Änderungen bleiben erhalten. {}, um es zurückzuholen und seine Werte zu aktualisieren.
 $flatHelpControls.minimizeKey.text	Wähle – in der Titelleiste oder drücke {}, um das Menü auszublenden, während du Änderungen im Spiel ansiehst. Deine aktuelle Seite und ungespeicherte Änderungen bleiben erhalten. Drücke sie erneut, um es zurückzuholen und seine Werte zu aktualisieren.
 
@@ -238,7 +238,7 @@ $helpPage.mcm.keepRevert.text	Änderungen wirken, während du sie vornimmst, wie
 
 ; Hotkeys and key bindings
 $hotkey.waiting	Drücke eine Taste...
-$hotkey.clearKey.help	Rechtsklick oder Entf löscht die Taste.
+$hotkey.clearKey.help	Rechtsklick, X des Gamepads oder Entf löscht die Taste.
 $hotkey.pick.help	Drücken, um ihre Taste zu wählen.
 $hotkey.press.help	Drücke die Taste, die du belegen willst. Esc bricht ab.
 $hotkey.press.modifiers.help	Drücke die Taste, die du belegen willst, nach Belieben mit gehaltener Umschalt-, Strg- oder Alt-Taste. Esc bricht ab.
@@ -817,7 +817,7 @@ $ownSpec.button.resetWindow	Größe und Ort zurücksetzen
 $ownSpec.button.resetWindow.help	Setzt das Fenster in die Mitte des Bildschirms mit seiner ersten Größe zurück, und die Liste der Mods auf ihre erste Breite. Speichern behält es.
 $ownSpec.button.reset	Zurücksetzen
 $ownSpec.section.gamepad	Gamepad
-$ownSpec.section.gamepad.help	Mit einem Gamepad bewegt der rechte Stick den Cursor, A oder RT drückt, B geht zurück, und der linke Stick scrollt und ändert einen Schieberegler, wenn er zur Seite gedrückt wird.
+$ownSpec.section.gamepad.help	Mit einem Gamepad bewegt der rechte Stick den Cursor, A oder RT drückt, B geht zurück, X löscht eine Taste, Y durchsucht die Mods, und der linke Stick scrollt und ändert einen Schieberegler, wenn er zur Seite gedrückt wird.
 $ownSpec.gamepad.cursorSpeed	Cursorgeschwindigkeit
 $ownSpec.gamepad.cursorSpeed.help	Wie schnell der rechte Stick den Cursor bewegt, wenn er ganz durchgedrückt ist, in Bildschirmhöhen pro Sekunde. Ein kleinerer Ausschlag bewegt ihn langsamer.
 $ownSpec.gamepad.scrollSpeed	Scrollgeschwindigkeit

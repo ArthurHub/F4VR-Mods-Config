@@ -3802,7 +3802,7 @@ TEST_CASE("FullPanel: a key is picked in flat Fallout 4 as a hotkey's is, asked 
     CHECK(store.value(scan).value == model::Value(68));
 #else
     constexpr auto CONFLICT = "##hotkeyConflict";
-    CHECK(helpOf(0) == "Open: Opens it. Right click or Del clears the key. (Default: F9)");
+    CHECK(helpOf(0) == "Open: Opens it. Right click, a gamepad's X or Del clears the key. (Default: F9)");
 
     // a press waits for a key: a modifier alone and Esc are passed over, and the open key is refused
     CHECK(pressActs(panel, pageRow(0)));
@@ -3844,7 +3844,7 @@ TEST_CASE("FullPanel: a key is picked in flat Fallout 4 as a hotkey's is, asked 
     CHECK(mcmKeys.calls.empty());
 
     // the key it shares with the hotkey is warned of, before its help
-    CHECK(helpOf(0) == "Open: Used by Alpha: Opens Alpha too. Opens it. Right click or Del clears the key. (Default: F9)");
+    CHECK(helpOf(0) == "Open: Used by Alpha: Opens Alpha too. Opens it. Right click, a gamepad's X or Del clears the key. (Default: F9)");
 
     // Del on the row clears the key, which Discard takes back, and Reset sets its default
     clearOn(0, 0x2E);
@@ -3865,6 +3865,10 @@ TEST_CASE("FullPanel: a key is picked in flat Fallout 4 as a hotkey's is, asked 
     CHECK(pressActs(panel, pageRow(1)));
     pressKeys({ { .keyCode = 0x7A, .modifiers = 0 } });
     CHECK(store.value(scan).value == model::Value(87));
+
+    // the gamepad's X clears it, as a right click does
+    clearOn(1, 278);
+    CHECK(store.value(scan).value == model::Value(0));
 
     // Back stops a wait
     CHECK(pressActs(panel, pageRow(1)));
@@ -3909,7 +3913,7 @@ TEST_CASE("FullPanel: a key binding of a text keeps the Shift, Ctrl and Alt held
     drawFrames(panel, 2);
 
     point(panel, pageRow(0));
-    CHECK(panel.helpLine().text() == "Combo: Right click or Del clears the key. (Default: Ctrl-F9)");
+    CHECK(panel.helpLine().text() == "Combo: Right click, a gamepad's X or Del clears the key. (Default: Ctrl-F9)");
     CHECK(pressActs(panel, pageRow(0)));
     point(panel, pageRow(0));
     CHECK(panel.helpLine().text() == "Combo: Press the key to bind, with Shift, Ctrl or Alt held as you like, or a gamepad's buttons together, bound as you let go. Esc cancels.");
@@ -3929,7 +3933,7 @@ TEST_CASE("FullPanel: a key binding of a text keeps the Shift, Ctrl and Alt held
     drawFrames(panel, 2);
     CHECK(store.value(combo).value == model::Value(std::string("276")));
     point(panel, pageRow(0));
-    CHECK(panel.helpLine().text().starts_with("Combo: Right click or Del clears the key."));
+    CHECK(panel.helpLine().text().starts_with("Combo: Right click, a gamepad's X or Del clears the key."));
 
     // a right click on a text clears it to an empty one
     panel.setHotkeyInput(input({ { .keyCode = 257, .modifiers = 0 } }));
@@ -4111,7 +4115,7 @@ TEST_CASE("FullPanel: a key binding's gamepad box is shown while a gamepad is co
     connected = true;
     frame({});
     point(panel, padBox);
-    CHECK(panel.helpLine().text() == "Open: Right click or Del clears the key. (Default: F10 and Pad LB-A)");
+    CHECK(panel.helpLine().text() == "Open: Right click, a gamepad's X or Del clears the key. (Default: F10 and Pad LB-A)");
     CHECK(pressActs(panel, padBox));
     frame({ 72 });
     point(panel, padBox);
@@ -4196,7 +4200,7 @@ TEST_CASE("FullPanel: a key binding takes a left or right click, which the game'
     CHECK(store.value(other).value == model::Value(46));
     point(panel, pageRow(0));
     // the game's control it shares is a note of its help, marked while the change is pending, as an MCM hotkey's is
-    CHECK(panel.helpLine().text() == "Shoot: Also the game's Attack. Right click or Del clears the key. (Default: Insert)");
+    CHECK(panel.helpLine().text() == "Shoot: Also the game's Attack. Right click, a gamepad's X or Del clears the key. (Default: Insert)");
     CHECK(ui::rowViewOf(shoot, &store).mark == controls::Mark::Warning);
     REQUIRE(store.save());
     CHECK(ui::rowViewOf(shoot, &store).mark == controls::Mark::None);

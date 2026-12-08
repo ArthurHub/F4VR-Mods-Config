@@ -186,7 +186,7 @@ $flatHelpControls.openClose.text	{} pour ouvrir ou fermer le menu. Cela restaure
 $flatHelpControls.point.text	Utilisez la souris pour sélectionner et la molette pour faire défiler. Tant que le menu est ouvert, le jeu ne reçoit ni les boutons de la souris ni les touches, et il continue de tourner.
 $flatHelpControls.back.text	Appuyez sur Échap pour fermer une fenêtre, annuler une modification ou revenir d'une page. Depuis l'Aide, cela ramène à votre page précédente. Depuis la page d'accueil, cela ferme le menu.
 $flatHelpControls.type	Saisir
-$flatHelpControls.type.text	Sélectionnez un champ de texte et tapez au clavier. Appuyez sur Ctrl+F pour rechercher dans les mods.
+$flatHelpControls.type.text	Sélectionnez un champ de texte et tapez au clavier. Appuyez sur Ctrl+F, ou Y sur une manette, pour rechercher dans les mods.
 $flatHelpControls.minimize.text	Sélectionnez – dans la barre de titre pour cacher le menu pendant que vous examinez les changements en jeu. Votre page actuelle et vos modifications non enregistrées sont conservées. {} pour le faire revenir et actualiser ses valeurs.
 $flatHelpControls.minimizeKey.text	Sélectionnez – dans la barre de titre ou appuyez sur {} pour cacher le menu pendant que vous examinez les changements en jeu. Votre page actuelle et vos modifications non enregistrées sont conservées. Appuyez de nouveau dessus pour le faire revenir et actualiser ses valeurs.
 
@@ -238,7 +238,7 @@ $helpPage.mcm.keepRevert.text	Les changements s'appliquent à mesure que vous le
 
 ; Hotkeys and key bindings
 $hotkey.waiting	Appuyez sur une touche...
-$hotkey.clearKey.help	Clic droit ou Suppr efface la touche.
+$hotkey.clearKey.help	Clic droit, X de la manette ou Suppr efface la touche.
 $hotkey.pick.help	Appuyez pour choisir sa touche.
 $hotkey.press.help	Appuyez sur la touche à associer. Échap annule.
 $hotkey.press.modifiers.help	Appuyez sur la touche à associer, avec Maj, Ctrl ou Alt maintenues si vous le souhaitez. Échap annule.
@@ -817,7 +817,7 @@ $ownSpec.button.resetWindow	Réinitialiser taille et place
 $ownSpec.button.resetWindow.help	Remet la fenêtre au milieu de l'écran à sa taille initiale, et la liste des mods à sa largeur initiale. Enregistrer le garde.
 $ownSpec.button.reset	Réinitialiser
 $ownSpec.section.gamepad	Manette
-$ownSpec.section.gamepad.help	Avec une manette, le stick droit déplace le curseur, A ou RT appuie, B revient en arrière, et le stick gauche fait défiler, et règle un curseur poussé d'un côté.
+$ownSpec.section.gamepad.help	Avec une manette, le stick droit déplace le curseur, A ou RT appuie, B revient en arrière, X efface une touche, Y recherche dans les mods, et le stick gauche fait défiler, et règle un curseur poussé d'un côté.
 $ownSpec.gamepad.cursorSpeed	Vitesse du curseur
 $ownSpec.gamepad.cursorSpeed.help	La vitesse à laquelle le stick droit déplace le curseur poussé à fond, en hauteurs d'écran par seconde. Une poussée plus faible le déplace plus lentement.
 $ownSpec.gamepad.scrollSpeed	Vitesse de défilement

@@ -557,7 +557,7 @@ namespace
         } else {
             const auto defaultName = state.pad ? namesOf(state.view.resetValue, state.padView.resetValue) : state.view.resetValue ? nameOf(*state.view.resetValue) : std::string();
             const auto defaultText = defaultName.empty() ? std::string() : common::formatText("settingRow.default", defaultName);
-            // a key binding with a key is cleared by a right click or Del
+            // a key binding with a key is cleared by a right click, the gamepad's X or Del
             const auto hasKey = [&](const model::Setting& keyed, const model::StoredValue& value) {
                 const auto combo = model::keyComboOf(keyed.valueOptions.keyCodes, value.value);
                 return combo && combo->key != 0;

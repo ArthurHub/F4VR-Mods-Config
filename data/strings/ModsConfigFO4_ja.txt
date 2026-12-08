@@ -186,7 +186,7 @@ $flatHelpControls.openClose.text	{}と、メニューを開閉します。最小
 $flatHelpControls.point.text	マウスで選択し、ホイールでスクロールします。メニューを開いている間、マウスボタンとキーはゲームに渡らず、ゲームは動き続けます。
 $flatHelpControls.back.text	Escを押すと、ポップアップを閉じたり、編集をキャンセルしたり、1ページ戻ったりします。ヘルプからは前のページに戻ります。トップページではメニューを閉じます。
 $flatHelpControls.type	入力
-$flatHelpControls.type.text	テキスト欄を選び、キーボードで入力します。Ctrl+F でMODを検索します。
+$flatHelpControls.type.text	テキスト欄を選び、キーボードで入力します。Ctrl+F またはゲームパッドの Y でMODを検索します。
 $flatHelpControls.minimize.text	タイトルバーの – を選ぶと、ゲーム内で変更を確かめる間、メニューを隠せます。現在のページと未保存の編集は保持されます。{}と、メニューが戻り、値が更新されます。
 $flatHelpControls.minimizeKey.text	タイトルバーの – を選ぶか{}を押すと、ゲーム内で変更を確かめる間、メニューを隠せます。現在のページと未保存の編集は保持されます。もう一度押すと、メニューが戻り、値が更新されます。
 
@@ -238,7 +238,7 @@ $helpPage.mcm.keepRevert.text	MCM自体のメニューと同じく、変更は�
 
 ; Hotkeys and key bindings
 $hotkey.waiting	キーを押してください...
-$hotkey.clearKey.help	右クリックまたはDelでキーを消去します。
+$hotkey.clearKey.help	右クリック、ゲームパッドのX、またはDelでキーを消去します。
 $hotkey.pick.help	押してキーを選びます。
 $hotkey.press.help	割り当てるキーを押してください。Escでキャンセルします。
 $hotkey.press.modifiers.help	割り当てるキーを押してください。必要に応じてShift、Ctrl、Altを押しながらでもかまいません。Escでキャンセルします。
@@ -817,7 +817,7 @@ $ownSpec.button.resetWindow	サイズと位置をリセット
 $ownSpec.button.resetWindow.help	ウィンドウを画面中央に最初のサイズで戻し、Modリストを最初の幅に戻します。「保存」で保持されます。
 $ownSpec.button.reset	リセット
 $ownSpec.section.gamepad	ゲームパッド
-$ownSpec.section.gamepad.help	ゲームパッドでは、右スティックでカーソルを動かし、AまたはRTで押し、Bで戻り、左スティックでスクロールします。左スティックを左右に倒すと、スライダーが1段階ずつ動きます。
+$ownSpec.section.gamepad.help	ゲームパッドでは、右スティックでカーソルを動かし、AまたはRTで押し、Bで戻り、Xでキーを消去し、YでMODを検索し、左スティックでスクロールします。左スティックを左右に倒すと、スライダーが1段階ずつ動きます。
 $ownSpec.gamepad.cursorSpeed	カーソル速度
 $ownSpec.gamepad.cursorSpeed.help	右スティックを最後まで倒したときのカーソルの速さです（1秒あたりの画面の高さ）。倒し方が小さいほど遅くなります。
 $ownSpec.gamepad.scrollSpeed	スクロール速度

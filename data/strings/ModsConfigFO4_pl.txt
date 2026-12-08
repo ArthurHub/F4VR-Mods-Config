@@ -187,7 +187,7 @@ $flatHelpControls.openClose.text	{}, aby otworzyć lub zamknąć menu. To przywr
 $flatHelpControls.point.text	Myszą wybierasz, a kółkiem przewijasz. Gdy menu jest otwarte, gra nie dostaje przycisków myszy ani klawiszy i dalej działa.
 $flatHelpControls.back.text	Naciśnij Esc, aby zamknąć okienko, anulować edycję lub cofnąć się o stronę. Z Pomocy wraca do poprzedniej strony. Na stronie głównej zamyka menu.
 $flatHelpControls.type	Pisanie
-$flatHelpControls.type.text	Wybierz pole tekstowe i pisz na klawiaturze. Naciśnij Ctrl+F, aby przeszukać mody.
+$flatHelpControls.type.text	Wybierz pole tekstowe i pisz na klawiaturze. Naciśnij Ctrl+F lub Y na padzie, aby przeszukać mody.
 $flatHelpControls.minimize.text	Wybierz – na pasku tytułu, aby ukryć menu i obejrzeć zmiany w grze. Bieżąca strona i niezapisane zmiany zostają zachowane. {}, aby je przywrócić i odświeżyć wartości.
 $flatHelpControls.minimizeKey.text	Wybierz – na pasku tytułu lub naciśnij {}, aby ukryć menu i obejrzeć zmiany w grze. Bieżąca strona i niezapisane zmiany zostają zachowane. Naciśnij go ponownie, aby je przywrócić i odświeżyć wartości.
 
@@ -239,7 +239,7 @@ $helpPage.mcm.keepRevert.text	Zmiany działają na bieżąco, jak we własnym me
 
 ; Hotkeys and key bindings
 $hotkey.waiting	Naciśnij klawisz...
-$hotkey.clearKey.help	Prawy przycisk myszy lub Del czyści klawisz.
+$hotkey.clearKey.help	Prawy przycisk myszy, X na padzie lub Del czyści klawisz.
 $hotkey.pick.help	Naciśnij, aby wybrać klawisz.
 $hotkey.press.help	Naciśnij klawisz do przypisania. Esc anuluje.
 $hotkey.press.modifiers.help	Naciśnij klawisz do przypisania, z przytrzymanym Shift, Ctrl lub Alt, jeśli chcesz. Esc anuluje.
@@ -818,7 +818,7 @@ $ownSpec.button.resetWindow	Resetuj rozmiar i położenie
 $ownSpec.button.resetWindow.help	Ustawia okno z powrotem na środku ekranu w pierwotnym rozmiarze, a listę modów w pierwotnej szerokości. Zapisz to zachowuje.
 $ownSpec.button.reset	Resetuj
 $ownSpec.section.gamepad	Pad
-$ownSpec.section.gamepad.help	Na padzie prawa gałka porusza kursorem, A lub RT naciska, B cofa, a lewa gałka przewija i zmienia suwak pchnięta w bok.
+$ownSpec.section.gamepad.help	Na padzie prawa gałka porusza kursorem, A lub RT naciska, B cofa, X czyści klawisz, Y przeszukuje mody, a lewa gałka przewija i zmienia suwak pchnięta w bok.
 $ownSpec.gamepad.cursorSpeed	Szybkość kursora
 $ownSpec.gamepad.cursorSpeed.help	Jak szybko prawa gałka porusza kursorem pchnięta do oporu, w wysokościach ekranu na sekundę. Słabsze pchnięcie porusza go wolniej.
 $ownSpec.gamepad.scrollSpeed	Szybkość przewijania

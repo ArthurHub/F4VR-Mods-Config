@@ -937,7 +937,7 @@ namespace mods_config::ui
         const float treeMax = (std::max)(TREE_MIN_WIDTH, ImGui::GetContentRegionAvail().x - look().space4 - PAGE_MIN_WIDTH);
         const float treeWidth = std::clamp(_treeWidth, TREE_MIN_WIDTH, treeMax);
         _modTree.setWidth(treeWidth);
-        // the framework passes Ctrl+F over while a text input, a popup or a drag takes the keys, and the page's rows
+        // the framework passes Ctrl+F and the gamepad's Y over while a text input, a popup or a drag takes the keys, and the page's rows
         // while one is in use, as a row waiting for a key takes it
         _modTree.setSearchShortcut(_searchShortcut && !_modPage.isEditing());
 

@@ -186,7 +186,7 @@ $flatHelpControls.openClose.text	{} para abrir o cerrar el menú. También resta
 $flatHelpControls.point.text	Usa el ratón para seleccionar y la rueda para desplazarte. Mientras el menú está abierto, el juego no recibe los botones del ratón ni las teclas, y sigue en marcha.
 $flatHelpControls.back.text	Pulsa Esc para cerrar una ventana, cancelar una edición o retroceder una página. Desde Ayuda, vuelve a tu página anterior. Desde la página principal, cierra el menú.
 $flatHelpControls.type	Escribir
-$flatHelpControls.type.text	Selecciona un campo de texto y escribe con el teclado. Pulsa Ctrl+F para buscar en los mods.
+$flatHelpControls.type.text	Selecciona un campo de texto y escribe con el teclado. Pulsa Ctrl+F, o Y en un mando, para buscar en los mods.
 $flatHelpControls.minimize.text	Selecciona – en la barra de título para ocultar el menú mientras revisas los cambios en el juego. Tu página actual y los cambios sin guardar se conservan. {} para traerlo de vuelta y actualizar sus valores.
 $flatHelpControls.minimizeKey.text	Selecciona – en la barra de título o pulsa {} para ocultar el menú mientras revisas los cambios en el juego. Tu página actual y los cambios sin guardar se conservan. Púlsala de nuevo para traerlo de vuelta y actualizar sus valores.
 
@@ -238,7 +238,7 @@ $helpPage.mcm.keepRevert.text	Los cambios se aplican a medida que los haces, com
 
 ; Hotkeys and key bindings
 $hotkey.waiting	Pulsa una tecla...
-$hotkey.clearKey.help	Clic derecho o Supr borra la tecla.
+$hotkey.clearKey.help	Clic derecho, la X del mando o Supr borra la tecla.
 $hotkey.pick.help	Pulsa para elegir su tecla.
 $hotkey.press.help	Pulsa la tecla que quieres asignar. Esc cancela.
 $hotkey.press.modifiers.help	Pulsa la tecla que quieres asignar, con Mayús, Ctrl o Alt mantenidas si quieres. Esc cancela.
@@ -817,7 +817,7 @@ $ownSpec.button.resetWindow	Restablecer tamaño y lugar
 $ownSpec.button.resetWindow.help	Devuelve la ventana al centro de la pantalla con su tamaño inicial, y la lista de mods a su ancho inicial. Guardar lo conserva.
 $ownSpec.button.reset	Restablecer
 $ownSpec.section.gamepad	Mando
-$ownSpec.section.gamepad.help	Con un mando, el stick derecho mueve el cursor, A o RT pulsa, B vuelve atrás, y el stick izquierdo desplaza, y ajusta un deslizador empujado a un lado.
+$ownSpec.section.gamepad.help	Con un mando, el stick derecho mueve el cursor, A o RT pulsa, B vuelve atrás, X borra una tecla, Y busca en los mods, y el stick izquierdo desplaza, y ajusta un deslizador empujado a un lado.
 $ownSpec.gamepad.cursorSpeed	Velocidad del cursor
 $ownSpec.gamepad.cursorSpeed.help	Lo rápido que el stick derecho mueve el cursor empujado a fondo, en alturas de pantalla por segundo. Un empuje menor lo mueve más despacio.
 $ownSpec.gamepad.scrollSpeed	Velocidad de desplazamiento

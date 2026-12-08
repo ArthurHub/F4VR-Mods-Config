@@ -44,7 +44,7 @@ namespace mods_config::ui
     // the key of what the box of a key says while it waits for one
     constexpr std::string_view WAITING_FOR_KEY = "hotkey.waiting";
 
-    // the key of what the help line of a key with a key says: a right click or Del on its row clears it
+    // the key of what the help line of a key with a key says: a right click, the gamepad's X or Del on its row clears it
     constexpr std::string_view CLEAR_KEY_HELP = "hotkey.clearKey.help";
 
     /**

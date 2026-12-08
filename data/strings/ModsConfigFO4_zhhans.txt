@@ -186,7 +186,7 @@ $flatHelpControls.openClose.text	{}，即可打开或关闭菜单。这也会恢
 $flatHelpControls.point.text	用鼠标进行选择，用滚轮滚动。菜单打开期间，游戏不会接收鼠标按键和键盘按键，并且会继续运行。
 $flatHelpControls.back.text	按 Esc 可关闭弹窗、取消编辑或返回上一页。在帮助页中，它会回到你之前的页面。在首页上，它会关闭菜单。
 $flatHelpControls.type	输入
-$flatHelpControls.type.text	选择一个文本框，然后用键盘输入。按 Ctrl+F 搜索模组。
+$flatHelpControls.type.text	选择一个文本框，然后用键盘输入。按 Ctrl+F 或手柄的 Y 搜索模组。
 $flatHelpControls.minimize.text	选择标题栏中的 – 可隐藏菜单，方便在游戏中查看更改效果。你当前的页面和未保存的编辑都会保留。{}，即可将其调回并刷新数值。
 $flatHelpControls.minimizeKey.text	选择标题栏中的 – 或按 {} 可隐藏菜单，方便在游戏中查看更改效果。你当前的页面和未保存的编辑都会保留。再按一次即可将其调回并刷新数值。
 
@@ -238,7 +238,7 @@ $helpPage.mcm.keepRevert.text	更改会在你操作时立即生效，与 MCM 自
 
 ; Hotkeys and key bindings
 $hotkey.waiting	请按下按键……
-$hotkey.clearKey.help	右键单击或按 Del 可清除按键。
+$hotkey.clearKey.help	右键单击、按手柄的 X 或按 Del 可清除按键。
 $hotkey.pick.help	按下以选择其按键。
 $hotkey.press.help	按下要绑定的按键。按 Esc 取消。
 $hotkey.press.modifiers.help	按下要绑定的按键，可按需同时按住 Shift、Ctrl 或 Alt。按 Esc 取消。
@@ -817,7 +817,7 @@ $ownSpec.button.resetWindow	重置大小和位置
 $ownSpec.button.resetWindow.help	将窗口以初始大小放回屏幕中央，并将模组列表改回初始宽度。“保存”会保留此更改。
 $ownSpec.button.reset	重置
 $ownSpec.section.gamepad	手柄
-$ownSpec.section.gamepad.help	使用手柄时，右摇杆移动光标，A 或 RT 用于按下，B 用于返回；左摇杆用于滚动，向一侧推动时可逐步调整滑块。
+$ownSpec.section.gamepad.help	使用手柄时，右摇杆移动光标，A 或 RT 用于按下，B 用于返回，X 清除按键，Y 搜索模组；左摇杆用于滚动，向一侧推动时可逐步调整滑块。
 $ownSpec.gamepad.cursorSpeed	光标速度
 $ownSpec.gamepad.cursorSpeed.help	右摇杆推到底时移动光标的速度，以每秒移动的屏幕高度计。推得越轻，移动越慢。
 $ownSpec.gamepad.scrollSpeed	滚动速度

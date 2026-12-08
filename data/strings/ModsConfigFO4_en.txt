@@ -189,7 +189,7 @@ $flatHelpControls.openClose.text	{} to open or close the menu. This also restore
 $flatHelpControls.point.text	Use the mouse to select and the wheel to scroll. While the menu is open, the game does not get the mouse buttons or the keys, and it keeps running.
 $flatHelpControls.back.text	Press Esc to close a popup, cancel an edit, or go back one page. From Help, it returns to your previous page. From the front page, it closes the menu.
 $flatHelpControls.type	Type
-$flatHelpControls.type.text	Select a text field and type with the keyboard. Press Ctrl+F to search the mods.
+$flatHelpControls.type.text	Select a text field and type with the keyboard. Press Ctrl+F, or Y on a gamepad, to search the mods.
 $flatHelpControls.minimize.text	Select – in the title bar to hide the menu while inspecting changes in-game. Your current page and unsaved edits are preserved. {} to bring it back and refresh its values.
 $flatHelpControls.minimizeKey.text	Select – in the title bar or press {} to hide the menu while inspecting changes in-game. Your current page and unsaved edits are preserved. Press it again to bring it back and refresh its values.
 
@@ -241,7 +241,7 @@ $helpPage.mcm.keepRevert.text	Changes apply as you make them, as in MCM's own me
 
 ; Hotkeys and key bindings
 $hotkey.waiting	Press a key...
-$hotkey.clearKey.help	Right click or Del clears the key.
+$hotkey.clearKey.help	Right click, a gamepad's X or Del clears the key.
 $hotkey.pick.help	Press to pick its key.
 $hotkey.press.help	Press the key to bind. Esc cancels.
 $hotkey.press.modifiers.help	Press the key to bind, with Shift, Ctrl or Alt held as you like. Esc cancels.
@@ -820,7 +820,7 @@ $ownSpec.button.resetWindow	Reset size and place
 $ownSpec.button.resetWindow.help	Puts the window back in the middle of the screen at its first size, and the list of mods at its first width. Save keeps it.
 $ownSpec.button.reset	Reset
 $ownSpec.section.gamepad	Gamepad
-$ownSpec.section.gamepad.help	With a gamepad, the right stick moves the cursor, A or RT presses, B goes back, and the left stick scrolls, and steps a slider pushed to a side.
+$ownSpec.section.gamepad.help	With a gamepad, the right stick moves the cursor, A or RT presses, B goes back, X clears a key, Y searches the mods, and the left stick scrolls, and steps a slider pushed to a side.
 $ownSpec.gamepad.cursorSpeed	Cursor speed
 $ownSpec.gamepad.cursorSpeed.help	How fast the right stick moves the cursor pushed all the way, in the screen's heights a second. A smaller push moves it slower.
 $ownSpec.gamepad.scrollSpeed	Scroll speed

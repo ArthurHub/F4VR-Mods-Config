@@ -12,9 +12,9 @@ A modern configuration menu for Fallout 4 mods. Access your existing MCM menus a
 [*][size=3]In game, press [b][color=#ffd966]Home[/color][/b] to open the menu, or [b][color=#ffd966]A[/color][/b] with the [b][color=#ffd966]left stick[/color][/b] pressed in on a gamepad, or pick [b][color=#ffd966]MODS CONFIG FO4[/color][/b] in the pause menu's Settings.[/size][/*]
 [*][size=3]Use the [b][color=#ffd966]mouse[/color][/b] to select and the [b][color=#ffd966]wheel[/color][/b] to scroll.[/size][/*]
 [*][size=3]Press [b][color=#ffd966]Esc[/color][/b] to go back.[/size][/*]
-[*][size=3]Press [b][color=#ffd966]Ctrl+F[/color][/b] to search the mods.[/size][/*]
+[*][size=3]Press [b][color=#ffd966]Ctrl+F[/color][/b], or [b][color=#ffd966]Y[/color][/b] on a gamepad, to search the mods.[/size][/*]
 [*][size=3]The menu's [b][color=#ffd966]Panel[/color][/b] page sets another open key, with Ctrl, Alt or Shift, and a gamepad's button or chord to open it.[/size][/*]
-[*][size=3]With a gamepad: the [b][color=#ffd966]right stick[/color][/b] moves the cursor, [b][color=#ffd966]A[/color][/b] or [b][color=#ffd966]RT[/color][/b] presses, [b][color=#ffd966]B[/color][/b] goes back, and the [b][color=#ffd966]left stick[/color][/b] scrolls, and steps a slider pushed to a side.[/size][/*]
+[*][size=3]With a gamepad: the [b][color=#ffd966]right stick[/color][/b] moves the cursor, [b][color=#ffd966]A[/color][/b] or [b][color=#ffd966]RT[/color][/b] presses, [b][color=#ffd966]B[/color][/b] goes back, [b][color=#ffd966]X[/color][/b] clears a hotkey's key, and the [b][color=#ffd966]left stick[/color][/b] scrolls, and steps a slider pushed to a side.[/size][/*]
 [*][size=3]Select a mod from the list and start configuring it.[/size][/*]
 [/list]
 
