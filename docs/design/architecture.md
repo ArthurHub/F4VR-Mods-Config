@@ -106,7 +106,7 @@ The panel is a large projected Pip-Boy interface, not a desktop window in VR: tr
 - A controller ray operates the panel, ending in a mark. Either controller points; one owns interaction at a time, and the other's ray is fainter, without a mark. No desktop cursor.
 - Trigger activates and drags. Thumbstick up/down scrolls the list under the ray; left/right steps the slider under it (after a short dwell) or the stepper. Popups, lists and dialogs open inside the panel's edges.
 - While a ray points at the panel, that hand's trigger and thumbstick drive the UI and are hidden from the game. A press that starts on the panel stays with the UI until released; a trigger already held as the ray arrives is ignored until released. With no ray on the panel the controls are the game's, so the player points away to move, turn or fire, and points back.
-- A text is typed on the framework's [VR keyboard](../../external/F4VR-CommonFramework/docs/tech/vr-keyboard.md), shown under the panel and typed with the rays.
+- A text is typed on the framework's [VR keyboard](../../external/F4VR-CommonFramework/docs/tech/vr-keyboard.md), shown over the panel's bottom edge and typed with the rays. A number, a slider's value or a number row, is typed on its numeric keyboard: the field tells it whether it takes decimals and its range (`imgui::NumberField`), which dims the point and the minus.
 
 ### Back
 

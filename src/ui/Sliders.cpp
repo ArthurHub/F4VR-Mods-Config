@@ -40,12 +40,14 @@ namespace mods_config::ui
 
     /**
      * How a setting's slider takes a typed value: the number as its box shows it, a percentage as a percentage, read
-     * back to the value with the decimals it shows, and off its steps where typed so. Its conversion refers to the
-     * setting, so it is used in the frame it is made in.
+     * back to the value with the decimals it shows, and off its steps where typed so. The keyboard is told the range
+     * typed in, 0 to 100 for a percentage. Its conversion refers to the setting, so it is used in the frame it is made in.
      */
     controls::SliderTyping sliderTyping(const model::Setting& setting, const float value)
     {
-        return { .chars = shownDecimals(setting) > 0 ? controls::TextChars::Decimal : controls::TextChars::Integer,
+        const bool percent = isPercent(setting);
+        const auto& options = setting.valueOptions;
+        return { .number = { .decimals = shownDecimals(setting) > 0, .min = percent ? 0.0 : options.min, .max = percent ? 100.0 : options.max },
             .text = typedText(setting, value),
             .value = [&setting](const std::string_view text) {
                 return typedValue(setting, std::string(text));
@@ -67,7 +69,7 @@ namespace mods_config::ui
         if (!pressed && !controls::get().isTextEdited(id)) {
             return typed;
         }
-        const controls::TextOptions options{ .chars = decimals > 0 ? controls::TextChars::Decimal : controls::TextChars::Integer, .selectAll = true };
+        const controls::TextOptions options{ .number = imgui::NumberField{ .decimals = decimals > 0, .min = least, .max = most }, .selectAll = true };
         const auto edit = controls::textEdit(id, box, pressed, text, options, { .padding = look().space3 });
         typed.pulse = edit.pulse;
         typed.typed = controls::get().isTextEdited(id) && controls::get().text().active;

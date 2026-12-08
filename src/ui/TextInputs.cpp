@@ -35,15 +35,17 @@ namespace
     }
 
     /**
-     * What a setting's text input takes: the characters of a number for a number, as MCM's field (digits and a minus,
-     * and a point for a number that is no whole one), and its most of characters.
+     * What a setting's text input takes: the characters of a number for a number, as MCM's field (digits, a minus
+     * where its range has a negative, and a point for a number that is no whole one), and its most of characters.
      */
     controls::TextOptions fieldOptions(const model::Setting& setting)
     {
-        const auto chars = setting.valueType == model::StoredType::String  ? controls::TextChars::Any
-                           : setting.valueType == model::StoredType::Float ? controls::TextChars::Decimal
-                                                                           : controls::TextChars::Integer;
-        return { .chars = chars, .maxLength = setting.valueOptions.maxLength };
+        if (setting.valueType == model::StoredType::String) {
+            return { .maxLength = setting.valueOptions.maxLength };
+        }
+        const auto& options = setting.valueOptions;
+        return { .number = imgui::NumberField{ .decimals = setting.valueType == model::StoredType::Float, .min = options.min, .max = options.max },
+            .maxLength = options.maxLength };
     }
 }
 

@@ -39,7 +39,7 @@ Pick a mod in the list on the left. Its front page opens, and its pages are unde
 - **Save and Discard:** a change of a mod with a config spec waits for **Save**, which writes it to the mod's file. **Discard** drops your changes. Leaving a mod or closing the menu with changes asks first.
 - **Undo one change:** a changed value is amber, and the arrow after it takes back that change alone.
 - **Reset:** sets the mod's default. The help line names it.
-- **An exact number:** press a slider's value, at its right, and type the number on the keyboard. It's kept within the slider's range, and may fall between its steps.
+- **An exact number:** press a slider's value, at its right, and type the number on the keyboard, a numeric one in VR. It's kept within the slider's range, and may fall between its steps.
 - **A value that isn't valid** is red, with the reason in the help line. Save waits until it's fixed.
 - **When a change takes effect:** each setting says it. A live one shows in the game as you change it, before you Save, and Discard puts the old value back in the game too. Others take effect on Save, or after a restart, which the front page then reminds you of.
 - **MCM mods** have the `MCM` tag in the list. As in MCM's own menu, a change is made in the game as you make it: **Keep** accepts it and **Revert** sets it back.

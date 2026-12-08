@@ -206,7 +206,7 @@ Press in the offhand thumbstick and hold it to bring the menu in front of you. W
   <summary>The keyboard doesn't show when I edit a text</summary>
 &#10240;
 
-The menu has its own keyboard, under the panel, on every runtime, OpenComposite too. If it doesn't show, the field isn't being edited: press it with the trigger. A real keyboard types too.
+The menu has its own keyboard, at the bottom of the panel, and a numeric one for a number, on every runtime, OpenComposite too. If it doesn't show, the field isn't being edited: press it with the trigger. A real keyboard types too.
 
 </details>
 

@@ -13,7 +13,7 @@ A `textinput` setting: a field that shows its text, typed on the framework's key
 
 ## Typing
 
-- The field takes a `green` outline and a caret at the end of the text, and the row is active. The framework's keyboard is shown under the panel, typed with the rays, and its keys reach the field as the game window's do, so the field changes as each key is typed. A physical keyboard types into it too.
+- The field takes a `green` outline and a caret at the end of the text, and the row is active. The framework's keyboard is shown over the panel's bottom edge, its numeric one for a typed number (its point dimmed for an `int`, its minus where the range has no negative), typed with the rays, and its keys reach the field as the game window's do, so the field changes as each key is typed. A physical keyboard types into it too.
 - With a `maxLength`, the pencil's place has the count, `12 / 32`, in `t-detail` `green-muted`, and a key past it is not taken.
 - The help line says how it ends: "Typing: Done keeps it." and then the limits.
 - The keyboard's Done keeps the text as the pending value, as Back, Enter and a press beside the field do. A physical keyboard's Escape puts back the text from before typing; the row's Discard does after.
