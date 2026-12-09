@@ -4,8 +4,9 @@ Checked in the mod through its own devbench tool, in its file, and in the menu's
 
 import pytest
 
+import target
 from devbench import wait_until
-from menu import MOD_TOOL, same
+from menu import same
 from stored import file_value, stored_as
 from test_sweep import candidates
 
@@ -20,6 +21,7 @@ def setting_of(menu, path):
     return next(row for row in menu.rows() if row["kind"] == "setting" and row["storage"].get("path") == path)
 
 
+@pytest.mark.vr
 @pytest.mark.parametrize("case", CASES.values(), ids=CASES.keys())
 def test_live_preview(menu, game, events, case):
     mod, tool, page, path = case
@@ -57,12 +59,18 @@ def test_live_preview(menu, game, events, case):
 def test_client_set_value(menu, game, events):
     """The menu's own client hands an edit back, as a mod's own UI does: the change is pending, and told back to the
     client, which previews it."""
-    menu.select("ModsConfigFO4VR", ["Panel"])
-    row = setting_of(menu, ["Panel", "fTilt"])
+    build = target.current()
+    menu.select(build.mod, ["Panel"])
+    row = setting_of(menu, target.OWN_LIVE_SETTING)
+    section, key = target.OWN_LIVE_SETTING
+
+    def overridden():
+        return game.tool(build.tool, action="config", section=section, key=key)["overridden"]
+
     new = next(candidates(row))
     answer = menu.call("clientSetValue", id=row["id"], value=new)
     assert answer["set"] and answer["setting"]["dirty"] and same(answer["setting"]["value"], new)
     events.wait("client.change", where=lambda data: data["setting"] == row["id"] and data["told"])
-    wait_until(lambda: game.tool(MOD_TOOL, action="config", section="Panel", key="fTilt")["overridden"], 3, what="the menu previewing its own change")
+    wait_until(overridden, 3, what="the menu previewing its own change")
     menu.discard(row["id"])
-    wait_until(lambda: not game.tool(MOD_TOOL, action="config", section="Panel", key="fTilt")["overridden"], 3, what="the preview taken back")
+    wait_until(lambda: not overridden(), 3, what="the preview taken back")

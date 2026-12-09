@@ -1,1 +1,1 @@
-devbench-client @ git+https://github.com/ArthurHub/devbench@d681efcd763d880cda4b0c89d3d709d28bce94f0#subdirectory=clients/python
+devbench-client @ git+https://github.com/ArthurHub/devbench@1fd1fb98503932203eb6d9df08a1bed9f71200eb#subdirectory=clients/python

@@ -17,7 +17,7 @@ build/tests/Release/ModsConfigFO4VR_linked_tests "<test name>"   # one test
 ```
 
 - Prerequisites, presets, copying the DLL and data to the game, the config spec checker the framework carries (`tools/config-spec-check/`, with the panel's English beside its exe), packaging and CI: [docs/agents/build.md](docs/agents/build.md).
-- Catch2 unit tests in `tests/linked/<src area>/` cover the game-free code, built of the framework's test pieces; the pytest tests in [tests/e2e/](tests/e2e/README.md) drive the running game and are run by hand. Before adding or writing a test, read [docs/agents/testing.md](docs/agents/testing.md).
+- Catch2 unit tests in `tests/linked/<src area>/` cover the game-free code, built of the framework's test pieces; the pytest tests in [tests/e2e/](tests/e2e/README.md) drive the running game and are run by hand, in VR or with `--flat` on flat Fallout 4 (what differs is in `tests/e2e/target.py`; a test of what only VR has is marked `vr`). Before adding or writing a test, read [docs/agents/testing.md](docs/agents/testing.md).
 - After editing code, run `pre-commit run --files <changed files>`: it formats `src/` and `tests/` with clang-format and runs the repo's checks.
 
 ## Code style

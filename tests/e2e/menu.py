@@ -3,10 +3,8 @@
 import math
 import re
 
+import target
 from devbench import ModTool, wait_until
-
-# the mod's devbench tool, and the prefix of its events
-MOD_TOOL = "modsconfigfo4vr"
 
 TAG = re.compile(r"<[^>]*>")
 
@@ -46,7 +44,7 @@ class Menu:
 
     def __init__(self, bench):
         self.bench = bench
-        self.tool = ModTool(bench, MOD_TOOL)
+        self.tool = ModTool(bench, target.current().tool)
 
     def call(self, action, **args):
         return self.tool.call(action, **args)

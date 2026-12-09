@@ -1,6 +1,8 @@
 """A loading screen ends the editing session: the menu closes without asking, as the world its values are shown in is
 left, and a config spec's pending changes are discarded with their previews (docs/design/architecture.md)."""
 
+import pytest
+
 from devbench import close_dialogs, console, open_menus, wait_until
 from conftest import DEVBENCH
 from devbench.games import fallout4
@@ -21,6 +23,7 @@ def wait_for_game(game, report):
     report.dialogs.extend(fallout4.settle(game).dialogs)
 
 
+@pytest.mark.vr
 def test_a_loading_screen_ends_the_session(menu, game, events, report):
     menu.select("FRIK", ["Body"])
     row = next(row for row in menu.rows() if row["kind"] == "setting" and row["storage"].get("path") == ["Fallout4VRBody", "fPlayerBodyOffsetForwardStanding"])

@@ -3,7 +3,7 @@ the player can change is changed, saved, checked in its file, then set back, sav
 
 Each mod is a test of its own, which reports every setting that failed and the ones it skipped, with -rA. A run that
 asks for the sweep, by a -m that names it or full or by naming this file, sweeps every setting of every mod; any other
-run sweeps one setting of each kind (see kind) of each mod of SUBSET.
+run sweeps one setting of each kind (see kind) of each mod of the subset (pytest_generate_tests).
 """
 
 import html
@@ -11,16 +11,11 @@ import re
 
 import pytest
 
-from conftest import CONFIG_SPEC_SHOWCASE, asked_for, CONFIG_SPECS, MCM_SHOWCASE, REQUIRED_MCM, TEST_SET
+import target
+from conftest import CONFIG_SPEC_SHOWCASE, asked_for, MCM_SHOWCASE, REQUIRED_MCM, TEST_SET
 from devbench import DevbenchError, wait_until
 from menu import page_paths, plain, same
 from stored import NotInFile, file_value, inline_table, stored_as, table
-
-SWEPT = [*TEST_SET, MCM_SHOWCASE, CONFIG_SPEC_SHOWCASE, *CONFIG_SPECS]
-
-# the mods a run that does not ask for the sweep sweeps: the showcases, the config specs, and the required MCM mods of
-# the test set, which cover what the rest of it repeats
-SUBSET = [MCM_SHOWCASE, CONFIG_SPEC_SHOWCASE, *CONFIG_SPECS, *REQUIRED_MCM]
 
 # what the id of a row of the Categories page starts with: the rows are one setting made for each mod, so one is swept
 CATEGORY_SETTING_ID = "category."
@@ -226,12 +221,16 @@ def sweep_setting(menu, bench, mod, row):
 
 def pytest_generate_tests(metafunc):
     """
-    Each mod a test of its own: every mod when the run asks for the whole sweep, and SUBSET otherwise. The parameter
-    is swept, as mod is devbench's fixture of the mod's tool.
+    Each mod a test of its own: every mod when the run asks for the whole sweep, and the subset otherwise, the
+    showcases, the build's config specs, and the required MCM mods of the test set, which cover what the rest of it
+    repeats. The parameter is swept, as mod is devbench's fixture of the mod's tool.
     """
     if "swept" not in metafunc.fixturenames:
         return
-    metafunc.parametrize("swept", SWEPT if asked(metafunc.config) else [mod for mod in SWEPT if mod in SUBSET])
+    config_specs = list(target.current().config_specs)
+    swept = [*TEST_SET, MCM_SHOWCASE, CONFIG_SPEC_SHOWCASE, *config_specs]
+    subset = [MCM_SHOWCASE, CONFIG_SPEC_SHOWCASE, *config_specs, *REQUIRED_MCM]
+    metafunc.parametrize("swept", swept if asked(metafunc.config) else [mod for mod in swept if mod in subset])
 
 
 def _linked(text):

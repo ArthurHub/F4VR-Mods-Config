@@ -9,6 +9,8 @@ from conftest import CONFIG_SPEC_SHOWCASE
 from controllers import Pointer
 from devbench import wait_until
 
+pytestmark = pytest.mark.vr
+
 TEXT_INPUTS = ("Detailed Examples", "Text inputs")
 
 # how far in from the right end of a slider's row the middle of its value box is, in the panel's pixels: the row ends

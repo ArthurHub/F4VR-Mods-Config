@@ -1,6 +1,7 @@
 """The session the end-to-end tests run in. devbench's pytest plugin enters the game (a new one in CTest, or the one
-loaded), checks the mod's build, FRIK and Immersive Flashlight, backs up the files a Save writes and writes the report;
-this conftest adds the mods the menu must list, the menu itself, and a picture of the panel at the end of each test."""
+loaded), checks the mod's build (and in VR FRIK and Immersive Flashlight), backs up the files a Save writes and writes
+the report; this conftest chooses the build tested (VR's, or flat's with --flat), and adds the mods the menu must list,
+the menu itself, and a picture of the panel at the end of each test."""
 
 import re
 from pathlib import Path
@@ -9,8 +10,9 @@ import pytest
 
 from devbench import DevbenchError, ModTool, close_dialogs
 from devbench.games.fallout4 import ANY_CELL
-from devbench.testing import Area, Config, Dependency
-from menu import MOD_TOOL, Menu
+import target
+from devbench.testing import Area, Config
+from menu import Menu
 
 pytest_plugins = ["devbench.testing"]
 
@@ -34,8 +36,8 @@ TEST_SET = [
 REQUIRED_MCM = ["SS2", "FallUI", "XDI"]
 MCM_SHOWCASE = "ModsConfigFO4_McmShowcase"
 CONFIG_SPEC_SHOWCASE = "ModsConfigFO4_Showcase"
-# the config specs of the mod, of FRIK and of Immersive Flashlight
-CONFIG_SPECS = ["ModsConfigFO4VR", "FRIK", "ImmersiveFlashlightVR"]
+# the marker of the tests of what only VR has, which a flat run leaves out
+VR_ONLY = "vr"
 
 
 def checkout_version():
@@ -43,46 +45,53 @@ def checkout_version():
     return re.search(r"^set\(VERSION ([^)]+)\)", (ROOT / "CMakeLists.txt").read_text(encoding="utf-8"), re.MULTILINE).group(1)
 
 
-DEVBENCH = Config(
-    game="fallout4",
-    vr=True,
-    tool=MOD_TOOL,
-    version=checkout_version,
-    # every file the tests can make a Save write: MCM's ModSettings and hotkeys, the config specs' files in Data, and
-    # the mods' files in My Games
-    backup=[
-        ("data", "MCM/Settings/*"),
-        ("data", "ModsConfigFO4/Config/*/*"),
-        ("mygames", "Mods_Config/**"),
-        ("mygames", "FRIK_Config/*"),
-    ],
-    log="ModsConfigFO4VR.log",
-    # a game started from the main menu is in CTest, an empty test cell; a game already loaded runs where it is, as the
-    # tests need no cell of their own
-    cell="CTest",
-    cells=ANY_CELL,
-    # the areas, by the file of their tests, in the order they run and the page shows them. Each file's tests carry its
-    # marker (-m <marker>); perf runs only when asked for (pytest_collection_modifyitems)
-    areas={
-        "test_showcase.py": Area("Showcase walkthrough", "showcase"),
-        "test_navigation.py": Area("Navigation", "navigation"),
-        "test_rows.py": Area("Rows", "rows"),
-        "test_search.py": Area("Search", "search"),
-        "test_session.py": Area("The editing session", "session"),
-        "test_dialog.py": Area("The dialog", "dialog"),
-        "test_mcm_keep_revert.py": Area("MCM Keep and Revert", "mcm"),
-        "test_live_preview.py": Area("Live preview", "live"),
-        "test_controllers.py": Area("Controllers", "controllers"),
-        "test_keyboard.py": Area("Keyboard", "keyboard"),
-        "test_sweep.py": Area("Sweep", "sweep"),
-        "test_perf.py": Area("Perf", "perf"),
-    },
-    # the live preview tests read their config overrides through each mod's config action
-    requires=[Dependency("frik", actions=["config"]), Dependency("immersiveflashlightvr", actions=["config"])],
-    title="Mods Config FO4 VR",
-    # the lit frame, dumped when a test fails: the panel in the world
-    picture=6,
-)
+def devbench_config(build):
+    """
+    The plugin's config for a build of the mod, VR's or flat's.
+    """
+    return Config(
+        game="fallout4",
+        vr=build.vr,
+        tool=build.tool,
+        version=checkout_version,
+        # every file the tests can make a Save write: MCM's ModSettings and hotkeys, the config specs' files in Data,
+        # and the mods' files in My Games (the game's own folder)
+        backup=[
+            ("data", "MCM/Settings/*"),
+            ("data", "ModsConfigFO4/Config/*/*"),
+            ("mygames", "Mods_Config/**"),
+            *build.backup,
+        ],
+        log=build.log,
+        # a game started from the main menu is in CTest, an empty test cell; a game already loaded runs where it is, as
+        # the tests need no cell of their own
+        cell="CTest",
+        cells=ANY_CELL,
+        # the areas, by the file of their tests, in the order they run and the page shows them. Each file's tests carry
+        # its marker (-m <marker>); perf runs only when asked for, and a flat run leaves out the tests marked vr
+        # (pytest_collection_modifyitems)
+        areas={
+            "test_showcase.py": Area("Showcase walkthrough", "showcase"),
+            "test_navigation.py": Area("Navigation", "navigation"),
+            "test_rows.py": Area("Rows", "rows"),
+            "test_search.py": Area("Search", "search"),
+            "test_session.py": Area("The editing session", "session"),
+            "test_dialog.py": Area("The dialog", "dialog"),
+            "test_mcm_keep_revert.py": Area("MCM Keep and Revert", "mcm"),
+            "test_live_preview.py": Area("Live preview", "live"),
+            "test_controllers.py": Area("Controllers", "controllers"),
+            "test_keyboard.py": Area("Keyboard", "keyboard"),
+            "test_sweep.py": Area("Sweep", "sweep"),
+            "test_perf.py": Area("Perf", "perf"),
+        },
+        requires=list(build.requires),
+        title=build.title,
+        picture=build.picture,
+    )
+
+
+# VR's; this conftest's pytest_configure sets flat's for --flat, before the plugin's reads it
+DEVBENCH = devbench_config(target.current())
 
 
 FULL = "full"
@@ -97,8 +106,20 @@ def asked_for(config, marker, file):
     return marker in expression or FULL in expression or any(file in arg for arg in config.args)
 
 
+def pytest_addoption(parser):
+    parser.addoption("--flat", action="store_true", help="test flat Fallout 4's build, ModsConfigFO4, rather than VR's")
+
+
+@pytest.hookimpl(tryfirst=True)
 def pytest_configure(config):
+    """
+    Choose the build tested, before devbench's plugin reads DEVBENCH and any test module is imported, and add the
+    markers this conftest gives.
+    """
+    global DEVBENCH
+    DEVBENCH = devbench_config(target.choose(config.getoption("flat")))
     config.addinivalue_line("markers", f"{FULL}: every test, perf and the whole sweep of every mod included")
+    config.addinivalue_line("markers", f"{VR_ONLY}: a test of what only VR has, which a flat run leaves out")
 
 
 def pytest_itemcollected(item):
@@ -108,32 +129,42 @@ def pytest_itemcollected(item):
     item.add_marker(FULL)
 
 
+def _deselect(config, items, marker):
+    """
+    Leave out the tests that carry a marker.
+    """
+    left_out = [item for item in items if item.get_closest_marker(marker)]
+    if left_out:
+        config.hook.pytest_deselected(items=left_out)
+        items[:] = [item for item in items if not item.get_closest_marker(marker)]
+
+
 def pytest_collection_modifyitems(config, items):
     """
     Leave out the perf tests unless a run asks for them, by a `-m` that names perf or full, or by naming test_perf.py:
-    they hold each state for seconds, and measure best right after the game starts.
+    they hold each state for seconds, and measure best right after the game starts. A flat run leaves out the tests
+    marked vr, whatever it asks for.
     """
-    if asked_for(config, "perf", "test_perf"):
-        return
-    perf = [item for item in items if item.get_closest_marker("perf")]
-    if perf:
-        config.hook.pytest_deselected(items=perf)
-        items[:] = [item for item in items if not item.get_closest_marker("perf")]
+    if not target.current().vr:
+        _deselect(config, items, VR_ONLY)
+    if not asked_for(config, "perf", "test_perf"):
+        _deselect(config, items, "perf")
 
 
 def listed_mods(bench):
     """The mods the menu lists, by their name."""
-    return {mod["name"]: mod for mod in ModTool(bench, MOD_TOOL).call("mods")["mods"]}
+    return {mod["name"]: mod for mod in ModTool(bench, target.current().tool).call("mods")["mods"]}
 
 
 def _check_installed(bench):
     """Stop the run when a mod the tests need is not listed, or is listed but not available: the required mods of the
     test set, the showcases and the config specs."""
     listed = listed_mods(bench)
-    missing = [name for name in [*REQUIRED_MCM, MCM_SHOWCASE, CONFIG_SPEC_SHOWCASE, *CONFIG_SPECS] if name not in listed]
+    config_specs = list(target.current().config_specs)
+    missing = [name for name in [*REQUIRED_MCM, MCM_SHOWCASE, CONFIG_SPEC_SHOWCASE, *config_specs] if name not in listed]
     if missing:
         pytest.exit(f"the menu does not list {', '.join(missing)}: install them", returncode=2)
-    unavailable = [f"{name} ({listed[name]['notAvailable']})" for name in REQUIRED_MCM + CONFIG_SPECS if listed[name]["notAvailable"]]
+    unavailable = [f"{name} ({listed[name]['notAvailable']})" for name in REQUIRED_MCM + config_specs if listed[name]["notAvailable"]]
     if unavailable:
         pytest.exit(f"not available: {', '.join(unavailable)}", returncode=2)
 

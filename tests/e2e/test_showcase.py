@@ -255,6 +255,7 @@ def wand_movement_text(menu):
     raise AssertionError("the page has no text of the game's movement by controller direction")
 
 
+@pytest.mark.vr
 def test_conditions_game_ini_setting(show, game):
     menu = show("Conditions")
     shown = wand_movement_text(menu)

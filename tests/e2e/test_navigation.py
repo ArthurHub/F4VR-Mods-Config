@@ -3,8 +3,10 @@ Restore, on the pages of the config spec showcase."""
 
 import pytest
 
+import target
 from conftest import CONFIG_SPEC_SHOWCASE
 from devbench import DevbenchError
+from test_sweep import candidates
 
 # a page under a page under a page: its crumbs are the menu's, the mod's, and one for each page on the way
 DEEP = ("Detailed Examples", "Pages", "Under a page", "Two levels down")
@@ -85,14 +87,14 @@ def test_the_developer_crumb_of_a_report(menu):
 
 
 def test_minimize_and_restore(menu, events):
-    menu.select("ModsConfigFO4VR", ["Panel"])
-    tilt = next(row for row in menu.rows() if row["kind"] == "setting" and row["storage"].get("path") == ["Panel", "fTilt"])
+    menu.select(target.current().mod, ["Panel"])
+    live = next(row for row in menu.rows() if row["kind"] == "setting" and row["storage"].get("path") == target.OWN_LIVE_SETTING)
     assert menu.call("minimize")["minimized"]
     events.wait("menu.minimized")
     shown = menu.state()["selection"]
     menu.call("back")
     assert menu.state()["selection"] == shown, "Back does nothing while the panel is hidden"
-    answer = menu.call("clientSetValue", id=tilt["id"], value=tilt["value"] + 1)
+    answer = menu.call("clientSetValue", id=live["id"], value=next(candidates(live)))
     assert answer["set"] and answer["setting"]["dirty"], "the menu takes a client's edit while it is minimized"
     assert not menu.call("minimize", minimized=False)["minimized"]
     events.wait("menu.restored")

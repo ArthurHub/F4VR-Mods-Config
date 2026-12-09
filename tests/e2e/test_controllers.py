@@ -11,6 +11,8 @@ from devbench import console_number
 from devbench.vr import handedness, set_handedness
 from menu import Menu, plain
 
+pytestmark = pytest.mark.vr
+
 DETAILED = "Detailed Examples"
 
 # the menu's own config spec, the ids of its Panel page's size, and of its Categories page's rows: one for each mod by

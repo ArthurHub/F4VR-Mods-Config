@@ -14,7 +14,8 @@ import time
 
 import pytest
 
-from conftest import CONFIG_SPEC_SHOWCASE, CONFIG_SPECS, MCM_SHOWCASE
+import target
+from conftest import CONFIG_SPEC_SHOWCASE, MCM_SHOWCASE
 from devbench import wait_until
 from menu import Menu, page_paths
 from test_live_preview import CASES, setting_of
@@ -102,7 +103,7 @@ def test_one_off(game, report, test_set):
     one("Help page", lambda: menu.call("help"))
     one("Help page left", lambda: menu.call("help", shown=False))
     mods = {mod["name"]: mod for mod in menu.mods()}
-    for name in [*test_set, MCM_SHOWCASE, CONFIG_SPEC_SHOWCASE, *CONFIG_SPECS]:
+    for name in [*test_set, MCM_SHOWCASE, CONFIG_SPEC_SHOWCASE, *target.current().config_specs]:
         one(f"show {name}", lambda name=name: menu.call("select", mod=name))
         for path in page_paths(mods[name]["pages"]):
             one(f"show {name} / {' / '.join(path)}", lambda name=name, path=path: menu.call("select", mod=name, page=path))
@@ -113,13 +114,14 @@ def test_one_off(game, report, test_set):
     one(f"Save of {CONFIG_SPEC_SHOWCASE}", menu.save)
     menu.set(row["id"], row["value"])
     menu.save()
-    mod, _, page, path = CASES["FRIK"]
-    menu.select(mod, page)
-    row = setting_of(menu, path)
-    menu.set(row["id"], next(candidates(row)))
-    one("Save of FRIK", menu.save)
-    menu.set(row["id"], row["value"])
-    menu.save()
+    if target.current().vr:
+        mod, _, page, path = CASES["FRIK"]
+        menu.select(mod, page)
+        row = setting_of(menu, path)
+        menu.set(row["id"], next(candidates(row)))
+        one("Save of FRIK", menu.save)
+        menu.set(row["id"], row["value"])
+        menu.save()
     menu.select(MCM_SHOWCASE, ("Sections and spacers",))
     switch = next(each for each in menu.rows() if each["kind"] == "setting" and each["type"] == "switcher" and each["enabled"])
     one("MCM change", lambda: menu.set(switch["id"], not switch["value"]))
@@ -186,6 +188,7 @@ def test_dialog(menu, report):
     menu.answer("discard")
 
 
+@pytest.mark.vr
 def test_live_preview(menu, report):
     """FRIK previewing a live setting that is dragged: changed as fast as devbench takes it, between two values that are
     not its saved one, as a set back to that is a Discard, which is told at once."""

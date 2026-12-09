@@ -2,11 +2,13 @@
 
 pytest tests that drive the running game through devbench's REST port and check the result in the menu, the files, the game and the mods. Run by hand; CI has no game. They run on devbench's Python client and its pytest plugin ([devbench-client](https://github.com/ArthurHub/devbench/tree/main/clients/python)), configured by `DEVBENCH` in `conftest.py`: the plugin enters the game, checks the builds, backs up the files and writes the report; the conftest adds the mods the menu must list and the menu fixture.
 
+A run tests Fallout 4 VR's build, or flat Fallout 4's with `--flat`. What differs between the two (the mod's name, its devbench tool and log, the config specs and other mods a run needs, the report's picture) is in `target.py`. A flat run leaves out the tests marked `vr`: the controllers, the keyboard, FRIK's and Immersive Flashlight's live preview and the session test on FRIK, the showcase's condition on a VR INI setting, and perf's FRIK cases.
+
 ## Requirements
 
-- The game running with [devbench](https://github.com/ArthurHub/devbench), at the main menu or with a game loaded (or closed, with a launch command: see Running). From the main menu the run starts a new game with `coc CTest`, an empty test cell, so nothing reaches a save; a game already loaded is used in whatever cell it is, and a run there can change that save's world, as the time of day. The session test leaves with a `coc CTest`.
-- The mod deployed from this checkout: its version must be the one in `CMakeLists.txt`. FRIK and Immersive Flashlight need their devbench `config` action.
-- Installed: SS2, FallUI and XDI from the MCM test set (see [mcm.md](../../docs/design/mcm.md#the-mcm-test-set)), both showcases, FRIK, Immersive Flashlight. A run fails at start listing what's missing. The rest of the test set is swept and measured when installed, and skipped otherwise.
+- The game running with [devbench](https://github.com/ArthurHub/devbench), at the main menu or with a game loaded (or closed, with a launch command: see Running). From the main menu the run starts a new game with `coc CTest`, an empty test cell, so nothing reaches a save; a game already loaded is used in whatever cell it is, and a run there can change that save's world, as the time of day. The session test leaves with a `coc CTest`. The tests start once the game's world runs: the load's fade gone and game time moving. Flat's first new game does not start with its window in the background, so the run brings it to the front for a moment then.
+- The mod deployed from this checkout: its version must be the one in `CMakeLists.txt`. In VR, FRIK and Immersive Flashlight need their devbench `config` action.
+- Installed: SS2, FallUI and XDI from the MCM test set (see [mcm.md](../../docs/design/mcm.md#the-mcm-test-set)), both showcases, and in VR FRIK and Immersive Flashlight. A run fails at start listing what's missing. The rest of the test set is swept and measured when installed, and skipped otherwise.
 - `pip install -r tests/e2e/requirements.txt`, which pins devbench-client by commit. Working on devbench too: `pip install -e <devbench>/clients/python`.
 
 ## Running
@@ -18,6 +20,7 @@ pytest tests/e2e -m showcase          # one area: sweep, showcase, dialog, mcm, 
 pytest tests/e2e -m perf              # perf, which runs only when asked for (or test_perf.py is named)
 pytest tests/e2e -m sweep -k FallUI   # one mod's whole sweep
 pytest tests/e2e -m sweep -rA         # with the skipped settings
+pytest tests/e2e --flat               # flat Fallout 4's build, without the tests marked vr; combines with the rest
 pytest tests/e2e --e2e-restore        # only restore a crashed run's backup
 pytest tests/e2e --tb=auto            # with each failure's traceback in the terminal too
 ```
@@ -33,13 +36,13 @@ pytest tests/e2e --devbench-quit
 
 ## Backup
 
-Before changing anything, a run backs up every file a Save can write (`Data\MCM\Settings`, `Data\ModsConfigFO4\Config`, `My Games\Fallout4VR\Mods_Config`, `FRIK_Config`; `DEVBENCH.backup`), read through devbench so MO2's virtual files are included, into `tests/e2e/.backup/manifest.json`. After the run, changed files are restored and created ones deleted. A crashed run leaves the manifest, and the next run (or `--e2e-restore`) restores it first; the game must be running.
+Before changing anything, a run backs up every file a Save can write (`Data\MCM\Settings`, `Data\ModsConfigFO4\Config`, `My Games\Fallout4VR\Mods_Config` (`Fallout4` on flat), in VR `FRIK_Config`; `DEVBENCH.backup`), read through devbench so MO2's virtual files are included, into `tests/e2e/.backup/manifest.json`. After the run, changed files are restored and created ones deleted. A crashed run leaves the manifest, and the next run (or `--e2e-restore`) restores it first; the game must be running.
 
 MCM reads its files only as the game starts, and writes a ModSetting only when the value differs from the one in its memory, so the restore leaves MCM's memory as the run left it. A test that saves an MCM change sets it back through the menu and saves again, or the next run in that game finds MCM skipping its first write of that value. A crashed run can leave it so: restart the game.
 
 ## Report
 
-`build/e2e/<date>-<time>/index.html`: totals, the builds checked, failures, per-test results and times by area, each mod's sweep (skipped, failed, known), the perf tables (`perf.json` alongside), dialogs the run closed, and a picture of the panel at the end of each test. A failed test also gets its traceback with the output pytest captured (folded), the open menus, the lines `ModsConfigFO4VR.log` gained during it, and a picture of the game's lit frame.
+`build/e2e/<date>-<time>/index.html`: totals, the builds checked, failures, per-test results and times by area, each mod's sweep (skipped, failed, known), the perf tables (`perf.json` alongside), dialogs the run closed, and a picture of the panel at the end of each test. A failed test also gets its traceback with the output pytest captured (folded), the open menus, the lines the mod's log (`ModsConfigFO4VR.log`, `ModsConfigFO4.log` on flat) gained during it, and in VR a picture of the game's lit frame.
 
 A setting whose failure is an open issue goes in `KNOWN` in `test_sweep.py` with the issue link; remove it when the issue closes.
 
@@ -60,4 +63,4 @@ A setting whose failure is an open issue goes in `KNOWN` in `test_sweep.py` with
 | `test_search.py` | The search field: what a query finds in the mods and on the page, Back showing a filtered page whole and the next Back ending the search, a row a condition hides, an MCM row found by its text from the game, the query emptied as the menu opens. |
 | `test_perf.py` | Per-frame cost of held states (10 s each, fails over budget at p95) and the worst frame of one-off actions (no check). Only run when asked for: `-m perf`, right after game start to catch the session's first open. |
 
-Helpers: `menu.py` (the menu through the mod's devbench tool), `stored.py` (a value in its file), `controllers.py` (the primary hand's ray aimed at a target of the panel, as the framework's devbench `targets` action tells them, by the kinds of [`src/ui/Targets.h`](../../src/ui/Targets.h) and the framework's `button`, `option`, `search`, `crumb` and `titleButton`, or at a key of the keyboard, as its `keyboard` action tells them, and its presses). devbench-client gives the rest: the client, events, console, files, waits and the plugin's fixtures (`game`, `mod`, `events`, `report`).
+Helpers: `target.py` (the build tested, VR's or flat's), `menu.py` (the menu through the mod's devbench tool), `stored.py` (a value in its file), `controllers.py` (the primary hand's ray aimed at a target of the panel, as the framework's devbench `targets` action tells them, by the kinds of [`src/ui/Targets.h`](../../src/ui/Targets.h) and the framework's `button`, `option`, `search`, `crumb` and `titleButton`, or at a key of the keyboard, as its `keyboard` action tells them, and its presses). devbench-client gives the rest: the client, events, console, files, waits and the plugin's fixtures (`game`, `mod`, `events`, `report`).
