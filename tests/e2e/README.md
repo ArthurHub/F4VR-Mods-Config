@@ -19,7 +19,10 @@ pytest tests/e2e -m perf              # perf, which runs only when asked for (or
 pytest tests/e2e -m sweep -k FallUI   # one mod's whole sweep
 pytest tests/e2e -m sweep -rA         # with the skipped settings
 pytest tests/e2e --e2e-restore        # only restore a crashed run's backup
+pytest tests/e2e --tb=auto            # with each failure's traceback in the terminal too
 ```
+
+The terminal lists each failed test with its one-line reason; the traceback, the output it printed and what the game showed are in the report.
 
 The devbench port comes from its `runtime.json`, or `--devbench-port`. Unattended, from a closed game to a report: set the launch command (your MO2 setup, never in the conftest) and quit at the end:
 
@@ -34,7 +37,7 @@ Before changing anything, a run backs up every file a Save can write (`Data\MCM\
 
 ## Report
 
-`build/e2e/<date>-<time>/index.html`: totals, the builds checked, failures, per-test results and times by area, each mod's sweep (skipped, failed, known), the perf tables (`perf.json` alongside), dialogs the run closed, and a picture of the panel at the end of each test. A failed test also gets the open menus, the lines `ModsConfigFO4VR.log` gained during it, and a picture of the game's lit frame.
+`build/e2e/<date>-<time>/index.html`: totals, the builds checked, failures, per-test results and times by area, each mod's sweep (skipped, failed, known), the perf tables (`perf.json` alongside), dialogs the run closed, and a picture of the panel at the end of each test. A failed test also gets its traceback with the output pytest captured (folded), the open menus, the lines `ModsConfigFO4VR.log` gained during it, and a picture of the game's lit frame.
 
 A setting whose failure is an open issue goes in `KNOWN` in `test_sweep.py` with the issue link; remove it when the issue closes.
 
