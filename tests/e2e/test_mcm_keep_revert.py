@@ -39,8 +39,14 @@ def test_revert_sets_it_back(menu, game, changed):
 
 def test_keep_keeps_it(menu, game, events, changed):
     assert menu.save()["session"]["dirty"] == 0
-    events.wait("mcm.pauseMenu")
-    wait_until(lambda: holds(game, changed, not changed["value"]), 3, what="the change kept in MCM's file and in the game")
+    try:
+        events.wait("mcm.pauseMenu")
+        wait_until(lambda: holds(game, changed, not changed["value"]), 3, what="the change kept in MCM's file and in the game")
+    finally:
+        # set back through MCM, which reads its files only as the game starts: the run's restore rewrites the file, and
+        # MCM's memory has to hold what the file then has, or MCM skips writing a later set of that value
+        menu.set(changed["id"], changed["value"])
+        menu.save()
 
 
 def test_the_dialog_has_keep_and_revert(menu, game, changed):

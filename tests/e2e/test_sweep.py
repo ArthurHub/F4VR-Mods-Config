@@ -29,12 +29,7 @@ CATEGORY_SETTING_ID = "category."
 HAPTICS = ["Tick", "DoubleClick", "Heartbeat3"]
 
 # the settings whose failure is an open issue, by their mod and id: listed as known, and not failed
-ISSUE_1 = "https://github.com/ArthurHub/F4VR-Mods-Config/issues/1"
-KNOWN = {
-    ("SS2", "bMoveInOutpostSoldiers:War"): ISSUE_1,
-    ("SS2", "bMoveInTerritoryGuards:War"): ISSUE_1,
-    (MCM_SHOWCASE, "bOn:Switchers"): ISSUE_1,
-}
+KNOWN = {}
 
 
 def shows(shown, value):

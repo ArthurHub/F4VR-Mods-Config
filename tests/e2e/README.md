@@ -35,6 +35,8 @@ pytest tests/e2e --devbench-quit
 
 Before changing anything, a run backs up every file a Save can write (`Data\MCM\Settings`, `Data\ModsConfigFO4\Config`, `My Games\Fallout4VR\Mods_Config`, `FRIK_Config`; `DEVBENCH.backup`), read through devbench so MO2's virtual files are included, into `tests/e2e/.backup/manifest.json`. After the run, changed files are restored and created ones deleted. A crashed run leaves the manifest, and the next run (or `--e2e-restore`) restores it first; the game must be running.
 
+MCM reads its files only as the game starts, and writes a ModSetting only when the value differs from the one in its memory, so the restore leaves MCM's memory as the run left it. A test that saves an MCM change sets it back through the menu and saves again, or the next run in that game finds MCM skipping its first write of that value. A crashed run can leave it so: restart the game.
+
 ## Report
 
 `build/e2e/<date>-<time>/index.html`: totals, the builds checked, failures, per-test results and times by area, each mod's sweep (skipped, failed, known), the perf tables (`perf.json` alongside), dialogs the run closed, and a picture of the panel at the end of each test. A failed test also gets its traceback with the output pytest captured (folded), the open menus, the lines `ModsConfigFO4VR.log` gained during it, and a picture of the game's lit frame.
