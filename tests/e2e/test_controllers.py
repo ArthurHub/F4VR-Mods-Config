@@ -1,6 +1,7 @@
 """The menu worked with the controllers, through devbench's input tool as the game reads the real ones: the opening
 gesture, the trigger on rows and on the color editor, the help line under the ray, Back on the grip, the thumbstick
-scrolling and stepping, and the pointing hand's controls kept from the game."""
+scrolling and stepping, the pointing hand's controls kept from the game, a drag of the panel's corner resizing it, and
+a mod given Favorites first in the tree."""
 
 import pytest
 
@@ -11,6 +12,14 @@ from devbench.vr import handedness, set_handedness
 from menu import Menu, plain
 
 DETAILED = "Detailed Examples"
+
+# the menu's own config spec, the ids of its Panel page's size, and of its Categories page's rows: one for each mod by
+# its name, and from how many mods the tree is grouped
+OWN_SPEC = "ModsConfigFO4VR"
+PANEL_WIDTH = "fPanelWidth:Panel"
+PANEL_HEIGHT = "fPanelHeight:Panel"
+CATEGORY_ID = "category."
+CATEGORIES_MIN_MODS = "categoriesMinMods"
 
 # the devbench tool ROCK registers once a game is loaded, which tells it is loaded
 ROCK_TOOL = "rock"
@@ -126,6 +135,62 @@ def test_the_pointing_hand_turns_the_player_only_with_the_ray_off_the_panel(poin
     pointer.away()
     pointer.stick(1, 0, 400)
     assert console_number(game, "player.GetAngle Z") != pytest.approx(angle, abs=0.5), "off the panel the stick turns the player"
+
+
+def panel_size(menu):
+    """The panel's size in the mod's config, as the corner drag writes it."""
+    return tuple(float(menu.call("config", section="Panel", key=key)["value"]) for key in ("fPanelWidth", "fPanelHeight"))
+
+
+def test_a_drag_of_the_corner_resizes_the_panel_and_writes_its_size(pointer, menu):
+    was = panel_size(menu)
+    # the grip's square takes a press only where no control is, and the footer's Save covers its top left
+    grip = pointer.target("grip", "bottomRight")
+    pointer.aim(grip["x"] + grip["width"] * 0.8, grip["y"] + grip["height"] * 0.8)
+    # right and down, away from the panel's top left corner, which stays: a positive yaw turns the controller left
+    pointer.drag(pitch=-3.0, yaw=-4.0)
+    try:
+        size = pointer.wait_for(lambda: (s := panel_size(menu)) != was and s, "the panel's size written")
+        assert size[0] > was[0] and size[1] > was[1], f"the drag made the panel larger: {was} -> {size}"
+        # the Panel page shows the size the drag wrote, with nothing to save
+        menu.select(OWN_SPEC, ["Panel"])
+        width, height = menu.setting(id=PANEL_WIDTH), menu.setting(id=PANEL_HEIGHT)
+        assert width["value"] == pytest.approx(size[0], abs=0.01) and not width["dirty"]
+        assert height["value"] == pytest.approx(size[1], abs=0.01) and not height["dirty"]
+    finally:
+        menu.select(OWN_SPEC, ["Panel"])
+        menu.set(PANEL_WIDTH, was[0])
+        menu.set(PANEL_HEIGHT, was[1])
+        menu.save()
+
+
+def test_a_mod_given_favorites_is_first_in_the_tree(pointer, menu):
+    menu.select(OWN_SPEC, ["Categories"])
+    row = menu.setting(id=CATEGORY_ID + CONFIG_SPEC_SHOWCASE)
+    min_mods = menu.setting(id=CATEGORIES_MIN_MODS)
+    try:
+        # a list of any size is grouped by category with 0
+        menu.set(CATEGORIES_MIN_MODS, 0)
+        menu.set(row["id"], "Favorites")
+        menu.save()
+        show(menu, "Switchers")
+        categories = [t for t in pointer.targets()["targets"] if t["kind"] == "category"]
+        assert categories and categories[0]["key"] == "Favorites", f"Favorites is the first category: {[t['key'] for t in categories]}"
+        # the selected mod's category is opened, its row under Favorites and over the next category
+        targets = pointer.targets()["targets"]
+        # a mod's own row has no path, its pages' rows have theirs
+        showcase = next(t for t in targets if t["kind"] == "tree" and t["key"] == CONFIG_SPEC_SHOWCASE and "path" not in t)
+        below = categories[1]["y"] if len(categories) > 1 else float("inf")
+        assert categories[0]["y"] < showcase["y"] < below, "the showcase is under Favorites"
+        # the ray on Favorites says how a mod is put there
+        pointer.point_at("category", "Favorites")
+        help_line = menu.state()["helpLine"]
+        assert help_line["onRow"] and "Categories page" in help_line["text"], help_line
+    finally:
+        menu.select(OWN_SPEC, ["Categories"])
+        menu.set(row["id"], row["value"])
+        menu.set(CATEGORIES_MIN_MODS, min_mods["value"])
+        menu.save()
 
 
 def test_the_offhand_points_when_the_player_is_left_handed(game, menu):

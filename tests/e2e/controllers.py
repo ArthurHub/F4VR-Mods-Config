@@ -3,6 +3,8 @@ controllers, the ray of the primary hand is turned onto a place of the panel or 
 buttons and thumbstick are pressed there. The places are the panel's targets and the keyboard's keys, which the mod's
 devbench tool tells as they were drawn."""
 
+import time
+
 from devbench import Hands, wait_until
 from devbench.vr import handedness
 
@@ -29,6 +31,12 @@ POINTED_DOWN = -70.0
 
 # how far each step of the search for the keyboard turns the controller down
 KEYBOARD_SEARCH_DEGREES = 2.0
+
+# a drag: the steps the controller turns in while the trigger is held, the time held for each, and the time after the
+# hold for the release to be read
+DRAG_STEPS = 6
+DRAG_STEP_MS = 150
+DRAG_RELEASE_S = 0.2
 
 
 def middle(target):
@@ -179,6 +187,23 @@ class Pointer:
         """Aim at a target and pull the trigger."""
         self.point_at(kind, key, path)
         self.trigger()
+
+    def drag(self, pitch, yaw, steps=DRAG_STEPS):
+        """
+        Pull the trigger where the ray is and hold it while the controller turns by pitch and yaw degrees in steps, a
+        frame or more apart, then let it go: a drag. Returns once the trigger is released.
+        """
+        start_pitch, start_yaw = self.pitch, self.yaw
+        held_ms = DRAG_STEP_MS * (steps + 2)
+        self.bench.tool("input", action="press", owner=OWNER, hand="primary", buttons=["trigger"], durationMs=held_ms)
+        started = time.monotonic()
+        # the press is seen before the ray moves
+        self.menu.state()
+        for step in range(1, steps + 1):
+            self.turn(start_pitch + pitch * step / steps, start_yaw + yaw * step / steps)
+            self.menu.state()
+        time.sleep(max(0.0, held_ms / 1000 - (time.monotonic() - started)) + DRAG_RELEASE_S)
+        self.menu.state()
 
     def grip(self):
         """A tap of the primary hand's grip, which is Back while its ray is on the panel."""

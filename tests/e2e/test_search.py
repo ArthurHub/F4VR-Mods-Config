@@ -1,5 +1,6 @@
-"""The search field of the tree: what a query finds in the mods and on the page, Back showing a filtered page whole, a
-row hidden by a condition, an MCM row found by its text from the game, and the query the menu opens with."""
+"""The search field of the tree: what a query finds in the mods and on the page, Back showing a filtered page whole and
+the next Back ending the search, a row hidden by a condition, an MCM row found by its text from the game, and the query
+the menu opens with."""
 
 from conftest import CONFIG_SPEC_SHOWCASE, MCM_SHOWCASE
 from devbench import wait_until
@@ -54,11 +55,24 @@ def test_back_shows_the_page_whole_and_keeps_the_query(menu):
     assert state["search"]["text"] == "level", "with the query kept"
     assert menu.page()["page"] == "Conditions"
 
-    # the next Back goes a step back, and the page it shows is filtered again
+    # the next Back ends the search, as Clear does, on the same page
     menu.call("back")
     state = menu.state()
+    assert state["search"]["text"] == "" and not state["search"]["filtered"], "the second Back ends the search"
+    assert menu.page()["page"] == "Conditions"
+    assert all(mod["found"] is None for mod in menu.mods()), "the tree is whole again"
+
+    # and the one after goes back as with no query
+    menu.call("back")
     assert menu.page()["page"] == "Detailed Examples"
-    assert state["search"]["filtered"], "another page shown while searching is filtered"
+
+
+def test_back_on_the_menus_front_page_ends_the_search(menu):
+    assert search(menu, "level")["search"]["matches"] > 0
+    menu.call("back")
+    state = menu.state()
+    assert state["menu"]["open"], "Back ends the search before it closes the menu"
+    assert state["search"]["text"] == "", "the menu's front page is never filtered, so the first Back ends the search"
 
 
 def test_a_row_that_is_not_searchable_is_not_found_by_its_name(menu):
