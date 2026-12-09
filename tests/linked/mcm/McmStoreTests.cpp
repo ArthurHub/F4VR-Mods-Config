@@ -412,6 +412,40 @@ TEST_CASE("McmStore: a property of a script is written as it is set, in the type
     CHECK(properties.values.at({ PLUGIN, 0x800, "", "fStrength" }) == model::Value(0.5f));
 }
 
+TEST_CASE("McmStore: a property whose setter runs late reads as the value it was set to, and stays a change")
+{
+    auto properties = someProperties();
+    properties.late = true;
+    McmStore store;
+    const auto mode = propertySetting(SettingType::Dropdown, "iMode", Type::Int);
+
+    // the script does not have it yet, frames start, and it is still the change
+    CHECK(store.set(mode, 1));
+    CHECK(store.value(mode).value == model::Value(1));
+    store.startFrame();
+    store.startFrame();
+    CHECK(store.value(mode).value == model::Value(1));
+    CHECK(store.isDirty(mode));
+
+    // the setter runs: the script's value is read again
+    properties.runSetters();
+    store.startFrame();
+    properties.values[{ PLUGIN, 0x800, "", "iMode" }] = 3;
+    CHECK(store.value(mode).value == model::Value(3));
+    CHECK(store.isDirty(mode));
+
+    // a setter that keeps another value is read after PROPERTY_WAIT_FRAMES: back at the baseline it is no change
+    CHECK(store.set(mode, 4));
+    properties.values[{ PLUGIN, 0x800, "", "iMode" }] = 2;
+    for (int frame = 1; frame < McmStore::PROPERTY_WAIT_FRAMES; ++frame) {
+        store.startFrame();
+    }
+    CHECK(store.value(mode).value == model::Value(4));
+    store.startFrame();
+    CHECK(store.value(mode).value == model::Value(2));
+    CHECK_FALSE(store.isDirty(mode));
+}
+
 TEST_CASE("McmStore: a property that is not in the game is not available, with the reason, and neither is a text for a number")
 {
     auto properties = someProperties();

@@ -18,6 +18,21 @@ namespace
     }
 
     /**
+     * Whether a property that is set waits for runSetters, and the values that wait, by the property.
+     */
+    bool& lateSets()
+    {
+        static bool late = false;
+        return late;
+    }
+
+    Properties& queuedSets()
+    {
+        static Properties queued;
+        return queued;
+    }
+
+    /**
      * The lists of the tests, in place of the game's.
      */
     Lists& optionLists()
@@ -48,12 +63,26 @@ namespace test_properties
 {
     TestProperties::TestProperties()
         : values(propertyValues()),
+          late(lateSets()),
           lists(optionLists()),
           formTexts(formTextsOf())
     {
         values.clear();
+        late = false;
+        queuedSets().clear();
         lists.clear();
         formTexts.clear();
+    }
+
+    /**
+     * Gives each property that was set while sets are late the value it was set to last, as Papyrus runs the setters.
+     */
+    void TestProperties::runSetters() const
+    {
+        for (auto& [key, value] : queuedSets()) {
+            values.insert_or_assign(key, std::move(value));
+        }
+        queuedSets().clear();
     }
 }
 
@@ -69,7 +98,8 @@ namespace mods_config
     }
 
     /**
-     * Sets a property of the tests. Returns false for one that is not in the map.
+     * Sets a property of the tests, or queues the value for runSetters while sets are late. Returns false for one that
+     * is not in the map.
      */
     bool setProperty(const model::PropertyStorage& property, const model::Value& value)
     {
@@ -77,7 +107,11 @@ namespace mods_config
         if (found == propertyValues().end()) {
             return false;
         }
-        found->second = value;
+        if (lateSets()) {
+            queuedSets().insert_or_assign(found->first, value);
+        } else {
+            found->second = value;
+        }
         return true;
     }
 

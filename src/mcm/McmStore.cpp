@@ -447,6 +447,7 @@ namespace mods_config::mcm
         _keybinds.clear();
         _options.clear();
         _held.clear();
+        _propertyWrites.clear();
         _settings.clear();
         _colorOfPart.clear();
         _changes.clear();
@@ -532,7 +533,8 @@ namespace mods_config::mcm
             return modSettingValue(setting, *modSetting, unknown);
         }
         if (const auto* property = std::get_if<model::PropertyStorage>(&setting.storage)) {
-            return propertyValue(setting, *property, getProperty(*property));
+            const auto written = _propertyWrites.find(&setting);
+            return propertyValue(setting, *property, written != _propertyWrites.end() ? std::optional(written->second.value) : getProperty(*property));
         }
         return { .value = valueWithNone(setting), .available = false, .reason = {} };
     }
@@ -876,11 +878,19 @@ namespace mods_config::mcm
     }
 
     /**
-     * A frame of the panel starts: a setting whose storage has the value it had before the player changed it, as a
-     * script set it back, is no change any more.
+     * A frame of the panel starts: a property that was set is read from its script again once the script has the value,
+     * or after `PROPERTY_WAIT_FRAMES`, as for a setter that keeps another. Then a setting whose storage has the value it
+     * had before the player changed it, as a script set it back, is no change any more.
      */
     void McmStore::startFrame()
     {
+        std::erase_if(_propertyWrites, [](auto& entry) {
+            auto& [setting, written] = entry;
+            const auto& property = std::get<model::PropertyStorage>(setting->storage);
+            const auto read = getProperty(property);
+            const bool arrived = read && model::sameValue(propertyValue(*setting, property, read).value, propertyValue(*setting, property, written.value).value);
+            return arrived || --written.framesLeft <= 0;
+        });
         std::erase_if(_changes, [this](const Change& change) {
             const auto current = stored(*change.setting);
             return current.available && model::sameValue(current.value, change.baseline);
@@ -1201,6 +1211,7 @@ namespace mods_config::mcm
         if (const auto* property = std::get_if<model::PropertyStorage>(&setting.storage)) {
             const auto typed = typedValue(property->type, value);
             if (typed && setProperty(*property, *typed)) {
+                _propertyWrites.insert_or_assign(&setting, PropertyWrite{ .value = *typed });
                 logger::debug("Set the property {} of the form {:X} of {} ('{}')", property->name, property->formId, property->plugin, setting.text);
                 return true;
             }

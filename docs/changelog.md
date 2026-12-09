@@ -28,6 +28,7 @@
 - For mod authors: any text of a config spec can be a text per game, `{ "vr": "My Mod VR", "flat": "My Mod" }`, its `modName` and its files' paths too, so one config spec serves a VR and a flat build that differ in them. `ModsConfigSpecCheck.exe --game vr` or `--game flat` checks it as that game reads it.
 - For mod authors: `ModsConfigSpecCheck.exe` checks a config spec with no game, as the menu reads it, against the files your mod ships, for a pre-commit hook or CI. It ships with `ModsConfigFO4_en.txt` beside it, the English its messages are written in: keep the two together ([Checking It Before a Commit](for-mod-authors/README.md#checking-it-before-a-commit)).
 - An MCM mod whose DLL adds its own translations to the game, as Uneducated Shooter does, is shown in the game's language. Its texts were left as their `$` tokens before.
+- An MCM setting kept in a script's property, as Sim Settlements 2's **Move In Outpost Soldiers**, stays an unsaved change after you change it: it was dropped a frame later, so Revert didn't take it back and leaving the mod didn't ask.
 - A mod that adds its translations to the game's table under 8-bit keys, as Fallout 4 Cheat Menu does, is shown translated too.
 - An MCM text row with its `$` token inside its tags, as Simple FOV Slider's title, is translated. It showed the token before.
 - An MCM mod with nothing on its front page, as Adaptive NPC Aim, Commonwealth Ballistics and Modern Weapon Behavior, opens on its first page. It showed an empty page before.

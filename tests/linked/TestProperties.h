@@ -24,6 +24,10 @@ namespace test_properties
 
         std::map<std::tuple<std::string, std::uint32_t, std::string, std::string>, mods_config::model::Value>& values;
 
+        // whether a property that is set keeps its value until runSetters, as Papyrus runs a property's setter on its
+        // own time; off at the start
+        bool& late;
+
         // the lists a choice reads its options from, each by its plugin, the id of its form, and the script and
         // the name of a property, which are empty for a FormList, with its texts
         std::map<std::tuple<std::string, std::uint32_t, std::string, std::string>, std::vector<std::string>>& lists;
@@ -31,5 +35,7 @@ namespace test_properties
         // the names and the descriptions of forms, each by its plugin, the id of its form, and whether it is the
         // description, with its text
         std::map<std::tuple<std::string, std::uint32_t, bool>, std::string>& formTexts;
+
+        void runSetters() const;
     };
 }

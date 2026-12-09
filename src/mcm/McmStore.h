@@ -50,7 +50,8 @@ namespace mods_config::mcm
      * A choice that reads its options in the game, from a FormList or a property of a script, reads them as
      * its mod is selected and again as another of its pages is shown, as MCM's menu does.
      * A global is read and written with `getGlobal` and `setGlobal`, and a property of a script with
-     * `getProperty` and `setProperty`.
+     * `getProperty` and `setProperty`. Papyrus runs a property's setter on its own time, so a property that is set
+     * reads as the value it was set to until its script has it, for `PROPERTY_WAIT_FRAMES` frames at most.
      * It sends the events MCM's menu sends, so a script acts on this menu as on MCM's: the menu opened and
      * closed, a mod shown and left, and a setting changed. A Save tells them that the menu closed and opened
      * again, so a script that applies its values as MCM's menu closes applies the saved ones. They are sent with
@@ -65,6 +66,10 @@ namespace mods_config::mcm
     public:
         // how many frames the pause menu's events wait at most for MCM's file to have what a Save wrote
         static constexpr int PAUSE_MENU_WAIT_FRAMES = 300;
+
+        // how many frames a property of a script that was set is read as the value it was set to at most, while its
+        // script does not have it yet
+        static constexpr int PROPERTY_WAIT_FRAMES = 90;
 
         explicit McmStore(std::filesystem::path mcmFolder = {});
 
@@ -239,6 +244,19 @@ namespace mods_config::mcm
 
         // the values of the settings with no storage that were set, of the mod that is selected
         std::unordered_map<const model::Setting*, model::Value> _held;
+
+        /**
+         * A property of a script a change set: the value it was set to, as its storage keeps it, and how many frames
+         * more it is answered in place of the script's, as Papyrus runs the property's setter on its own time.
+         */
+        struct PropertyWrite
+        {
+            model::Value value;
+            int framesLeft = PROPERTY_WAIT_FRAMES;
+        };
+
+        // the properties of the mod that is selected that were set and whose script may not have the value yet
+        std::unordered_map<const model::Setting*, PropertyWrite> _propertyWrites;
 
         // the settings of the mod that is selected that the player changed, in the order each was last changed:
         // Discard sets them back in the reverse of it
