@@ -10,7 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 COPIES = (
     ROOT / "src" / "api" / "ModsConfigFO4Api.h",
-    ROOT / "external" / "F4VR-CommonFramework" / "src" / "core" / "modsconfig" / "ModsConfigFO4Api.h",
+    ROOT / "external" / "FO4-CommonFramework" / "src" / "core" / "modsconfig" / "ModsConfigFO4Api.h",
 )
 
 

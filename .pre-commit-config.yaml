@@ -42,4 +42,4 @@ repos:
         pass_filenames: false
         # a change of the design system, of src/ (Theme.h, and the drawing, which reads the theme and not its
         # constants), or of the framework, whose imgui::Theme it reads
-        files: ^(docs/design/design-system/|src/|external/F4VR-CommonFramework$)
+        files: ^(docs/design/design-system/|src/|external/FO4-CommonFramework$)

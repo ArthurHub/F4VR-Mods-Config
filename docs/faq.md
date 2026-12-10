@@ -250,7 +250,7 @@ No: it's shown as it is. To give the players of this menu more, as Save and Disc
   <summary>How do I translate my mod's page?</summary>
 &#10240;
 
-Write its texts as `$` tokens, `"text": "$mymod.height"`, and ship `<modName>_<language>.txt` files in `Data\Interface\Translations`, with `<modName>_en.txt` for English: a token, a tab and the text on each line. The menu shows your page in its own language, the game's or the one the player picks, also without a game plugin. A mod built on F4VR Common Framework translates its own texts from the same files, and they follow the menu's language with no code. See [Localization](design/schema.md#localization).
+Write its texts as `$` tokens, `"text": "$mymod.height"`, and ship `<modName>_<language>.txt` files in `Data\Interface\Translations`, with `<modName>_en.txt` for English: a token, a tab and the text on each line. The menu shows your page in its own language, the game's or the one the player picks, also without a game plugin. A mod built on FO4 Common Framework translates its own texts from the same files, and they follow the menu's language with no code. See [Localization](design/schema.md#localization).
 
 </details>
 

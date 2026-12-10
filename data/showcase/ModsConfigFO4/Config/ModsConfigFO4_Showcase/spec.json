@@ -81,7 +81,7 @@
           "buttonText": "Open",
           "action": {
             "type": "OpenURL",
-            "url": "https://github.com/ArthurHub/F4VR-Mods-Config/blob/main/docs/design/schema.md"
+            "url": "https://github.com/ArthurHub/FO4-Mods-Config/blob/main/docs/design/schema.md"
           }
         }
       ]
@@ -199,7 +199,7 @@
         {
           "type": "section",
           "text": "CommonFramework controls",
-          "help": "Values of a mod built on the F4VR CommonFramework, in the framework's TOML form.",
+          "help": "Values of a mod built on the FO4 Common Framework, in the framework's TOML form.",
           "content": [
             {
               "type": "cf.inputBinding",
@@ -988,7 +988,7 @@
                   "buttonText": "Open",
                   "action": {
                     "type": "OpenURL",
-                    "url": "https://github.com/ArthurHub/F4VR-Mods-Config"
+                    "url": "https://github.com/ArthurHub/FO4-Mods-Config"
                   }
                 }
               ]

@@ -187,7 +187,7 @@ A button's `confirmation`, as the player sees it:
 
 ## CommonFramework Values
 
-The values a mod built on the F4VR Common Framework keeps in its TOML, each in the framework's own form, so a config spec edits them with no code. See [CommonFramework values](../design/schema.md#commonframework-values).
+The values a mod built on the FO4 Common Framework keeps in its TOML, each in the framework's own form, so a config spec edits them with no code. See [CommonFramework values](../design/schema.md#commonframework-values).
 
 ### Bindings
 

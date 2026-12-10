@@ -4,7 +4,7 @@ A modern configuration menu for Fallout 4 mods. Access your existing MCM menus a
 
 # Full description
 
-[center][img width=732]https://raw.githubusercontent.com/ArthurHub/F4VR-Mods-Config/main/docs/assets/flat-front-page.jpg[/img][/center]
+[center][img width=732]https://raw.githubusercontent.com/ArthurHub/FO4-Mods-Config/main/docs/assets/flat-front-page.jpg[/img][/center]
 
 [size=4][b]Getting Started[/b][/size]
 [list=1]
@@ -56,17 +56,17 @@ Mods Config also displays your existing MCM menus in the same interface, without
 [size=3]
 [b]MCM is still required for MCM-based mods.[/b] Mods Config provides the interface, but does not replace MCM's underlying functionality. Some MCM-specific Flash controls are not available in Mods Config; see the documentation for compatibility details.[/size]
 
-[center][url=https://raw.githubusercontent.com/ArthurHub/F4VR-Mods-Config/main/docs/assets/flat-mcm-mod.jpg][img width=355]https://raw.githubusercontent.com/ArthurHub/F4VR-Mods-Config/main/docs/assets/flat-mcm-mod.jpg[/img][/url] [url=https://raw.githubusercontent.com/ArthurHub/F4VR-Mods-Config/main/docs/assets/flat-pause-menu-entry.jpg][img width=355]https://raw.githubusercontent.com/ArthurHub/F4VR-Mods-Config/main/docs/assets/flat-pause-menu-entry.jpg[/img][/url][/center]
+[center][url=https://raw.githubusercontent.com/ArthurHub/FO4-Mods-Config/main/docs/assets/flat-mcm-mod.jpg][img width=355]https://raw.githubusercontent.com/ArthurHub/FO4-Mods-Config/main/docs/assets/flat-mcm-mod.jpg[/img][/url] [url=https://raw.githubusercontent.com/ArthurHub/FO4-Mods-Config/main/docs/assets/flat-pause-menu-entry.jpg][img width=355]https://raw.githubusercontent.com/ArthurHub/FO4-Mods-Config/main/docs/assets/flat-pause-menu-entry.jpg[/img][/url][/center]
 
 [size=3][b][color=#ffd966]Find and organize your settings[/color][/b][/size]
 [list]
 [*][size=3][b]Search across mods:[/b] Search for a setting by name, even if you don't remember which mod it belongs to. Matching mods and pages show their result counts, and pages filter to matching settings.[/size][/*]
 [*][size=3][b]Categories:[/b] Large mod lists are grouped into categories such as Gameplay, Interface, and Settlements. Reassign mods, pin the ones you use most to Favorites at the top, or create your own categories.[/size][/*]
 [*][size=3][b]Helpful notices:[/b] See why a mod cannot be configured, such as a missing dependency, or which saved settings require a game restart.[/size][/*]
-[*][size=3][b]Your language:[/b] The menu comes in English, German, French, Spanish, Italian, Polish, Brazilian Portuguese, Russian, Japanese, Chinese (Traditional and Simplified) and Korean, and follows your game's language, or the one you pick. [url=https://github.com/ArthurHub/F4VR-Mods-Config/blob/main/docs/translating.md]Translate it[/url].[/size][/*]
+[*][size=3][b]Your language:[/b] The menu comes in English, German, French, Spanish, Italian, Polish, Brazilian Portuguese, Russian, Japanese, Chinese (Traditional and Simplified) and Korean, and follows your game's language, or the one you pick. [url=https://github.com/ArthurHub/FO4-Mods-Config/blob/main/docs/translating.md]Translate it[/url].[/size][/*]
 [/list]
 
-[center][url=https://raw.githubusercontent.com/ArthurHub/F4VR-Mods-Config/main/docs/assets/flat-search.jpg][img width=355]https://raw.githubusercontent.com/ArthurHub/F4VR-Mods-Config/main/docs/assets/flat-search.jpg[/img][/url][/center]
+[center][url=https://raw.githubusercontent.com/ArthurHub/FO4-Mods-Config/main/docs/assets/flat-search.jpg][img width=355]https://raw.githubusercontent.com/ArthurHub/FO4-Mods-Config/main/docs/assets/flat-search.jpg[/img][/url][/center]
 
 [size=3][b]Requirements[/b][/size]
 [size=3]Fallout 4 1.10.163, 1.10.984 or 1.11.240 (the current Steam version). Each requirement in the version for your game's version:[/size]
@@ -81,7 +81,7 @@ Mods Config also displays your existing MCM menus in the same interface, without
 [*][size=3]No ESP file is included, so load order does not matter.[/size][/*]
 [*][size=3]Launch Fallout 4 through F4SE and press Home to open the menu.[/size][/*]
 [/list]
-[size=3]If the menu does not open, see the [url=https://github.com/ArthurHub/F4VR-Mods-Config/blob/main/docs/faq.md]FAQ and Troubleshooting[/url] guide.[/size]
+[size=3]If the menu does not open, see the [url=https://github.com/ArthurHub/FO4-Mods-Config/blob/main/docs/faq.md]FAQ and Troubleshooting[/url] guide.[/size]
 
 [size=4][b]Fallout 4 VR[/b][/size]
 [size=3]Playing in VR? [url=https://www.nexusmods.com/fallout4/mods/110945]Mods Config FO4 VR[/url] is the same menu, standing in the world and worked with your controllers.[/size]
@@ -89,7 +89,7 @@ Mods Config also displays your existing MCM menus in the same interface, without
 [size=4][b]First Release — Feedback Welcome[/b][/size]
 [size=3]This is the first release for flat Fallout 4, and I'd particularly appreciate feedback on how the menu feels to use. Are the controls intuitive? Is anything confusing or awkward?
 
-If you encounter a bug, please report it on [url=https://github.com/ArthurHub/F4VR-Mods-Config/issues]GitHub[/url] or in the Nexus Bugs tab.[/size]
+If you encounter a bug, please report it on [url=https://github.com/ArthurHub/FO4-Mods-Config/issues]GitHub[/url] or in the Nexus Bugs tab.[/size]
 
 [size=4][b]For Mod Authors[/b][/size]
 
@@ -103,24 +103,24 @@ A config spec can provide:[/size]
 [*][size=3][b][color=#ffd966]Rich menus:[/color][/b] Nested pages, collapsible sections, conditional controls, warnings, presets, images, and more.[/size][/*]
 [*][size=3][b][color=#ffd966]Your players' language:[/color][/b] Write texts as [b]$[/b] tokens and ship a translation file per language; the menu shows your page in its language, the game's or the one players pick.[/size][/*]
 [*][size=3][b][color=#ffd966]Safe editing:[/color][/b] Save, Discard, Undo, Reset, validation, and per-setting control over when changes take effect.[/size][/*]
-[*][size=3][b][color=#ffd966]Live preview:[/color][/b] Preview changes to globals and properties, integrate with F4VR Common Framework automatically, or use the native API for your own DLL.[/size][/*]
+[*][size=3][b][color=#ffd966]Live preview:[/color][/b] Preview changes to globals and properties, integrate with FO4 Common Framework automatically, or use the native API for your own DLL.[/size][/*]
 [*][size=3][b][color=#ffd966]Developer tools:[/color][/b] Inspect configuration errors and warnings in the game, and edit a live copy of your config spec that reloads while the game runs.[/size][/*]
 [/list]
 [size=3]
 [b]You can keep your existing MCM menu.[/b] Ship a config spec alongside it so players using Mods Config get the richer interface, while everyone else can continue using MCM.
 
-[b]Getting started:[/b] Download the optional [b]Showcase[/b] package for working examples of the available features, or use the [url=https://github.com/ArthurHub/F4VR-Mods-Config/blob/main/docs/for-mod-authors/ai-agent.md]AI agent prompt[/url] to generate a config spec from your existing mod.[/size]
+[b]Getting started:[/b] Download the optional [b]Showcase[/b] package for working examples of the available features, or use the [url=https://github.com/ArthurHub/FO4-Mods-Config/blob/main/docs/for-mod-authors/ai-agent.md]AI agent prompt[/url] to generate a config spec from your existing mod.[/size]
 
 [size=4][b]Documentation[/b][/size]
 [list]
-[*][size=3][url=https://github.com/ArthurHub/F4VR-Mods-Config/blob/main/docs/README.md#flat-fallout-4]Documentation and User Guide[/url][/size][/*]
-[*][size=3][url=https://github.com/ArthurHub/F4VR-Mods-Config/blob/main/docs/faq.md]FAQ and Troubleshooting[/url][/size][/*]
-[*][size=3][url=https://github.com/ArthurHub/F4VR-Mods-Config/blob/main/docs/changelog.md]Changelog[/url][/size][/*]
-[*][size=3][url=https://github.com/ArthurHub/F4VR-Mods-Config/blob/main/docs/for-mod-authors/README.md]Mod Author Documentation[/url][/size][/*]
+[*][size=3][url=https://github.com/ArthurHub/FO4-Mods-Config/blob/main/docs/README.md#flat-fallout-4]Documentation and User Guide[/url][/size][/*]
+[*][size=3][url=https://github.com/ArthurHub/FO4-Mods-Config/blob/main/docs/faq.md]FAQ and Troubleshooting[/url][/size][/*]
+[*][size=3][url=https://github.com/ArthurHub/FO4-Mods-Config/blob/main/docs/changelog.md]Changelog[/url][/size][/*]
+[*][size=3][url=https://github.com/ArthurHub/FO4-Mods-Config/blob/main/docs/for-mod-authors/README.md]Mod Author Documentation[/url][/size][/*]
 [/list]
 
 [size=4][b]Source Code[/b][/size]
-[url=https://github.com/ArthurHub/F4VR-Mods-Config]GitHub — ArthurHub/F4VR-Mods-Config[/url] (GPL-3.0-or-later)
+[url=https://github.com/ArthurHub/FO4-Mods-Config]GitHub — ArthurHub/FO4-Mods-Config[/url] (GPL-3.0-or-later)
 
 [size=4][b]Support[/b][/size]
 If you like my work, consider supporting my mod development on [url=https://patreon.com/theartofdev]Patreon[/url].

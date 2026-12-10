@@ -12,7 +12,7 @@ The product and architecture as they stand. What is left to build and the open q
 - [Work plan](mod-plan.md): the remaining milestones and the open questions.
 - [Flat Fallout 4](flat-fallout4.md): the second build of the same source, for flat Fallout 4, and what differs there.
 
-The panel's generic controls are the framework's [`imgui::controls`](../../external/F4VR-CommonFramework/src/core/imgui/controls/README.md); the framework's subsystems are documented in its own READMEs.
+The panel's generic controls are the framework's [`imgui::controls`](../../external/FO4-CommonFramework/src/core/imgui/controls/README.md); the framework's subsystems are documented in its own READMEs.
 
 ## Names
 
@@ -20,7 +20,7 @@ The panel's generic controls are the framework's [`imgui::controls`](../../exter
 | --- | --- |
 | Player-facing and Nexus title | **Mods Config FO4 VR**; flat's **Mods Config FO4** |
 | Short name: title bar, its own config spec, the showcases | **Mods Config FO4** |
-| Repository | `F4VR-Mods-Config` |
+| Repository | `FO4-Mods-Config` |
 | Technical identifier (CMake `NAME`), DLL, F4SE plugin name | `ModsConfigFO4VR`, `ModsConfigFO4VR.dll`; flat's `ModsConfigFO4`, `ModsConfigFO4.dll` |
 | Config file | `My Games\Fallout4VR\Mods_Config\ModsConfigFO4VR\ModsConfigFO4VR.toml`; flat's `My Games\Fallout4\Mods_Config\ModsConfigFO4\ModsConfigFO4.toml` |
 | Code names (the mod's class, the client header and its types), Papyrus script | `ModsConfigFO4` |

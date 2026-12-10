@@ -5,7 +5,7 @@
 
 > A VR-first settings menu for Fallout 4 VR mods: every mod's settings in one place, changed in the headset.
 
-The menu stands in the world and never pauses the game, so you see and feel your changes while it is open. It shows the MCM menus you already have, and edits the config files of mods that ship a config spec for it, such as FRIK and Immersive Flashlight VR. A mod that supports it shows each change live, as you make it. It is an F4SE plugin (`ModsConfigFO4VR.dll`) built on the [F4VR Common Framework](https://github.com/ArthurHub/F4VR-CommonFramework).
+The menu stands in the world and never pauses the game, so you see and feel your changes while it is open. It shows the MCM menus you already have, and edits the config files of mods that ship a config spec for it, such as FRIK and Immersive Flashlight VR. A mod that supports it shows each change live, as you make it. It is an F4SE plugin (`ModsConfigFO4VR.dll`) built on the [FO4 Common Framework](https://github.com/ArthurHub/FO4-CommonFramework).
 
 Flat Fallout 4 has the same menu, **Mods Config FO4** (`ModsConfigFO4.dll`), built from the same source: a window on the screen, opened with F10 or from the pause menu.
 
@@ -84,7 +84,7 @@ In flat Fallout 4, press F10, or pick **MODS CONFIG FO4** in the pause menu's Se
 ## For mod authors
 
 - A **config spec** gives your mod a menu with no code: one `spec.json` installed with your mod, which reads and writes your INI or TOML files and your scripts' globals and properties.
-- A mod built on the F4VR Common Framework gets live preview with no code of its own.
+- A mod built on the FO4 Common Framework gets live preview with no code of its own.
 - A DLL can register with the **native API** for live preview, buttons that run its functions, and its own UI opened from the menu.
 - The optional **Showcase** download has a config spec and an MCM menu that use every feature: start from it.
 
@@ -93,14 +93,14 @@ Start at [For Mod Authors](docs/for-mod-authors/README.md).
 ## Development
 
 ```sh
-git clone https://github.com/ArthurHub/F4VR-Mods-Config.git
-cd F4VR-Mods-Config
+git clone https://github.com/ArthurHub/FO4-Mods-Config.git
+cd FO4-Mods-Config
 git submodule update --init --recursive
 cmake --preset default
 cmake --build --preset release
 ```
 
-It needs Visual Studio 2022 or 2026 (x64, C++ desktop workload), CMake 4.2+ and `VCPKG_ROOT`; the framework's [Creating a new mod](https://github.com/ArthurHub/F4VR-CommonFramework/blob/main/docs/creating-a-new-mod.md) has the toolchain.
+It needs Visual Studio 2022 or 2026 (x64, C++ desktop workload), CMake 4.2+ and `VCPKG_ROOT`; the framework's [Creating a new mod](https://github.com/ArthurHub/FO4-CommonFramework/blob/main/docs/creating-a-new-mod.md) has the toolchain.
 
 - `cmake --build --preset package` builds the versioned `.7z` in `build/package/`, and the optional Showcase archive from `data/showcase/`.
 - `cmake --preset flat` and `cmake --build --preset flat-release` build flat Fallout 4's `ModsConfigFO4.dll` in `build-flat/`, and `flat-package` its package.

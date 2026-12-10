@@ -1,5 +1,5 @@
 ; Mods Config FO4's Japanese texts (日本語), translated by machine from its English: a better wording is welcome, on
-; GitHub (https://github.com/ArthurHub/F4VR-Mods-Config/issues) or Nexus.
+; GitHub (https://github.com/ArthurHub/FO4-Mods-Config/issues) or Nexus.
 ; Each line is a $ token, a tab and the text. Keep each {} and tag; {1} {0} puts the values in another order.
 
 ; The binding editor

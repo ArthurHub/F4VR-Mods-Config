@@ -1,5 +1,5 @@
 ; Mods Config FO4's Polish texts (Polski), translated by machine from its English: a better wording is welcome, on
-; GitHub (https://github.com/ArthurHub/F4VR-Mods-Config/issues) or Nexus.
+; GitHub (https://github.com/ArthurHub/FO4-Mods-Config/issues) or Nexus.
 ; Each line is a $ token, a tab and the text. Keep each {} and tag; {1} {0} puts the values in another order.
 ; A counted text's .one is for 1, and its .other for every other number: "Niezapisane zmiany: {}" reads right with any.
 

@@ -1,5 +1,5 @@
 # The mod's unit tests, run with ctest, built of the framework's test pieces
-# (external/F4VR-CommonFramework/docs/mod-tests.md). The mod's code under test needs the framework and CommonLibF4, and
+# (external/FO4-CommonFramework/docs/mod-tests.md). The mod's code under test needs the framework and CommonLibF4, and
 # not the game to run, so every test is in linked/: its executable compiles the sources it covers, with the mod's PCH,
 # and links the framework and CommonLibF4 as the mod does.
 # Test files sit in a folder per src/ area, and the mod's name and the folder start each test's CTest name

@@ -36,7 +36,7 @@ The full list, and moving from MCM: [Config spec vs MCM](config-spec-vs-mcm.md).
 
 - **No code:** a config spec, one `spec.json`, is all a mod with its settings in files, globals or properties needs.
 - **The [native API](native-api.md),** for a mod with a DLL: live preview of each change before Save, buttons that run your functions, states, options and whole pages of rows only your code knows, your own UI opened from the menu, and what the player is on, to show in the world what it sets.
-- **Easier on the [F4VR Common Framework](https://github.com/ArthurHub/F4VR-CommonFramework):** the framework connects your DLL by itself and handles the config's lifecycle. It applies each live change by reloading your config, with no code, and you add only what is your own, through the same API.
+- **Easier on the [FO4 Common Framework](https://github.com/ArthurHub/FO4-CommonFramework):** the framework connects your DLL by itself and handles the config's lifecycle. It applies each live change by reloading your config, with no code, and you add only what is your own, through the same API.
 
 ### Keep Your MCM Menu Too
 
@@ -129,7 +129,7 @@ Your page can be in the player's language: write its texts as `$` tokens and shi
 - **The lookup:** the menu's language, then English, then the game's translations, as an MCM menu's are. A token with a `fallback` shows the fallback where no file has it, so English needs no file; one without shows as written, and the menu and [the checker](#checking-it-before-a-commit) report it.
 - **Flat wording:** a token's text worded otherwise in flat Fallout 4 is `<token>.flat` in the same file.
 - **Name tokens after your mod** where it has a game plugin: F4SE loads that plugin's translation files into the game's one table for every mod, MCM and the game itself.
-- **A mod on [F4VR Common Framework](https://github.com/ArthurHub/F4VR-CommonFramework)** translates its own texts from the same files, and they follow the menu's language with no code: [making a mod translatable](https://github.com/ArthurHub/F4VR-CommonFramework/blob/dev/docs/translations.md). Immersive Flashlight VR's [`data/strings/`](https://github.com/ArthurHub/F4VR-ImmersiveFlashlight/tree/main/data/strings) is a worked example. A DLL of its own reads the menu's language through the native API: [The Menu's Language](native-api.md#the-menus-language).
+- **A mod on [FO4 Common Framework](https://github.com/ArthurHub/FO4-CommonFramework)** translates its own texts from the same files, and they follow the menu's language with no code: [making a mod translatable](https://github.com/ArthurHub/FO4-CommonFramework/blob/dev/docs/translations.md). Immersive Flashlight VR's [`data/strings/`](https://github.com/ArthurHub/F4VR-ImmersiveFlashlight/tree/main/data/strings) is a worked example. A DLL of its own reads the menu's language through the native API: [The Menu's Language](native-api.md#the-menus-language).
 
 The showcase's [Translations](showcase.md#translations) shows a token of its file, a fallback and a token of the game's.
 
@@ -153,7 +153,7 @@ The Showcase's **Mistakes** page has what a config spec can get wrong, each with
 
 `ModsConfigSpecCheck.exe` reads your config spec as the menu does, with no game: it prints each error and warning the
 menu would report, a key your shipped config file doesn't have, and a setting whose default isn't the value your file
-ships. A mod built on the [F4VR Common Framework](https://github.com/ArthurHub/F4VR-CommonFramework) has it in the
+ships. A mod built on the [FO4 Common Framework](https://github.com/ArthurHub/FO4-CommonFramework) has it in the
 framework's `tools/config-spec-check/`, and its template's pre-commit runs it; any mod can run it, with the
 `ModsConfigFO4_en.txt` beside it, the English its errors are written in:
 

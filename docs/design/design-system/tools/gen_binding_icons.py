@@ -2,7 +2,7 @@
 ships (data/mod-vr/Textures/ModsConfigFO4VR/f4cf/bindings/) as PNG data, which gen_previews.py draws the InputBinding
 previews with, so the previews need no Pillow.
 
-The framework draws the icons (tools/gen_binding_icons.py in F4VR-CommonFramework) into its mod-template. Copy them
+The framework draws the icons (tools/gen_binding_icons.py in FO4-CommonFramework) into its mod-template. Copy them
 from there into the mod's f4cf folder when the framework updates, then run this again.
 Needs Pillow: pip install pillow
 Usage: python tools/gen_binding_icons.py

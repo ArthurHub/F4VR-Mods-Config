@@ -24,7 +24,7 @@ HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parent / 'project'
 ROOT = HERE.parents[3]  # tools, design-system, design, docs
 OUT = ROOT / 'src' / 'Theme.h'
-FRAMEWORK_THEME = ROOT / 'external' / 'F4VR-CommonFramework' / 'src' / 'core' / 'imgui' / 'ImGuiTheme.h'
+FRAMEWORK_THEME = ROOT / 'external' / 'FO4-CommonFramework' / 'src' / 'core' / 'imgui' / 'ImGuiTheme.h'
 
 # Each field of imgui::Theme and the token its default is: a color token for a color, a size or a type style for a
 # float, and ('units', token) for a size in vrui units, the token's px over the 48 px of a vrui unit.

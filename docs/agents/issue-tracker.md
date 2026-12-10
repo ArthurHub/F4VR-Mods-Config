@@ -1,6 +1,6 @@
 # Issue tracker: GitHub
 
-Issues and specs live in ArthurHub/F4VR-Mods-Config on GitHub.
+Issues and specs live in ArthurHub/FO4-Mods-Config on GitHub.
 Use the gh CLI from this clone.
 
 ## Conventions

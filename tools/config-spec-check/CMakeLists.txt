@@ -65,8 +65,8 @@ add_custom_command(TARGET ModsConfigSpecCheck POST_BUILD
 # Copies the Release exe and the panel's English to the framework, which carries them for the mods' pre-commit; run by
 # hand when the config spec format changes, as a build's exe differs byte for byte from the last one's
 add_custom_target(update_framework_spec_check
-  COMMAND ${CMAKE_COMMAND} -E copy_if_different $<TARGET_FILE:ModsConfigSpecCheck> "${ROOT_DIR}/external/F4VR-CommonFramework/tools/config-spec-check/ModsConfigSpecCheck.exe"
-  COMMAND ${CMAKE_COMMAND} -E copy_if_different "${ROOT_DIR}/data/strings/ModsConfigFO4_en.txt" "${ROOT_DIR}/external/F4VR-CommonFramework/tools/config-spec-check/ModsConfigFO4_en.txt"
+  COMMAND ${CMAKE_COMMAND} -E copy_if_different $<TARGET_FILE:ModsConfigSpecCheck> "${ROOT_DIR}/external/FO4-CommonFramework/tools/config-spec-check/ModsConfigSpecCheck.exe"
+  COMMAND ${CMAKE_COMMAND} -E copy_if_different "${ROOT_DIR}/data/strings/ModsConfigFO4_en.txt" "${ROOT_DIR}/external/FO4-CommonFramework/tools/config-spec-check/ModsConfigFO4_en.txt"
   DEPENDS ModsConfigSpecCheck
   COMMENT "Copying ModsConfigSpecCheck.exe and ModsConfigFO4_en.txt to the framework's tools/config-spec-check/"
   VERBATIM

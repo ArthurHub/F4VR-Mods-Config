@@ -4,8 +4,8 @@ Mods Config is built for flat Fallout 4 as well: the same source makes a second 
 
 ## The shape
 
-- **Two DLLs from one source.** The framework's `F4CF_RUNTIME` picks the game: `VR`, the default, or `FLAT`, which the `flat` presets build in `build-flat/`. CommonLibF4VR puts VR's struct layouts in at compile time (`PlayerCharacter` is 0x12B0 bytes in VR, 0xE10 flat), so one build can't read both games.
-- **One flat DLL for every flat runtime.** CommonLibF4VR resolves 1.10.163, 1.10.984 and 1.11.240 in one build ([Runtimes and addresses](#runtimes-and-addresses)).
+- **Two DLLs from one source.** The framework's `F4CF_RUNTIME` picks the game: `VR`, the default, or `FLAT`, which the `flat` presets build in `build-flat/`. FO4-CommonLib puts VR's struct layouts in at compile time (`PlayerCharacter` is 0x12B0 bytes in VR, 0xE10 flat), so one build can't read both games.
+- **One flat DLL for every flat runtime.** FO4-CommonLib resolves 1.10.163, 1.10.984 and 1.11.240 in one build ([Runtimes and addresses](#runtimes-and-addresses)).
 - **VR code stays out of the flat build.** The framework's `src/vr/` and the mod's VR-only files (`GameMenu`, `AdjustInWorld`, FRIK's API) are left out of the flat build, and the flat-only files (`FlatGameMenu`, `McmHost`) out of VR's. A shared file guards its VR lines with `#ifdef ENABLE_FALLOUT_VR`. The headers of `src/vr/` stay on the include path, so a shared file includes the framework's `core/` headers: VR code it reaches fails to link on flat, not to compile.
 - **The menu is shared.** `ui/`, `model/`, `spec/`, `menu/` and `mcm/` don't know the game. The game side is behind `MenuPort`: `GameMenuBase` has what doesn't depend on where the panel is, and `GameMenu` in VR and `FlatGameMenu` on flat add the panel and its input.
 - **One config for both.** Both builds embed `data/config/ModsConfigFO4.toml`, with the keys of both games, each marked "VR only" or "Flat only" where the other game ignores it; its main section is `[Main]`. Each game writes its own copy, under its own `My Games` folder. The menu's own config spec is one too, in `data/mod/`: its pages, sections and rows of one game have a `game` condition (each game its own Panel page), and its names, files and banner are texts by game. The `Data` tree is in three folders: `data/mod/` what both games ship, `data/mod-vr/` and `data/mod-flat/` each game's own.
@@ -47,7 +47,7 @@ The data root `Data/ModsConfigFO4`, the Papyrus script `ModsConfigFO4`, the name
 ### Drawing and the frame
 
 - The framework draws in the game's UI pass, as DearModdingUI does, with no swapchain hook: a hidden menu of its own, always open at the HUD's depth and taking no input, draws the canvases when the pass asks whether it renders, and `CursorMenu`'s same function draws them under the cursor while it shows.
-- The ImGui frame is built on the frame tick and drawn into the canvas's texture, as in VR; the UI pass draws the latest. The frame tick is a call in `Main::OnIdle` redirected from `DemoteQueuedActors`, VR's place in the frame: once a frame on the main thread, in menus and while paused, before the frame is drawn. Its site is a fixed offset per runtime (`OnIdle` + 0x210 on 1.10.163, + 0x492 on 1.10.984 and 1.11.240), its callee checked before writing, in CommonLibF4VR's `FlatHookSites` beside `VRHookSites`.
+- The ImGui frame is built on the frame tick and drawn into the canvas's texture, as in VR; the UI pass draws the latest. The frame tick is a call in `Main::OnIdle` redirected from `DemoteQueuedActors`, VR's place in the frame: once a frame on the main thread, in menus and while paused, before the frame is drawn. Its site is a fixed offset per runtime (`OnIdle` + 0x210 on 1.10.163, + 0x492 on 1.10.984 and 1.11.240), its callee checked before writing, in FO4-CommonLib's `FlatHookSites` beside `VRHookSites`.
 
 ### MCM hotkeys
 
@@ -63,9 +63,9 @@ The data root `Data/ModsConfigFO4`, the Papyrus script `ModsConfigFO4`, the name
 
 - F4SE for 1.10.984 and later loads only a plugin that exports `F4SEPlugin_Version`, which it reads from the DLL mapped as data, before any of its code runs: the framework's `F4CF_PLUGIN_EXPORTS()` exports it constant-initialized, beside `F4SEPlugin_Query` and `F4SEPlugin_Load`. 1.10.163's F4SE still calls the query.
 - An ID the Address Library lacks, or an ID of 0 for the running flat game, stops the plugin with the ID named, on flat as on VR. A flat address has no `VRAddressCheck`: it is tried in the flat game.
-- CommonLibF4VR's 1.10.984 and 1.11.240 IDs are paired from F4SEMenuFramework's and DearModdingUI's CommonLibF4 (MIT), and each is checked in the game's exe: a function's ID lands on a function start in `.pdata` (or a leaf function), a singleton's in `.data`. A few relocations no source pairs keep only their 1.10.163 ID, and nothing on flat calls them: one is paired when a flat caller needs it.
+- FO4-CommonLib's 1.10.984 and 1.11.240 IDs are paired from F4SEMenuFramework's and DearModdingUI's CommonLibF4 (MIT), and each is checked in the game's exe: a function's ID lands on a function start in `.pdata` (or a leaf function), a singleton's in `.data`. A few relocations no source pairs keep only their 1.10.163 ID, and nothing on flat calls them: one is paired when a flat caller needs it.
 - 1.11.x keeps 1.10.984's IDs for most code, so an ID's 1.11.x value is its 1.10.984 one unless a fourth argument overrides it: `RelocationID(f4, ng, vr, ae)`. 1.11.240's file drops the old ID of an address it moved rather than pointing it elsewhere, so a moved address fails as a missing one. Only 1.11.240's IDs are checked: F4SE also loads the DLL on the other 1.11.x builds.
-- CommonLibF4VR's flat commits are on its fork's `flat-fo4` branch, offered upstream after the release.
+- FO4-CommonLib's flat commits are on its fork's `flat-fo4` branch, offered upstream after the release.
 
 ## Test setup
 

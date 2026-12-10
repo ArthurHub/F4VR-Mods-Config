@@ -20,14 +20,14 @@ Write a config spec for my Fallout 4 VR or Fallout 4 mod: one `spec.json` that g
 
 ## Read first
 
-1. The author guide, with its "A Layout That Works": https://raw.githubusercontent.com/ArthurHub/F4VR-Mods-Config/main/docs/for-mod-authors/README.md
-2. The schema, every field: https://raw.githubusercontent.com/ArthurHub/F4VR-Mods-Config/main/docs/design/schema.md
-3. The Showcase config spec, a working example of every feature: https://raw.githubusercontent.com/ArthurHub/F4VR-Mods-Config/main/data/showcase/ModsConfigFO4/Config/ModsConfigFO4_Showcase/spec.json
+1. The author guide, with its "A Layout That Works": https://raw.githubusercontent.com/ArthurHub/FO4-Mods-Config/main/docs/for-mod-authors/README.md
+2. The schema, every field: https://raw.githubusercontent.com/ArthurHub/FO4-Mods-Config/main/docs/design/schema.md
+3. The Showcase config spec, a working example of every feature: https://raw.githubusercontent.com/ArthurHub/FO4-Mods-Config/main/data/showcase/ModsConfigFO4/Config/ModsConfigFO4_Showcase/spec.json
    Its front page and General page are a complete small config spec, and its Detailed Examples page has the rest. Its Mistakes page is wrong on purpose: never copy from it.
 4. Two real mods' config specs, for the layout the guide suggests: FRIK https://raw.githubusercontent.com/rollingrock/Fallout-4-VR-Body/main/data/mod/ModsConfigFO4/Config/FRIK/spec.json and Immersive Flashlight VR https://raw.githubusercontent.com/ArthurHub/F4VR-ImmersiveFlashlight/main/data/mod/ModsConfigFO4/Config/ImmersiveFlashlightVR/spec.json
    Copy their page layout, the About and Help front page, the folded Developer section, choices with a help per option. Their `{clientState:...}` texts and `CallNativeFunction` buttons need a DLL connected to the menu: leave them out unless the mod has one.
-5. If the mod has an MCM menu (`Data\MCM\Config\<mod>\config.json`): https://raw.githubusercontent.com/ArthurHub/F4VR-Mods-Config/main/docs/for-mod-authors/config-spec-vs-mcm.md
-6. If the mod has a DLL not built on the F4VR Common Framework: https://raw.githubusercontent.com/ArthurHub/F4VR-Mods-Config/main/docs/for-mod-authors/native-api.md
+5. If the mod has an MCM menu (`Data\MCM\Config\<mod>\config.json`): https://raw.githubusercontent.com/ArthurHub/FO4-Mods-Config/main/docs/for-mod-authors/config-spec-vs-mcm.md
+6. If the mod has a DLL not built on the FO4 Common Framework: https://raw.githubusercontent.com/ArthurHub/FO4-Mods-Config/main/docs/for-mod-authors/native-api.md
    Write the config spec first; connecting the DLL is a later step I decide on.
 
 ## Find the settings
@@ -54,7 +54,7 @@ List the decisions you can't take from the code as numbered questions, each with
 Start from the Showcase's front page and General page, as the author guide's "Your First Config Spec" does, and copy controls from the Detailed Examples page.
 
 - `minSchemaVersion` is `1`.
-- `modName`: for a mod built on the F4VR Common Framework, the name the framework registers the mod under; for a mod with an MCM config, its MCM `modName`; otherwise a stable name of your choice. `f4sePluginRequirements` names an F4SE plugin as it registers, not by its DLL's file name.
+- `modName`: for a mod built on the FO4 Common Framework, the name the framework registers the mod under; for a mod with an MCM config, its MCM `modName`; otherwise a stable name of your choice. `f4sePluginRequirements` names an F4SE plugin as it registers, not by its DLL's file name.
 - `applies`: `live` for a Common Framework mod, `save` for a mod that reads its file again as it changes (look for a file watcher or a reload call in its code), `restart` for one that reads it only as the game starts. Leave it out when the code doesn't tell you.
 - Every row has `text`; give every setting a `help` in the player's terms: what it changes in the game, not the key's name. Every writable setting has a `default`.
 - A file the mod keeps only changed values in, removing a key set back to its default, takes `"omitDefault": true` in `files`.
@@ -83,10 +83,10 @@ When you are done, list for me: the settings you left out and why, each default 
 
 ## Connecting Your DLL
 
-For a mod with a DLL not built on the F4VR Common Framework, once the config spec works: a second prompt, in the same agent, connects the DLL to the menu, for live preview and the rest of the [native API](native-api.md). A CommonFramework mod is connected by the framework and doesn't need it.
+For a mod with a DLL not built on the FO4 Common Framework, once the config spec works: a second prompt, in the same agent, connects the DLL to the menu, for live preview and the rest of the [native API](native-api.md). A CommonFramework mod is connected by the framework and doesn't need it.
 
 ````markdown
-Connect my mod's DLL to Mods Config FO4 VR through its native API, for the config spec you wrote. Read first: https://raw.githubusercontent.com/ArthurHub/F4VR-Mods-Config/main/docs/for-mod-authors/native-api.md, and the client header it links to.
+Connect my mod's DLL to Mods Config FO4 VR through its native API, for the config spec you wrote. Read first: https://raw.githubusercontent.com/ArthurHub/FO4-Mods-Config/main/docs/for-mod-authors/native-api.md, and the client header it links to.
 
 - Copy `ModsConfigFO4Api.h` into the mod as it is, and connect under the config spec's `modName` at F4SE's `kPostLoad`. The mod must work as it does when Mods Config FO4 VR isn't installed.
 - Preview the `live` settings as "Previewing in Your Mod" says: the change handler records, the mod applies every recorded change on its own thread, over the file's values, without writing the file.

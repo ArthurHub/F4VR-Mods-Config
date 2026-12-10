@@ -59,7 +59,7 @@
           "buttonText": "$ownSpec.button.open",
           "action": {
             "type": "OpenURL",
-            "url": "https://github.com/ArthurHub/F4VR-Mods-Config/blob/main/docs/README.md"
+            "url": "https://github.com/ArthurHub/FO4-Mods-Config/blob/main/docs/README.md"
           }
         },
         { "type": "spacer" },
