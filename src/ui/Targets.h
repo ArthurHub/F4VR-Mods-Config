@@ -16,6 +16,8 @@ namespace mods_config::ui::target
     inline constexpr std::string_view CATEGORY = "category";
     // a setting's row of the page, by its id
     inline constexpr std::string_view SETTING = "setting";
+    // an MCM hotkey's row of the page, by its id, and on the MCM Hotkeys entry with the mod it names as its path
+    inline constexpr std::string_view HOTKEY = "hotkey";
     // a button's row of the page, by its text
     inline constexpr std::string_view PAGE_BUTTON = "pageButton";
     // a section's heading on the page, by its text

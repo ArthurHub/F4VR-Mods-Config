@@ -116,9 +116,23 @@ class Cursor:
         return target
 
     def drag(self, start, end, steps=10):
-        """A drag with the left button between two places of the panel, in its pixels, read before it moves."""
+        """
+        A drag with the left button between two places of the panel, in its pixels, read before it moves. Each move, the
+        press and the release are a frame of the menu apart, as a frame slower than a fixed wait would take the press
+        before the cursor is at the start; the button is let go also when a move fails.
+        """
         start_screen, end_screen = self.to_screen(*start), self.to_screen(*end)
-        self.mouse.drag(start_screen, end_screen, steps=steps)
+        self.mouse.move(*start_screen)
+        self.menu.state()
+        self.mouse.down()
+        try:
+            self.menu.state()
+            for step in range(1, steps + 1):
+                t = step / steps
+                self.mouse.move(start_screen[0] + (end_screen[0] - start_screen[0]) * t, start_screen[1] + (end_screen[1] - start_screen[1]) * t)
+                self.menu.state()
+        finally:
+            self.mouse.up()
         self.menu.state()
 
     def press(self, combo):

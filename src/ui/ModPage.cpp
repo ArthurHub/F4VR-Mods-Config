@@ -382,8 +382,9 @@ namespace
     };
 
     /**
-     * Adds the row of a setting or a button, drawn from the top it was given, to the panel's targets: a setting by its
-     * id, and a button by its text. A row is a control high, also while an editor opens under it.
+     * Adds the row of a setting, a hotkey or a button, drawn from the top it was given, to the panel's targets: a setting
+     * by its id, a hotkey by its id with the mod it names, if any, as its path, and a button by its text. A row is a
+     * control high, also while an editor opens under it.
      */
     void addRowTarget(const model::Item& item, const ImVec2& top, model::Store* store)
     {
@@ -394,6 +395,8 @@ namespace
         const ImRect row(top, ImVec2(top.x + controls::rowWidth(), top.y + look().controlHeight));
         if (const auto* setting = std::get_if<model::Setting>(&item)) {
             targets.add(ui::target::SETTING, setting->id, row);
+        } else if (const auto* hotkey = std::get_if<model::Hotkey>(&item)) {
+            targets.add(ui::target::HOTKEY, hotkey->id, row, hotkey->modName.empty() ? std::vector<std::string>{} : std::vector<std::string>{ hotkey->modName });
         } else if (const auto* button = std::get_if<model::Button>(&item)) {
             targets.add(ui::target::PAGE_BUTTON, model::resolveClientText(button->text, store), row);
         }

@@ -164,8 +164,9 @@ TEST_CASE("McmHotkeys: the MCM showcase's hotkeys, with the one no page of it sh
     const auto sections = sectionsOf(*entry);
     REQUIRE(sections.size() == 1);
     CHECK(sections[0].first == mods[0].displayName);
-    REQUIRE(sections[0].second.size() == 4);
+    REQUIRE(sections[0].second.size() == 5);
     CHECK(sections[0].second[3] == "MCM Showcase: a hotkey no page shows, bound in MCM Hotkeys");
+    CHECK(sections[0].second[4] == "MCM Showcase: a hotkey that gives a bottle cap, a console command");
 }
 
 TEST_CASE("McmHotkeys: the switch shows only the hotkeys MCM has a key for, kept in the config and never a change to Save")

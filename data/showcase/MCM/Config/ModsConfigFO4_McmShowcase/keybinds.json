@@ -20,6 +20,11 @@
       "id": "TestHotkeyNoRow",
       "desc": "MCM Showcase: a hotkey no page shows, bound in MCM Hotkeys",
       "action": { "type": "CallGlobalFunction", "script": "Debug", "function": "Notification", "params": ["MCM Showcase: the hotkey no page shows ran"] }
+    },
+    {
+      "id": "TestHotkeyCap",
+      "desc": "MCM Showcase: a hotkey that gives a bottle cap, a console command",
+      "action": { "type": "RunConsoleCommand", "command": "player.additem f 1" }
     }
   ]
 }
