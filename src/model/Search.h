@@ -79,5 +79,5 @@ namespace mods_config::model
         std::unordered_map<const Item*, HiddenRow> hidden;
     };
 
-    std::optional<ModFound> searchMod(const Mod& mod, const SearchQuery& query, StoreReader* store);
+    std::optional<ModFound> searchMod(const Mod& mod, const SearchQuery& query, StoreReader* store, const Page* shownPage = nullptr);
 }

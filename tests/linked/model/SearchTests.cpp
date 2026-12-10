@@ -283,3 +283,22 @@ TEST_CASE("Search: a row that is not searchable is not found by its text, and is
     REQUIRE(found);
     CHECK(found->total == 2);
 }
+
+TEST_CASE("Search: a row that is not searchable is found by its text on the page that is shown alone")
+{
+    model::Mod mod{ .name = "Menu", .displayName = "Menu", .frontPage = {}, .pages = {} };
+    auto hidden = std::get<model::Setting>(setting("Flashlight"));
+    hidden.notSearched = true;
+    mod.pages.push_back(page("Categories", { hidden }));
+    mod.pages.push_back(page("Other", { hidden }));
+
+    // shown, its page finds it, and the other page does not
+    const auto found = model::searchMod(mod, SearchQuery("flashlight"), nullptr, &mod.pages[0]);
+    REQUIRE(found);
+    CHECK(found->total == 1);
+    CHECK(found->rows.contains(&mod.pages[0].items[0]));
+    CHECK_FALSE(found->rows.contains(&mod.pages[1].items[0]));
+
+    // another page shown, neither does
+    CHECK_FALSE(model::searchMod(mod, SearchQuery("flashlight"), nullptr, &mod.frontPage));
+}

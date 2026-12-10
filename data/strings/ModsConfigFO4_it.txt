@@ -697,7 +697,7 @@ $categories.favorites.option	In cima all'elenco delle mod, raggruppato o no.
 $categories.reset.mod	Ripristina dà {}, la categoria propria della mod.
 $categories.reset.table	Ripristina dà {}, dalla tabella delle mod conosciute.
 $categories.reset.none	Ripristina dà {}: la mod non ha una categoria propria.
-$categories.page.text	L'elenco delle mod è raggruppato per categoria quando è lungo. Dai a una mod un'altra categoria nella sua riga, più in basso, o Preferiti per tenerla in cima all'elenco.
+$categories.page.text	L'elenco delle mod è raggruppato per categoria quando è lungo. Dai a una mod un'altra categoria nella sua riga, più in basso, o Preferiti per tenerla in cima all'elenco. Cerca il nome di una mod per trovarne la riga.
 $categories.minMods	Mod min. per raggruppare per categoria
 $categories.minMods.help	L'elenco delle mod è raggruppato per categoria quando ha almeno questo numero di mod. Un elenco più corto è un solo elenco per nome. 0 lo raggruppa sempre.
 $categories.page.mods	Mod

@@ -75,10 +75,15 @@ def test_back_on_the_menus_front_page_ends_the_search(menu):
     assert state["search"]["text"] == "", "the menu's front page is never filtered, so the first Back ends the search"
 
 
-def test_a_row_that_is_not_searchable_is_not_found_by_its_name(menu):
+def test_a_row_that_is_not_searchable_is_found_by_its_name_only_on_its_page(menu):
     menu.select(CONFIG_SPEC_SHOWCASE, ("Detailed Examples", "Switchers"))
     search(menu, "not searchable")
-    assert not menu.setting("Not searchable")["found"]
+    assert menu.setting("Not searchable")["found"], "its page is shown"
+
+    # another page shown, its name finds nothing in the mod
+    menu.select(CONFIG_SPEC_SHOWCASE)
+    wait_until(lambda: found_in(menu, CONFIG_SPEC_SHOWCASE) is None, 5, interval=0.02, what="the row no longer found")
+    menu.select(CONFIG_SPEC_SHOWCASE, ("Detailed Examples", "Switchers"))
 
     # its page found by its name shows it with the page's other rows
     search(menu, "switchers")

@@ -877,7 +877,7 @@ namespace mods_config::ui
         const auto storeOfMod = [this](const model::Mod& mod) {
             return storeOf(mod);
         };
-        if (!_search.update(_modTree.query(), _modList.changeableMods(), _selection.mod, storeOfMod)) {
+        if (!_search.update(_modTree.query(), _modList.changeableMods(), _selection.mod, shownPage(), storeOfMod)) {
             return;
         }
         // the whole tree back has the selected row in view, with its category open

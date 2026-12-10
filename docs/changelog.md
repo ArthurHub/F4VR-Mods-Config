@@ -60,7 +60,8 @@
 - For mod authors: a `string` dropdown with `allowTyped` also takes a value the player types, of the lengths its `minLength` and `maxLength` allow. Its list shows a value that is none of its options after them.
 - The entry that types a name of your own, last in a dropdown's list, is now **Type your own**.
 - As a search ends, the tree shows the mod or page selected while searching, with its category open. It showed the tree's top before.
-- For mod authors: a setting with `"searchable": false` isn't found by search by its name, only with its section, page or mod, for rows named after what search finds already.
+- For mod authors: a setting with `"searchable": false` isn't found by search by its name, only with its section, page or mod, or by its name while its own page is shown, for rows named after what search finds already.
+- While the Categories page is open, a search for a mod's name finds its row there, where its category is set.
 
 ## v1.0.1
 

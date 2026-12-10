@@ -45,10 +45,11 @@ namespace
     class ModSearch
     {
     public:
-        ModSearch(const Mod& mod, const SearchQuery& query, StoreReader* store)
+        ModSearch(const Mod& mod, const SearchQuery& query, StoreReader* store, const Page* shownPage)
             : _mod(mod),
               _query(query),
-              _store(store)
+              _store(store),
+              _shownPage(shownPage)
         {}
 
         bool matches(const FoldedName& name) const
@@ -139,8 +140,9 @@ namespace
                 const bool matched = std::visit(
                     [this, all]<typename T>(const T& row) {
                         if constexpr (std::is_same_v<T, Setting>) {
-                            // a row that is not searchable is shown with its section or its page, and not found by its own text
-                            return all || (!row.notSearched && matches(FoldedName(row.text)));
+                            // a row that is not searchable is shown with its section or its page, and found by its own
+                            // text only on the page that is shown
+                            return all || ((!row.notSearched || _page == _shownPage) && matches(FoldedName(row.text)));
                         } else if constexpr (std::is_same_v<T, Button> || std::is_same_v<T, Hotkey> || std::is_same_v<T, Placeholder>) {
                             return all || matches(FoldedName(row.text));
                         } else {
@@ -313,6 +315,9 @@ namespace
         const SearchQuery& _query;
         StoreReader* _store;
 
+        // the page of the mod that is shown, whose rows that are not searchable are found by their text too
+        const Page* _shownPage;
+
         // the names the item searched now is under: its mod's, its pages' and its sections'
         std::vector<FoldedName> _context;
 
@@ -352,14 +357,15 @@ namespace mods_config::model
      * player can show decides its condition, as a hidden row, so its counts stay as it is selected. A row whose
      * condition only a state of the mod's client, a setting of the game's INI or a setting the player never sees
      * decides is not: it drops out of the counts as the mod is selected, and its page says why (`hiddenByConditions`).
+     * A row that is not searchable is found by its text on `shownPage` alone, the page of the mod that is shown.
      * None for a mod in which nothing matches.
      */
-    std::optional<ModFound> searchMod(const Mod& mod, const SearchQuery& query, StoreReader* store)
+    std::optional<ModFound> searchMod(const Mod& mod, const SearchQuery& query, StoreReader* store, const Page* shownPage)
     {
         if (query.empty()) {
             return std::nullopt;
         }
-        ModSearch search(mod, query, store);
+        ModSearch search(mod, query, store, shownPage);
         const auto name = FoldedName(mod.displayName);
         const bool own = search.matches(name);
         if (!mod.notAvailable.empty()) {

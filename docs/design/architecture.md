@@ -163,7 +163,7 @@ For config spec authors: a switch in the menu's own settings, off as shipped. On
 
 ### Search
 
-The tree's header is a search field that finds a setting by the names the player sees, across all mods: mod, page, section and row text, not help or text rows. Each query word must start a word of the name, in any order, ignoring case and accents. With a query the tree is flat, with only the mods and pages that match and their counts; the shown page has only its matching rows, each the real row, edited and saved as on the whole page. A setting with [`"searchable": false`](schema.md#settings) is found only with its section, page or mod. Search never asks a client, so a [dynamic page](schema.md#dynamic-pages)'s rows are found once it has been shown. The rules in full: [Search](design-system/project/components/Search/README.md).
+The tree's header is a search field that finds a setting by the names the player sees, across all mods: mod, page, section and row text, not help or text rows. Each query word must start a word of the name, in any order, ignoring case and accents. With a query the tree is flat, with only the mods and pages that match and their counts; the shown page has only its matching rows, each the real row, edited and saved as on the whole page. A setting with [`"searchable": false`](schema.md#settings) is found only with its section, page or mod, or by its text while its own page is shown, as a mod's row on the Categories page. Search never asks a client, so a [dynamic page](schema.md#dynamic-pages)'s rows are found once it has been shown. The rules in full: [Search](design-system/project/components/Search/README.md).
 
 ### Mod categories
 

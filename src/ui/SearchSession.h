@@ -23,7 +23,7 @@ namespace mods_config::ui
     public:
         using StoreOf = std::function<model::Store*(const model::Mod&)>;
 
-        bool update(std::string_view text, std::vector<model::Mod>& mods, std::optional<std::size_t> selectedMod, const StoreOf& storeOf);
+        bool update(std::string_view text, std::vector<model::Mod>& mods, std::optional<std::size_t> selectedMod, const model::Page* shownPage, const StoreOf& storeOf);
         void modReplaced();
         void pageShown();
         void pointWhileFiltered(const model::Item* item);
@@ -72,6 +72,9 @@ namespace mods_config::ui
 
         // the mod that was selected as every mod was searched, whose conditions were asked of its store
         std::optional<std::size_t> _searchedMod;
+
+        // the page of the selected mod that is shown, whose rows that are not searchable are found by their text too
+        const model::Page* _shownPage = nullptr;
 
         // every mod is searched again in the next update, as a mod was replaced
         bool _stale = false;

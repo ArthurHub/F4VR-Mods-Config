@@ -697,7 +697,7 @@ $categories.favorites.option	Los primeros de la lista de mods, agrupada o no.
 $categories.reset.mod	Restablecer da {}, la categoría propia del mod.
 $categories.reset.table	Restablecer da {}, de la tabla de mods conocidos.
 $categories.reset.none	Restablecer da {}: el mod no tiene categoría propia.
-$categories.page.text	La lista de mods se agrupa por categoría cuando es larga. Dale a un mod otra categoría en su fila, más abajo, o Favoritos para tenerlo el primero de la lista.
+$categories.page.text	La lista de mods se agrupa por categoría cuando es larga. Dale a un mod otra categoría en su fila, más abajo, o Favoritos para tenerlo el primero de la lista. Busca el nombre de un mod para encontrar su fila.
 $categories.minMods	Mín. de mods para agrupar por categoría
 $categories.minMods.help	La lista de mods se agrupa por categoría cuando tiene al menos esta cantidad de mods. Una lista más corta es una sola lista por nombre. 0 siempre la agrupa.
 $categories.page.mods	Mods

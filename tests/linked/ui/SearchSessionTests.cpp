@@ -4,8 +4,12 @@
 #include <string>
 #include <vector>
 
+#include "TestClients.h"
+#include "TestOwnConfigSpec.h"
 #include "TestPanel.h"
 #include "TestStore.h"
+#include "model/Categories.h"
+#include "spec/ConfigSpecStore.h"
 #include "ui/FullPanel.h"
 
 using namespace mods_config;
@@ -187,6 +191,61 @@ TEST_CASE("the texts from the game are read once as the first search starts, of 
     search(panel, "s");
     CHECK(readsOf(mcmStore, "Gamma") == 2);
     CHECK(readsOf(specStore, "Alpha") == 2);
+}
+
+TEST_CASE("the menu's own Categories page finds a mod's row by its name only while it is shown")
+{
+    const test_panel::PanelContext context;
+    auto own = test_own_config_spec::ownConfigSpecs();
+    REQUIRE(own.size() == 1);
+    std::vector<model::Mod> mods;
+    mods.push_back(configSpec("Bravo", { row("Speed") }));
+    mods.push_back(std::move(own[0]));
+
+    spec::ConfigSpecStore store({}, {});
+    FullPanel panel;
+    store.clientCalls().addClient("ModsConfigFO4VR",
+        test_clients::TestClient{ .pages = { { model::CATEGORIES_PAGE_ID,
+                                      [&panel] {
+                                          return panel.modList().categoryPageContent();
+                                      } } } }
+            .calls());
+    panel.setStore(model::Source::ConfigSpec, &store);
+    panel.modList().setOwnMod("ModsConfigFO4VR");
+    panel.setMods(std::move(mods));
+    drawFrames(panel, 2);
+
+    const auto placeOf = [&panel](const std::string& name) {
+        return static_cast<std::size_t>(std::ranges::find(panel.mods(), name, &model::Mod::name) - panel.mods().begin());
+    };
+    const auto ownPlace = placeOf("ModsConfigFO4VR");
+    const auto& ownMod = panel.mods()[ownPlace];
+    const auto categories = static_cast<std::size_t>(std::ranges::find(ownMod.pages, model::CATEGORIES_PAGE_ID, &model::Page::id) - ownMod.pages.begin());
+    REQUIRE(categories < ownMod.pages.size());
+    // how many rows of the Categories page the search shows
+    const auto categoryRows = [&]() -> std::size_t {
+        const auto* found = panel.search().foundIn(ownPlace);
+        if (!found) {
+            return 0;
+        }
+        const auto page = std::ranges::find(found->pages, categories, &model::PageFound::place);
+        return page != found->pages.end() ? page->count : 0;
+    };
+
+    // shown, the page finds the mod's row by its name, and the mod is found beside it
+    panel.select({ .mod = ownPlace, .page = { categories } });
+    drawFrames(panel, 1);
+    REQUIRE_FALSE(ownMod.pages[categories].items.empty());
+    search(panel, "bravo");
+    CHECK(categoryRows() == 1);
+    REQUIRE(panel.search().foundIn(placeOf("Bravo")));
+    CHECK(panel.search().foundIn(placeOf("Bravo"))->byName);
+
+    // another page of the mod shown, the page keeps its rows, and the name finds the mod alone
+    panel.select({ .mod = ownPlace, .page = {} });
+    drawFrames(panel, 1);
+    CHECK(categoryRows() == 0);
+    CHECK(panel.search().foundIn(placeOf("Bravo")));
 }
 
 TEST_CASE("Back shows the filtered page whole with the query kept, until another page is shown or the query changes")

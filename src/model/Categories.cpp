@@ -349,7 +349,8 @@ namespace mods_config::model
      * is a dropdown of the names, kept in the page's file under the mod's `modName`, which takes a typed name. Its
      * default is the category the mod has without the player's choice, which its help names, so Reset gives it, and a
      * Save keeps no value that is it. Its options are the client's, by its id, as the names in use change. A search
-     * does not find a row by the mod's name, which finds the mod.
+     * finds a row by the mod's name only while the page is shown, as the rows are not searchable: elsewhere the name
+     * finds the mod.
      */
     std::string categoryPageContent(const std::vector<Mod>& mods, const CategoryTable& table)
     {

@@ -700,7 +700,7 @@ $categories.favorites.option	First in the mod list, grouped or not.
 $categories.reset.mod	Reset gives {}, the mod's own category.
 $categories.reset.table	Reset gives {}, from the table of known mods.
 $categories.reset.none	Reset gives {}: the mod has no category of its own.
-$categories.page.text	The mod list is grouped by category when it is long. Give a mod another category in its row below, or Favorites to keep it first in the list.
+$categories.page.text	The mod list is grouped by category when it is long. Give a mod another category in its row below, or Favorites to keep it first in the list. Search for a mod's name to find its row.
 $categories.minMods	Min mods to group by category
 $categories.minMods.help	The mod list is grouped by category when it has at least this many mods. A shorter list is one list by name. 0 always groups it.
 $categories.page.mods	Mods

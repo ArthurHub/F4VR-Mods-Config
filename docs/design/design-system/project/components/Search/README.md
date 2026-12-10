@@ -32,7 +32,7 @@ The search of the mods and their settings: the tree's header is the field, and a
 
 ## The page while searching
 
-- The page that is shown has only its rows that match, a setting, a button and a hotkey, in the sections they are in. A section that folds is open, with a heading that does not fold. A text row, a spacer and an image are not there.
+- The page that is shown has only its rows that match, a setting, a button and a hotkey, in the sections they are in. A setting that is not searchable matches by its name here, on its own page, and nowhere else. A section that folds is open, with a heading that does not fold. A text row, a spacer and an image are not there.
 - Its crumb says so after its name, in `disabled`: `Body stow (filtered)`. With the ray on no row, the help line says "Only the settings that match are shown. Back shows the whole page.", unless the mod's session has changes to tell.
 - Each row is the setting's own, with its control, its pending state and its Reset: a value is changed there as on the whole page, and Save saves it. The match is underlined in its name, and in a section's heading, as in the tree. A row whose label is formatted, as some MCM rows are, has no underline.
 - A row that matches and that a condition hides is there disabled, in `disabled`, with a note under it in `green-muted`, set in a level as a text row: "Hidden while “Show advanced” is off.", or "Hidden by the values of “Mode” and “Range (Beam)”." with the page of a setting on another page. The settings that decide a matching row's condition are on the page with it, as their own rows, and are not counted: turning "Show advanced" on shows the row, and the switch stays.

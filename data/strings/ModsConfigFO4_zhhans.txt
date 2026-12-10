@@ -697,7 +697,7 @@ $categories.favorites.option	无论是否分组，都排在模组列表最前面
 $categories.reset.mod	重置为 {}，即模组自身的分类。
 $categories.reset.table	重置为 {}，来自已知模组表。
 $categories.reset.none	重置为 {}：该模组没有自己的分类。
-$categories.page.text	模组列表较长时会按分类分组。可在下方模组所在的行中为其指定其他分类，指定“收藏”则会排在列表最前面。
+$categories.page.text	模组列表较长时会按分类分组。可在下方模组所在的行中为其指定其他分类，指定“收藏”则会排在列表最前面。搜索模组名称即可找到其所在的行。
 $categories.minMods	按分类分组的最少模组数
 $categories.minMods.help	当模组列表中的模组数量至少达到此值时，按分类分组。较短的列表则按名称排成单一列表。0 表示始终分组。
 $categories.page.mods	模组

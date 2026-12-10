@@ -697,7 +697,7 @@ $categories.favorites.option	グループ化の有無にかかわらず、Modリ
 $categories.reset.mod	リセットすると{}になります（Mod自身のカテゴリー）。
 $categories.reset.table	リセットすると{}になります（既知のModの表から）。
 $categories.reset.none	リセットすると{}になります。このModには独自のカテゴリーがありません。
-$categories.page.text	Modリストが長いと、カテゴリーごとにまとめられます。下の行でModのカテゴリーを変更できます。「お気に入り」にするとリストの先頭に表示されます。
+$categories.page.text	Modリストが長いと、カテゴリーごとにまとめられます。下の行でModのカテゴリーを変更できます。「お気に入り」にするとリストの先頭に表示されます。Mod名で検索すると、その行が見つかります。
 $categories.minMods	カテゴリー分けする最少Mod数
 $categories.minMods.help	Modリストにこの数以上のModがあると、カテゴリーごとにまとめられます。それより短いリストは名前順の1つのリストになります。0なら常にまとめます。
 $categories.page.mods	Mod

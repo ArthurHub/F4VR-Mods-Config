@@ -69,7 +69,7 @@ A [not available](architecture.md#notices) mod has only its name and the reason.
 | applies | `unknown`, `live`, `save`, `restart` |
 | action | Runs after Save writes the value |
 | omitDefault | Save removes the key of a value equal to the default, and a missing key is no warning |
-| notSearched | Search doesn't find the row by its text (the menu's own Categories rows) |
+| notSearched | Search doesn't find the row by its text, but on its page while it is shown (the menu's own Categories rows) |
 
 Shaped by MCM:
 

@@ -472,7 +472,7 @@
                   "type": "switcher",
                   "valueType": "bool",
                   "text": "Not searchable",
-                  "help": "A switcher with searchable false: search doesn't find it by its name, only with its section, page or mod.",
+                  "help": "A switcher with searchable false: search doesn't find it by its name, only with its section, page or mod, or by its name while this page is shown.",
                   "default": false,
                   "searchable": false,
                   "storage": { "path": ["Switchers", "bNotSearchable"] }

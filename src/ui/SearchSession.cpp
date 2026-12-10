@@ -24,14 +24,17 @@ namespace mods_config::ui
     /**
      * Searches the mods for the search field's text, before the panel draws. Every mod is searched as the text changes,
      * as another mod is selected and after a mod was replaced; the selected mod in each update too, as its conditions
-     * are asked of its store and its values change. Another mod is searched with no store, so its conditions hold. As a
+     * are asked of its store and its values change, and the page of it that is shown, `shownPage`, finds its rows that
+     * are not searchable by their text too. Another mod is searched with no store, so its conditions hold. As a
      * search first starts after a reset, every available mod's store reads the texts its rows take from the game, which
      * only the selected mod has otherwise, so they are found by them too. A new text shows the page filtered again.
      * Returns whether the text changed: the panel scrolls the tree to its top and shows the page again.
      */
-    bool SearchSession::update(const std::string_view text, std::vector<model::Mod>& mods, const std::optional<std::size_t> selectedMod, const StoreOf& storeOf)
+    bool SearchSession::update(const std::string_view text, std::vector<model::Mod>& mods, const std::optional<std::size_t> selectedMod, const model::Page* shownPage,
+        const StoreOf& storeOf)
     {
         const bool changed = text != _text;
+        _shownPage = selectedMod ? shownPage : nullptr;
         if (changed) {
             _text = text;
             _query = model::SearchQuery(text);
@@ -57,12 +60,12 @@ namespace mods_config::ui
         if (_stale || _searchedMod != selectedMod) {
             _found.assign(mods.size(), std::nullopt);
             for (std::size_t place = 0; place < mods.size(); ++place) {
-                _found[place] = model::searchMod(mods[place], _query, storeIfSelected(place));
+                _found[place] = model::searchMod(mods[place], _query, storeIfSelected(place), selectedMod == place ? _shownPage : nullptr);
             }
             _searchedMod = selectedMod;
             _stale = false;
         } else if (selectedMod) {
-            _found[*selectedMod] = model::searchMod(mods[*selectedMod], _query, storeIfSelected(*selectedMod));
+            _found[*selectedMod] = model::searchMod(mods[*selectedMod], _query, storeIfSelected(*selectedMod), _shownPage);
         }
         _matches = 0;
         for (const auto& found : _found) {
@@ -145,7 +148,7 @@ namespace mods_config::ui
         if (_query.empty() || showsRows(place, page)) {
             return false;
         }
-        const auto found = model::searchMod(mod, _query, nullptr);
+        const auto found = model::searchMod(mod, _query, nullptr, _shownPage);
         return found && hasFound(page.items, found->rows);
     }
 }

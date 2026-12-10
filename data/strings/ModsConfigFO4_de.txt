@@ -697,7 +697,7 @@ $categories.favorites.option	Zuerst in der Mod-Liste, gruppiert oder nicht.
 $categories.reset.mod	Zurücksetzen ergibt {}, die eigene Kategorie der Mod.
 $categories.reset.table	Zurücksetzen ergibt {}, aus der Tabelle bekannter Mods.
 $categories.reset.none	Zurücksetzen ergibt {}: Die Mod hat keine eigene Kategorie.
-$categories.page.text	Die Mod-Liste wird nach Kategorien gruppiert, wenn sie lang ist. Gib einer Mod in ihrer Zeile unten eine andere Kategorie, oder Favoriten, damit sie zuerst in der Liste steht.
+$categories.page.text	Die Mod-Liste wird nach Kategorien gruppiert, wenn sie lang ist. Gib einer Mod in ihrer Zeile unten eine andere Kategorie, oder Favoriten, damit sie zuerst in der Liste steht. Suche nach dem Namen einer Mod, um ihre Zeile zu finden.
 $categories.minMods	Mindestzahl Mods für Kategorien
 $categories.minMods.help	Die Mod-Liste wird nach Kategorien gruppiert, wenn sie mindestens so viele Mods hat. Eine kürzere Liste ist eine Liste nach Namen. 0 gruppiert immer.
 $categories.page.mods	Mods
