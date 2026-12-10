@@ -36,8 +36,10 @@ TEST_SET = [
 REQUIRED_MCM = ["SS2", "FallUI", "XDI"]
 MCM_SHOWCASE = "ModsConfigFO4_McmShowcase"
 CONFIG_SPEC_SHOWCASE = "ModsConfigFO4_Showcase"
-# the marker of the tests of what only VR has, which a flat run leaves out
+# the markers of the tests of what only VR has, which a flat run leaves out, and of what only flat has, which a VR
+# run leaves out
 VR_ONLY = "vr"
+FLAT_ONLY = "flat"
 
 
 def checkout_version():
@@ -68,8 +70,8 @@ def devbench_config(build):
         cell="CTest",
         cells=ANY_CELL,
         # the areas, by the file of their tests, in the order they run and the page shows them. Each file's tests carry
-        # its marker (-m <marker>); perf runs only when asked for, and a flat run leaves out the tests marked vr
-        # (pytest_collection_modifyitems)
+        # its marker (-m <marker>); perf runs only when asked for, a flat run leaves out the tests marked vr, and a VR run
+        # those marked flat (pytest_collection_modifyitems)
         areas={
             "test_showcase.py": Area("Showcase walkthrough", "showcase"),
             "test_navigation.py": Area("Navigation", "navigation"),
@@ -81,6 +83,7 @@ def devbench_config(build):
             "test_live_preview.py": Area("Live preview", "live"),
             "test_controllers.py": Area("Controllers", "controllers"),
             "test_keyboard.py": Area("Keyboard", "keyboard"),
+            "test_mouse.py": Area("Mouse and keys", "mouse"),
             "test_sweep.py": Area("Sweep", "sweep"),
             "test_perf.py": Area("Perf", "perf"),
         },
@@ -120,6 +123,7 @@ def pytest_configure(config):
     DEVBENCH = devbench_config(target.choose(config.getoption("flat")))
     config.addinivalue_line("markers", f"{FULL}: every test, perf and the whole sweep of every mod included")
     config.addinivalue_line("markers", f"{VR_ONLY}: a test of what only VR has, which a flat run leaves out")
+    config.addinivalue_line("markers", f"{FLAT_ONLY}: a test of what only flat has, which a VR run leaves out")
 
 
 def pytest_itemcollected(item):
@@ -143,10 +147,9 @@ def pytest_collection_modifyitems(config, items):
     """
     Leave out the perf tests unless a run asks for them, by a `-m` that names perf or full, or by naming test_perf.py:
     they hold each state for seconds, and measure best right after the game starts. A flat run leaves out the tests
-    marked vr, whatever it asks for.
+    marked vr, and a VR run those marked flat, whatever it asks for.
     """
-    if not target.current().vr:
-        _deselect(config, items, VR_ONLY)
+    _deselect(config, items, FLAT_ONLY if target.current().vr else VR_ONLY)
     if not asked_for(config, "perf", "test_perf"):
         _deselect(config, items, "perf")
 
