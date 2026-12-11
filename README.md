@@ -7,9 +7,9 @@
 
 The menu stands in the world and never pauses the game, so you see and feel your changes while it is open. It shows the MCM menus you already have, and edits the config files of mods that ship a config spec for it, such as FRIK and Immersive Flashlight VR. A mod that supports it shows each change live, as you make it. It is an F4SE plugin (`ModsConfigFO4VR.dll`) built on the [FO4 Common Framework](https://github.com/ArthurHub/FO4-CommonFramework).
 
-Flat Fallout 4 has the same menu, **Mods Config FO4** (`ModsConfigFO4.dll`), built from the same source: a window on the screen, opened with F10 or from the pause menu.
+Flat Fallout 4 has the same menu, **Mods Config FO4** (`ModsConfigFO4.dll`), built from the same source: a window on the screen, opened with Home or from the pause menu.
 
-![The menu in the game, on its own mod's page](docs/assets/mods-config-front-page.jpg)
+![The menu in the game, on its front page](docs/assets/mods-config-front-page.jpg)
 
 [![Watch the showcase video on YouTube](docs/assets/showcase-video.jpg)](https://youtu.be/pi8yKMwHIiI)
 
@@ -75,7 +75,7 @@ Press in both thumbsticks and hold them to open the menu. Point at it with eithe
 
 The menu's own settings are in its list too: pick **Mods Config FO4 VR**. They are kept in `Documents\My Games\Fallout4VR\Mods_Config\ModsConfigFO4VR\ModsConfigFO4VR.toml`, which the running game reloads as you save it.
 
-In flat Fallout 4, press F10, or pick **MODS CONFIG FO4** in the pause menu's Settings. The mouse selects, the wheel scrolls and Esc goes back; drag the window to move it and its bottom corners to resize it. See [Flat Fallout 4](docs/README.md#flat-fallout-4).
+In flat Fallout 4, press Home, or pick **MODS CONFIG FO4** in the pause menu's Settings. The mouse selects, the wheel scrolls and Esc goes back; drag the window to move it and its bottom corners to resize it. See [Flat Fallout 4](docs/README.md#flat-fallout-4).
 
 - [Documentation](docs/README.md): using the menu, and giving your mod a menu
 - [FAQ and Troubleshooting](docs/faq.md)
